@@ -11869,64 +11869,95 @@ try {
     bottom:-8px;inset-inline-end:-8px;
   }
 
-  /* الإعدادات أخفّ وأقصر: سطور صغيرة بلا شرح زائد،
-     وأزرار «شارك» و«أضف» على قدر كلمتها لا حبّات
-     واسعة فارغة، وواتساب وتيليغرام بنفس الصغر */
+  /* الإعدادات منقّحة وملطّفة (احمد 2026-12-28: «ما قلت
+     زغّر الخط… خلي نفس الخط في كل التطبيق نفس الحجم
+     أصغر شوي بس مش لهالدرجة، وزبط الأيقونات ورتبهن»):
+     نفس خط التطبيق وحجمه تقريباً، أصغر درجة واحدة فقط،
+     أيقونات موحّدة الحجم والمحاذاة، وسطور مرتّبة على
+     إيقاع واحد — لا تصغير مبالغ فيه */
   #view-settings .sheet{
     padding-bottom:calc(104px +
       max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   }
-  #view-settings .page-head{margin-bottom:6px}
-  #view-settings .page-head h2{font-size:1.12rem}
-  #view-settings .page-head p{font-size:.74rem;margin-top:2px}
-  #view-settings .settings-list{gap:6px}
-  #view-settings .settings-head{margin:7px 4px 0;font-size:.79rem}
-  #view-settings .settings-group{padding:1px 12px;border-radius:17px}
+  #view-settings .page-head{margin-bottom:10px}
+  #view-settings .page-head h2{font-size:1.4rem;line-height:1.5}
+  #view-settings .page-head p{font-size:.9rem;line-height:1.7;margin-top:4px}
+  #view-settings .settings-list{gap:8px}
+  #view-settings .settings-head{
+    margin:12px 4px 0;font-size:.95rem;line-height:1.6;
+  }
+  #view-settings .settings-head:first-child{margin-top:0}
+  #view-settings .settings-group{padding:2px 14px;border-radius:20px}
   #view-settings .setting-group-row{
-    padding:5px 0;min-height:44px;gap:5px 9px;flex-wrap:nowrap;
+    padding:8px 0;min-height:58px;gap:6px 11px;flex-wrap:nowrap;
   }
-  #view-settings .setting-group-block{padding:5px 0 7px}
+  #view-settings .setting-group-block{padding:8px 0 10px}
   #view-settings .setting-group-block .setting-row-card{
-    flex-wrap:nowrap;gap:5px 9px;
+    flex-wrap:nowrap;gap:6px 11px;min-height:42px;
   }
+  /* أيقونة واحدة المقاس لكل سطر، والعلامتان بلونيهما */
   #view-settings .setting-icon{
-    width:30px;height:30px;border-radius:10px;
+    width:42px;height:42px;border-radius:13px;flex:none;
   }
-  #view-settings .setting-icon svg{width:17px;height:17px}
+  #view-settings .setting-icon svg{width:22px;height:22px}
+  #view-settings .setting-icon.wa{background:#e2f4e9;color:#128c7e}
+  #view-settings .setting-icon.tg{background:#e1f1fa;color:#1e96c8}
+  html[data-theme="dark"] #view-settings .setting-icon.wa{
+    background:#123528;color:#4fce9d;
+  }
+  html[data-theme="dark"] #view-settings .setting-icon.tg{
+    background:#12303f;color:#5ec2ec;
+  }
   #view-settings .setting-text{flex:1 1 auto;min-width:0}
   #view-settings .setting-text strong{
-    font-size:.85rem;line-height:1.45;
+    font-size:1rem;font-weight:800;line-height:1.55;
   }
-  #view-settings .setting-text small{font-size:.71rem;line-height:1.45}
+  #view-settings .setting-text small{font-size:.84rem;line-height:1.55}
+  #view-settings .setting-arrow{
+    flex:none;width:26px;text-align:center;font-size:1.1rem;
+  }
   #view-settings .segmented{flex:none}
   #view-settings .segmented button{
-    padding:4px 10px;min-height:32px;font-size:.78rem;line-height:1.5;
+    padding:6px 12px;min-height:40px;font-size:.92rem;line-height:1.55;
   }
-  #view-settings .stepper button{width:30px;height:30px}
-  #view-settings .stepper .stepper-value{min-width:38px;font-size:.82rem}
+  #view-settings .stepper button{width:36px;height:36px;font-size:1.05rem}
+  #view-settings .stepper .stepper-value{min-width:46px;font-size:.95rem}
   #view-settings .font-ctl button{
-    padding:4px 10px;min-width:40px;font-size:.85rem;min-height:32px;
+    padding:6px 14px;min-width:48px;font-size:.95rem;min-height:40px;
   }
-  #view-settings .font-ctl .font-value{min-width:38px;font-size:.8rem}
+  #view-settings .font-ctl .font-value{min-width:44px;font-size:.9rem}
   #view-settings .install-btn{
-    flex:none;width:auto;min-width:54px;min-height:34px;
-    padding:4px 13px;font-size:.8rem;line-height:1.5;
+    flex:none;width:auto;min-width:68px;min-height:40px;
+    padding:6px 16px;font-size:.92rem;line-height:1.55;
   }
-  #view-settings .color-options{margin-top:6px;gap:6px}
+  /* «شكل بطاقة الصلاة»: العنوان سطر واحد وأداته تحته
+     بمحاذاته، بدل لفّ العنوان ثلاثة أسطر بجانبها */
+  #view-settings .setting-row-stack{flex-wrap:wrap}
+  #view-settings .setting-row-stack .segmented{
+    flex:1 1 100%;display:flex;margin-inline-start:53px;
+  }
+  #view-settings .setting-row-stack .segmented button{flex:1}
+  #view-settings .color-options{margin-top:9px;gap:7px}
   #view-settings .color-option{
-    min-height:47px;padding:5px 2px 4px;gap:3px;
-    border-radius:13px;font-size:.71rem;line-height:1.45;
+    min-height:60px;padding:8px 2px 7px;gap:5px;
+    border-radius:15px;font-size:.8rem;line-height:1.5;
+    white-space:nowrap;
   }
-  #view-settings .color-swatch{width:22px;height:22px}
-  #view-settings .setting-about-card{padding:8px 12px;gap:9px}
+  #view-settings .color-swatch{width:28px;height:28px}
+  #view-settings .setting-about-card{padding:12px 14px;gap:11px}
   #view-settings .setting-about-card .about-text{
-    font-size:.77rem!important;line-height:1.65!important;
+    font-size:.92rem!important;line-height:1.8!important;
   }
-  #view-settings .install-help{margin-top:8px;padding-top:8px;gap:5px}
-  #view-settings .install-help p{font-size:.78rem;line-height:1.65}
-  @media (max-width:360px){
-    #view-settings .segmented button{padding-inline:8px}
-    #view-settings .setting-text strong{font-size:.82rem}
+  #view-settings .install-help{margin-top:10px;padding-top:10px;gap:6px}
+  #view-settings .install-help p{font-size:.88rem;line-height:1.75}
+  @media (max-width:380px){
+    #view-settings .settings-group{padding-inline:12px}
+    #view-settings .setting-icon{width:40px;height:40px}
+    #view-settings .setting-icon svg{width:21px;height:21px}
+    #view-settings .setting-text strong{font-size:.97rem}
+    #view-settings .segmented button{
+      padding-inline:9px;font-size:.88rem;
+    }
   }
 
 </style>
@@ -12888,7 +12919,7 @@ try {
         </div>
         <div class="setting-row-card setting-group-row">
           <span class="setting-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg>
           </span>
           <span class="setting-text"><strong>تعديل التاريخ الهجري</strong></span>
           <span class="stepper" role="group" aria-label="تعديل التاريخ الهجري بالأيام">
@@ -12897,7 +12928,7 @@ try {
             <button type="button" id="hijriOffsetUp" aria-label="زيادة التاريخ الهجري يوماً">+</button>
           </span>
         </div>
-        <div class="setting-row-card setting-group-row">
+        <div class="setting-row-card setting-group-row setting-row-stack">
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>
           </span>
@@ -12932,14 +12963,14 @@ try {
           </div>
         </div>
         <a class="setting-row-card setting-group-row" href="https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800" rel="noopener" aria-label="قناة واتساب — اضغط للفتح">
-          <span class="setting-icon" aria-hidden="true">
+          <span class="setting-icon wa" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
           </span>
           <span class="setting-text"><strong>قناة واتساب</strong></span>
           <span class="setting-arrow" aria-hidden="true">←</span>
         </a>
         <a class="setting-row-card setting-group-row" href="https://t.me/istighfer" rel="noopener" aria-label="تيليغرام — اضغط للفتح">
-          <span class="setting-icon" aria-hidden="true">
+          <span class="setting-icon tg" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.6Z"/></svg>
           </span>
           <span class="setting-text"><strong>تيليغرام</strong></span>
