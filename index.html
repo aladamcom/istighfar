@@ -8260,7 +8260,13 @@ try {
   }
   .home-slot.drag-source{visibility:visible;opacity:.22}
   .home-slot.drag-source>*{visibility:visible}
-  #view-home .home-board{margin-bottom:86px}
+  /* لا فراغ ميت تحت آخر بطاقة (احمد 2026-12-28: «في
+     مساحة تحت شو ممكن تخفف»): كان هامش 86px فوق حشوة
+     الشريط السفلي فتنزل الصفحة لتحت بلا محتوى وتبقى
+     مساحة بيضاء كبيرة تحت البطاقات. الآن مسافة تنفّس
+     صغيرة فقط، والبطاقات قريبة لفوق وآخرها فوق الشريط
+     مباشرة بحشوة الجسم وحدها */
+  #view-home .home-board{margin-bottom:14px}
   #view-home.home-editing .home-board{margin-bottom:112px}
 
   /* ---------- ملاحظات احمد 2026-12-26 (الثالثة) ----------
