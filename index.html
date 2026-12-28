@@ -1496,8 +1496,7 @@ try {
   /* Bottom navigation, thin iPhone-style: section tabs + home indicator,
      with a back-one-step row that appears inside sub-views (a day's
      wird, settings, statistics) */
-  :root{--bar-h:82px}
-  body.has-back{--bar-h:118px}
+  :root{--bar-h:52px}
   .bottom-bar{
     position:fixed;left:0;right:0;bottom:0;z-index:60;
     background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -11424,6 +11423,45 @@ try {
     }
   }
 
+  /* ---------- الشريط السفلي خفيف مثل إنستا بثيمنا ----------
+     احمد 2026-12-28: «في كثير زر الرجوع للرئيسية بينما هو
+     موجود بالشريط تحت، وبدي تعمل الشريط خفيف لطيف زي شريط
+     انستا بس بثيمنا». فالشريط أيقونات فقط بلا كلمات وبلا صف
+     «رجوع إلى الرئيسية» وبلا خط آيفون تحته: خط علوي رفيع،
+     والمفعّل بأخضرنا أثقل خطاً وممتلئاً خفيفاً ونقطة ذهبية
+     تحته. الرجوع خطوة بزر الهاتف والسحب باقٍ، وزر البيت
+     بكامل الشاشة باقٍ لأن الشريط مخفي هناك */
+  .bottom-bar{
+    padding:2px 10px calc(2px +
+      max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    gap:0;border-top-width:.5px;
+    box-shadow:0 -6px 18px rgba(11,90,67,.05);
+  }
+  .bottom-tabs{max-width:560px}
+  .bottom-tab{
+    position:relative;min-height:48px;padding:6px 2px 8px;
+    border-radius:14px;
+  }
+  .bottom-tab svg{width:26px;height:26px;transition:transform .18s ease}
+  .bottom-tab .tab-label{
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap;
+  }
+  .bottom-tab .tab-dot{
+    position:absolute;bottom:3px;left:50%;transform:translateX(-50%);
+  }
+  .bottom-tab:hover,.bottom-tab:active{background:transparent}
+  .bottom-tab:active svg{transform:scale(.88)}
+  .bottom-tab[aria-current="page"] svg{stroke-width:2.3}
+  .bottom-tab[aria-current="page"] svg path,
+  .bottom-tab[aria-current="page"] svg rect{
+    fill:currentColor;fill-opacity:.13;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bottom-tab svg{transition:none}
+    .bottom-tab:active svg{transform:none}
+  }
+
 </style>
 </head>
 <body>
@@ -12940,25 +12978,20 @@ try {
 </div>
 
 <nav class="bottom-bar" aria-label="أقسام الصفحة">
-  <button type="button" class="bottom-back" id="bottomBack" hidden>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-    <span id="bottomBackLabel">رجوع</span>
-  </button>
   <div class="bottom-tabs">
-    <button type="button" class="bottom-tab" data-section="home" aria-current="page">
+    <button type="button" class="bottom-tab" data-section="home" aria-current="page" aria-label="الرئيسية" title="الرئيسية">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/></svg>
-      الرئيسية<span class="tab-dot" aria-hidden="true"></span>
+      <span class="tab-label">الرئيسية</span><span class="tab-dot" aria-hidden="true"></span>
     </button>
-    <button type="button" class="bottom-tab" data-section="istighfar">
+    <button type="button" class="bottom-tab" data-section="istighfar" aria-label="الاستغفارات" title="الاستغفارات">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.2" cy="14" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="14" r="1.15" fill="currentColor" stroke="none"/><circle cx="8.2" cy="17.4" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.15" fill="currentColor" stroke="none"/></svg>
-      الاستغفارات<span class="tab-dot" aria-hidden="true"></span>
+      <span class="tab-label">الاستغفارات</span><span class="tab-dot" aria-hidden="true"></span>
     </button>
-    <button type="button" class="bottom-tab" data-section="tasbih">
+    <button type="button" class="bottom-tab" data-section="tasbih" aria-label="مسبحة" title="مسبحة">
       <svg aria-hidden="true"><use href="#icon-tasbih"/></svg>
-      مسبحة<span class="tab-dot" aria-hidden="true"></span>
+      <span class="tab-label">مسبحة</span><span class="tab-dot" aria-hidden="true"></span>
     </button>
   </div>
-  <span class="home-indicator" aria-hidden="true"></span>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
@@ -14725,7 +14758,6 @@ document.getElementById("fabSettings").addEventListener("click", function(){
 document.getElementById("fabStats").addEventListener("click", function(){
   closeFabUI();
   fabHistory = false;
-  statsBackLabel = "رجوع إلى الرئيسية";
   pushView("stats");
 });
 document.getElementById("fabSharePage").addEventListener("click", function(){
@@ -14946,8 +14978,6 @@ document.getElementById("settingsFontDown").addEventListener("click", function()
    step back inside the page */
 
 var currentView = "home";
-/* «إحصائيتي» back row names where it was opened from */
-var statsBackLabel = "رجوع إلى الرئيسية";
 var suppressClickUntil = 0;
 var viewHooks = {}; /* sections register onShow callbacks below */
 var SECTION_TITLES = {
@@ -14994,17 +15024,9 @@ function showView(view, opts){
       tab.removeAttribute("aria-current");
     }
   });
-  /* Back row only inside sub-views; section roots navigate by tabs */
-  var backLabel = null;
-  if (view === "day") backLabel = "رجوع إلى الاستغفارات";
-  if (view === "stats") backLabel = statsBackLabel;
-  if (view === "qibla") backLabel = "رجوع إلى الرئيسية";
-  if (view === "adhkar") backLabel = "رجوع إلى الرئيسية";
-  if (view === "prayer") backLabel = "رجوع إلى الرئيسية";
-  var backBtn = document.getElementById("bottomBack");
-  backBtn.hidden = !backLabel;
-  document.body.classList.toggle("has-back", !!backLabel);
-  if (backLabel) document.getElementById("bottomBackLabel").textContent = backLabel;
+  /* لا صف رجوع فوق الشريط (احمد 2026-12-28): الرئيسية
+     والاستغفارات والمسبحة بالشريط نفسه، والرجوع خطوة واحدة
+     بزر الهاتف والسحب من أي مكان */
   if (viewHooks[view]) viewHooks[view](opts);
   /* Auto-count runs only inside the tasbih: leaving pauses it (and
      releases the screen wake lock), returning resumes it if enabled */
@@ -15136,8 +15158,6 @@ document.querySelectorAll(".day-card").forEach(function(card){
     }
   });
 })();
-
-document.getElementById("bottomBack").addEventListener("click", goBackOneStep);
 
 /* زر البيت بجانب عنوان الورد بكامل الشاشة (الشريط السفلي
    مخفي هناك): ضغطة واحدة للرئيسية، مثل تبويبها بالشريط */
@@ -18263,7 +18283,6 @@ function renderHomeStats(){
     "، والمداومة " + streak + " — اضغط لعرض التفاصيل");
 }
 document.getElementById("homeStats").addEventListener("click", function(){
-  statsBackLabel = "رجوع إلى الرئيسية";
   pushView("stats");
 });
 
