@@ -12004,6 +12004,140 @@ try {
     #view-settings .font-ctl button{font-size:.86rem}
   }
 
+  /* مراجعة احمد 2026-12-28 (الرابعة): زر تخصيص بطاقة
+     الصلاة انشال نهائياً، وبطاقتها في التخصيص ثلاثة
+     أشكال فقط — أيقونة صغيرة، ومربع فيه الصلاة
+     القادمة وحدها، وكبير زي ما هو بالأوقات والتاريخ —
+     واسم المنطقة داخل إطار البطاقة لا يأكله طرف
+     الشاشة، والتاريخ تحته باقٍ في الكبير */
+  .prayer-custom-btn,.prayer-custom-panel{display:none!important}
+  /* الكبير: العدّاد جهة، والمنطقة والتاريخ جهة، وكلاهما
+     داخل الحشوة بكاملهما — الاسم الطويل يُختصر بنقاط
+     داخل مكانه لا يخرج عن البطاقة */
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"]{padding:12px 16px 10px}
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-top{display:none}
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-row{
+    gap:12px;min-width:0;align-items:center;
+  }
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-next-main{
+    flex:1 1 0;min-width:0;
+  }
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .next-countdown{
+    font-size:clamp(1.75rem,7.4vw,2.35rem);white-space:nowrap;
+  }
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-strip-meta{
+    flex:0 1 auto;min-width:0;max-width:46%;
+    align-items:flex-end;justify-content:center;
+  }
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-strip-place{
+    max-width:100%;overflow:hidden;white-space:nowrap;
+    font-size:.92rem;line-height:1.5;
+  }
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"]
+    .prayer-strip-place .strip-place-name{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-strip-date{
+    max-width:100%;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;font-size:.78rem;line-height:1.5;
+    text-align:left;
+  }
+  /* أثناء التخصيص الكبير كما هو بعد الحفظ بالضبط،
+     فلا زر تخصيص يأخذ سطراً ولا انكماش يغيّر شكله */
+  #view-home.home-editing .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"]{padding-block:12px 10px}
+  #view-home.home-editing .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .next-countdown{
+    font-size:clamp(1.75rem,7.4vw,2.35rem);
+  }
+  #view-home.home-editing .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-times-inner{
+    padding-top:7px;
+  }
+  #view-home.home-editing .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-icon svg{
+    width:19px;height:19px;
+  }
+  #view-home.home-editing .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-name{
+    font-size:.8rem;
+  }
+  #view-home.home-editing .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-time{
+    font-size:.88rem;
+  }
+  /* المربع: الصلاة القادمة وحدها — إشارتها و«باقي»
+     وعدّادها وخطّها، بلا اسم منطقة ولا أوقات ستة
+     تنحشر فيه، ولو كان شكل الأوقات مفعّلاً للكبير */
+  #view-home .home-slot[data-w="2"] .prayer-card{
+    padding:10px 12px;
+  }
+  #view-home .home-slot[data-w="2"] .prayer-card .prayer-top,
+  #view-home .home-slot[data-w="2"]
+    .prayer-card .prayer-strip-meta,
+  #view-home .home-slot[data-w="2"]
+    .prayer-card .prayer-times-wrap,
+  #view-home .home-slot[data-w="2"]
+    .prayer-card .prayer-all-btn{
+    display:none!important;
+  }
+  #view-home .home-slot[data-w="2"] .prayer-card .prayer-mosque{
+    display:grid!important;order:-1;width:44px;height:44px;
+  }
+  #view-home .home-slot[data-w="2"] .prayer-card .prayer-simple{
+    display:flex;flex:1;flex-direction:column;
+    justify-content:center;padding:2px;min-height:0;
+  }
+  #view-home .home-slot[data-w="2"] .prayer-card .prayer-row{
+    flex-direction:column;align-items:center;gap:3px;
+    margin:0;text-align:center;
+  }
+  #view-home .home-slot[data-w="2"]
+    .prayer-card .prayer-next-main{flex:none;width:100%}
+  #view-home .home-slot[data-w="2"]
+    .prayer-card .next-kicker{
+    text-align:center;font-size:.88rem;line-height:1.45;
+    white-space:nowrap;
+  }
+  #view-home .home-slot[data-w="2"]
+    .prayer-card .next-countdown{
+    font-size:min(1.9rem,8.6vw);line-height:1.14;
+    text-align:center;white-space:nowrap;
+  }
+  #view-home .home-slot[data-w="2"]
+    .prayer-card .prayer-remaining{
+    display:block!important;width:100%;
+    margin-top:7px;padding:4px 0 2px;
+  }
+  @media (max-width:380px){
+    #view-home .home-slot[data-w="4"]
+      .prayer-card[data-strip="on"]{padding-inline:14px}
+    #view-home .home-slot[data-w="4"]
+      .prayer-card[data-strip="on"] .prayer-row{gap:9px}
+    #view-home .home-slot[data-w="4"]
+      .prayer-card[data-strip="on"] .next-countdown{
+      font-size:1.85rem;
+    }
+    #view-home .home-slot[data-w="4"]
+      .prayer-card[data-strip="on"] .prayer-strip-place{
+      font-size:.88rem;
+    }
+    #view-home .home-slot[data-w="4"]
+      .prayer-card[data-strip="on"] .prayer-strip-date{
+      font-size:.74rem;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -12169,41 +12303,6 @@ try {
             </span>
             <strong>القبلة</strong>
             <small id="qiblaEntryInfo">حدّد موقعك</small>
-          </button>
-          <button type="button" class="prayer-custom-btn" id="prayerCustomBtn"
-                  aria-expanded="false" aria-controls="prayerCustomPanel"
-                  title="تخصيص بطاقة الصلاة"
-                  aria-label="تخصيص بطاقة الصلاة">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>
-          </button>
-        </div>
-        <!-- لوحة تخصيص خفيفة: زر أيقونة فقط بكل خيار
-             بلا شرح (الشكل والعدّاد والقبلة)، وإعدادات
-             أوقات الصلاة كلها في صفحة تفاصيلها -->
-        <div class="prayer-custom-panel" id="prayerCustomPanel"
-             role="group" aria-label="تخصيص بطاقة الصلاة" hidden>
-            <button type="button" class="cycle-btn" data-cycle="cardMode" data-value="both"
-                    aria-label="شكل بطاقة الصلاة: الاثنين — اضغط ليتقلّب للخيار التالي">
-              <span class="cycle-icon" data-cycle-icon="both" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="14" width="7" height="6" rx="1.5"/><rect x="13" y="14" width="7" height="6" rx="1.5"/></svg></span>
-              <span class="cycle-icon" data-cycle-icon="all" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="4.5" rx="1.2"/><rect x="13" y="4" width="7" height="4.5" rx="1.2"/><rect x="4" y="10.5" width="7" height="4.5" rx="1.2"/><rect x="13" y="10.5" width="7" height="4.5" rx="1.2"/><rect x="4" y="17" width="7" height="4" rx="1.2"/><rect x="13" y="17" width="7" height="4" rx="1.2"/></svg></span>
-              <span class="cycle-icon" data-cycle-icon="next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M12 9v3.2l2.2 1.3"/></svg></span>
-              
-            </button>
-            <button type="button" class="cycle-btn" data-cycle="countdown" data-value="large"
-                    aria-label="حجم عدّاد الصلاة القادمة: كبير — اضغط ليتقلّب للخيار التالي">
-              <span class="cycle-icon" data-cycle-icon="large" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-              <span class="cycle-icon" data-cycle-icon="small" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 9.4V12l1.8 1.1"/></svg></span>
-              
-            </button>
-            <button type="button" class="cycle-btn" data-cycle="qibla" data-value="show"
-                    aria-label="زر القبلة في بطاقة الصلاة: تظهر — اضغط ليتقلّب للخيار التالي">
-              <span class="cycle-icon" data-cycle-icon="show" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8Z" fill="currentColor" stroke="none"/></svg></span>
-              <span class="cycle-icon" data-cycle-icon="hide" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8Z" fill="currentColor" stroke="none"/><path d="M4.5 4.5l15 15"/></svg></span>
-              
-            </button>
-          <button type="button" class="prayer-custom-close" id="prayerCustomClose"
-                  aria-label="إغلاق تخصيص بطاقة الصلاة">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
         <button type="button" class="prayer-simple" id="prayerNext"
@@ -19965,7 +20064,11 @@ var HOME_ALLOWED_SHAPES = {
   wird:    [[1, "icon"], [2, "small"], [4, "normal"]],
   ramadan: [[1, "icon"], [2, "small"], [4, "small"], [4, "normal"]],
   friday:  [[1, "icon"], [2, "small"], [4, "small"], [4, "normal"]],
-  prayer:  [[1, "icon"], [2, "normal"], [4, "normal"], [4, "large"]],
+  /* الصلاة ثلاثة أشكال فقط بطلب احمد 2026-12-28:
+     أيقونة صغيرة، ومربع فيه الصلاة القادمة وحدها،
+     وكبير زي ما هو موجود بالأوقات والتاريخ. أي شكل
+     محفوظ قديم خارجها يُقرَّب لأقربها تلقائياً */
+  prayer:  [[1, "icon"], [2, "normal"], [4, "normal"]],
   adhkar:  [[1, "icon"], [2, "small"], [2, "normal"], [4, "normal"]],
   daily:   [[1, "icon"], [2, "small"], [2, "normal"], [2, "large"]],
   stats:   [[1, "icon"], [2, "small"], [2, "normal"], [4, "normal"]],
@@ -19979,7 +20082,7 @@ var HOME_SHAPE_LABELS = {
   wird:    ["أيقونة اليوم والورد", "اليوم والورد مربعاً", "اليوم والورد كبيراً"],
   ramadan: ["أيام لرمضان", "مختصر", "شريط رمضان", "عدّاد رمضان"],
   friday:  ["الجمعة", "مختصر", "شريط الجمعة", "بطاقة الجمعة"],
-  prayer:  ["الصلاة القادمة", "القادمة فقط", "الصلاة وأوقاتها", "الأوقات كبيرة"],
+  prayer:  ["أيقونة الصلاة", "الصلاة القادمة مربعاً", "الصلاة كبيرة"],
   adhkar:  ["الورد اللطيف", "مختصر", "الورد اللطيف", "شريط الورد اللطيف"],
   daily:   ["رقم اليوم", "مختصر", "إجمالي اليوم", "رقم اليوم كبيراً"],
   stats:   ["مداومتك", "إحصائيتي مربعة", "أرقامك وأسبوعك", "إحصائيتي واسعة"],
@@ -19993,13 +20096,10 @@ function homeAllowedShapes(id){
 function homeNearestAllowedShape(id, w, size, current){
   w = Math.max(1, Math.min(4, Math.round(w) || 2));
   if (HOME_SIZE_ORDER.indexOf(size) === -1) size = "normal";
-  /* «شريط الوقت» بعرضه الكامل دائماً ما دام مفعّلاً:
-     أي طلب نصف عرض — من المقبض أو القرص أو حفظ قديم —
-     يرجع كاملاً حتى لا تنحشر صلواته الستّ صفّين كما
-     ظهر في صورة احمد، والأيقونة وحدها تبقى ممكنة */
-  if (id === "prayer" && size !== "icon" &&
-      typeof prayerStripOn === "function" && prayerStripOn())
-    w = 4;
+  /* «شريط الوقت» شكل الكبير وحده: المربع نصف العرض
+     للصلاة القادمة فقط ولو كان الشريط مفعّلاً، فإذا
+     رجعت البطاقة كبيرة رجع شريطها بأوقاته وتاريخه
+     كما كان، بلا أن يتبدّل اختيار المشارك */
   var wantSize = HOME_SIZE_ORDER.indexOf(size);
   var best = null, bestScore = Infinity;
   homeAllowedShapes(id).forEach(function(shape){
@@ -20139,13 +20239,12 @@ var HOME_PRESETS = {
     hidden: [],
     widths: {sheikh: 2, wird: 4, ramadan: 4, friday: 4,
       prayer: 4, adhkar: 4, daily: 2, stats: 2, verse: 4},
-    sizes: {sheikh: "small", prayer: "large",
-      daily: "large"},
+    sizes: {sheikh: "small", daily: "large"},
     positions: {sheikh: {r: 0, c: 0},
       wird: {r: 1, c: 0}, ramadan: {r: 3, c: 0},
       friday: {r: 4, c: 0}, prayer: {r: 5, c: 0},
-      adhkar: {r: 8, c: 0}, daily: {r: 9, c: 0},
-      stats: {r: 9, c: 2}, verse: {r: 12, c: 0}},
+      adhkar: {r: 7, c: 0}, daily: {r: 8, c: 0},
+      stats: {r: 8, c: 2}, verse: {r: 11, c: 0}},
     toast: "شكل «كامل» — اضغط «حفظ» لتثبيته"},
   /* «أيقونات مفيدة»: كلهم أيقونات بخانة واحدة، وكل
      أيقونة بمعلومتها الحية لا باسمها: اليوم والورد
@@ -20325,14 +20424,14 @@ function setHomeSlotSize(slot, w, size){
   slot.setAttribute("data-span", shape.w <= 2 ? "1" : "2");
   slot.setAttribute("data-size", shape.size);
   /* شكل الصلاة ووضعها شيء واحد لا شيئان يتناقضان:
-     نصف العرض «القادمة فقط»، والواسعة العادية
-     «الاثنين»، والواسعة الكبيرة «الكل بدون القادمة»،
-     فلا بطاقة كبيرة بفراغ ولا أوقات محشورة في مربع
-     القادمة كما ظهر في الفيديو */
+     المربع نصف العرض «القادمة فقط»، والكبير
+     «الاثنين» — أو «الكل» إن اختارها المشارك من
+     تفاصيلها فتبقى — فلا أوقات محشورة في مربع
+     القادمة ولا بطاقة كبيرة بفراغ */
   if (slot.getAttribute("data-home-slot") === "prayer" &&
       shape.size !== "icon"){
     var prayerMode = shape.w <= 2 ? "next"
-      : shape.size === "large" ? "all" : "both";
+      : deviceState.prayerCardMode === "all" ? "all" : "both";
     if (deviceState.prayerCardMode !== prayerMode){
       deviceState.prayerCardMode = prayerMode;
       /* شكل الصلاة جزء من التخصيص: لا يُحفظ أثناء
@@ -20386,10 +20485,10 @@ function homeUnits(slot){
        وحدات بالعرض الواسع حتى لا تُقصّ الأوقات الستة،
        وفتح الأوقات يطيلها وحدة من خانتها */
     var mode = prayerCardMode();
-    /* «شريط الوقت» طوله معلوم: وحدتان بعرضه الكامل،
-       وثلاث بالواسع أو نصف العرض حيث تصير الصلوات صفّين */
+    /* «شريط الوقت» طول الكبير وحدتان، والمربع وحدتان
+       أيضاً لأنه الصلاة القادمة وحدها لا الأوقات الستة */
     if (typeof prayerStripOn === "function" && prayerStripOn())
-      units.h = (w <= 2 || size === "large") ? 3 : 2;
+      units.h = 2;
     else if (mode === "next") units.h = 2;
     else if (mode === "all") units.h = 3;
     else {
@@ -21076,13 +21175,11 @@ function setPrayerCardMode(mode, announce){
      غيره. وحبتها على البطاقة تُري الوضع نفسه، فلا
      تنبيه منبثق يغطي البطاقات تحتها كل ضغطة */
   if (slot){
-    /* وشريط الوقت يبقى بعرضه الكامل مهما تقلّب شكل
-       البطاقة تحته، حتى لا تنحشر صلواته الستّ */
+    /* وشريط الوقت شكل الكبير وحده، فتقلّب وضع البطاقة
+       تحته لا يصغّرها عن كبيرها ما دام مفعّلاً */
     var target = prayerStripOn()
-      ? [4, slot.getAttribute("data-size") === "large"
-          ? "large" : "normal"]
-      : mode === "next" ? [2, "normal"]
-      : mode === "all" ? [4, "large"] : [4, "normal"];
+      ? [4, "normal"]
+      : mode === "next" ? [2, "normal"] : [4, "normal"];
     setHomeSlotSize(slot, target[0], target[1]);
     if (homeEditing)
       layoutHome(true, {persistCells: true, compact: true, pin: {
@@ -22196,8 +22293,7 @@ document.querySelectorAll("[data-prayer-strip]").forEach(function(btn){
     if (slot){
       var mode = prayerCardMode();
       var target = on ? [4, "normal"]
-        : mode === "next" ? [2, "normal"]
-        : mode === "all" ? [4, "large"] : [4, "normal"];
+        : mode === "next" ? [2, "normal"] : [4, "normal"];
       setHomeSlotSize(slot, target[0], target[1]);
       layoutHome(true);
       saveHomeLayout();
@@ -22228,25 +22324,9 @@ viewHooks.settings = function(opts){
   if (customizeSettingsHook) customizeSettingsHook(opts);
   syncPrayerTimingSettings();
 };
-/* لوحة تخصيص الصلاة داخل بطاقتها: زر منزلقات خفيف
-   يظهر فقط أثناء تخصيص الشاشة الرئيسية ويفتحها
-   ويغلقها، واختياراتها بالأيقونات (الشكل وحجم
-   العدّاد والقبلة) تُطبَّق فوراً؛ وإعدادات أوقات
-   الصلاة نفسها في صفحة تفاصيلها وحدها */
-function prayerCustomPanelOpen(){
-  var panel = document.getElementById("prayerCustomPanel");
-  return !!(panel && !panel.hidden);
-}
-function closePrayerCustomPanel(){
-  var panel = document.getElementById("prayerCustomPanel");
-  var btn = document.getElementById("prayerCustomBtn");
-  if (panel) panel.hidden = true;
-  if (btn) btn.setAttribute("aria-expanded", "false");
-  document.querySelectorAll(".home-slot.prayer-custom-open")
-    .forEach(function(slot){
-      slot.classList.remove("prayer-custom-open");
-    });
-}
+/* زر تخصيص بطاقة الصلاة ولوحته انشالا بطلب احمد
+   2026-12-28: أشكالها الثلاثة من مقبض التخصيص نفسه،
+   وإعدادات أوقاتها في صفحة تفاصيلها */
 function applyPrayerCardPrefs(){
   var card = document.querySelector(".prayer-card");
   if (!card) return;
@@ -22262,56 +22342,7 @@ function applyPrayerCardPrefs(){
   });
   if (prayerStripOn()) renderPrayerStripMeta();
 }
-(function prayerCustomPanel(){
-  var btn = document.getElementById("prayerCustomBtn");
-  var panel = document.getElementById("prayerCustomPanel");
-  if (!btn || !panel) return;
-  /* اللوحة على خانة البطاقة لا داخلها، حتى تظهر
-     خياراتها كلها فوق البطاقات تحتها بلا قصّ ولا
-     تمرير داخلها، وتبقى صغيرة ملاصقة لبطاقتها */
-  var slot = btn.closest(".home-slot");
-  if (slot) slot.appendChild(panel);
-  btn.addEventListener("click", function(event){
-    event.stopPropagation();
-    /* الزر مخفي خارج تخصيص الشاشة الرئيسية، ولو وصلته
-       ضغطة بأي طريق فلا يفتح اللوحة إلا أثناء التخصيص */
-    if (typeof homeEditing === "undefined" || !homeEditing){
-      closePrayerCustomPanel();
-      return;
-    }
-    var open = panel.hidden;
-    panel.hidden = !open;
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (slot) slot.classList.toggle("prayer-custom-open", open);
-    if (open){
-      var first = panel.querySelector("[data-cycle]");
-      if (first) first.focus({preventScroll: true});
-    }
-  });
-  document.getElementById("prayerCustomClose")
-    .addEventListener("click", function(){
-      closePrayerCustomPanel();
-      btn.focus({preventScroll: true});
-    });
-  panel.addEventListener("click", function(event){
-    event.stopPropagation();
-  });
-  document.addEventListener("click", function(event){
-    if (!prayerCustomPanelOpen()) return;
-    if (event.target.closest &&
-        event.target.closest("#prayerCustomPanel, #prayerCustomBtn"))
-      return;
-    closePrayerCustomPanel();
-  });
-  document.addEventListener("keydown", function(event){
-    if (event.key === "Escape" && prayerCustomPanelOpen()){
-      closePrayerCustomPanel();
-      btn.focus({preventScroll: true});
-    }
-  });
-  applyPrayerCardPrefs();
-})();
-
+applyPrayerCardPrefs();
 renderDailyIstighfar();
 syncPrayerTimingSettings();
 
