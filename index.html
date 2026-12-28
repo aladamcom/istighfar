@@ -11649,6 +11649,150 @@ try {
     .bottom-tab:active svg{transform:none}
   }
 
+  /* ---------- مراجعة احمد 2026-12-28 ---------- */
+  /* الصلوات الست بلا شريط وقت، وكلها داخل إطار البطاقة */
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-remaining{
+    display:none!important;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"]{
+    overflow:hidden;padding:11px 13px 9px;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-row{
+    gap:8px;min-width:0;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-next-main{
+    flex:1 1 auto;min-width:0;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .next-countdown{
+    font-size:clamp(1.9rem,8vw,2.6rem);white-space:nowrap;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-strip-meta{
+    max-width:47%;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-strip-place{
+    white-space:normal;line-height:1.45;font-size:.92rem;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-strip-date{
+    white-space:normal;line-height:1.45;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-grid{
+    gap:2px;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-name,
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-time{
+    white-space:nowrap;font-size:.8rem;line-height:1.5;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-time{
+    font-size:.88rem;
+  }
+  /* بطاقة اليوم والورد ظاهرة دائماً أثناء التخصيص،
+     ومقبض تكبيرها واضح فوقها لا يختفي خلفها */
+  #view-home.home-editing .home-slot[data-home-slot="wird"]{
+    display:flex!important;visibility:visible!important;overflow:visible;
+  }
+  #view-home.home-editing .home-slot .home-resize{
+    width:36px;height:36px;min-height:36px;z-index:30;
+    pointer-events:auto;touch-action:none;
+  }
+  #view-home .home-slot[data-home-slot="wird"][data-size="large"] .day-num{
+    font-size:3.1rem;
+  }
+  #view-home .home-slot[data-home-slot="wird"][data-size="large"]
+    .choice-text strong{font-size:1.38rem}
+  #view-home .home-slot[data-home-slot="wird"][data-size="large"]
+    .day-date{flex-basis:34%}
+  /* المشاركة أسهل: أهداف لمس أكبر، ونص جاهز لا يطيل القائمة */
+  .share-sheet .dhikr-sheet-panel{
+    max-height:92dvh;overflow-y:auto;
+    padding-bottom:calc(14px +
+      max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .share-preview p{max-height:104px;overflow-y:auto}
+  .share-option{min-height:60px;padding-block:10px}
+  .share-option.copy .share-option-icon{background:#8a6414}
+  .wird-top-btn{width:42px;height:42px;min-height:42px}
+  #shareWird,#shareAdhkar{min-width:44px;min-height:44px}
+  /* بطاقة بطاقة: كل شيء داخل إطار الشاشة بالضبط —
+     العنوان والأرقام والأدوات مرفوعة لفوق، البطاقة
+     تأخذ الباقي، و«قرأته» والسابق/التالي فوق الحافة
+     السفلية بكاملها، والنص الطويل يمرَّر داخل بطاقته */
+  #view-day.deck-cards .sheet,
+  #view-adhkar.deck-cards .sheet{
+    height:100vh;height:100dvh;min-height:0;overflow:hidden;
+    box-sizing:border-box;
+    padding:calc(6px + env(safe-area-inset-top,0px)) 12px
+      calc(8px +
+        max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  #view-day.deck-cards .page-head{margin-bottom:4px;flex:none}
+  #view-day.deck-cards .day-title-shape{padding:5px 9px}
+  #view-adhkar.deck-cards .adhkar-head{flex:none;margin-bottom:0}
+  #view-day.deck-cards .deck-dots,
+  #view-adhkar.deck-cards .deck-dots{
+    flex:none;padding:3px 4px;margin:0 auto;width:100%;
+    max-width:720px;overflow-x:auto;overflow-y:hidden;
+  }
+  .deck-dot{width:32px;height:32px;min-height:32px;flex:none}
+  #view-day.deck-cards .deck-bar,
+  #view-adhkar.deck-cards .deck-bar{
+    flex:none;margin:3px auto 5px;padding:3px 5px;width:100%;
+    max-width:720px;box-sizing:border-box;
+  }
+  .deck-bar .deck-toggle button,.deck-bar .deck-arrow,
+  .deck-bar .deck-count,.deck-bar .wird-tools button{
+    height:38px;min-height:38px;
+  }
+  .grid.deck-on,.adhkar-list.deck-on{
+    flex:1 1 auto;min-height:0;width:100%;max-width:720px;
+    margin:0 auto;overflow:hidden;
+  }
+  .grid.deck-on .card,.adhkar-list.deck-on .adhkar-card{
+    height:100%;max-height:100%;min-height:0;overflow:hidden;
+    box-sizing:border-box;padding:12px 18px 10px;
+    display:flex;flex-direction:column;
+  }
+  .deck-on .card-head,.deck-on .adhkar-item-title{
+    flex:none;margin-top:0;
+  }
+  .deck-on .dua{
+    flex:1 1 auto;min-height:0;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    touch-action:pan-y;padding-inline:2px;margin-block:0;
+    scrollbar-width:thin;
+  }
+  .deck-on .card-head + .dua{margin-top:8px}
+  .deck-on .adhkar-src{flex:none;margin-bottom:0}
+  .deck-on .card-foot,.deck-on .adhkar-foot{flex:none;margin-top:8px}
+  #view-day.deck-cards .deck-count-row,
+  #view-adhkar.deck-cards .deck-count-row{
+    flex:none;width:100%;max-width:720px;margin:8px auto 0;
+    box-sizing:border-box;
+  }
+  #wirdCountBtn{height:54px;min-height:54px}
+  #view-day.deck-cards .deck-side,
+  #view-adhkar.deck-cards .deck-side{
+    width:50px;height:50px;min-height:50px;flex:none;
+  }
+  .deck-count-btn{width:86px;height:86px;min-height:86px}
+  @media (max-height:680px){
+    .deck-dot{width:30px;height:30px;min-height:30px}
+    .deck-bar .deck-toggle button,.deck-bar .deck-arrow,
+    .deck-bar .deck-count,.deck-bar .wird-tools button{
+      height:35px;min-height:35px;
+    }
+    #wirdCountBtn{height:50px;min-height:50px}
+    .deck-count-btn{width:78px;height:78px;min-height:78px}
+    .grid.deck-on .card,.adhkar-list.deck-on .adhkar-card{
+      padding:10px 15px 8px;
+    }
+  }
+
+  #wirdDeckDots{flex-wrap:nowrap;gap:4px;overflow:hidden}
+  #wirdDeckDots .deck-dot{flex:1 1 0;min-width:0;max-width:34px}
+  #adhkarDeckDots{flex-wrap:wrap;gap:4px;overflow:visible}
+  #adhkarDeckDots .deck-dot{flex:0 0 30px;width:30px;height:30px;min-height:30px}
+  .deck-on .dua{display:flex;align-items:safe center;justify-content:center}
+
 </style>
 </head>
 <body>
@@ -12624,10 +12768,10 @@ try {
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>
           </span>
-          <span class="setting-text"><strong>شريط الوقت</strong><small>شكل بطاقة الصلاة</small></span>
+          <span class="setting-text"><strong>شكل بطاقة الصلاة</strong><small>البطاقة أو الصلوات الست</small></span>
           <span class="segmented" role="group" aria-label="شكل بطاقة الصلاة على الرئيسية">
             <button type="button" data-prayer-strip="off" aria-pressed="true">البطاقة</button>
-            <button type="button" data-prayer-strip="on" aria-pressed="false">شريط الوقت</button>
+            <button type="button" data-prayer-strip="on" aria-pressed="false">الصلوات الست</button>
           </span>
         </div>
 
@@ -13055,6 +13199,11 @@ try {
         <span class="share-option-text"><strong>بريد</strong><small>بريد إلكتروني بالنص الجاهز</small></span>
         <svg class="share-option-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
       </a>
+      <button type="button" class="share-option copy" id="shareCopy">
+        <span class="share-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg></span>
+        <span class="share-option-text"><strong>نسخ النص</strong><small>الصقه أين تشاء</small></span>
+        <svg class="share-option-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+      </button>
       <button type="button" class="share-option other" id="shareOther" aria-label="تطبيقات أخرى — اختر أي تطبيق على هاتفك">
         <span class="share-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></span>
         <span class="share-option-text"><strong>تطبيقات أخرى</strong><small>اختر أي تطبيق على هاتفك</small></span>
@@ -14403,6 +14552,11 @@ function deckVerticalSwipe(listId, kind){
     var card = e.target && e.target.closest
       ? e.target.closest(".deck-current") : null;
     if (!card) return;
+    /* النص الأطول من بطاقته يُمرَّر داخلها بإصبع
+       القارئ، فلا سحب ولا عدّ يخطفانه منه */
+    var duaEl = e.target.closest ? e.target.closest(".dua") : null;
+    if (duaEl && duaEl.scrollHeight > duaEl.clientHeight + 4)
+      return;
     drag = {
       id: e.pointerId, card: card, neighbor: null, step: 0,
       startX: e.clientX, startY: e.clientY, startT: Date.now(),
@@ -14757,10 +14911,9 @@ function openShareSheet(title, text, url){
   } catch(e){}
 }
 function shareText(title, text, url){
-  var ua = navigator.userAgent || "";
-  /* Android (Ahmad's phone, and every in-app browser there): our
-     sheet directly, no refused native sheet in between */
-  if (/Android/i.test(ua) || !navigator.share){
+  /* قائمة مشاركة الهاتف الأصلية أولاً في كل مكان،
+     وإن رفضها المتصفح تفتح قائمتنا مباشرة */
+  if (!navigator.share){
     openShareSheet(title, text, url);
     return;
   }
@@ -14882,6 +15035,46 @@ document.getElementById("shareOther").addEventListener("click", function(){
   }
   tryVariant(0);
 });
+
+document.getElementById("shareCopy").addEventListener("click", function(){
+  if (!sharePayload) return;
+  var text = sharePayload.full;
+  function done(){
+    finishShareChoice();
+    if (typeof showToast === "function") showToast("نُسخ النص — الصقه أين تشاء");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    ta.remove(); done();
+  }
+});
+/* النص الطويل في بطاقة بطاقة: خط أصغر على قدر طوله،
+   وما زاد يمرَّر داخل البطاقة نفسها فلا يخرج حرف
+   ولا تنتقل البطاقة أثناء القراءة */
+function fitDeckText(){
+  document.querySelectorAll(
+    ".deck-on .deck-current .dua").forEach(function(dua){
+    var len = (dua.textContent || "").trim().length;
+    dua.style.fontSize = len > 460 ? "1rem"
+      : len > 340 ? "1.08rem"
+      : len > 240 ? "1.16rem" : "";
+    dua.style.lineHeight = len > 240 ? "1.95" : "";
+  });
+}
+["grid", "adhkarList"].forEach(function(id){
+  var el = document.getElementById(id);
+  if (el && window.MutationObserver)
+    new MutationObserver(fitDeckText).observe(el,
+      {childList: true, subtree: true,
+       attributes: true, attributeFilter: ["class"]});
+});
+window.addEventListener("resize", fitDeckText);
 
 /* Share the page itself: its public link with a short invitation,
    ready to send to anyone */
@@ -19600,7 +19793,7 @@ var HOME_SIZE_LABEL = {icon: "أيقونة", small: "مختصر",
    شكل مسموح، وكل طرق تغيير الحجم تمرّ من هنا */
 var HOME_ALLOWED_SHAPES = {
   date:    [[1, "icon"], [2, "small"], [4, "small"], [2, "normal"]],
-  wird:    [[1, "icon"], [2, "small"], [2, "normal"], [4, "normal"]],
+  wird:    [[1, "icon"], [2, "small"], [2, "normal"], [4, "normal"], [4, "large"]],
   ramadan: [[1, "icon"], [2, "small"], [4, "small"], [4, "normal"]],
   friday:  [[1, "icon"], [2, "small"], [4, "small"], [4, "normal"]],
   prayer:  [[1, "icon"], [2, "normal"], [4, "normal"], [4, "large"]],
@@ -19614,7 +19807,7 @@ var HOME_ALLOWED_SHAPES = {
    التخصيص، بترتيب أشكالها نفسه */
 var HOME_SHAPE_LABELS = {
   date:    ["تاريخ اليوم", "مختصر", "شريط التاريخ", "التاريخ كاملاً"],
-  wird:    ["اليوم والورد", "مختصر", "اليوم والورد", "شريط اليوم والورد"],
+  wird:    ["اليوم والورد", "مختصر", "اليوم والورد", "شريط اليوم والورد", "اليوم والورد كبيراً"],
   ramadan: ["أيام لرمضان", "مختصر", "شريط رمضان", "عدّاد رمضان"],
   friday:  ["الجمعة", "مختصر", "شريط الجمعة", "بطاقة الجمعة"],
   prayer:  ["الصلاة القادمة", "القادمة فقط", "الصلاة وأوقاتها", "الأوقات كبيرة"],
@@ -19837,9 +20030,18 @@ function homeLayoutState(){
       savedWidths.wird === 2 &&
       sizes.wird !== "icon" && sizes.wird !== "small")
     savedWidths.wird = 4;
+  var hiddenIds = expandHomeIds(
+    Array.isArray(saved.hidden) ? saved.hidden : []);
+  /* بطاقة اليوم والورد المدمجة لا تغيب بسبب إخفاء
+     التاريخ أو الثنائية القديمة قبل الدمج */
+  if (Array.isArray(saved.hidden) &&
+      (saved.hidden.indexOf("date") !== -1 ||
+       saved.hidden.indexOf("duo") !== -1) &&
+      saved.hidden.indexOf("wird") === -1)
+    hiddenIds = hiddenIds.filter(function(id){ return id !== "wird"; });
   return {
     order: expandHomeIds(Array.isArray(saved.order) ? saved.order : []),
-    hidden: expandHomeIds(Array.isArray(saved.hidden) ? saved.hidden : []),
+    hidden: hiddenIds,
     sizes: sizes,
     spans: (saved.spans && typeof saved.spans === "object")
       ? saved.spans : {},
@@ -19987,7 +20189,7 @@ function homeShapeUnits(id, w, size){
       prayer: w <= 2 ? 3 : 2, adhkar: 1, daily: 1,
       stats: 2, verse: 2, sheikh: 1}[id] || 1;
   } else if (size === "large"){
-    h = {date: w >= 3 ? 2 : 3, wird: w >= 3 ? 2 : 3,
+    h = {date: w >= 3 ? 2 : 3, wird: w >= 3 ? 3 : 3,
       ramadan: 2, friday: w >= 3 ? 2 : 3,
       prayer: w >= 3 ? 3 : 4,
       adhkar: w >= 3 ? 2 : 3, daily: w >= 3 ? 2 : 3,
@@ -20680,7 +20882,7 @@ function applyPrayerCardMode(){
   if (typeof syncCycleButtons === "function") syncCycleButtons();
   var pill = document.querySelector(".home-prayer-mode");
   if (pill){
-    var modeLabel = prayerStripOn() ? "شريط الوقت"
+    var modeLabel = prayerStripOn() ? "الصلوات الست"
       : PRAYER_CARD_MODE_LABEL[mode];
     pill.textContent = "الصلاة: " + modeLabel;
     pill.setAttribute("aria-label",
