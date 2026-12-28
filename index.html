@@ -11617,25 +11617,30 @@ try {
      بثيمنا: أيقونات بحبر الصفحة، والمفعّل بأخضرنا على
      حبّة نعناعية، وبلا كلمات وبلا نقطة وبلا خط آيفون.
      الرجوع خطوة بزر الهاتف والسحب باقٍ، وزر البيت بكامل
-     الشاشة باقٍ لأن الشريط مخفي هناك */
-  :root{--bar-h:78px}
+     الشاشة باقٍ لأن الشريط مخفي هناك.
+     ثم قال «كثير كثير الشريط مغطي رح يكون جزء كبير من
+     الشاشة هيك خلانا نشوف حل»: فصغُر الشريط كثيراً —
+     كبسولة ضيقة بالوسط لا تمتد بعرض الشاشة، وارتفاعها
+     نحو 48px فقط، حتى لا تغطي المحتوى وتبقى الأيقونات
+     واضحة والضغط عليها مريحاً */
+  :root{--bar-h:58px}
   .bottom-bar{
     left:0;right:0;margin-inline:auto;
-    width:min(430px,calc(100vw - 28px));
-    bottom:calc(10px +
+    width:min(292px,calc(100vw - 76px));
+    bottom:calc(8px +
       max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    padding:6px;gap:0;
+    padding:4px;gap:0;
     border:1px solid var(--line);border-radius:999px;
-    box-shadow:0 12px 32px rgba(11,90,67,.16),
-      0 2px 8px rgba(16,22,19,.07);
+    box-shadow:0 8px 22px rgba(11,90,67,.14),
+      0 1px 5px rgba(16,22,19,.06);
   }
-  .bottom-tabs{width:100%;max-width:none;gap:4px}
+  .bottom-tabs{width:100%;max-width:none;gap:2px}
   .bottom-tab{
-    position:relative;min-height:50px;padding:6px 2px;
+    position:relative;min-height:40px;padding:4px 2px;
     border-radius:999px;color:var(--ink);
     transition:color .2s,background .2s;
   }
-  .bottom-tab svg{width:27px;height:27px;transition:transform .18s ease}
+  .bottom-tab svg{width:22px;height:22px;transition:transform .18s ease}
   .bottom-tab .tab-label{
     position:absolute;width:1px;height:1px;overflow:hidden;
     clip:rect(0 0 0 0);white-space:nowrap;
