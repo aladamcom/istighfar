@@ -11231,6 +11231,199 @@ try {
     .prayer-detail-actions{display:none!important}
   }
 
+  /* «شريط الوقت» (احمد 2026-12-28، بصورته: «زي هيك بنفس
+     الثيم تبعنا وشريط الوقت»): خيار في الإعدادات الرئيسية
+     يحوّل بطاقة الصلاة لشكل صورته بثيمنا الأخضر المزرقّ
+     والذهبي — «باقي:» وعدّاد ذهبي كبير جهة، والمكان واليوم
+     والتاريخان الجهة الأخرى، وشريط التقدّم تحتها، والصلوات
+     الستّ صفّاً واحداً بأيقوناتها وأوقاتها والقادمة بالذهبي.
+     بلا حبّتي المكان والقبلة ولا سهم «كل الصلوات»؛ ضغطة
+     الشريط تفتح التفاصيل كالبطاقة، وزر التخصيص يظهر وحده
+     في صفّه أثناء تخصيص الرئيسية */
+  .prayer-strip-meta{display:none}
+  #view-home .home-slot .prayer-card[data-strip="on"]{
+    padding:12px 15px 10px;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-top{
+    justify-content:flex-end;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-place,
+  #view-home .home-slot .prayer-card[data-strip="on"] .qibla-entry,
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-mosque,
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-all-btn{
+    display:none!important;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-simple{
+    display:flex;flex:1;flex-direction:column;justify-content:center;
+    padding:0 0 2px;min-height:0;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-row{
+    align-items:center;gap:8px;margin:0;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .next-kicker{
+    font-size:.88rem;line-height:1.45;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .next-countdown{
+    font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.14;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"][data-countdown="small"]
+    .next-countdown{
+    font-size:clamp(1.8rem,7.5vw,2.3rem);
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-strip-meta{
+    display:flex;flex-direction:column;flex:0 1 auto;min-width:0;
+    max-width:52%;text-align:start;
+  }
+  .prayer-strip-place{
+    display:flex;align-items:center;gap:5px;min-width:0;
+    font-size:.97rem;font-weight:800;line-height:1.55;color:#fff;
+    white-space:nowrap;
+  }
+  .prayer-strip-place svg{
+    width:15px;height:15px;flex:none;color:var(--gold-soft);
+  }
+  .prayer-strip-place .strip-place-name{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;
+  }
+  .prayer-strip-place .strip-weekday{flex:none}
+  .prayer-strip-date{
+    margin-top:1px;font-size:.86rem;font-weight:600;line-height:1.55;
+    color:rgba(255,255,255,.75);white-space:nowrap;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-remaining{
+    margin-top:7px;padding:3px 0 2px;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-times-wrap{
+    display:block;flex:none;visibility:visible;transition:none;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-times-inner{
+    display:block;overflow:visible;padding-top:9px;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-grid{
+    grid-template-columns:repeat(6,1fr);grid-template-rows:none;
+    gap:4px;margin-top:0;align-content:start;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-item{
+    background:transparent;border-color:transparent;
+    padding:2px 1px;box-shadow:none;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-item-head{
+    flex-direction:column;gap:0;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-icon{
+    order:-1;color:rgba(255,255,255,.85);
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-icon svg{
+    width:19px;height:19px;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-name{
+    font-size:.9rem;line-height:1.4;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-time{
+    font-size:1.02rem;line-height:1.4;color:rgba(255,255,255,.82);
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-time small{
+    font-size:.68em;color:rgba(255,255,255,.6);
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-item.next{
+    background:transparent;border-color:transparent;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-item.next
+    .prayer-icon,
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-item.next
+    .prayer-name,
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-item.next
+    .prayer-time{
+    color:#f2d38a;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-item.next
+    .prayer-name{font-weight:900}
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-item.next
+    .prayer-time small{color:rgba(242,211,138,.75)}
+  /* الشريط بالحجم الواسع يكبر على قدر خانته */
+  #view-home .home-slot[data-size="large"]
+    .prayer-card[data-strip="on"]{padding:16px 20px 14px}
+  #view-home .home-slot[data-size="large"]
+    .prayer-card[data-strip="on"] .next-kicker{font-size:.95rem}
+  #view-home .home-slot[data-size="large"]
+    .prayer-card[data-strip="on"] .next-countdown{
+    font-size:clamp(2.45rem,9.5vw,3.2rem);
+  }
+  #view-home .home-slot[data-size="large"]
+    .prayer-card[data-strip="on"] .prayer-strip-place{font-size:1.08rem}
+  #view-home .home-slot[data-size="large"]
+    .prayer-card[data-strip="on"] .prayer-strip-date{font-size:.95rem}
+  #view-home .home-slot[data-size="large"]
+    .prayer-card[data-strip="on"] .prayer-times-inner{padding-top:14px}
+  #view-home .home-slot[data-size="large"]
+    .prayer-card[data-strip="on"] .prayer-icon svg{
+    width:22px;height:22px;
+  }
+  #view-home .home-slot[data-size="large"]
+    .prayer-card[data-strip="on"] .prayer-name{font-size:1rem}
+  #view-home .home-slot[data-size="large"]
+    .prayer-card[data-strip="on"] .prayer-time{font-size:1.12rem}
+  /* نصف العرض: المكان والتاريخ فوق العدّاد موسّطين،
+     والصلوات صفّان من ثلاث حتى لا تنحشر أسماؤها */
+  #view-home .home-slot[data-w="2"]
+    .prayer-card[data-strip="on"]{padding:11px 13px 9px}
+  #view-home .home-slot[data-w="2"]
+    .prayer-card[data-strip="on"] .prayer-row{
+    flex-direction:column;align-items:center;gap:2px;text-align:center;
+  }
+  #view-home .home-slot[data-w="2"]
+    .prayer-card[data-strip="on"] .prayer-strip-meta{
+    order:-1;max-width:100%;align-items:center;text-align:center;
+  }
+  #view-home .home-slot[data-w="2"]
+    .prayer-card[data-strip="on"] .prayer-strip-place{
+    justify-content:center;font-size:1rem;
+  }
+  #view-home .home-slot[data-w="2"]
+    .prayer-card[data-strip="on"] .prayer-strip-date{font-size:.8rem}
+  #view-home .home-slot[data-w="2"]
+    .prayer-card[data-strip="on"] .prayer-next-main{
+    flex:none;width:100%;
+  }
+  #view-home .home-slot[data-w="2"]
+    .prayer-card[data-strip="on"] .next-kicker{text-align:center}
+  #view-home .home-slot[data-w="2"]
+    .prayer-card[data-strip="on"] .next-countdown{
+    font-size:min(2rem,9vw);text-align:center;
+  }
+  #view-home .home-slot[data-w="2"]
+    .prayer-card[data-strip="on"] .prayer-grid{
+    grid-template-columns:repeat(3,1fr);gap:7px 4px;
+  }
+  /* أثناء التخصيص زرّ التخصيص يأخذ سطره، فينكمش العدّاد
+     قليلاً حتى يبقى الشريط كاملاً داخل خانته */
+  #view-home.home-editing .home-slot
+    .prayer-card[data-strip="on"] .next-countdown{font-size:2rem}
+  @media (max-width:380px){
+    #view-home .home-slot .prayer-card[data-strip="on"]{
+      padding-inline:13px;
+    }
+    #view-home .home-slot .prayer-card[data-strip="on"] .prayer-row{
+      gap:9px;
+    }
+    #view-home .home-slot .prayer-card[data-strip="on"] .next-countdown{
+      font-size:2rem;
+    }
+    #view-home .home-slot .prayer-card[data-strip="on"]
+      .prayer-strip-place{font-size:.95rem}
+    #view-home .home-slot .prayer-card[data-strip="on"]
+      .prayer-strip-date{font-size:.8rem}
+    #view-home .home-slot .prayer-card[data-strip="on"] .prayer-name{
+      font-size:.82rem;
+    }
+    #view-home .home-slot .prayer-card[data-strip="on"] .prayer-time{
+      font-size:.92rem;
+    }
+    #view-home .home-slot .prayer-card[data-strip="on"] .prayer-icon svg{
+      width:17px;height:17px;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -11436,6 +11629,16 @@ try {
           <span class="prayer-next-main">
             <span class="next-kicker" id="nextPrayerKicker">باقي:</span>
             <span class="next-countdown" id="nextPrayerCountdown" dir="ltr">--:--:--</span>
+          </span>
+          <!-- جهة «شريط الوقت» الأخرى: المكان واليوم فوق
+               التاريخين، تظهر في شكل الشريط وحده -->
+          <span class="prayer-strip-meta" aria-hidden="true">
+            <span class="prayer-strip-place">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+              <span class="strip-place-name" id="prayerStripPlace">مكة المكرمة</span>
+              <span class="strip-weekday" id="prayerStripWeekday"></span>
+            </span>
+            <span class="prayer-strip-date" id="prayerStripDate"></span>
           </span>
           <span class="prayer-mosque" aria-hidden="true">
             <svg class="mosque-frame" viewBox="0 0 48 48" aria-hidden="true">
@@ -12185,7 +12388,17 @@ try {
             <button type="button" id="hijriOffsetUp" aria-label="زيادة التاريخ الهجري يوماً">+</button>
           </span>
         </div>
-        
+        <div class="setting-card setting-row-card">
+          <span class="setting-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>
+          </span>
+          <span class="setting-text"><strong>شريط الوقت</strong><small>شكل بطاقة الصلاة على الرئيسية: العدّاد والمكان والصلوات الستّ في شريط واحد</small></span>
+          <span class="segmented" role="group" aria-label="شكل بطاقة الصلاة على الرئيسية">
+            <button type="button" data-prayer-strip="off" aria-pressed="true">البطاقة</button>
+            <button type="button" data-prayer-strip="on" aria-pressed="false">شريط الوقت</button>
+          </span>
+        </div>
+
         <h3 class="settings-head">الصفحة والرابط</h3>
         <div class="setting-card setting-row-card">
           <span class="setting-icon" aria-hidden="true">
@@ -15668,8 +15881,43 @@ function syncPlaceUI(note){
     document.getElementById("settingsPlaceNote").textContent = note;
   }
 }
+/* جهة «شريط الوقت» الأخرى: المكان واليوم والتاريخان،
+   من يوم مكان الصلاة نفسه وتعديل الهجري بيد الزائر،
+   فلا يختلف الشريط عن بطاقة التاريخ */
+var prayerStripMetaKey = "";
+function renderPrayerStripMeta(){
+  var placeEl = document.getElementById("prayerStripPlace");
+  if (!placeEl) return;
+  var today = placeDateParts(0);
+  var key = prayerPlace.label + "|" + today.y + "-" + today.m +
+    "-" + today.d + "|" + hijriOffsetDays();
+  if (key === prayerStripMetaKey) return;
+  prayerStripMetaKey = key;
+  placeEl.textContent =
+    prayerPlace.label.split("،")[0].split(",")[0].trim();
+  var noonUtc = Date.UTC(today.y, today.m - 1, today.d, 12);
+  document.getElementById("prayerStripWeekday").textContent =
+    WEEKDAYS[new Date(noonUtc).getUTCDay()];
+  var gregMonth = "";
+  try {
+    gregMonth = new Intl.DateTimeFormat("ar-u-nu-latn",
+      {month: "long", timeZone: "UTC"}).format(new Date(noonUtc));
+  } catch(e){}
+  var gregText = today.d + (gregMonth ? " " + gregMonth : "");
+  var dateText = gregText;
+  if (hijriFmt){
+    var hp = hijriParts(new Date(
+      noonUtc + hijriOffsetDays() * 86400000));
+    if (hp.day && HIJRI_MONTHS[hp.month - 1])
+      dateText = hp.day + " " + HIJRI_MONTHS[hp.month - 1] +
+        " • " + gregText;
+  }
+  document.getElementById("prayerStripDate").textContent = dateText;
+}
 function updatePrayer(){
   if (prayerDayKeyNow() !== prayerDayKey) computePrayerDay();
+  if (typeof prayerStripOn === "function" && prayerStripOn())
+    renderPrayerStripMeta();
   var now = Date.now();
   var next = null, prev = null;
   for (var i = 0; i < prayerEvents.length; i++){
@@ -19533,7 +19781,11 @@ function homeUnits(slot){
        وحدات بالعرض الواسع حتى لا تُقصّ الأوقات الستة،
        وفتح الأوقات يطيلها وحدة من خانتها */
     var mode = prayerCardMode();
-    if (mode === "next") units.h = 2;
+    /* «شريط الوقت» طوله معلوم: وحدتان بعرضه الكامل،
+       وثلاث بالواسع أو نصف العرض حيث تصير الصلوات صفّين */
+    if (typeof prayerStripOn === "function" && prayerStripOn())
+      units.h = (w <= 2 || size === "large") ? 3 : 2;
+    else if (mode === "next") units.h = 2;
     else if (mode === "all") units.h = 3;
     else {
       units.h = 2;
@@ -20169,6 +20421,12 @@ function prayerCardMode(){
   var mode = deviceState.prayerCardMode;
   return PRAYER_CARD_MODES.indexOf(mode) !== -1 ? mode : "both";
 }
+/* «شريط الوقت»: خيار الإعدادات الرئيسية (احمد: «خلي ضمن
+   الاعدادات الرئيسية»)، يلبس بطاقة الصلاة شكل صورته بثيمنا
+   ويُحفظ على الجهاز؛ وإطفاؤه يرجّع شكل البطاقة كما كان */
+function prayerStripOn(){
+  return deviceState.prayerTimeStrip === "on";
+}
 function applyPrayerCardMode(){
   var mode = prayerCardMode();
   var card = document.querySelector(".prayer-card");
@@ -20188,9 +20446,11 @@ function applyPrayerCardMode(){
   if (typeof syncCycleButtons === "function") syncCycleButtons();
   var pill = document.querySelector(".home-prayer-mode");
   if (pill){
-    pill.textContent = "الصلاة: " + PRAYER_CARD_MODE_LABEL[mode];
+    var modeLabel = prayerStripOn() ? "شريط الوقت"
+      : PRAYER_CARD_MODE_LABEL[mode];
+    pill.textContent = "الصلاة: " + modeLabel;
     pill.setAttribute("aria-label",
-      "شكل بطاقة الصلاة: " + PRAYER_CARD_MODE_LABEL[mode] +
+      "شكل بطاقة الصلاة: " + modeLabel +
       " — اضغط لتبديله");
   }
 }
@@ -20211,7 +20471,12 @@ function setPrayerCardMode(mode, announce){
      غيره. وحبتها على البطاقة تُري الوضع نفسه، فلا
      تنبيه منبثق يغطي البطاقات تحتها كل ضغطة */
   if (slot){
-    var target = mode === "next" ? [2, "normal"]
+    /* وشريط الوقت يبقى بعرضه الكامل مهما تقلّب شكل
+       البطاقة تحته، حتى لا تنحشر صلواته الستّ */
+    var target = prayerStripOn()
+      ? [4, slot.getAttribute("data-size") === "large"
+          ? "large" : "normal"]
+      : mode === "next" ? [2, "normal"]
       : mode === "all" ? [4, "large"] : [4, "normal"];
     setHomeSlotSize(slot, target[0], target[1]);
     if (homeEditing)
@@ -21353,6 +21618,32 @@ document.getElementById("hijriOffsetDown")
   .addEventListener("click", function(){ stepHijriOffset(-1); });
 document.getElementById("hijriOffsetUp")
   .addEventListener("click", function(){ stepHijriOffset(1); });
+/* «شريط الوقت» من الإعدادات الرئيسية: يُطبَّق فوراً على
+   بطاقة الصلاة ويُحفظ على الجهاز، ويأخذ الشريط عرضه
+   الكامل؛ وإطفاؤه يرجّع البطاقة لشكلها ومقاسها قبل الشريط */
+document.querySelectorAll("[data-prayer-strip]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var on = btn.getAttribute("data-prayer-strip") === "on";
+    if (on === prayerStripOn()) return;
+    deviceState.prayerTimeStrip = on ? "on" : "off";
+    saveDeviceState();
+    applyPrayerCardPrefs();
+    var slot = homeSlots.filter(function(s){
+      return s.getAttribute("data-home-slot") === "prayer";
+    })[0];
+    if (slot){
+      var mode = prayerCardMode();
+      var target = on ? [4, "normal"]
+        : mode === "next" ? [2, "normal"]
+        : mode === "all" ? [4, "large"] : [4, "normal"];
+      setHomeSlotSize(slot, target[0], target[1]);
+      layoutHome(true);
+      saveHomeLayout();
+    }
+    applyPrayerCardMode();
+    homeBuzz(8);
+  });
+});
 /* الرئيسية تتحدّث عند كل رجوع إليها: إجمالي اليوم، وحالة
    التخصيص تُغلق إذا غادرها الزائر وهو يرتّب */
 var customizeHomeHook = viewHooks.home;
@@ -21401,6 +21692,13 @@ function applyPrayerCardPrefs(){
     deviceState.prayerCountdownSize === "small" ? "small" : "large");
   card.setAttribute("data-qibla",
     deviceState.prayerQibla === "hide" ? "hidden" : "shown");
+  card.setAttribute("data-strip", prayerStripOn() ? "on" : "off");
+  document.querySelectorAll("[data-prayer-strip]").forEach(function(btn){
+    btn.setAttribute("aria-pressed",
+      (btn.getAttribute("data-prayer-strip") === "on") === prayerStripOn()
+        ? "true" : "false");
+  });
+  if (prayerStripOn()) renderPrayerStripMeta();
 }
 (function prayerCustomPanel(){
   var btn = document.getElementById("prayerCustomBtn");
