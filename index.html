@@ -10822,6 +10822,102 @@ try {
       margin-top:5px;
     }
   }
+  /* احمد 2026-12-28: «نصغر الموقع والقبلة كبار كثير
+     ونخفف من الفراغ، وكل الصلوات خليها سهم خفيف»، وخط
+     «كم متبقي» حسّه مقصوصاً. الحبّتان صغيرتان خفيفتان،
+     والفراغ موزّع على طول البطاقة: الموقع والقبلة فوق،
+     والعدّاد في الوسط، والخط عند القدم وفوقه لا قصّ —
+     نقطة الخط ووهجها داخل حدود البطاقة بكاملها — وتحت
+     الخط سهم رفيع وحده بلا حبة ولا كلام */
+  #view-home .home-slot .prayer-card{padding:9px 14px 4px}
+  #view-home .home-slot[data-size="large"] .prayer-card{
+    padding:11px 16px 6px;
+  }
+  #view-home .home-slot[data-w="2"] .prayer-card{padding:8px 11px 4px}
+  #view-home .home-slot .prayer-top{gap:6px}
+  #view-home .home-slot .prayer-place,
+  #view-home .home-slot .qibla-entry{
+    min-height:26px;padding:1px 9px;gap:4px;
+    border-color:rgba(255,255,255,.16);
+    background:rgba(255,255,255,.07);
+    font-size:.74rem;line-height:1.5;
+  }
+  #view-home .home-slot[data-size="large"] .prayer-place,
+  #view-home .home-slot[data-size="large"] .qibla-entry{
+    min-height:29px;padding:2px 11px;font-size:.8rem;
+  }
+  #view-home .home-slot[data-w="2"] .prayer-place{font-size:.72rem}
+  #view-home .home-slot .prayer-place svg{width:12px;height:12px}
+  #view-home .home-slot .qibla-entry-icon svg{width:13px;height:13px}
+  #view-home .home-slot .qibla-entry strong{
+    font-size:.74rem;line-height:1.5;
+  }
+  #view-home .home-slot[data-size="large"] .qibla-entry strong{
+    font-size:.8rem;
+  }
+  #view-home .home-slot .qibla-entry small{
+    font-size:.7rem;line-height:1.5;
+  }
+  #view-home .home-slot .prayer-custom-btn{
+    width:26px;height:26px;min-height:26px;
+  }
+  #view-home .home-slot .prayer-custom-btn svg{width:14px;height:14px}
+  .prayer-custom-panel{top:44px}
+  #view-home .home-slot .prayer-simple{
+    padding:2px 2px 3px;overflow:visible;justify-content:flex-start;
+  }
+  #view-home .home-slot .prayer-row{
+    gap:10px;margin-top:auto;margin-bottom:auto;
+  }
+  #view-home .home-slot[data-w="2"] .prayer-row{gap:2px}
+  #view-home .home-slot .prayer-mosque{width:48px;height:48px}
+  #view-home .home-slot[data-size="large"] .prayer-mosque{
+    width:58px;height:58px;
+  }
+  #view-home .home-slot[data-size="small"] .prayer-mosque,
+  #view-home .home-slot[data-w="2"] .prayer-mosque{
+    width:42px;height:42px;
+  }
+  #view-home .home-slot .prayer-card.times-open .prayer-mosque{
+    width:40px;height:40px;
+  }
+  #view-home .home-slot .prayer-mosque .next-prayer-icon svg{
+    width:23px;height:23px;
+  }
+  #view-home .home-slot .prayer-next-main .next-kicker{
+    font-size:.88rem;line-height:1.45;
+  }
+  #view-home .home-slot .prayer-card.times-open .next-kicker{
+    font-size:.84rem;
+  }
+  #view-home .home-slot .next-countdown{line-height:1.12}
+  /* الخط عند قدم البطاقة، وحوله هواء يكفي نقطته ووهجها
+     فلا يُقصّ منه شيء من فوق ولا من تحت ولا من طرفيه */
+  #view-home .home-slot .prayer-remaining{
+    margin-top:4px;padding:4px 0 3px;
+  }
+  .prayer-progress{
+    height:5px;margin-inline:6px;background:rgba(255,255,255,.16);
+  }
+  .prayer-progress-fill::after{
+    width:9px;height:9px;inset-inline-end:-4px;
+    box-shadow:0 0 0 2.5px rgba(255,233,184,.30);
+  }
+  /* «كل الصلوات» سهم خفيف وحده: لا حبة ولا كلام،
+     ومساحة لمسه أوسع من رسمه */
+  #view-home .home-slot .prayer-card .prayer-all-btn{
+    width:52px;height:26px;min-height:26px;margin:0 auto;padding:0;
+    border:0;background:transparent;color:rgba(255,233,184,.7);
+  }
+  #view-home .home-slot .prayer-card .prayer-all-btn:hover,
+  #view-home .home-slot .prayer-card .prayer-all-btn:active{
+    background:transparent;color:#ffe9b8;
+  }
+  #view-home .home-slot .prayer-card.times-open .prayer-all-btn{
+    height:26px;margin-top:0;
+  }
+  .prayer-all-btn svg{width:19px;height:19px;display:block}
+
   /* زر أيقونة فقط بكل خيار، بلا عنوان ولا شرح
      (احمد: «الزر ما في داعي للشرح زر فقط بكل خيار») */
   .prayer-custom-panel{
@@ -11335,14 +11431,14 @@ try {
             </span>
           </span>
         </button>
-        <!-- زر أسفل البطاقة يجيب كل الصلوات داخلها
-             ويخفيها، وضغطة البطاقة نفسها للتفاصيل -->
+        <!-- سهم خفيف أسفل البطاقة يجيب كل الصلوات داخلها
+             ويخفيها (احمد: «كل الصلوات خليها سهم خفيف»)،
+             وضغطة البطاقة نفسها للتفاصيل -->
         <button type="button" class="prayer-toggle-chevron prayer-all-btn"
                 id="prayerAllBtn" aria-expanded="false"
                 aria-controls="prayerTimesWrap"
                 aria-label="عرض كل الصلوات">
-          <span>كل الصلوات</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 9.5 7.5 5.5 7.5-5.5"/></svg>
         </button>
         <div class="prayer-times-wrap" id="prayerTimesWrap">
           <div class="prayer-times-inner">
