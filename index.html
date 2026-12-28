@@ -11610,39 +11610,51 @@ try {
     background:rgba(232,201,122,.14);color:#e8c97a;
   }
 
-  /* ---------- الشريط السفلي خفيف مثل إنستا بثيمنا ----------
-     احمد 2026-12-28: «في كثير زر الرجوع للرئيسية بينما هو
-     موجود بالشريط تحت، وبدي تعمل الشريط خفيف لطيف زي شريط
-     انستا بس بثيمنا». فالشريط أيقونات فقط بلا كلمات وبلا صف
-     «رجوع إلى الرئيسية» وبلا خط آيفون تحته: خط علوي رفيع،
-     والمفعّل بأخضرنا أثقل خطاً وممتلئاً خفيفاً ونقطة ذهبية
-     تحته. الرجوع خطوة بزر الهاتف والسحب باقٍ، وزر البيت
-     بكامل الشاشة باقٍ لأن الشريط مخفي هناك */
+  /* ---------- الشريط السفلي كبسولة عائمة مثل إنستا بثيمنا ----------
+     احمد 2026-12-28 أرسل صورة شريط إنستا: كبسولة بيضاء
+     عائمة منفصلة عن حواف الشاشة بظل خفيف، أيقونات فقط،
+     والمفعّل داخل حبّة ملوّنة عريضة. فالشريط عندنا كذلك
+     بثيمنا: أيقونات بحبر الصفحة، والمفعّل بأخضرنا على
+     حبّة نعناعية، وبلا كلمات وبلا نقطة وبلا خط آيفون.
+     الرجوع خطوة بزر الهاتف والسحب باقٍ، وزر البيت بكامل
+     الشاشة باقٍ لأن الشريط مخفي هناك */
+  :root{--bar-h:78px}
   .bottom-bar{
-    padding:2px 10px calc(2px +
+    left:0;right:0;margin-inline:auto;
+    width:min(430px,calc(100vw - 28px));
+    bottom:calc(10px +
       max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    gap:0;border-top-width:.5px;
-    box-shadow:0 -6px 18px rgba(11,90,67,.05);
+    padding:6px;gap:0;
+    border:1px solid var(--line);border-radius:999px;
+    box-shadow:0 12px 32px rgba(11,90,67,.16),
+      0 2px 8px rgba(16,22,19,.07);
   }
-  .bottom-tabs{max-width:560px}
+  .bottom-tabs{width:100%;max-width:none;gap:4px}
   .bottom-tab{
-    position:relative;min-height:48px;padding:6px 2px 8px;
-    border-radius:14px;
+    position:relative;min-height:50px;padding:6px 2px;
+    border-radius:999px;color:var(--ink);
+    transition:color .2s,background .2s;
   }
-  .bottom-tab svg{width:26px;height:26px;transition:transform .18s ease}
+  .bottom-tab svg{width:27px;height:27px;transition:transform .18s ease}
   .bottom-tab .tab-label{
     position:absolute;width:1px;height:1px;overflow:hidden;
     clip:rect(0 0 0 0);white-space:nowrap;
   }
-  .bottom-tab .tab-dot{
-    position:absolute;bottom:3px;left:50%;transform:translateX(-50%);
-  }
+  .bottom-tab .tab-dot{display:none}
   .bottom-tab:hover,.bottom-tab:active{background:transparent}
   .bottom-tab:active svg{transform:scale(.88)}
+  .bottom-tab[aria-current="page"]{background:var(--mint)}
   .bottom-tab[aria-current="page"] svg{stroke-width:2.3}
   .bottom-tab[aria-current="page"] svg path,
   .bottom-tab[aria-current="page"] svg rect{
-    fill:currentColor;fill-opacity:.13;
+    fill:currentColor;fill-opacity:.16;
+  }
+  html[data-theme="dark"] .bottom-bar{
+    border-color:#22342a;
+    box-shadow:0 12px 32px rgba(0,0,0,.45);
+  }
+  html[data-theme="dark"] .bottom-tab[aria-current="page"]{
+    background:#1a2f23;color:#3ecf8e;
   }
   @media (prefers-reduced-motion:reduce){
     .bottom-tab svg{transition:none}
@@ -12007,11 +12019,11 @@ try {
   /* مراجعة احمد 2026-12-28 (الرابعة): زر تخصيص بطاقة
      الصلاة انشال نهائياً، وبطاقتها في التخصيص ثلاثة
      أشكال فقط — أيقونة صغيرة، ومربع فيه الصلاة
-     القادمة وحدها، وكبير زي ما هو بالأوقات والتاريخ —
+     القادمة وحدها، وكبير زي ما هو بالأوقات الستة —
      واسم المنطقة داخل إطار البطاقة لا يأكله طرف
-     الشاشة، والتاريخ تحته باقٍ في الكبير */
+     الشاشة، والتاريخ في بطاقة اليوم والورد وحدها */
   .prayer-custom-btn,.prayer-custom-panel{display:none!important}
-  /* الكبير: العدّاد جهة، والمنطقة والتاريخ جهة، وكلاهما
+  /* الكبير: العدّاد جهة، والمنطقة جهة، وكلاهما
      داخل الحشوة بكاملهما — الاسم الطويل يُختصر بنقاط
      داخل مكانه لا يخرج عن البطاقة */
   #view-home .home-slot[data-w="4"]
@@ -12135,6 +12147,108 @@ try {
     #view-home .home-slot[data-w="4"]
       .prayer-card[data-strip="on"] .prayer-strip-date{
       font-size:.74rem;
+    }
+  }
+
+  /* الوسط مربع لكل البطاقات (احمد 2026-12-28:
+     «اعمل جميع البطاقات على الشاشة الرئيسية هيك»):
+     رمضان والجمعة وكلمة الشيخ محتواها يتواءم داخل
+     مربعها نصف العرض × صفين فلا يُقصّ ولا يفيض */
+  #view-home .home-slot[data-home-slot="ramadan"][data-w="2"]
+    .ramadan-strip{
+    justify-content:center;text-align:center;
+    white-space:normal;overflow:visible;
+  }
+  #view-home .home-slot[data-home-slot="ramadan"][data-w="2"]
+    .ramadan-strip .ramadan-dua{
+    display:block;font-size:.86rem;
+  }
+  #view-home .home-slot[data-home-slot="friday"][data-w="2"]
+    .friday-card{
+    gap:5px;padding:10px 12px;
+  }
+  #view-home .home-slot[data-home-slot="friday"][data-w="2"]
+    .friday-card .friday-icon{
+    width:40px;height:40px;border-radius:13px;
+  }
+  #view-home .home-slot[data-home-slot="friday"][data-w="2"]
+    .friday-card .friday-title{
+    font-size:1rem;line-height:1.45;
+  }
+  #view-home .home-slot[data-home-slot="friday"][data-w="2"]
+    .friday-card .friday-sub{
+    font-size:.8rem;line-height:1.55;
+  }
+  #view-home .home-slot[data-home-slot="sheikh"][data-w="2"]
+    .sheikh-word{
+    gap:4px;padding:10px 12px;
+  }
+  #view-home .home-slot[data-home-slot="sheikh"][data-w="2"]
+    .sheikh-word::before{
+    width:36px;height:36px;font-size:.7rem;
+  }
+  #view-home .home-slot[data-home-slot="sheikh"][data-w="2"]
+    .sheikh-word h2{
+    font-size:.95rem;line-height:1.45;
+  }
+  #view-home .home-slot[data-home-slot="sheikh"][data-w="2"]
+    .sheikh-word .soon-word{
+    font-size:1.7rem;line-height:1.3;
+  }
+  #view-home .home-slot[data-home-slot="sheikh"][data-w="2"]
+    .sheikh-word .soon-rule{
+    display:none;
+  }
+
+  /* بطاقة الصلاة بلا تاريخ (احمد 2026-12-28: «شيل
+     التاريخ من بطاقة الصلاة كونها موجودة في بطاقة
+     اخرى وخلي منظر بطاقة الصلاة مناسب»): التاريخ
+     في بطاقة اليوم والورد وحدها، فالشريط الكبير
+     صار «باقي» وعدّادها جهة واسم المنطقة حبّة
+     لطيفة بمحاذاتهما الجهة الأخرى، وتحتهما خط
+     خفيف ثم الصلوات الست — توازن بلا فراغ مكان
+     سطر التاريخ وبلا اسم يأكله طرف الشاشة.
+     المربع والأيقونة كما هما: القادمة وحدها
+     وأيقونتها، والتنقل دائماً كبير، وسط، صغير */
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-row{
+    align-items:center;gap:12px;
+  }
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-strip-meta{
+    flex:0 1 auto;min-width:0;max-width:46%;
+    align-items:flex-end;justify-content:center;
+  }
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-strip-place{
+    max-width:100%;min-height:36px;
+    padding:4px 13px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.10);
+    font-size:.95rem;font-weight:800;line-height:1.5;
+    white-space:nowrap;overflow:hidden;
+  }
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"]
+    .prayer-strip-place .strip-place-name{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  #view-home .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-times-inner{
+    margin-top:9px;padding-top:8px;
+    border-top:1px solid rgba(255,255,255,.14);
+  }
+  #view-home.home-editing .home-slot[data-w="4"]
+    .prayer-card[data-strip="on"] .prayer-times-inner{
+    margin-top:9px;padding-top:8px;
+  }
+  @media (max-width:380px){
+    #view-home .home-slot[data-w="4"]
+      .prayer-card[data-strip="on"] .prayer-row{gap:9px}
+    #view-home .home-slot[data-w="4"]
+      .prayer-card[data-strip="on"] .prayer-strip-place{
+      min-height:34px;padding-inline:11px;font-size:.88rem;
     }
   }
 
@@ -12312,14 +12426,15 @@ try {
             <span class="next-kicker" id="nextPrayerKicker">باقي:</span>
             <span class="next-countdown" id="nextPrayerCountdown" dir="ltr">--:--:--</span>
           </span>
-          <!-- جهة «شريط الوقت» الأخرى: المكان واليوم فوق
-               التاريخين، تظهر في شكل الشريط وحده -->
+          <!-- جهة «شريط الوقت» الأخرى: اسم المنطقة وحده،
+               يظهر في شكل الشريط وحده. التاريخ انشال من
+               بطاقة الصلاة بطلب احمد 2026-12-28 لأنه
+               موجود في بطاقة اليوم والورد -->
           <span class="prayer-strip-meta" aria-hidden="true">
             <span class="prayer-strip-place">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
               <span class="strip-place-name" id="prayerStripPlace">مكة المكرمة</span>
             </span>
-            <span class="prayer-strip-date" id="prayerStripDate"></span>
           </span>
           <span class="prayer-mosque" aria-hidden="true">
             <svg class="mosque-frame" viewBox="0 0 48 48" aria-hidden="true">
@@ -16555,38 +16670,18 @@ function syncPlaceUI(note){
     document.getElementById("settingsPlaceNote").textContent = note;
   }
 }
-/* جهة «شريط الوقت» الأخرى: المكان واليوم والتاريخان،
-   من يوم مكان الصلاة نفسه وتعديل الهجري بيد الزائر،
-   فلا يختلف الشريط عن بطاقة التاريخ */
+/* جهة «شريط الوقت» الأخرى: اسم المنطقة وحده.
+   التاريخ انشال من بطاقة الصلاة بطلب احمد
+   2026-12-28 لأنه موجود في بطاقة اليوم والورد،
+   فلا يتكرر في بطاقتين */
 var prayerStripMetaKey = "";
 function renderPrayerStripMeta(){
   var placeEl = document.getElementById("prayerStripPlace");
   if (!placeEl) return;
-  var today = placeDateParts(0);
-  var key = prayerPlace.label + "|" + today.y + "-" + today.m +
-    "-" + today.d + "|" + hijriOffsetDays();
-  if (key === prayerStripMetaKey) return;
-  prayerStripMetaKey = key;
+  if (prayerPlace.label === prayerStripMetaKey) return;
+  prayerStripMetaKey = prayerPlace.label;
   placeEl.textContent =
     prayerPlace.label.split("،")[0].split(",")[0].trim();
-  var noonUtc = Date.UTC(today.y, today.m - 1, today.d, 12);
-  /* اليوم أُزيل من الشريط بطلب احمد 2026-12-28:
-     «شيل اليوم ما اله داعي ورتب الامور» */
-  var gregMonth = "";
-  try {
-    gregMonth = new Intl.DateTimeFormat("ar-u-nu-latn",
-      {month: "long", timeZone: "UTC"}).format(new Date(noonUtc));
-  } catch(e){}
-  var gregText = today.d + (gregMonth ? " " + gregMonth : "");
-  var dateText = gregText;
-  if (hijriFmt){
-    var hp = hijriParts(new Date(
-      noonUtc + hijriOffsetDays() * 86400000));
-    if (hp.day && HIJRI_MONTHS[hp.month - 1])
-      dateText = hp.day + " " + HIJRI_MONTHS[hp.month - 1] +
-        " • " + gregText;
-  }
-  document.getElementById("prayerStripDate").textContent = dateText;
 }
 function updatePrayer(){
   if (prayerDayKeyNow() !== prayerDayKey) computePrayerDay();
@@ -18572,7 +18667,7 @@ function openDhikrSheet(){
   function clampSettingsFabY(y){
     var bar = document.querySelector(".bottom-bar");
     var maxY = Math.max(8, window.innerHeight - settingsFab.offsetHeight -
-      (bar ? bar.offsetHeight : 82) - 8);
+      (bar ? bar.offsetHeight : 82) - 20);
     return Math.min(maxY, Math.max(8, y));
   }
   function placeSettingsFab(y){
@@ -19994,8 +20089,10 @@ document.getElementById("adhkarReadAllBtn")
 /* 1) الرئيسية مثل Nursing بذوق المشارك: لوحة بطاقات على
    عمودين. البطاقة نفسها تُسحب من جسمها (نسخة تتبع الإصبع
    وباقي البطاقات تفسح لها بحركة ناعمة)، وتُكبّر وتُصغّر من
-   مقبض زاويتها أو بإصبعين مثل Nursing بالضبط — العرض نصف
-   أو كامل، والطول مختصر أو عادي أو واسع — وشارة حمراء −
+   مقبض زاويتها أو بإصبعين — وكل بطاقة بثلاثة أشكال
+   فقط: كبير بعرض الشاشة، ووسط مربع، وصغير أيقونة،
+   والتنقّل بينها دائماً من الكبير للوسط للصغير —
+   وشارة حمراء −
    للإخفاء و+ للإظهار. الضغط المطوّل على أي بطاقة وحده يفتح
    الترتيب و«تم» ينهيه فلا يتغير شيء بالضغط بعدها،
    وأشكال جاهزة قريبة
@@ -20039,67 +20136,67 @@ function snapshotHomeBoard(){
 var HOME_SIZE_ORDER = ["icon", "small", "normal", "large"];
 var HOME_SIZE_LABEL = {icon: "أيقونة", small: "مختصر",
   normal: "عادي", large: "واسع"};
-/* الأشكال المسموحة محددة لكل بطاقة مثل Nursing،
-   وبحدّ أقصى أربعة أشكال للبطاقة الواحدة، كل شكل
-   مقصود لفائدة المشارك لا تركيبة عرض×طول حرة:
-   التاريخ أيقونته تاريخ اليوم نفسه ولا «واسع» له
-   فتكبيره فراغ، والورد شريطه الواسع لزرّه وتقدّمه،
-   ورمضان والجمعة شريطان لا يكبران، والصلاة وحدها
-   تستحق الكبيرة لأوقاتها الستة، والإجمالي بطلُه
-   رقمه فيكبر طولاً، وكلمة الشيخ ما دامت «قريباً»
-   بلاطة أو شريط واسع. والإحصائية والآية لهما مربع
-   متوسط (نصف العرض × صفين) بطلب احمد، ومحتوى كل
-   واحدة يتواءم داخله: أرقام الإحصائية وأعمدتها
-   مصغّرة، ونص الآية كاملاً بتمرير داخل مربعها فلا
-   يُقصّ. أخذ المربع مكان أقل شكل نفعاً
-   لكل واحدة فبقي الحد أربعة أشكال لا خمسة.
-   أي مقاس محفوظ قديم خارج القائمة يُقرَّب لأقرب
-   شكل مسموح، وكل طرق تغيير الحجم تمرّ من هنا */
+/* كل بطاقات الرئيسية بثلاثة أشكال فقط بطلب احمد
+   2026-12-28 («اعمل جميع البطاقات على الشاشة
+   الرئيسية هيك» مثل الصلاة واليوم والورد):
+   كبير بعرض الشاشة، ووسط مربع نصف العرض × صفين
+   محتواه يتواءم داخله، وصغير أيقونة بمعلومتها
+   الحية. والقائمة مرتبة دائماً من الكبير للوسط
+   للصغير («التنقل في التخصيص دائما من الكبير
+   للوسط للصغير»)، فضغطة المقبض تنقّل بهذا الترتيب
+   نفسه ثم ترجع للكبير. طول الكبير على قدر محتواه:
+   الصلاة والورد والإحصائية والإجمالي صفان، والآية
+   ثلاثة لنصها، ورمضان والجمعة والورد اللطيف وكلمة
+   الشيخ شريط واسع بسطرها فلا فراغ بلا فائدة.
+   أي مقاس محفوظ قديم خارج الثلاثة يُقرَّب لأقربها،
+   وكل طرق تغيير الحجم تمرّ من هنا */
 var HOME_ALLOWED_SHAPES = {
-  date:    [[1, "icon"], [2, "small"], [4, "small"], [2, "normal"]],
-  /* اليوم والورد ثلاثة أشكال فقط بطلب احمد
-     2026-12-28: أيقونة، مربع، كبير (الكبير هو
-     الشريط الكامل الحالي). أي شكل محفوظ قديم
-     خارجها يُقرَّب لأقربها تلقائياً */
-  wird:    [[1, "icon"], [2, "small"], [4, "normal"]],
-  ramadan: [[1, "icon"], [2, "small"], [4, "small"], [4, "normal"]],
-  friday:  [[1, "icon"], [2, "small"], [4, "small"], [4, "normal"]],
-  /* الصلاة ثلاثة أشكال فقط بطلب احمد 2026-12-28:
-     أيقونة صغيرة، ومربع فيه الصلاة القادمة وحدها،
-     وكبير زي ما هو موجود بالأوقات والتاريخ. أي شكل
-     محفوظ قديم خارجها يُقرَّب لأقربها تلقائياً */
-  prayer:  [[1, "icon"], [2, "normal"], [4, "normal"]],
-  adhkar:  [[1, "icon"], [2, "small"], [2, "normal"], [4, "normal"]],
-  daily:   [[1, "icon"], [2, "small"], [2, "normal"], [2, "large"]],
-  stats:   [[1, "icon"], [2, "small"], [2, "normal"], [4, "normal"]],
-  verse:   [[1, "icon"], [2, "small"], [4, "small"], [4, "normal"]],
-  sheikh:  [[1, "icon"], [2, "small"], [2, "normal"], [4, "small"]]
+  date:    [[4, "small"], [2, "normal"], [1, "icon"]],
+  wird:    [[4, "normal"], [2, "small"], [1, "icon"]],
+  ramadan: [[4, "normal"], [2, "normal"], [1, "icon"]],
+  friday:  [[4, "normal"], [2, "normal"], [1, "icon"]],
+  /* الصلاة: الكبير زي ما هو موجود بالأوقات الستة،
+     والمربع فيه الصلاة القادمة وحدها، والصغير أيقونة */
+  prayer:  [[4, "normal"], [2, "normal"], [1, "icon"]],
+  adhkar:  [[4, "normal"], [2, "normal"], [1, "icon"]],
+  daily:   [[4, "large"], [2, "normal"], [1, "icon"]],
+  stats:   [[4, "normal"], [2, "small"], [1, "icon"]],
+  verse:   [[4, "normal"], [2, "small"], [1, "icon"]],
+  sheikh:  [[4, "small"], [2, "normal"], [1, "icon"]]
 };
 /* اسم كل شكل كما يراه المشارك في وسم البطاقة أثناء
-   التخصيص، بترتيب أشكالها نفسه */
+   التخصيص، بترتيب أشكالها نفسه: كبير، وسط، صغير */
 var HOME_SHAPE_LABELS = {
-  date:    ["تاريخ اليوم", "مختصر", "شريط التاريخ", "التاريخ كاملاً"],
-  wird:    ["أيقونة اليوم والورد", "اليوم والورد مربعاً", "اليوم والورد كبيراً"],
-  ramadan: ["أيام لرمضان", "مختصر", "شريط رمضان", "عدّاد رمضان"],
-  friday:  ["الجمعة", "مختصر", "شريط الجمعة", "بطاقة الجمعة"],
-  prayer:  ["أيقونة الصلاة", "الصلاة القادمة مربعاً", "الصلاة كبيرة"],
-  adhkar:  ["الورد اللطيف", "مختصر", "الورد اللطيف", "شريط الورد اللطيف"],
-  daily:   ["رقم اليوم", "مختصر", "إجمالي اليوم", "رقم اليوم كبيراً"],
-  stats:   ["مداومتك", "إحصائيتي مربعة", "أرقامك وأسبوعك", "إحصائيتي واسعة"],
-  verse:   ["آية أو حديث", "الآية مربعة", "شريط الآية", "الآية واسعة"],
-  sheikh:  ["قريباً", "مختصر", "كلمة الشيخ", "كلمة الشيخ واسعة"]
+  date:    ["شريط التاريخ", "التاريخ مربعاً", "تاريخ اليوم"],
+  wird:    ["اليوم والورد كبيراً", "اليوم والورد مربعاً", "أيقونة اليوم والورد"],
+  ramadan: ["عدّاد رمضان كبيراً", "رمضان مربعاً", "أيام لرمضان"],
+  friday:  ["بطاقة الجمعة كبيرة", "الجمعة مربعة", "الجمعة"],
+  prayer:  ["الصلاة كبيرة", "الصلاة القادمة مربعاً", "أيقونة الصلاة"],
+  adhkar:  ["الورد اللطيف كبيراً", "الورد اللطيف مربعاً", "الورد اللطيف"],
+  daily:   ["إجمالي اليوم كبيراً", "إجمالي اليوم مربعاً", "رقم اليوم"],
+  stats:   ["إحصائيتي واسعة", "إحصائيتي مربعة", "مداومتك"],
+  verse:   ["الآية واسعة", "الآية مربعة", "آية أو حديث"],
+  sheikh:  ["كلمة الشيخ واسعة", "كلمة الشيخ مربعة", "قريباً"]
 };
 function homeAllowedShapes(id){
   return HOME_ALLOWED_SHAPES[id] ||
-    [[1, "icon"], [2, "normal"], [4, "normal"]];
+    [[4, "normal"], [2, "normal"], [1, "icon"]];
 }
 function homeNearestAllowedShape(id, w, size, current){
   w = Math.max(1, Math.min(4, Math.round(w) || 2));
   if (HOME_SIZE_ORDER.indexOf(size) === -1) size = "normal";
   /* «شريط الوقت» شكل الكبير وحده: المربع نصف العرض
      للصلاة القادمة فقط ولو كان الشريط مفعّلاً، فإذا
-     رجعت البطاقة كبيرة رجع شريطها بأوقاته وتاريخه
+     رجعت البطاقة كبيرة رجع شريطها بأوقاته
      كما كان، بلا أن يتبدّل اختيار المشارك */
+  /* من كانت بطاقته «واسعة» بالمقاسات القديمة تبقى
+     كبيرة بالثلاثة الجديدة ولو تغيّر عرض كبيرها،
+     مثل إجمالي اليوم الذي كان كبيراً طولاً بنصف
+     العرض فصار كبيره بعرض الشاشة */
+  if (size === "large"){
+    var largeShape = homeAllowedShapes(id)[0];
+    return {w: largeShape[0], size: largeShape[1]};
+  }
   var wantSize = HOME_SIZE_ORDER.indexOf(size);
   var best = null, bestScore = Infinity;
   homeAllowedShapes(id).forEach(function(shape){
@@ -20124,10 +20221,11 @@ function homeCurrentShape(slot){
   return {w: homeSlotWidth(slot),
     size: slot.getAttribute("data-size") || "normal"};
 }
-/* درجة البطاقة الحالية في قائمة أشكالها، والتنقّل
-   بينها درجة درجة: ضغطة المقبض للشكل التالي،
+/* درجة البطاقة الحالية في قائمة أشكالها الثلاثة،
+   والقائمة من الكبير للوسط للصغير: ضغطة المقبض
+   تنقّل بهذا الترتيب دائماً ثم ترجع للكبير،
    والسحب والقرص والأسهم يكبّرون ويصغّرون بين
-   أشكال هذه البطاقة وحدها، ثلاثة أو أربعة لا أكثر */
+   أشكال هذه البطاقة وحدها ويقفون عند الطرفين */
 function homeShapeIndex(slot){
   var shapes = homeAllowedShapes(
     slot.getAttribute("data-home-slot"));
@@ -20148,17 +20246,21 @@ function homeShapeAt(slot, index){
   index = Math.max(0, Math.min(shapes.length - 1, index));
   return {w: shapes[index][0], size: shapes[index][1]};
 }
+/* ضغطة المقبض: من الكبير للوسط للصغير ثم الكبير،
+   لأن القائمة نفسها مرتبة بهذا الترتيب */
 function homeCycleWidthShape(slot){
   var shapes = homeAllowedShapes(
     slot.getAttribute("data-home-slot"));
   return homeShapeAt(slot,
     (homeShapeIndex(slot) + 1) % shapes.length);
 }
+/* الأسهم وزائد وناقص: dir موجب يكبّر درجة نحو
+   الكبير أول القائمة، وسالب يصغّر نحو الصغير آخرها */
 function homeStepWidthShape(slot, dir){
-  return homeShapeAt(slot, homeShapeIndex(slot) + dir);
+  return homeShapeAt(slot, homeShapeIndex(slot) - dir);
 }
 function homeStepSizeShape(slot, dir){
-  return homeShapeAt(slot, homeShapeIndex(slot) + dir);
+  return homeShapeAt(slot, homeShapeIndex(slot) - dir);
 }
 /* إنهاء السحب الجاري من أي مكان: الخروج من التخصيص أو
    رفع الإصبع خارج البطاقة لا يترك نسخة عائمة فوق البطاقات
@@ -20217,34 +20319,36 @@ var HOME_PRESETS = {
       ramadan: {r: 7, c: 0}, stats: {r: 8, c: 0},
       verse: {r: 10, c: 0}, sheikh: {r: 13, c: 0}},
     toast: "شكل «خفيف» — اضغط «حفظ» لتثبيته"},
-  streak: {order: ["daily", "stats", "wird", "adhkar",
-      "ramadan", "prayer", "verse", "friday", "sheikh"],
+  /* «مداومتي» بالأشكال الثلاثة: الإجمالي كبيراً
+     بعرض الشاشة، والإحصائية واللطيف مربعين جنباً،
+     والورد كبيراً، ورمضان وكلمة الشيخ مربعين،
+     والصلاة والآية والجمعة كباراً */
+  streak: {order: ["daily", "stats", "adhkar", "wird",
+      "ramadan", "sheikh", "prayer", "verse", "friday"],
     hidden: [],
-    widths: {daily: 2, stats: 2, wird: 4, adhkar: 2,
-      ramadan: 2, prayer: 4, verse: 4, friday: 4, sheikh: 4},
-    sizes: {daily: "large", adhkar: "small", ramadan: "small",
-      sheikh: "small"},
-    positions: {daily: {r: 0, c: 0}, stats: {r: 0, c: 2},
-      wird: {r: 3, c: 0},
-      adhkar: {r: 5, c: 0}, ramadan: {r: 5, c: 2},
-      prayer: {r: 6, c: 0}, verse: {r: 8, c: 0},
-      friday: {r: 11, c: 0}, sheikh: {r: 12, c: 0}},
+    widths: {daily: 4, stats: 2, adhkar: 2, wird: 4,
+      ramadan: 2, sheikh: 2, prayer: 4, verse: 4, friday: 4},
+    sizes: {daily: "large", stats: "small"},
+    positions: {daily: {r: 0, c: 0},
+      stats: {r: 2, c: 0}, adhkar: {r: 2, c: 2},
+      wird: {r: 4, c: 0},
+      ramadan: {r: 6, c: 0}, sheikh: {r: 6, c: 2},
+      prayer: {r: 8, c: 0}, verse: {r: 10, c: 0},
+      friday: {r: 13, c: 0}},
     toast: "شكل «مداومتي» — اضغط «حفظ» لتثبيته"},
-  /* «كامل» بأوسع شكل ينفع كل بطاقة: الصلاة كبيرة
-     بأوقاتها، والإجمالي رقمه كبيراً بجانب أرقام
-     الإحصائية، وكلمة الشيخ مختصرة لأنها لا تستفيد
-     من التكبير */
-  full: {order: ["sheikh", "wird", "ramadan", "friday",
+  /* «كامل» بالكبير لكل بطاقة إلا كلمة الشيخ ورمضان
+     مربعين جنباً فوق، فلا حفرة بجانب واحدة منهما */
+  full: {order: ["sheikh", "ramadan", "wird", "friday",
       "prayer", "adhkar", "daily", "stats", "verse"],
     hidden: [],
-    widths: {sheikh: 2, wird: 4, ramadan: 4, friday: 4,
-      prayer: 4, adhkar: 4, daily: 2, stats: 2, verse: 4},
-    sizes: {sheikh: "small", daily: "large"},
-    positions: {sheikh: {r: 0, c: 0},
-      wird: {r: 1, c: 0}, ramadan: {r: 3, c: 0},
-      friday: {r: 4, c: 0}, prayer: {r: 5, c: 0},
-      adhkar: {r: 7, c: 0}, daily: {r: 8, c: 0},
-      stats: {r: 8, c: 2}, verse: {r: 11, c: 0}},
+    widths: {sheikh: 2, ramadan: 2, wird: 4, friday: 4,
+      prayer: 4, adhkar: 4, daily: 4, stats: 4, verse: 4},
+    sizes: {daily: "large"},
+    positions: {sheikh: {r: 0, c: 0}, ramadan: {r: 0, c: 2},
+      wird: {r: 2, c: 0}, friday: {r: 4, c: 0},
+      prayer: {r: 5, c: 0}, adhkar: {r: 7, c: 0},
+      daily: {r: 8, c: 0}, stats: {r: 10, c: 0},
+      verse: {r: 12, c: 0}},
     toast: "شكل «كامل» — اضغط «حفظ» لتثبيته"},
   /* «أيقونات مفيدة»: كلهم أيقونات بخانة واحدة، وكل
      أيقونة بمعلومتها الحية لا باسمها: اليوم والورد
@@ -20378,9 +20482,8 @@ function syncHomeSlot(slot){
     ["", "أيقونة", "نصف", "ثلاثة أرباع", "كاملة"][wUnits] +
     "، " + HOME_SIZE_LABEL[size] + "، " +
     units.w + "×" + units.h +
-    " — اسحب لتكبيرها أو تصغيرها بين أشكالها " +
-    homeAllowedShapes(slot.getAttribute("data-home-slot")).length +
-    "، أو اضغط للشكل التالي");
+    " — اسحب لتكبيرها أو تصغيرها، أو اضغط للتنقّل " +
+    "من الكبير للوسط للصغير");
   var tag = slot.querySelector(".home-slot-tag");
   var shapeIdx = homeShapeIndex(slot);
   var shapeCount = homeAllowedShapes(
@@ -20467,11 +20570,14 @@ function homeShapeUnits(id, w, size){
   } else {
     h = {date: w >= 3 ? 1 : 2, wird: w >= 3 ? 2 : 3,
       ramadan: w >= 3 ? 1 : 2, friday: w >= 3 ? 1 : 2,
-      prayer: w >= 3 ? 2 : 3,
+      /* مربع الصلاة صفان: القادمة وحدها داخله */
+      prayer: 2,
       adhkar: w >= 3 ? 1 : 2, daily: w >= 3 ? 1 : 2,
       stats: w >= 4 ? 2 : 3,
       verse: w >= 4 ? 3 : w === 3 ? 4 : 5,
-      sheikh: w >= 4 ? 1 : w === 3 ? 2 : 3}[id] || 2;
+      /* كلمة الشيخ وسطها مربع صفين مثل كل البطاقات،
+         ووجهها مضغوط داخله فلا تحتاج صفاً ثالثاً */
+      sheikh: w >= 4 ? 1 : 2}[id] || 2;
   }
   return {w: w, h: h};
 }
@@ -21446,10 +21552,10 @@ function syncHomeIconFaces(){
       var dx = resizeState.x - event.clientX; /* المقبض باليسار */
       var dy = event.clientY - resizeState.y;
       if (Math.abs(dx) > 8 || Math.abs(dy) > 8) resizeMoved = true;
-      /* السحب لليسار أو للأسفل يكبّر درجة في قائمة
-         أشكال هذه البطاقة، والعكس يصغّرها، فلا شكل
-         خارج قائمتها مهما سحب المشارك */
-      var shape = homeShapeAt(slot, resizeState.shapeIndex +
+      /* السحب لليسار أو للأسفل يكبّر درجة نحو الكبير
+         أول قائمة أشكالها الثلاثة، والعكس يصغّرها نحو
+         الصغير، فلا شكل خارج قائمتها مهما سحب المشارك */
+      var shape = homeShapeAt(slot, resizeState.shapeIndex -
         Math.round((dx + dy) / 64));
       if (shape.w !== homeSlotWidth(slot) ||
           shape.size !== slot.getAttribute("data-size")){
@@ -21477,8 +21583,8 @@ function syncHomeIconFaces(){
       var base = captureHomeCells();
       var r = parseInt(slot.dataset.r, 10) || 0;
       var c = parseInt(slot.dataset.c, 10) || 0;
-      /* ضغطة المقبض تدوّر العرض بين عروض هذا الحجم
-         المسموحة لهذه البطاقة وحدها */
+      /* ضغطة المقبض تنقّل دائماً من الكبير للوسط
+         للصغير ثم ترجع للكبير، بكل البطاقات */
       var nextShape = homeCycleWidthShape(slot);
       setHomeSlotSize(slot, nextShape.w, nextShape.size);
       layoutHome(true, {persistCells: true, compact: true,
@@ -21753,8 +21859,10 @@ function syncHomeIconFaces(){
         var pts = Array.from(pointers.values());
         var dx = Math.abs(pts[0].x - pts[1].x) - pinch.dx;
         var dy = Math.abs(pts[0].y - pts[1].y) - pinch.dy;
-        /* القرص يكبّر ويصغّر بين أشكال البطاقة وحدها */
-        var shape = homeShapeAt(slot, pinch.shapeIndex +
+        /* القرص يكبّر ويصغّر بين أشكال البطاقة الثلاثة
+           وحدها: فتح الإصبعين نحو الكبير، وضمّهما
+           نحو الصغير */
+        var shape = homeShapeAt(slot, pinch.shapeIndex -
           Math.round((dx + dy) / 72));
         if (shape.w !== homeSlotWidth(slot) ||
             shape.size !== slot.getAttribute("data-size")){
