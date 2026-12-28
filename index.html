@@ -3132,6 +3132,64 @@ try {
   #view-settings .city-item strong{font-size:.86rem}
   #view-settings .city-item span{font-size:.74rem}
   #view-settings .city-empty{font-size:.84rem;line-height:1.7}
+  /* تخفيف الإعدادات العامة (احمد: «بدها تخفيف لانها
+     طويلة»): كل قسم بطاقة واحدة وسطوره بفواصل رفيعة
+     بدل بطاقة منفصلة لكل سطر، وأدوات التحكم بجانب
+     عناوينها لا تحتها، فتقصر الصفحة وتبقى كل الخيارات */
+  #view-settings .page-head{margin-bottom:8px}
+  #view-settings .settings-list{gap:7px}
+  #view-settings .settings-head{margin:9px 4px 0;font-size:.82rem}
+  #view-settings .settings-head:first-child{margin-top:0}
+  #view-settings .settings-group{
+    padding:2px 14px;border-radius:20px;
+  }
+  #view-settings .settings-group>*+*{
+    border-top:1px solid var(--line);
+  }
+  html[data-theme="dark"] #view-settings .settings-group>*+*{
+    border-top-color:#26382e;
+  }
+  #view-settings .setting-group-row{
+    padding:8px 0;min-height:50px;gap:6px 10px;
+  }
+  #view-settings .setting-group-block{padding:8px 0 10px}
+  #view-settings a.setting-group-row{
+    text-decoration:none;color:inherit;
+  }
+  #view-settings a.setting-group-row:active{opacity:.65}
+  #view-settings .setting-icon{
+    width:34px;height:34px;border-radius:11px;
+  }
+  #view-settings .setting-icon svg{width:19px;height:19px}
+  #view-settings .setting-text{flex:1 1 88px}
+  #view-settings .setting-text small{font-size:.74rem}
+  #view-settings .segmented{flex:none}
+  #view-settings .segmented button{
+    flex:none;padding:5px 11px;min-height:34px;font-size:.8rem;
+  }
+  #view-settings .stepper button{width:32px;height:32px}
+  #view-settings .stepper .stepper-value{min-width:44px}
+  #view-settings .font-ctl button{
+    padding:5px 12px;min-width:44px;font-size:.88rem;
+  }
+  #view-settings .font-ctl .font-value{min-width:42px}
+  #view-settings .setting-action{min-height:36px}
+  #view-settings .install-btn{min-width:64px}
+  #view-settings .color-options{margin-top:8px;gap:7px}
+  #view-settings .color-option{
+    min-height:60px;padding:7px 3px 6px;gap:4px;
+    border-radius:14px;font-size:.74rem;
+  }
+  #view-settings .color-swatch{width:27px;height:27px}
+  #view-settings .settings-hint{margin-top:0;font-size:.74rem}
+  #view-settings .setting-about-card{padding:10px 14px}
+  #view-settings .setting-about-card .about-text{
+    font-size:.8rem!important;line-height:1.7!important;
+  }
+  @media (max-width:360px){
+    #view-settings .segmented button{padding-inline:9px}
+    #view-settings .settings-group{padding-inline:11px}
+  }
 
   /* ---------- Day list: calm rows, no clutter ----------
      One quiet white row per day: tasbih mark, day name, chevron.
@@ -11234,8 +11292,11 @@ try {
      الثيم تبعنا وشريط الوقت»): خيار في الإعدادات الرئيسية
      يحوّل بطاقة الصلاة لشكل صورته بثيمنا الأخضر المزرقّ
      والذهبي — «باقي:» وعدّاد ذهبي كبير جهة، والمكان واليوم
-     والتاريخان الجهة الأخرى، وشريط التقدّم تحتها، والصلوات
-     الستّ صفّاً واحداً بأيقوناتها وأوقاتها والقادمة بالذهبي.
+     والتاريخان الجهة الأخرى، والصلوات الستّ صفّاً واحداً
+     بأيقوناتها وأوقاتها والقادمة بالذهبي، وبلا شريط تقدّم
+     الوقت داخل هذا الشكل (احمد: «ازالة شريط الوقت اذا
+     اخترت هذا الشكل»)، ويبقى الشكل بعرضه الكامل دائماً
+     حتى لا ينحشر كما ظهر في صورته بنصف العرض.
      بلا حبّتي المكان والقبلة ولا سهم «كل الصلوات»؛ ضغطة
      الشريط تفتح التفاصيل كالبطاقة، وزر التخصيص يظهر وحده
      في صفّه أثناء تخصيص الرئيسية */
@@ -11289,8 +11350,10 @@ try {
     margin-top:1px;font-size:.86rem;font-weight:600;line-height:1.55;
     color:rgba(255,255,255,.75);white-space:nowrap;
   }
+  /* شريط تقدّم الوقت يختفي في هذا الشكل وحده، ويبقى
+     في شكل البطاقة العادية كما هو */
   #view-home .home-slot .prayer-card[data-strip="on"] .prayer-remaining{
-    margin-top:7px;padding:3px 0 2px;
+    display:none!important;
   }
   #view-home .home-slot .prayer-card[data-strip="on"] .prayer-times-wrap{
     display:block;flex:none;visibility:visible;transition:none;
@@ -11395,9 +11458,22 @@ try {
     grid-template-columns:repeat(3,1fr);gap:7px 4px;
   }
   /* أثناء التخصيص زرّ التخصيص يأخذ سطره، فينكمش العدّاد
-     قليلاً حتى يبقى الشريط كاملاً داخل خانته */
+     والصلوات قليلاً حتى يبقى الشريط كاملاً داخل خانته
+     ولا يُقصّ آخره */
+  #view-home.home-editing .home-slot
+    .prayer-card[data-strip="on"]{padding-block:8px}
   #view-home.home-editing .home-slot
     .prayer-card[data-strip="on"] .next-countdown{font-size:2rem}
+  #view-home.home-editing .home-slot
+    .prayer-card[data-strip="on"] .prayer-times-inner{padding-top:5px}
+  #view-home.home-editing .home-slot
+    .prayer-card[data-strip="on"] .prayer-icon svg{
+    width:16px;height:16px;
+  }
+  #view-home.home-editing .home-slot
+    .prayer-card[data-strip="on"] .prayer-name{font-size:.82rem}
+  #view-home.home-editing .home-slot
+    .prayer-card[data-strip="on"] .prayer-time{font-size:.92rem}
   @media (max-width:380px){
     #view-home .home-slot .prayer-card[data-strip="on"]{
       padding-inline:13px;
@@ -11421,6 +11497,117 @@ try {
     #view-home .home-slot .prayer-card[data-strip="on"] .prayer-icon svg{
       width:17px;height:17px;
     }
+  }
+
+  /* ---------- «اليوم والورد» بطاقة واحدة ----------
+     احمد: «في تكرار. اليوم مع تاريخ هجري وميلادي وتدمجه
+     مع التذكير بالورد بطريقة ابداعية ومناسبة». ورقة تاريخ
+     ذهبية بجانب التذكير: اليوم ورقمه والتاريخان مرة
+     واحدة، والورد بحالته وزرّه، فلا يتكرر اسم اليوم ولا
+     «ورد اليوم» في بطاقتين. بنصف العرض تصير الورقة شريطاً
+     فوق التذكير حتى لا تنحشر */
+  #view-home .home-slot[data-home-slot="wird"] .home-choice{
+    flex-direction:row;align-items:stretch;gap:0;padding:0;
+    text-align:start;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-date{
+    flex:0 0 31%;min-width:0;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:1px;padding:10px 6px;
+    text-align:center;
+    background:linear-gradient(165deg,#fdf8ea,#f4e8c8);
+    border-inline-end:1.5px solid #e7d9b4;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-weekday{
+    font-size:.92rem;font-weight:900;line-height:1.45;color:#8a6414;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-num{
+    font-size:2.5rem;font-weight:900;line-height:1.12;
+    color:var(--green-deep);font-variant-numeric:tabular-nums;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-hijri{
+    font-size:.88rem;font-weight:800;line-height:1.45;color:var(--ink);
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-note{
+    margin-top:3px;padding:0 10px;border-radius:999px;
+    background:rgba(193,154,75,.22);color:#8a6414;
+    font-size:.68rem;font-weight:800;line-height:1.6;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-note:empty{
+    display:none;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-greg{
+    margin-top:2px;font-size:.72rem;font-weight:700;line-height:1.45;
+    color:#b07d2b;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-wird-main{
+    flex:1;min-width:0;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:3px;padding:10px 12px;
+    text-align:center;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .choice-icon{
+    margin:0;width:38px;height:38px;border-radius:12px;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .choice-text{
+    flex:none;text-align:center;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .choice-text strong{
+    font-size:1.18rem;line-height:1.4;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .wird-foot{
+    margin-top:6px;padding-top:7px;width:min(260px,100%);
+  }
+  /* نصف العرض: ورقة التاريخ شريط فوق التذكير */
+  #view-home .home-slot[data-home-slot="wird"][data-w="2"]
+    .home-choice{
+    flex-direction:column;
+  }
+  #view-home .home-slot[data-home-slot="wird"][data-w="2"] .day-date{
+    flex:none;flex-direction:row;flex-wrap:wrap;
+    gap:0 8px;padding:8px 10px 7px;
+    border-inline-end:0;border-bottom:1.5px solid #e7d9b4;
+  }
+  #view-home .home-slot[data-home-slot="wird"][data-w="2"] .day-num{
+    font-size:1.45rem;line-height:1.3;
+  }
+  #view-home .home-slot[data-home-slot="wird"][data-w="2"] .day-hijri{
+    font-size:.84rem;
+  }
+  #view-home .home-slot[data-home-slot="wird"][data-w="2"] .day-greg{
+    flex-basis:100%;margin-top:0;
+  }
+  #view-home .home-slot[data-home-slot="wird"][data-w="2"]
+    .day-wird-main{padding:8px 10px}
+  /* المختصرة: التاريخ والنداء فقط، بلا شرح ولا زر */
+  #view-home .home-slot[data-home-slot="wird"][data-size="small"]
+    .choice-sub{display:none}
+  #view-home .home-slot[data-home-slot="wird"][data-size="small"]
+    .choice-icon{width:32px;height:32px}
+  #view-home .home-slot[data-home-slot="wird"][data-size="small"]
+    .choice-text strong{font-size:1.02rem}
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="wird"] .day-date{
+    background:linear-gradient(165deg,#241d10,#1b160b);
+    border-color:#3a2f16;
+  }
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="wird"] .day-weekday,
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="wird"] .day-greg{
+    color:#e8c97a;
+  }
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="wird"] .day-num{
+    color:#7fd6a8;
+  }
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="wird"] .day-hijri{
+    color:#dcefe2;
+  }
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="wird"] .day-note{
+    background:rgba(232,201,122,.14);color:#e8c97a;
   }
 
   /* ---------- الشريط السفلي خفيف مثل إنستا بثيمنا ----------
@@ -11551,28 +11738,32 @@ try {
         </div>
       </div>
       <div class="home-board" id="homeBoard" aria-label="بطاقات الرئيسية"></div>
-      <section class="date-card" id="calendarCard" data-home-card="date" data-home-label="التاريخ" aria-label="تاريخ اليوم الهجري">
-          <p class="date-weekday" id="dateWeekday">اليوم</p>
-          <p class="date-day" id="dateDay">–</p>
-          <p class="date-hijri"><span class="date-month" id="dateMonth"></span> <span class="date-year" id="dateYear"></span></p>
-          <p class="date-note" id="dateNote"></p>
-          <p class="date-foot"><span class="date-greg" id="gregDate"></span></p>
-      </section>
-      <!-- Today's wird card alone, its own tile on the board;
-           its label names where today's wird stands and its
-           tap opens the wird itself -->
-      <div class="home-choices" data-home-card="wird" data-home-label="ورد اليوم">
+      <!-- اليوم والورد بطاقة واحدة (احمد: «في تكرار. اليوم مع
+           تاريخ هجري وميلادي وتدمجه مع التذكير بالورد»):
+           ورقة تاريخ ذهبية فيها اليوم والتاريخان مرة واحدة،
+           وبجانبها تذكير الورد بحالته، وضغطة البطاقة تفتح
+           ورد اليوم نفسه -->
+      <div class="home-choices day-wird" data-home-card="wird" data-home-label="اليوم والورد">
           <button type="button" class="home-choice is-todo" id="startToday"
-                  aria-label="ورد اليوم — ابدأ ورد اليوم">
-            <span class="choice-icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.8-1.6-4.2-2.2-7-2v13c2.8-.2 5.2.4 7 2 1.8-1.6 4.2-2.2 7-2V4c-2.8-.2-5.2.4-7 2Z"/><path d="M12 6v13"/></svg><span class="wird-check" aria-hidden="true">✓</span></span>
-            <span class="choice-text">
-              <small id="startTodayKicker">ورد اليوم</small>
-              <strong id="startTodayLabel">ابدأ ورد اليوم</strong>
-              <span class="choice-sub" id="startTodaySub">ابدأ يومك بالاستغفار</span>
+                  aria-label="ورد اليوم — ابدأ وردك">
+            <span class="day-date" id="calendarCard" aria-hidden="true">
+              <span class="day-weekday" id="dateWeekday">اليوم</span>
+              <span class="day-num" id="dateDay">–</span>
+              <span class="day-hijri"><span id="dateMonth"></span> <span id="dateYear"></span></span>
+              <span class="day-note" id="dateNote"></span>
+              <span class="day-greg" id="gregDate"></span>
             </span>
-            <span class="wird-foot" aria-hidden="true">
-              <span class="wird-track"><i id="startTodayBar"></i></span>
-              <span class="wird-pill" id="startTodayPill">ابدأ وردك الآن ←</span>
+            <span class="day-wird-main">
+              <span class="choice-icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.8-1.6-4.2-2.2-7-2v13c2.8-.2 5.2.4 7 2 1.8-1.6 4.2-2.2 7-2V4c-2.8-.2-5.2.4-7 2Z"/><path d="M12 6v13"/></svg><span class="wird-check" aria-hidden="true">✓</span></span>
+              <span class="choice-text">
+                <small id="startTodayKicker">ورد اليوم</small>
+                <strong id="startTodayLabel">ابدأ وردك</strong>
+                <span class="choice-sub" id="startTodaySub">ابدأ يومك بالاستغفار</span>
+              </span>
+              <span class="wird-foot" aria-hidden="true">
+                <span class="wird-track"><i id="startTodayBar"></i></span>
+                <span class="wird-pill" id="startTodayPill">ابدأ الآن ←</span>
+              </span>
             </span>
           </button>
       </div>
@@ -12368,7 +12559,8 @@ try {
       </div>
       <div class="settings-list">
         <h3 class="settings-head">المظهر</h3>
-        <div class="setting-card setting-row-card">
+        <div class="setting-card settings-group">
+        <div class="setting-row-card setting-group-row">
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 10.5 5 16 19M7 14.5h7M18.5 19 21 12.5 23.5 19" transform="translate(-1.5 0)"/></svg>
           </span>
@@ -12379,12 +12571,12 @@ try {
             <button type="button" id="settingsFontUp" aria-label="تكبير خط الورد">أ+</button>
           </span>
         </div>
-        <div class="setting-card">
+        <div class="setting-group-block">
           <div class="setting-row-card">
             <span class="setting-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><path d="M12 21a2.4 2.4 0 0 1 0-4.8c1.8 0 2.4-1 3.6-1H18a3 3 0 0 0 3-3"/></svg>
             </span>
-            <span class="setting-text"><strong>ألوان الصفحة</strong><small>اختر لوناً، ويبقى محفوظاً على جهازك</small></span>
+            <span class="setting-text"><strong>ألوان الصفحة</strong></span>
           </div>
           <div class="color-options" role="group" aria-label="ألوان الصفحة">
             <button type="button" class="color-option" data-color-option="green" aria-pressed="true">
@@ -12401,51 +12593,55 @@ try {
             </button>
           </div>
         </div>
+        </div>
         <p class="settings-hint">الوضع الداكن أيضاً من زر المسنن أسفل الشاشة، بمتناول يدك دائماً.</p>
 
         <h3 class="settings-head">التوقيت والتاريخ</h3>
+        <div class="setting-card settings-group">
         
-        <div class="setting-card setting-row-card">
+        <div class="setting-row-card setting-group-row">
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
           </span>
-          <span class="setting-text"><strong>التاريخ الرئيسي</strong><small>الكبير في بطاقة التاريخ على الرئيسية</small></span>
+          <span class="setting-text"><strong>التاريخ الرئيسي</strong><small>الكبير في البطاقة</small></span>
           <span class="segmented" role="group" aria-label="التاريخ الرئيسي">
             <button type="button" data-date-primary="hijri" aria-pressed="true">الهجري</button>
             <button type="button" data-date-primary="greg" aria-pressed="false">الميلادي</button>
           </span>
         </div>
-        <div class="setting-card setting-row-card">
+        <div class="setting-row-card setting-group-row">
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           </span>
-          <span class="setting-text"><strong>تعديل التاريخ الهجري</strong><small>بالأيام، لمطابقة رؤية بلدك</small></span>
+          <span class="setting-text"><strong>تعديل التاريخ الهجري</strong><small>لمطابقة رؤية بلدك</small></span>
           <span class="stepper" role="group" aria-label="تعديل التاريخ الهجري بالأيام">
             <button type="button" id="hijriOffsetDown" aria-label="إنقاص التاريخ الهجري يوماً">−</button>
             <span class="stepper-value" id="hijriOffsetValue">0</span>
             <button type="button" id="hijriOffsetUp" aria-label="زيادة التاريخ الهجري يوماً">+</button>
           </span>
         </div>
-        <div class="setting-card setting-row-card">
+        <div class="setting-row-card setting-group-row">
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>
           </span>
-          <span class="setting-text"><strong>شريط الوقت</strong><small>شكل بطاقة الصلاة على الرئيسية: العدّاد والمكان والصلوات الستّ في شريط واحد</small></span>
+          <span class="setting-text"><strong>شريط الوقت</strong><small>شكل بطاقة الصلاة</small></span>
           <span class="segmented" role="group" aria-label="شكل بطاقة الصلاة على الرئيسية">
             <button type="button" data-prayer-strip="off" aria-pressed="true">البطاقة</button>
             <button type="button" data-prayer-strip="on" aria-pressed="false">شريط الوقت</button>
           </span>
         </div>
 
+        </div>
         <h3 class="settings-head">الصفحة والرابط</h3>
-        <div class="setting-card setting-row-card">
+        <div class="setting-card settings-group">
+        <div class="setting-row-card setting-group-row">
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
           </span>
-          <span class="setting-text"><strong>شارك الصفحة</strong><small>أرسل رابط الورد لمن تحب، صدقة جارية</small></span>
+          <span class="setting-text"><strong>شارك الصفحة</strong><small>أرسل رابط الورد لمن تحب</small></span>
           <button type="button" class="setting-action install-btn" id="sharePageBtn">شارك</button>
         </div>
-        <div class="setting-card">
+        <div class="setting-group-block">
           <div class="setting-row-card">
             <span class="setting-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg>
@@ -12458,20 +12654,21 @@ try {
             <p><strong>آيفون (سفاري):</strong> اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</p>
           </div>
         </div>
-        <a class="setting-card setting-row-card" href="https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800" rel="noopener" aria-label="قناة واتساب — اضغط للفتح">
+        <a class="setting-row-card setting-group-row" href="https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800" rel="noopener" aria-label="قناة واتساب — اضغط للفتح">
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
           </span>
-          <span class="setting-text"><strong>قناة واتساب</strong><small>ورد الاستغفار اليومي على واتساب</small></span>
+          <span class="setting-text"><strong>قناة واتساب</strong></span>
           <span class="setting-arrow" aria-hidden="true">←</span>
         </a>
-        <a class="setting-card setting-row-card" href="https://t.me/istighfer" rel="noopener" aria-label="تيليغرام — اضغط للفتح">
+        <a class="setting-row-card setting-group-row" href="https://t.me/istighfer" rel="noopener" aria-label="تيليغرام — اضغط للفتح">
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.6Z"/></svg>
           </span>
-          <span class="setting-text"><strong>تيليغرام</strong><small>مجموعة الاستغفار على تيليغرام</small></span>
+          <span class="setting-text"><strong>تيليغرام</strong></span>
           <span class="setting-arrow" aria-hidden="true">←</span>
         </a>
+        </div>
         <div class="setting-card setting-about-card">
           <span class="setting-icon" aria-hidden="true">
             <svg aria-hidden="true"><use href="#icon-tasbih"/></svg>
@@ -15133,7 +15330,7 @@ document.querySelectorAll(".day-card").forEach(function(card){
 (function(){
   var keys = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
   var todayKey = keys[new Date().getDay()];
-  document.getElementById("startTodayLabel").textContent = "ابدأ ورد " + DAY_NAMES[todayKey];
+  document.getElementById("startTodayLabel").textContent = "ابدأ وردك";
   document.getElementById("startToday").addEventListener("click", function(){
     var done = typeof wirdProgressToday === "function" &&
       wirdProgressToday().done;
@@ -18175,26 +18372,28 @@ function renderHomeWird(){
   btn.classList.remove("is-todo", "is-doing", "is-done");
   btn.classList.add("is-" + state);
   if (btn.parentNode) btn.parentNode.classList.toggle("is-done", wp.done);
+  /* اليوم مكتوب في ورقة التاريخ بجانبه، فلا يتكرر في
+     كلام الورد: حالة، ونداء، وزر — كلٌّ مرة واحدة */
   document.getElementById("startTodayKicker").textContent =
-    state === "done" ? "ورد اليوم اكتمل"
-    : state === "doing" ? "وردك اليوم لم يكتمل بعد"
+    state === "done" ? "ورد اليوم اكتمل ✓"
+    : state === "doing" ? "ورد اليوم لم يكتمل بعد"
     : "ورد اليوم";
   label.textContent =
-    state === "done" ? "أتممت ورد " + dayName
-    : state === "doing" ? "أكمل ورد " + dayName
-    : "ابدأ ورد " + dayName;
-  document.getElementById("startTodaySub").textContent =
     state === "done" ? "بارك الله فيك"
+    : state === "doing" ? "أكمل وردك"
+    : "ابدأ وردك";
+  document.getElementById("startTodaySub").textContent =
+    state === "done" ? "أتممت ورد " + dayName
     : state === "doing" ? "قرأت " + wp.read + " من " + wp.total
     : "ابدأ يومك بالاستغفار";
   document.getElementById("startTodayPill").textContent =
-    state === "done" ? "✓ اكتمل ورد اليوم"
+    state === "done" ? "تقبّل الله منك"
     : state === "doing" ? "أكمل القراءة ←"
-    : "ابدأ وردك الآن ←";
+    : "ابدأ الآن ←";
   document.getElementById("startTodayBar").style.width =
     (wp.total ? Math.round(wp.read / wp.total * 100) : 0) + "%";
   btn.setAttribute("aria-label",
-    "ورد اليوم — " + label.textContent +
+    "ورد " + dayName + " — " + label.textContent +
     "، قرأت " + wp.read + " من " + wp.total +
     (state === "done" ? " — اضغط لقراءته مرة أخرى" : ""));
 }
@@ -19415,7 +19614,7 @@ var HOME_ALLOWED_SHAPES = {
    التخصيص، بترتيب أشكالها نفسه */
 var HOME_SHAPE_LABELS = {
   date:    ["تاريخ اليوم", "مختصر", "شريط التاريخ", "التاريخ كاملاً"],
-  wird:    ["حالة الورد", "مختصر", "ورد اليوم", "شريط الورد"],
+  wird:    ["اليوم والورد", "مختصر", "اليوم والورد", "شريط اليوم والورد"],
   ramadan: ["أيام لرمضان", "مختصر", "شريط رمضان", "عدّاد رمضان"],
   friday:  ["الجمعة", "مختصر", "شريط الجمعة", "بطاقة الجمعة"],
   prayer:  ["الصلاة القادمة", "القادمة فقط", "الصلاة وأوقاتها", "الأوقات كبيرة"],
@@ -19432,6 +19631,13 @@ function homeAllowedShapes(id){
 function homeNearestAllowedShape(id, w, size, current){
   w = Math.max(1, Math.min(4, Math.round(w) || 2));
   if (HOME_SIZE_ORDER.indexOf(size) === -1) size = "normal";
+  /* «شريط الوقت» بعرضه الكامل دائماً ما دام مفعّلاً:
+     أي طلب نصف عرض — من المقبض أو القرص أو حفظ قديم —
+     يرجع كاملاً حتى لا تنحشر صلواته الستّ صفّين كما
+     ظهر في صورة احمد، والأيقونة وحدها تبقى ممكنة */
+  if (id === "prayer" && size !== "icon" &&
+      typeof prayerStripOn === "function" && prayerStripOn())
+    w = 4;
   var wantSize = HOME_SIZE_ORDER.indexOf(size);
   var best = null, bestScore = Infinity;
   homeAllowedShapes(id).forEach(function(shape){
@@ -19515,15 +19721,15 @@ function cleanupHomeBoardChrome(){
   var hint = document.querySelector(".home-drop-hint");
   if (hint) hint.remove();
 }
-var HOME_DEFAULT_ORDER = ["date", "wird", "ramadan", "friday",
+var HOME_DEFAULT_ORDER = ["wird", "ramadan", "friday",
   "prayer", "adhkar", "daily", "stats", "verse", "sheikh"];
-var HOME_DEFAULT_SPANS = {date: 1, wird: 1, ramadan: 2, friday: 2,
+var HOME_DEFAULT_SPANS = {wird: 2, ramadan: 2, friday: 2,
   prayer: 2, adhkar: 1, daily: 1, stats: 2, verse: 2, sheikh: 1};
-var HOME_DEFAULT_WIDTHS = {date: 2, wird: 2, ramadan: 4, friday: 4,
+var HOME_DEFAULT_WIDTHS = {wird: 4, ramadan: 4, friday: 4,
   prayer: 4, adhkar: 2, daily: 2, stats: 4, verse: 4, sheikh: 2};
 /* فسيفساء مدروسة لا صفوف مكدّسة: كل شكل جاهز له أماكن
    دقيقة بالخانات، فلا حفرة بجانب بطاقة ولا بطاقة تتمدد
-   بفراغ. «يومي» هو الافتراضي: التاريخ والورد جنباً، شريط
+   بفراغ. «يومي» هو الافتراضي: اليوم والورد مدمجين، شريط
    رمضان، الصلاة بعرضها، الورد اللطيف وإجمالي اليوم جنباً،
    الإحصائية، الآية، ثم كلمة الشيخ شريطاً واسعاً تحتها.
    بطاقة الجمعة لها صفها المحجوز، ويُضغط الصف كله في غير
@@ -19532,77 +19738,77 @@ var HOME_PRESETS = {
   daily: {order: HOME_DEFAULT_ORDER, hidden: [],
     widths: Object.assign({}, HOME_DEFAULT_WIDTHS, {sheikh: 4}),
     sizes: {sheikh: "small"},
-    positions: {date: {r: 0, c: 0}, wird: {r: 0, c: 2},
+    positions: {wird: {r: 0, c: 0},
       ramadan: {r: 2, c: 0}, friday: {r: 3, c: 0},
       prayer: {r: 4, c: 0}, adhkar: {r: 6, c: 0},
       daily: {r: 6, c: 2}, stats: {r: 8, c: 0},
       verse: {r: 10, c: 0}, sheikh: {r: 13, c: 0}},
     toast: "شكل «يومي» — اضغط «حفظ» لتثبيته"},
-  light: {order: ["date", "wird", "friday", "prayer", "adhkar",
+  light: {order: ["wird", "friday", "prayer", "adhkar",
       "daily", "ramadan", "stats", "verse", "sheikh"],
     hidden: ["ramadan", "stats", "verse", "sheikh"],
     widths: Object.assign({}, HOME_DEFAULT_WIDTHS, {sheikh: 4}),
     sizes: {sheikh: "small"},
-    positions: {date: {r: 0, c: 0}, wird: {r: 0, c: 2},
+    positions: {wird: {r: 0, c: 0},
       friday: {r: 2, c: 0}, prayer: {r: 3, c: 0},
       adhkar: {r: 5, c: 0}, daily: {r: 5, c: 2},
       ramadan: {r: 7, c: 0}, stats: {r: 8, c: 0},
       verse: {r: 10, c: 0}, sheikh: {r: 13, c: 0}},
     toast: "شكل «خفيف» — اضغط «حفظ» لتثبيته"},
-  streak: {order: ["daily", "stats", "wird", "date", "adhkar",
+  streak: {order: ["daily", "stats", "wird", "adhkar",
       "ramadan", "prayer", "verse", "friday", "sheikh"],
     hidden: [],
-    widths: {daily: 2, stats: 2, wird: 2, date: 2, adhkar: 2,
+    widths: {daily: 2, stats: 2, wird: 4, adhkar: 2,
       ramadan: 2, prayer: 4, verse: 4, friday: 4, sheikh: 4},
     sizes: {daily: "large", adhkar: "small", ramadan: "small",
       sheikh: "small"},
     positions: {daily: {r: 0, c: 0}, stats: {r: 0, c: 2},
-      wird: {r: 3, c: 0}, date: {r: 3, c: 2},
+      wird: {r: 3, c: 0},
       adhkar: {r: 5, c: 0}, ramadan: {r: 5, c: 2},
       prayer: {r: 6, c: 0}, verse: {r: 8, c: 0},
       friday: {r: 11, c: 0}, sheikh: {r: 12, c: 0}},
     toast: "شكل «مداومتي» — اضغط «حفظ» لتثبيته"},
   /* «كامل» بأوسع شكل ينفع كل بطاقة: الصلاة كبيرة
      بأوقاتها، والإجمالي رقمه كبيراً بجانب أرقام
-     الإحصائية، والتاريخ وكلمة الشيخ مختصرين جنباً
-     لأنهما لا يستفيدان من التكبير */
-  full: {order: ["date", "sheikh", "wird", "ramadan", "friday",
+     الإحصائية، وكلمة الشيخ مختصرة لأنها لا تستفيد
+     من التكبير */
+  full: {order: ["sheikh", "wird", "ramadan", "friday",
       "prayer", "adhkar", "daily", "stats", "verse"],
     hidden: [],
-    widths: {date: 2, sheikh: 2, wird: 4, ramadan: 4, friday: 4,
+    widths: {sheikh: 2, wird: 4, ramadan: 4, friday: 4,
       prayer: 4, adhkar: 4, daily: 2, stats: 2, verse: 4},
-    sizes: {date: "small", sheikh: "small", prayer: "large",
+    sizes: {sheikh: "small", prayer: "large",
       daily: "large"},
-    positions: {date: {r: 0, c: 0}, sheikh: {r: 0, c: 2},
-      wird: {r: 1, c: 0}, ramadan: {r: 2, c: 0},
-      friday: {r: 3, c: 0}, prayer: {r: 4, c: 0},
-      adhkar: {r: 7, c: 0}, daily: {r: 8, c: 0},
-      stats: {r: 8, c: 2}, verse: {r: 11, c: 0}},
+    positions: {sheikh: {r: 0, c: 0},
+      wird: {r: 1, c: 0}, ramadan: {r: 3, c: 0},
+      friday: {r: 4, c: 0}, prayer: {r: 5, c: 0},
+      adhkar: {r: 8, c: 0}, daily: {r: 9, c: 0},
+      stats: {r: 9, c: 2}, verse: {r: 12, c: 0}},
     toast: "شكل «كامل» — اضغط «حفظ» لتثبيته"},
   /* «أيقونات مفيدة»: كلهم أيقونات بخانة واحدة، وكل
-     أيقونة بمعلومتها الحية لا باسمها: التاريخ بتاريخ
-     اليوم، والصلاة بالقادمة وكم بقي، والإجمالي
-     والمداومة ورمضان بأرقامها، والآية بنوعها ومصدرها.
-     الأهم أولاً: التاريخ والورد والصلاة والإجمالي،
-     وبطاقة الجمعة آخر الصف فلا تترك حفرة في غير يومها.
-     ضغطة الأيقونة بعد «تم» تفتح صفحتها إن كان لها
-     صفحة، ولا تغيّر شكلها أبداً */
-  icons: {order: ["date", "wird", "prayer", "daily", "adhkar",
+     أيقونة بمعلومتها الحية لا باسمها: اليوم والورد
+     بتاريخه وحالته، والصلاة بالقادمة وكم بقي،
+     والإجمالي والمداومة ورمضان بأرقامها، والآية
+     بنوعها ومصدرها. الأهم أولاً، وبطاقة الجمعة آخر
+     الصف فلا تترك حفرة في غير يومها. ضغطة الأيقونة
+     بعد «تم» تفتح صفحتها إن كان لها صفحة، ولا تغيّر
+     شكلها أبداً */
+  icons: {order: ["wird", "prayer", "daily", "adhkar",
       "stats", "ramadan", "verse", "sheikh", "friday"],
     hidden: [],
-    widths: {date: 1, wird: 1, prayer: 1, daily: 1, adhkar: 1,
+    widths: {wird: 1, prayer: 1, daily: 1, adhkar: 1,
       stats: 1, ramadan: 1, verse: 1, sheikh: 1, friday: 1},
-    sizes: {date: "icon", wird: "icon", prayer: "icon",
-      daily: "icon", adhkar: "icon", stats: "icon",
+    sizes: {wird: "icon", prayer: "icon", daily: "icon",
+      adhkar: "icon", stats: "icon",
       ramadan: "icon", verse: "icon", sheikh: "icon",
       friday: "icon"},
-    positions: {date: {r: 0, c: 0}, wird: {r: 0, c: 1},
-      prayer: {r: 0, c: 2}, daily: {r: 0, c: 3},
-      adhkar: {r: 1, c: 0}, stats: {r: 1, c: 1},
-      ramadan: {r: 1, c: 2}, verse: {r: 1, c: 3},
-      sheikh: {r: 2, c: 0}, friday: {r: 2, c: 1}},
+    positions: {wird: {r: 0, c: 0}, prayer: {r: 0, c: 1},
+      daily: {r: 0, c: 2}, adhkar: {r: 0, c: 3},
+      stats: {r: 1, c: 0}, ramadan: {r: 1, c: 1},
+      verse: {r: 1, c: 2}, sheikh: {r: 1, c: 3},
+      friday: {r: 2, c: 0}},
     toast: "أيقونات مفيدة — اضغط «حفظ» لتثبيتها"}
-};
+}
 function homeBuzz(ms){
   try { if (navigator.vibrate) navigator.vibrate(ms || 8); }
   catch(e){}
@@ -19610,8 +19816,10 @@ function homeBuzz(ms){
 function expandHomeIds(list){
   var out = [];
   (list || []).forEach(function(id){
-    if (id === "duo"){ out.push("date", "wird"); }
-    else out.push(id);
+    /* «duo» القديمة وبطاقة التاريخ المنفصلة صارتا
+       بطاقة «اليوم والورد» الواحدة */
+    if (id === "duo"){ out.push("wird"); }
+    else if (id !== "date") out.push(id);
   });
   return out;
 }
@@ -19619,16 +19827,23 @@ function homeLayoutState(){
   var saved = storedObject("homeLayout");
   var sizes = (saved.sizes && typeof saved.sizes === "object")
     ? saved.sizes : {};
-  if (sizes.duo && !sizes.date) sizes.date = sizes.duo;
   if (sizes.duo && !sizes.wird) sizes.wird = sizes.duo;
+  /* من كان عنده التاريخ والورد بطاقتين نصفين، تأخذ
+     البطاقة المدمجة مكانهما بعرضها الكامل */
+  var savedWidths = (saved.widths &&
+    typeof saved.widths === "object") ? saved.widths : {};
+  if (Array.isArray(saved.order) &&
+      saved.order.indexOf("date") !== -1 &&
+      savedWidths.wird === 2 &&
+      sizes.wird !== "icon" && sizes.wird !== "small")
+    savedWidths.wird = 4;
   return {
     order: expandHomeIds(Array.isArray(saved.order) ? saved.order : []),
     hidden: expandHomeIds(Array.isArray(saved.hidden) ? saved.hidden : []),
     sizes: sizes,
     spans: (saved.spans && typeof saved.spans === "object")
       ? saved.spans : {},
-    widths: (saved.widths && typeof saved.widths === "object")
-      ? saved.widths : {},
+    widths: savedWidths,
     positions: (saved.positions &&
       typeof saved.positions === "object") ? saved.positions : null
   };
@@ -19767,7 +19982,7 @@ function homeShapeUnits(id, w, size){
   if (size === "icon" || w === 1) return {w: 1, h: 1};
   var h;
   if (size === "small"){
-    h = {date: 1, wird: 1,
+    h = {date: 1, wird: 2,
       ramadan: 1, friday: 1,
       prayer: w <= 2 ? 3 : 2, adhkar: 1, daily: 1,
       stats: 2, verse: 2, sheikh: 1}[id] || 1;
@@ -19780,7 +19995,7 @@ function homeShapeUnits(id, w, size){
       verse: w >= 4 ? 3 : w === 3 ? 4 : 5,
       sheikh: w >= 4 ? 2 : 3}[id] || 3;
   } else {
-    h = {date: w >= 3 ? 1 : 2, wird: w >= 3 ? 1 : 2,
+    h = {date: w >= 3 ? 1 : 2, wird: w >= 3 ? 2 : 3,
       ramadan: w >= 3 ? 1 : 2, friday: w >= 3 ? 1 : 2,
       prayer: w >= 3 ? 2 : 3,
       adhkar: w >= 3 ? 1 : 2, daily: w >= 3 ? 1 : 2,
@@ -20564,11 +20779,10 @@ function syncHomeIconFaces(){
     } else if (id === "wird"){
       var bar = document.getElementById("startTodayBar");
       var pct = bar ? parseInt(bar.style.width, 10) : 0;
-      value = pct >= 100 ? "✓" : pct > 0 ? pct + "٪" : "";
+      value = pct >= 100 ? "✓" : pct > 0 ? pct + "٪"
+        : textOf("dateDay");
       meter = isFinite(pct) ? pct : 0;
-      label = textOf("startTodayPill").replace(" ←", "")
-        .replace("✓ ", "").replace(" الآن", "")
-        .replace("اكتمل ورد اليوم", "اكتمل الورد");
+      label = textOf("startTodayPill").replace(" ←", "");
     } else if (id === "ramadan"){
       var ram = document.getElementById("ramadanText");
       var bold = ram ? ram.querySelector("b") : null;
