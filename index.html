@@ -1773,7 +1773,7 @@ try {
     .fab-menu{animation:none}
     .fab-btn,.fab-btn svg{transition:none}
   }
-  .fab-actions{display:grid;grid-template-columns:repeat(4,44px);gap:8px}
+  .fab-actions{display:grid;grid-template-columns:repeat(3,44px);gap:8px}
   .fab-item{
     width:100%;height:44px;min-height:44px;padding:0;
     display:grid;place-items:center;
@@ -1803,7 +1803,7 @@ try {
   html[data-theme="dark"] #themeToggle[aria-checked="true"]{background:#2a2110;border-color:var(--gold)}
   html[data-theme="dark"].home-editing-scroll .fab-btn{background:#2a2110}
   @media (max-width:380px){
-    .fab-actions{grid-template-columns:repeat(4,42px);gap:7px}
+    .fab-actions{grid-template-columns:repeat(3,42px);gap:7px}
     .fab-item{height:42px;min-height:42px}
   }
 
@@ -11793,6 +11793,142 @@ try {
   #adhkarDeckDots .deck-dot{flex:0 0 30px;width:30px;height:30px;min-height:30px}
   .deck-on .dua{display:flex;align-items:safe center;justify-content:center}
 
+  /* ---------- مراجعة احمد 2026-12-28 (الثانية) ----------
+     الإعدادات لسا طويلة، الصلوات الست بلا يوم ومرتّبة،
+     حبّة الصلاة محذوفة، والمشاركة من الإعدادات وحدها */
+
+  /* الصلوات الست: المكان سطر واحد لا ينكسر، والتاريخ
+     سطر واحد تحته، والعدّاد على قدر مكانه */
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-row{
+    gap:10px;align-items:center;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-next-main{
+    flex:1 1 auto;min-width:0;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .next-kicker{
+    font-size:.82rem;line-height:1.4;white-space:nowrap;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .next-countdown{
+    font-size:clamp(1.75rem,7.4vw,2.35rem);line-height:1.12;
+    white-space:nowrap;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-strip-meta{
+    flex:0 1 auto;min-width:0;max-width:44%;
+    align-items:flex-end;justify-content:center;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-strip-place{
+    white-space:nowrap;font-size:.9rem;line-height:1.45;max-width:100%;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-strip-place svg{
+    width:14px;height:14px;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-strip-date{
+    white-space:nowrap;font-size:.79rem;line-height:1.45;text-align:left;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-times-inner{
+    padding-top:7px;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-name{
+    font-size:.78rem;line-height:1.45;
+  }
+  #view-home .home-slot .prayer-card[data-strip="on"] .prayer-time{
+    font-size:.85rem;line-height:1.45;
+  }
+  #view-home .home-slot[data-size="large"]
+    .prayer-card[data-strip="on"] .next-countdown{
+    font-size:clamp(2.1rem,8.6vw,2.8rem);
+  }
+
+  /* حبّة شكل الصلاة محذوفة نهائياً */
+  .home-prayer-mode{display:none!important}
+
+  /* لوحة تخصيص الصلاة صغيرة ملاصقة لبطاقتها، لا صندوق
+     ممتد يغطي البطاقات تحتها كما في فيديو احمد */
+  #view-home.home-editing .home-slot>.prayer-custom-panel{
+    height:max-content;align-self:flex-start;bottom:auto;top:40px;
+    padding:6px;gap:5px;border-radius:14px;
+  }
+  .prayer-custom-panel .cycle-btn{
+    width:38px;height:38px;min-height:38px;border-radius:12px;
+  }
+  .prayer-custom-close{width:28px;height:28px;min-height:28px}
+
+  /* مقبض تكبير بطاقة اليوم والورد واضح فوق كل شيء
+     أثناء التخصيص، وبطاقة الورد لا تغيب أبداً */
+  #view-home.home-editing .home-slot[data-home-slot="wird"]{
+    display:flex!important;visibility:visible!important;
+    overflow:visible;z-index:5;
+  }
+  #view-home.home-editing .home-slot .home-resize{
+    width:38px;height:38px;min-height:38px;z-index:40;
+    bottom:-12px;inset-inline-end:-12px;
+    pointer-events:auto;touch-action:none;
+  }
+  #view-home.home-editing .home-slot[data-size="icon"] .home-resize{
+    width:30px;height:30px;min-height:30px;
+    bottom:-8px;inset-inline-end:-8px;
+  }
+
+  /* الإعدادات أخفّ وأقصر: سطور صغيرة بلا شرح زائد،
+     وأزرار «شارك» و«أضف» على قدر كلمتها لا حبّات
+     واسعة فارغة، وواتساب وتيليغرام بنفس الصغر */
+  #view-settings .sheet{
+    padding-bottom:calc(104px +
+      max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  #view-settings .page-head{margin-bottom:6px}
+  #view-settings .page-head h2{font-size:1.12rem}
+  #view-settings .page-head p{font-size:.74rem;margin-top:2px}
+  #view-settings .settings-list{gap:6px}
+  #view-settings .settings-head{margin:7px 4px 0;font-size:.79rem}
+  #view-settings .settings-group{padding:1px 12px;border-radius:17px}
+  #view-settings .setting-group-row{
+    padding:5px 0;min-height:44px;gap:5px 9px;flex-wrap:nowrap;
+  }
+  #view-settings .setting-group-block{padding:5px 0 7px}
+  #view-settings .setting-group-block .setting-row-card{
+    flex-wrap:nowrap;gap:5px 9px;
+  }
+  #view-settings .setting-icon{
+    width:30px;height:30px;border-radius:10px;
+  }
+  #view-settings .setting-icon svg{width:17px;height:17px}
+  #view-settings .setting-text{flex:1 1 auto;min-width:0}
+  #view-settings .setting-text strong{
+    font-size:.85rem;line-height:1.45;
+  }
+  #view-settings .setting-text small{font-size:.71rem;line-height:1.45}
+  #view-settings .segmented{flex:none}
+  #view-settings .segmented button{
+    padding:4px 10px;min-height:32px;font-size:.78rem;line-height:1.5;
+  }
+  #view-settings .stepper button{width:30px;height:30px}
+  #view-settings .stepper .stepper-value{min-width:38px;font-size:.82rem}
+  #view-settings .font-ctl button{
+    padding:4px 10px;min-width:40px;font-size:.85rem;min-height:32px;
+  }
+  #view-settings .font-ctl .font-value{min-width:38px;font-size:.8rem}
+  #view-settings .install-btn{
+    flex:none;width:auto;min-width:54px;min-height:34px;
+    padding:4px 13px;font-size:.8rem;line-height:1.5;
+  }
+  #view-settings .color-options{margin-top:6px;gap:6px}
+  #view-settings .color-option{
+    min-height:47px;padding:5px 2px 4px;gap:3px;
+    border-radius:13px;font-size:.71rem;line-height:1.45;
+  }
+  #view-settings .color-swatch{width:22px;height:22px}
+  #view-settings .setting-about-card{padding:8px 12px;gap:9px}
+  #view-settings .setting-about-card .about-text{
+    font-size:.77rem!important;line-height:1.65!important;
+  }
+  #view-settings .install-help{margin-top:8px;padding-top:8px;gap:5px}
+  #view-settings .install-help p{font-size:.78rem;line-height:1.65}
+  @media (max-width:360px){
+    #view-settings .segmented button{padding-inline:8px}
+    #view-settings .setting-text strong{font-size:.82rem}
+  }
+
 </style>
 </head>
 <body>
@@ -11816,11 +11952,11 @@ try {
 <div class="fab-wrap" id="fabWrap">
   <button type="button" class="circle-btn fab-btn" id="fabBtn"
           aria-haspopup="true" aria-expanded="false" aria-controls="fabMenu"
-          aria-label="القائمة: الوضع الداكن وإحصائيتي ومشاركة الصفحة والإعدادات">
+          aria-label="القائمة: الوضع الداكن وإحصائيتي والإعدادات">
     <svg aria-hidden="true"><use href="#icon-gear"/></svg>
   </button>
-  <div class="fab-menu" id="fabMenu" role="menu" aria-label="الوضع الداكن وإحصائيتي ومشاركة الصفحة والإعدادات" hidden>
-    <div class="fab-actions" role="group" aria-label="الوضع الداكن وإحصائيتي ومشاركة الصفحة والإعدادات">
+  <div class="fab-menu" id="fabMenu" role="menu" aria-label="الوضع الداكن وإحصائيتي والإعدادات" hidden>
+    <div class="fab-actions" role="group" aria-label="الوضع الداكن وإحصائيتي والإعدادات">
     <button type="button" class="fab-item" id="themeToggle" role="menuitemcheckbox" aria-checked="false" title="الوضع الداكن" aria-label="التبديل إلى الوضع الداكن">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0b5a43" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="#e8a91c"/><path d="M12 2.2v2.4M12 19.4v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.2 12h2.4M19.4 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7" fill="none" stroke="#e8a91c" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -11828,9 +11964,8 @@ try {
     <button type="button" class="fab-item" id="fabStats" role="menuitem" title="إحصائيتي" aria-label="إحصائيتي">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-6M10 20V9M15 20v-9M20 20V5"/></svg>
     </button>
-    <button type="button" class="fab-item" id="fabSharePage" role="menuitem" title="شارك الصفحة" aria-label="شارك الصفحة">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
-    </button>
+    <!-- زر مشاركة الصفحة أُزيل من قائمة المسنّن بطلب
+         احمد 2026-12-28: المشاركة من الإعدادات وحدها -->
     <button type="button" class="fab-item" id="fabSettings" role="menuitem" title="الإعدادات" aria-label="الإعدادات">
       <svg aria-hidden="true"><use href="#icon-gear"/></svg>
     </button>
@@ -12009,7 +12144,6 @@ try {
             <span class="prayer-strip-place">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
               <span class="strip-place-name" id="prayerStripPlace">مكة المكرمة</span>
-              <span class="strip-weekday" id="prayerStripWeekday"></span>
             </span>
             <span class="prayer-strip-date" id="prayerStripDate"></span>
           </span>
@@ -12708,7 +12842,7 @@ try {
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 10.5 5 16 19M7 14.5h7M18.5 19 21 12.5 23.5 19" transform="translate(-1.5 0)"/></svg>
           </span>
-          <span class="setting-text"><strong>خط الورد</strong><small>حجم خط الوردين أثناء القراءة</small></span>
+          <span class="setting-text"><strong>خط الورد</strong></span>
           <span class="font-ctl" role="group" aria-label="حجم خط الورد">
             <button type="button" id="settingsFontDown" aria-label="تصغير خط الورد">أ−</button>
             <span class="font-value" id="settingsFontValue" aria-hidden="true">100٪</span>
@@ -12738,7 +12872,6 @@ try {
           </div>
         </div>
         </div>
-        <p class="settings-hint">الوضع الداكن أيضاً من زر المسنن أسفل الشاشة، بمتناول يدك دائماً.</p>
 
         <h3 class="settings-head">التوقيت والتاريخ</h3>
         <div class="setting-card settings-group">
@@ -12747,7 +12880,7 @@ try {
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
           </span>
-          <span class="setting-text"><strong>التاريخ الرئيسي</strong><small>الكبير في البطاقة</small></span>
+          <span class="setting-text"><strong>التاريخ الرئيسي</strong></span>
           <span class="segmented" role="group" aria-label="التاريخ الرئيسي">
             <button type="button" data-date-primary="hijri" aria-pressed="true">الهجري</button>
             <button type="button" data-date-primary="greg" aria-pressed="false">الميلادي</button>
@@ -12757,7 +12890,7 @@ try {
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           </span>
-          <span class="setting-text"><strong>تعديل التاريخ الهجري</strong><small>لمطابقة رؤية بلدك</small></span>
+          <span class="setting-text"><strong>تعديل التاريخ الهجري</strong></span>
           <span class="stepper" role="group" aria-label="تعديل التاريخ الهجري بالأيام">
             <button type="button" id="hijriOffsetDown" aria-label="إنقاص التاريخ الهجري يوماً">−</button>
             <span class="stepper-value" id="hijriOffsetValue">0</span>
@@ -12768,7 +12901,7 @@ try {
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>
           </span>
-          <span class="setting-text"><strong>شكل بطاقة الصلاة</strong><small>البطاقة أو الصلوات الست</small></span>
+          <span class="setting-text"><strong>شكل بطاقة الصلاة</strong></span>
           <span class="segmented" role="group" aria-label="شكل بطاقة الصلاة على الرئيسية">
             <button type="button" data-prayer-strip="off" aria-pressed="true">البطاقة</button>
             <button type="button" data-prayer-strip="on" aria-pressed="false">الصلوات الست</button>
@@ -12782,7 +12915,7 @@ try {
           <span class="setting-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
           </span>
-          <span class="setting-text"><strong>شارك الصفحة</strong><small>أرسل رابط الورد لمن تحب</small></span>
+          <span class="setting-text"><strong>شارك الصفحة</strong></span>
           <button type="button" class="setting-action install-btn" id="sharePageBtn">شارك</button>
         </div>
         <div class="setting-group-block">
@@ -12790,7 +12923,7 @@ try {
             <span class="setting-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg>
             </span>
-            <span class="setting-text"><strong>أضفها إلى الشاشة الرئيسية</strong><small id="installNote">تصل إلى وردك بضغطة واحدة، كتطبيق</small></span>
+            <span class="setting-text"><strong>أضفها للشاشة الرئيسية</strong><small id="installNote">كتطبيق بضغطة واحدة</small></span>
             <button type="button" class="setting-action install-btn" id="installBtn" aria-expanded="false" aria-controls="installHelp">أضف</button>
           </div>
           <div class="install-help" id="installHelp" hidden>
@@ -15150,11 +15283,6 @@ document.getElementById("fabStats").addEventListener("click", function(){
   fabHistory = false;
   pushView("stats");
 });
-document.getElementById("fabSharePage").addEventListener("click", function(){
-  closeFabUI();
-  fabHistory = false;
-  sharePage();
-});
 document.querySelectorAll("#fabMenu a").forEach(function(link){
   link.addEventListener("click", function(){
     closeFabUI();
@@ -16306,8 +16434,8 @@ function renderPrayerStripMeta(){
   placeEl.textContent =
     prayerPlace.label.split("،")[0].split(",")[0].trim();
   var noonUtc = Date.UTC(today.y, today.m - 1, today.d, 12);
-  document.getElementById("prayerStripWeekday").textContent =
-    WEEKDAYS[new Date(noonUtc).getUTCDay()];
+  /* اليوم أُزيل من الشريط بطلب احمد 2026-12-28:
+     «شيل اليوم ما اله داعي ورتب الامور» */
   var gregMonth = "";
   try {
     gregMonth = new Intl.DateTimeFormat("ar-u-nu-latn",
@@ -21132,21 +21260,10 @@ function syncHomeIconFaces(){
          أيقونته يبقى أيقونة حتى يرجع هو للتخصيص
          بالضغط المطوّل عليها ويكبّره بيده هناك */
     });
-    if (id === "prayer"){
-      var modePill = document.createElement("button");
-      modePill.type = "button";
-      modePill.className = "home-prayer-mode";
-      slot.appendChild(modePill);
-      modePill.addEventListener("click", function(event){
-        event.preventDefault();
-        event.stopPropagation();
-        if (!homeEditing) return;
-        var next = PRAYER_CARD_MODES[
-          (PRAYER_CARD_MODES.indexOf(prayerCardMode()) + 1) %
-          PRAYER_CARD_MODES.length];
-        setPrayerCardMode(next, true);
-      });
-    }
+    /* حبّة «الصلاة: الصلوات الست» تحت البطاقة أُزيلت
+       بطلب احمد 2026-12-28 («شيلها»): شكل البطاقة من
+       الإعدادات ومن لوحة تخصيصها، بلا شريط يغطي
+       البطاقة تحتها أثناء الترتيب */
     homeSlots.push(slot);
     syncHomeSlot(slot);
 
