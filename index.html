@@ -12336,6 +12336,77 @@ try {
     color:#e9f2ec;
   }
 
+  /* حساب المشارك والمزامنة (2026-12-29): سطر خفيف أول
+     الإعدادات مثل باقي سطورها، لا بطاقة كبيرة. الدخول
+     اختياري؛ بدونه تبقى الإحصائيات على الجهاز وحده */
+  #view-settings .account-group>*+*{border-top:0}
+  #view-settings .account-row{min-height:58px}
+  #view-settings .account-icon{
+    background:var(--lavender);color:var(--lavender-deep);
+  }
+  html[data-theme="dark"] #view-settings .account-icon{
+    background:#2a2440;color:#c4b5e8;
+  }
+  #view-settings #accountTitle{
+    max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  }
+  #view-settings .account-sub{max-width:100%}
+  #view-settings .account-sub.is-email{
+    white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;unicode-bidi:plaintext;
+  }
+  .google-btn{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    gap:8px;min-height:42px;padding:7px 14px;border-radius:999px;
+    border:1.5px solid #cfddd3;background:#fff;color:#1f2a24;
+    font-size:.9rem;font-weight:800;line-height:1.5;white-space:nowrap;
+    touch-action:manipulation;-webkit-tap-highlight-color:rgba(21,154,76,.18);
+    transition:border-color .2s,background .2s;
+  }
+  .google-btn:hover,.google-btn:active{
+    border-color:var(--green-bright);background:#f7fbf8;
+  }
+  .google-btn:disabled{opacity:.6;cursor:default}
+  .google-btn svg{width:18px;height:18px;flex:none;display:block}
+  .account-status{
+    margin:0;padding:0 2px 8px;font-weight:700;font-size:.84rem;
+    line-height:1.7;color:var(--muted);
+  }
+  .account-status.ok{color:var(--green)}
+  .account-status.err{color:#b3261e}
+  html[data-theme="dark"] .account-status.ok{color:#7fd6a8}
+  html[data-theme="dark"] .account-status.err{color:#f2b8b5}
+  .account-actions{
+    display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 10px;
+  }
+  .account-actions .setting-action{
+    flex:1 1 96px;min-height:40px;font-size:.84rem;
+  }
+  .account-actions .account-delete{
+    border-color:#e3b7b0;background:#fff;color:#b03a2e;
+  }
+  .account-actions .account-delete:hover,
+  .account-actions .account-delete:active{background:#fdf1ef}
+  .account-actions .account-delete.armed{
+    background:#b03a2e;border-color:#b03a2e;color:#fff;
+  }
+  html[data-theme="dark"] .account-actions .account-delete{
+    background:#152219;border-color:#5c3530;color:#e89a90;
+  }
+  html[data-theme="dark"] .account-actions .account-delete.armed{
+    background:#8c2f24;border-color:#8c2f24;color:#fff;
+  }
+  .account-note{
+    margin:0;padding:0 2px 10px;font-weight:600;font-size:.8rem;
+    line-height:1.75;color:var(--muted);
+  }
+  .account-note a{color:var(--green);font-weight:800}
+  html[data-theme="dark"] .account-note a{color:#7fd6a8}
+  @media (max-width:380px){
+    .google-btn{padding-inline:11px;font-size:.86rem}
+    .account-actions .setting-action{flex-basis:88px;font-size:.8rem}
+  }
+
 </style>
 </head>
 <body>
@@ -13217,9 +13288,39 @@ try {
     <div class="sheet">
       <div class="page-head">
         <h2>الإعدادات</h2>
-        <p>اختياراتك محفوظة على جهازك</p>
+        <p>اختياراتك على جهازك، والمزامنة اختيارية بحسابك</p>
       </div>
       <div class="settings-list">
+        <h3 class="settings-head">حسابي والمزامنة</h3>
+        <div class="setting-card settings-group account-group">
+          <div class="setting-row-card setting-group-row account-row">
+            <span class="setting-icon account-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.4-5.2 7-5.2s6.2 1.8 7 5.2"/></svg>
+            </span>
+            <span class="setting-text">
+              <strong id="accountTitle">الدخول اختياري</strong>
+              <small class="account-sub" id="accountSub">زامن إحصائياتك</small>
+            </span>
+            <button type="button" class="google-btn" id="accountLoginBtn">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
+              <span>الدخول بجوجل</span>
+            </button>
+          </div>
+          <p class="account-status" id="accountStatus" role="status"
+             aria-live="polite" hidden></p>
+          <div class="account-actions" id="accountActions" hidden>
+            <button type="button" class="setting-action"
+                    id="accountSyncBtn">زامن الآن</button>
+            <button type="button" class="setting-action"
+                    id="accountLogoutBtn">تسجيل الخروج</button>
+            <button type="button" class="setting-action account-delete"
+                    id="accountDeleteBtn">حذف بياناتي</button>
+          </div>
+          <p class="account-note" id="accountNote">بدون دخول تبقى
+            إحصائياتك على جهازك. عند الدخول تُزامَن أعداد الاستغفار
+            والمداومة وحالة ورد اليوم، ويظهر اسمك وبريدك للمشرف فقط.</p>
+        </div>
+
         <h3 class="settings-head">المظهر</h3>
         <div class="setting-card settings-group">
         <div class="setting-row-card setting-group-row">
@@ -13838,8 +13939,10 @@ var currentDay = "sunday";
 /* On-device saving (Ahmad: «رجّع الحفظ على الجهاز»): the counts and
    statistics, the visitor's own adhkar and reading progress,
    the settings and the prayer place are kept in this browser on this
-   device, so closing the page no longer wipes them. Nothing leaves
-   the device. Every read and write is guarded — where storage is
+   device, so closing the page no longer wipes them. They leave
+   the device only if the participant chooses Google sign-in in
+   the settings, and then only as the istighfar summary described
+   there. Every read and write is guarded — where storage is
    refused (private mode, some in-app browsers) the page simply works
    for the visit, exactly as it did without saving */
 var DEVICE_STORE_KEY = "istighfar-hasan-basri-device-v1";
@@ -13905,6 +14008,11 @@ function saveDeviceState(){
     }
     window.localStorage.setItem(DEVICE_STORE_KEY, JSON.stringify(toStore));
   } catch(e){}
+  /* إن كان المشارك داخلاً بحسابه، أي تغيير في عدّه أو ورده
+     يجدول مزامنة هادئة بعد توقفه؛ الدالة نفسها تتأكد أن
+     أرقام الاستغفار تغيّرت فعلاً قبل أي قراءة أو كتابة */
+  if (window.__scheduleParticipantSync)
+    window.__scheduleParticipantSync();
 }
 window.addEventListener("pagehide", saveDeviceState);
 document.addEventListener("visibilitychange", function(){
@@ -22613,6 +22721,614 @@ showView("home");
     })
     .catch(function(){ if (timer) clearTimeout(timer); });
 })();
+
+/* حساب المشارك والمزامنة (2026-12-29، بموافقة احمد «نكمل
+   دخول المشاركين والإحصاء»): الدخول بجوجل اختياري من
+   الإعدادات. من دخل يُزامَن ملخص استغفاره وحده إلى مستند
+   participants/{uid} في قاعدة بيانات احمد: مجموع اليوم
+   والأسبوع والكل، المداومة، حالة ورد اليوم، وملخص كل يوم
+   (حتى لا يتكرر العدّ عند إعادة المزامنة ولا يضيع المجموع
+   عندما تُقصّ سجلات الجهاز القديمة). الاسم والبريد يظهران
+   للمشرف فقط، وتسجيل الخروج يوقف المزامنة، و«حذف بياناتي»
+   يمسح المستند. بدون دخول لا يغادر شيء الجهاز.
+   مكتبة Firebase تُحمّل بعد فتح الصفحة بقليل حتى لا تؤخر
+   الورد، وبنسختها الكلاسيكية مثل باقي سكربتات الصفحة */
+var participantUser = null;
+var participantAuth = null;
+var participantDb = null;
+var participantInitPromise = null;
+var participantSyncPromise = null;
+var participantSyncQueued = false;
+var participantSyncTimer = null;
+var participantLastSyncedKey = "";
+var participantLastSyncAt = 0;
+var participantSyncRetryAfter = 0;
+var participantSuppressSync = false;
+var participantSuppressedUid = "";
+var participantBusy = false;
+var participantDeleteArmTimer = null;
+
+function accountEl(id){ return document.getElementById(id); }
+function setAccountStatus(text, kind){
+  var el = accountEl("accountStatus");
+  if (!el) return;
+  el.textContent = text || "";
+  el.className = "account-status" + (kind ? " " + kind : "");
+  el.hidden = !text;
+}
+function renderAccount(){
+  var title = accountEl("accountTitle");
+  var sub = accountEl("accountSub");
+  var loginBtn = accountEl("accountLoginBtn");
+  var actions = accountEl("accountActions");
+  var note = accountEl("accountNote");
+  if (!title || !sub || !loginBtn || !actions || !note) return;
+  if (participantUser){
+    title.textContent = participantUser.displayName || "حسابك متصل";
+    sub.textContent = participantUser.email || "متصل بحساب جوجل";
+    sub.classList.toggle("is-email", !!participantUser.email);
+    loginBtn.hidden = true;
+    actions.hidden = false;
+    note.textContent = "المزامنة تعمل تلقائياً بعد العدّ والقراءة. " +
+      "تسجيل الخروج يوقفها، و«حذف بياناتي» يمسح ما زُومن من حسابك.";
+  } else {
+    title.textContent = "الدخول اختياري";
+    sub.textContent = "زامن إحصائياتك";
+    sub.classList.remove("is-email");
+    loginBtn.hidden = false;
+    actions.hidden = true;
+    note.textContent = "بدون دخول تبقى إحصائياتك على جهازك. عند " +
+      "الدخول تُزامَن أعداد الاستغفار والمداومة وحالة ورد اليوم، " +
+      "ويظهر اسمك وبريدك للمشرف فقط.";
+  }
+  ["accountLoginBtn", "accountSyncBtn", "accountLogoutBtn",
+   "accountDeleteBtn"].forEach(function(id){
+    var btn = accountEl(id);
+    if (btn) btn.disabled = participantBusy;
+  });
+}
+function setAccountBusy(busy){
+  participantBusy = !!busy;
+  renderAccount();
+}
+function participantError(e){
+  var code = (e && e.code) || "";
+  if (code.indexOf("unauthorized-domain") !== -1)
+    return {link: true, text: "الدخول بجوجل يعمل من رابط الموقع " +
+      "الرسمي، جرّب فتحه من هناك."};
+  if (code.indexOf("permission-denied") !== -1)
+    return {text: "المزامنة لسا غير مفعّلة من المشرف. إحصائياتك " +
+      "محفوظة على جهازك، وستُزامَن بعد تفعيلها."};
+  if (code.indexOf("popup-closed") !== -1 ||
+      code.indexOf("cancelled-popup-request") !== -1)
+    return {quiet: true, text: "أُلغي الدخول، وما تغيّر شيء."};
+  if (code.indexOf("network-request-failed") !== -1 ||
+      code.indexOf("unavailable") !== -1)
+    return {text: "تعذّر الاتصال الآن. إحصائياتك على جهازك، " +
+      "وجرّب مرة أخرى بعد قليل."};
+  if (code.indexOf("too-many-requests") !== -1)
+    return {text: "محاولات كثيرة بوقت قصير، انتظر قليلاً ثم جرّب."};
+  return {text: "تعذّر إكمال العملية الآن، جرّب مرة أخرى."};
+}
+function showParticipantError(e){
+  var info = participantError(e);
+  setAccountStatus(info.text, info.quiet ? "" : "err");
+  if (info.link){
+    var note = accountEl("accountNote");
+    if (note) note.innerHTML = "الدخول بجوجل يعمل من " +
+      "<a href=\"https://aladamcom.github.io/istighfar/\" " +
+      "rel=\"noopener\">رابط الموقع الرسمي</a>. بدون دخول تبقى " +
+      "إحصائياتك على جهازك.";
+  }
+  return info;
+}
+function loadParticipantScript(src){
+  return new Promise(function(resolve, reject){
+    var script = document.createElement("script");
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = function(){
+      reject(new Error("تعذّر تحميل خدمة الدخول"));
+    };
+    document.head.appendChild(script);
+  });
+}
+function ensureParticipantFirebase(){
+  if (participantAuth && participantDb)
+    return Promise.resolve();
+  if (participantInitPromise) return participantInitPromise;
+  var base = "https://www.gstatic.com/firebasejs/10.14.1/";
+  participantInitPromise = loadParticipantScript(
+      base + "firebase-app-compat.js")
+    .then(function(){
+      return loadParticipantScript(base + "firebase-auth-compat.js");
+    })
+    .then(function(){
+      return loadParticipantScript(
+        base + "firebase-firestore-compat.js");
+    })
+    .then(function(){
+      if (!window.firebase || !firebase.auth || !firebase.firestore)
+        throw new Error("تعذّر تحميل خدمة الدخول");
+      if (!firebase.apps.length){
+        firebase.initializeApp({
+          apiKey: "AIzaSyAx8p2JUkecOQxZqXTm8zu84DkhehUziWc",
+          authDomain: "istighfar-1412c.firebaseapp.com",
+          projectId: "istighfar-1412c",
+          storageBucket: "istighfar-1412c.firebasestorage.app",
+          messagingSenderId: "348501002113",
+          appId: "1:348501002113:web:d8461a47c80c87e0290a80"
+        });
+      }
+      participantAuth = firebase.auth();
+      participantAuth.languageCode = "ar";
+      participantDb = firebase.firestore();
+      if (participantAuth.setPersistence && firebase.auth.Auth)
+        participantAuth.setPersistence(
+          firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
+      participantAuth.onAuthStateChanged(function(user){
+        participantUser = user || null;
+        if (!participantUser){
+          if (participantSyncTimer)
+            clearTimeout(participantSyncTimer);
+          participantSyncTimer = null;
+          participantLastSyncedKey = "";
+          participantSuppressSync = false;
+          participantSuppressedUid = "";
+        } else if (participantSuppressedUid !== participantUser.uid){
+          participantSuppressSync = false;
+          participantSuppressedUid = "";
+        }
+        renderAccount();
+        if (participantUser && !participantSuppressSync)
+          syncParticipantStats(true);
+      });
+      return participantAuth.getRedirectResult()
+        .then(function(result){
+          if (result && result.user)
+            setAccountStatus("تم الدخول، وعم نزامن إحصائياتك…", "");
+        })
+        .catch(function(e){ showParticipantError(e); });
+    })
+    .catch(function(e){
+      participantInitPromise = null;
+      participantAuth = null;
+      participantDb = null;
+      throw e;
+    });
+  return participantInitPromise;
+}
+
+function participantCleanCount(value, max){
+  var n = Math.floor(Number(value));
+  if (!isFinite(n) || n < 0) return 0;
+  return Math.min(max || 20000000, n);
+}
+function participantIsoDate(date){
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  return date.getFullYear() + "-" + pad(date.getMonth() + 1) +
+    "-" + pad(date.getDate());
+}
+function participantNormalizeDateKey(key){
+  var parts = String(key || "").split("-");
+  if (parts.length !== 3) return "";
+  var y = Math.floor(Number(parts[0]));
+  var m = Math.floor(Number(parts[1]));
+  var d = Math.floor(Number(parts[2]));
+  var date = new Date(y, m - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== m - 1 ||
+      date.getDate() !== d) return "";
+  return participantIsoDate(date);
+}
+function participantDateOffsetKey(daysAgo){
+  var date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  return participantIsoDate(date);
+}
+function participantIsIstighfar(name){
+  var plain = String(name || "").replace(/[ً-ٰٟ]/g, "")
+    .replace(/[أإآ]/g, "ا");
+  return plain.indexOf("استغفر") !== -1;
+}
+function participantLocalDaily(){
+  var daily = {};
+  function add(dateKey, tasbih, wird){
+    var key = participantNormalizeDateKey(dateKey);
+    if (!key) return;
+    if (!daily[key]) daily[key] = {tasbih: 0, wird: 0, total: 0};
+    daily[key].tasbih = participantCleanCount(
+      daily[key].tasbih + participantCleanCount(tasbih));
+    daily[key].wird = participantCleanCount(
+      daily[key].wird + participantCleanCount(wird));
+    daily[key].total = participantCleanCount(
+      daily[key].tasbih + daily[key].wird);
+  }
+  Object.keys(tasbihState.dhikrHistory || {}).forEach(function(key){
+    var dayCounts = tasbihState.dhikrHistory[key] || {};
+    var tasbih = 0;
+    Object.keys(dayCounts).forEach(function(name){
+      if (participantIsIstighfar(name))
+        tasbih += participantCleanCount(dayCounts[name]);
+    });
+    if (tasbih > 0) add(key, tasbih, 0);
+  });
+  Object.keys(wirdHistory || {}).forEach(function(key){
+    var parts = key.split("|");
+    var entry = wirdHistory[key];
+    if (parts.length === 2 && entry)
+      add(parts[0], 0, entry.read);
+  });
+  var totals = dailyIstighfarTotals();
+  var today = participantIsoDate(new Date());
+  var todayWird = Math.max(totals.wird,
+    daily[today] ? daily[today].wird : 0);
+  if (totals.tasbih > 0 || todayWird > 0){
+    daily[today] = {
+      tasbih: participantCleanCount(totals.tasbih),
+      wird: participantCleanCount(todayWird),
+      total: participantCleanCount(totals.tasbih + todayWird)
+    };
+  }
+  Object.keys(daily).forEach(function(key){
+    if (!daily[key].total) delete daily[key];
+  });
+  return daily;
+}
+function participantSortedDaily(daily){
+  var sorted = {};
+  Object.keys(daily || {}).sort().forEach(function(key){
+    sorted[key] = daily[key];
+  });
+  return sorted;
+}
+function participantMergeDaily(existingDaily, localDaily){
+  var merged = {};
+  function put(key, entry){
+    var dateKey = participantNormalizeDateKey(key);
+    if (!dateKey || !entry || typeof entry !== "object") return;
+    var tasbih = participantCleanCount(entry.tasbih);
+    var wird = participantCleanCount(entry.wird);
+    var total = participantCleanCount(entry.total);
+    if (!total) total = participantCleanCount(tasbih + wird);
+    if (tasbih + wird !== total){
+      tasbih = Math.min(tasbih, total);
+      wird = Math.max(0, total - tasbih);
+    }
+    if (!total) return;
+    if (!merged[dateKey] || total > merged[dateKey].total)
+      merged[dateKey] = {tasbih: tasbih, wird: wird, total: total};
+  }
+  Object.keys(existingDaily || {}).forEach(function(key){
+    put(key, existingDaily[key]);
+  });
+  Object.keys(localDaily || {}).forEach(function(key){
+    put(key, localDaily[key]);
+  });
+  return participantSortedDaily(merged);
+}
+function participantPruneDaily(daily, legacyBase){
+  var keys = Object.keys(daily).sort();
+  var legacy = participantCleanCount(legacyBase, 10000000000);
+  while (keys.length > 400){
+    var oldest = keys.shift();
+    legacy = participantCleanCount(
+      legacy + daily[oldest].total, 10000000000);
+    delete daily[oldest];
+  }
+  return {daily: participantSortedDaily(daily), legacyBase: legacy};
+}
+function participantSummarizeDaily(daily, legacyBase){
+  var total = participantCleanCount(legacyBase, 10000000000);
+  var lastActiveDate = "";
+  Object.keys(daily).sort().forEach(function(key){
+    total = participantCleanCount(
+      total + daily[key].total, 10000000000);
+    if (daily[key].total > 0) lastActiveDate = key;
+  });
+  var todayKey = participantIsoDate(new Date());
+  var week = 0;
+  for (var i = 0; i < 7; i++){
+    var entry = daily[participantDateOffsetKey(i)];
+    if (entry) week += entry.total;
+  }
+  var streak = 0;
+  var start = daily[todayKey] && daily[todayKey].total > 0 ? 0 : 1;
+  while (streak < 10000){
+    var day = daily[participantDateOffsetKey(start + streak)];
+    if (!day || !day.total) break;
+    streak++;
+  }
+  return {
+    totalIstighfar: total,
+    todayIstighfar: daily[todayKey] ? daily[todayKey].total : 0,
+    weekIstighfar: participantCleanCount(week, 100000000),
+    streakDays: streak,
+    lastActiveDate: lastActiveDate
+  };
+}
+function participantLocalKey(localDaily){
+  var wp = wirdProgressToday();
+  return JSON.stringify({
+    uid: participantUser ? participantUser.uid : "",
+    name: participantUser ? participantUser.displayName || "" : "",
+    email: participantUser ? participantUser.email || "" : "",
+    statsDate: participantIsoDate(new Date()),
+    daily: participantSortedDaily(localDaily),
+    wirdToday: {read: wp.read, total: wp.total, done: wp.done}
+  });
+}
+function syncParticipantStats(force){
+  if (!participantUser || !participantDb || participantSuppressSync)
+    return Promise.resolve(false);
+  if (participantSyncPromise){
+    participantSyncQueued = participantSyncQueued || !!force;
+    return participantSyncPromise;
+  }
+  if (!force && Date.now() < participantSyncRetryAfter)
+    return Promise.resolve(false);
+  var localDaily = participantLocalDaily();
+  var localKey = participantLocalKey(localDaily);
+  if (!force && localKey === participantLastSyncedKey)
+    return Promise.resolve(true);
+  var uid = participantUser.uid;
+  var displayName = String(participantUser.displayName || "")
+    .replace(/\s+/g, " ").trim().slice(0, 120);
+  var email = String(participantUser.email || "").trim();
+  var wp = wirdProgressToday();
+  var ref = participantDb.collection("participants").doc(uid);
+  setAccountStatus("جارٍ مزامنة إحصائياتك…", "");
+  var promise = ref.get().then(function(snap){
+    var existing = snap.exists ? (snap.data() || {}) : {};
+    var merged = participantMergeDaily(existing.daily, localDaily);
+    var existingDailySum = 0;
+    Object.keys(merged).forEach(function(key){
+      existingDailySum += merged[key].total;
+    });
+    var legacyBase = participantCleanCount(
+      existing.legacyBase, 10000000000);
+    var existingTotal = participantCleanCount(
+      existing.totalIstighfar, 10000000000);
+    if (existingTotal > existingDailySum + legacyBase)
+      legacyBase = participantCleanCount(
+        legacyBase + existingTotal - existingDailySum - legacyBase,
+        10000000000);
+    var pruned = participantPruneDaily(merged, legacyBase);
+    var summary = participantSummarizeDaily(
+      pruned.daily, pruned.legacyBase);
+    var data = {
+      schemaVersion: 1,
+      displayName: displayName,
+      email: email,
+      totalIstighfar: summary.totalIstighfar,
+      todayIstighfar: summary.todayIstighfar,
+      weekIstighfar: summary.weekIstighfar,
+      streakDays: summary.streakDays,
+      statsDate: participantIsoDate(new Date()),
+      lastActiveDate: summary.lastActiveDate,
+      wirdToday: {
+        read: participantCleanCount(wp.read, 1000),
+        total: participantCleanCount(wp.total, 1000),
+        done: !!wp.done
+      },
+      daily: pruned.daily,
+      legacyBase: pruned.legacyBase,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    if (!snap.exists || !existing.createdAt)
+      data.createdAt =
+        firebase.firestore.FieldValue.serverTimestamp();
+    var comparable = JSON.stringify({
+      schemaVersion: data.schemaVersion,
+      displayName: data.displayName,
+      email: data.email,
+      totalIstighfar: data.totalIstighfar,
+      todayIstighfar: data.todayIstighfar,
+      weekIstighfar: data.weekIstighfar,
+      streakDays: data.streakDays,
+      statsDate: data.statsDate,
+      lastActiveDate: data.lastActiveDate,
+      wirdToday: data.wirdToday,
+      daily: data.daily,
+      legacyBase: data.legacyBase
+    });
+    var existingComparable = JSON.stringify({
+      schemaVersion: existing.schemaVersion,
+      displayName: existing.displayName || "",
+      email: existing.email || "",
+      totalIstighfar: participantCleanCount(
+        existing.totalIstighfar, 10000000000),
+      todayIstighfar: participantCleanCount(
+        existing.todayIstighfar, 100000000),
+      weekIstighfar: participantCleanCount(
+        existing.weekIstighfar, 100000000),
+      streakDays: participantCleanCount(existing.streakDays, 10000),
+      statsDate: existing.statsDate || "",
+      lastActiveDate: existing.lastActiveDate || "",
+      wirdToday: {
+        read: participantCleanCount(
+          existing.wirdToday && existing.wirdToday.read, 1000),
+        total: participantCleanCount(
+          existing.wirdToday && existing.wirdToday.total, 1000),
+        done: !!(existing.wirdToday && existing.wirdToday.done)
+      },
+      daily: participantMergeDaily(existing.daily, {}),
+      legacyBase: participantCleanCount(
+        existing.legacyBase, 10000000000)
+    });
+    if (snap.exists && existing.createdAt &&
+        comparable === existingComparable)
+      return true;
+    if (!snap.exists) return ref.set(data);
+    return ref.update(data).catch(function(e){
+      if (e && e.code && e.code.indexOf("not-found") !== -1)
+        return ref.set(data);
+      throw e;
+    });
+  }).then(function(){
+    participantLastSyncedKey = localKey;
+    participantLastSyncAt = Date.now();
+    participantSyncRetryAfter = 0;
+    if (participantUser && participantUser.uid === uid){
+      var time = new Date().toLocaleTimeString(
+        "ar-EG-u-nu-latn", {hour: "numeric", minute: "2-digit"});
+      setAccountStatus("إحصائياتك متزامنة ✓ آخر مزامنة " + time, "ok");
+    }
+    return true;
+  }).catch(function(e){
+    var code = (e && e.code) || "";
+    if (code.indexOf("permission-denied") !== -1 ||
+        code.indexOf("unavailable") !== -1 ||
+        code.indexOf("network") !== -1)
+      participantSyncRetryAfter = Date.now() + 5 * 60 * 1000;
+    if (participantUser && participantUser.uid === uid)
+      showParticipantError(e);
+    return false;
+  }).then(function(result){
+    participantSyncPromise = null;
+    if (participantSyncQueued){
+      participantSyncQueued = false;
+      return syncParticipantStats(true);
+    }
+    return result;
+  });
+  participantSyncPromise = promise;
+  return promise;
+}
+function scheduleParticipantSync(){
+  if (!participantUser || !participantDb || participantSuppressSync)
+    return;
+  var localKey = participantLocalKey(participantLocalDaily());
+  if (localKey === participantLastSyncedKey) return;
+  if (participantSyncTimer) clearTimeout(participantSyncTimer);
+  var delay = Date.now() - participantLastSyncAt > 120000
+    ? 3000 : 12000;
+  participantSyncTimer = setTimeout(function(){
+    participantSyncTimer = null;
+    syncParticipantStats(false);
+  }, delay);
+}
+window.__scheduleParticipantSync = scheduleParticipantSync;
+
+accountEl("accountLoginBtn").addEventListener("click", function(){
+  if (participantBusy) return;
+  setAccountBusy(true);
+  setAccountStatus("جارٍ تجهيز الدخول بجوجل…", "");
+  ensureParticipantFirebase().then(function(){
+    var provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt: "select_account"});
+    return participantAuth.signInWithPopup(provider);
+  }).then(function(){
+    setAccountStatus("تم الدخول، وعم نزامن إحصائياتك…", "");
+  }).catch(function(e){
+    var code = (e && e.code) || "";
+    if (code.indexOf("popup-blocked") !== -1 &&
+        participantAuth){
+      setAccountStatus("جارٍ تحويلك لصفحة دخول جوجل…", "");
+      var provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({prompt: "select_account"});
+      return participantAuth.signInWithRedirect(provider)
+        .catch(function(err){ showParticipantError(err); });
+    }
+    if (!participantAuth)
+      setAccountStatus("تعذّر تحميل خدمة الدخول الآن. " +
+        "إحصائياتك على جهازك، وجرّب مرة أخرى بعد قليل.", "err");
+    else showParticipantError(e);
+  }).then(function(){ setAccountBusy(false); });
+});
+accountEl("accountSyncBtn").addEventListener("click", function(){
+  if (participantBusy || !participantUser) return;
+  participantSuppressSync = false;
+  participantSuppressedUid = "";
+  setAccountBusy(true);
+  syncParticipantStats(true).then(function(){
+    setAccountBusy(false);
+  });
+});
+accountEl("accountLogoutBtn").addEventListener("click", function(){
+  if (participantBusy || !participantUser || !participantAuth) return;
+  setAccountBusy(true);
+  if (participantSyncTimer) clearTimeout(participantSyncTimer);
+  participantSyncTimer = null;
+  var syncing = syncParticipantStats(true);
+  var waited = new Promise(function(resolve){
+    setTimeout(resolve, 6000);
+  });
+  Promise.race([syncing, waited]).then(function(){
+    participantSuppressSync = true;
+    participantSuppressedUid = participantUser
+      ? participantUser.uid : "";
+    return participantAuth.signOut();
+  }).then(function(){
+    setAccountStatus("سجّلت الخروج، وتوقفت المزامنة. " +
+      "إحصائياتك على جهازك كما هي.", "");
+  }).catch(function(e){
+    showParticipantError(e);
+  }).then(function(){ setAccountBusy(false); });
+});
+accountEl("accountDeleteBtn").addEventListener("click", function(){
+  if (participantBusy || !participantUser || !participantAuth ||
+      !participantDb) return;
+  var btn = accountEl("accountDeleteBtn");
+  if (!btn.classList.contains("armed")){
+    btn.classList.add("armed");
+    btn.textContent = "اضغط مرة أخرى للحذف";
+    setAccountStatus("هذا يمسح بيانات المزامنة من حسابك، " +
+      "ولا يمسّ إحصائياتك على جهازك.", "err");
+    if (participantDeleteArmTimer)
+      clearTimeout(participantDeleteArmTimer);
+    participantDeleteArmTimer = setTimeout(function(){
+      btn.classList.remove("armed");
+      btn.textContent = "حذف بياناتي";
+    }, 4500);
+    return;
+  }
+  if (participantDeleteArmTimer)
+    clearTimeout(participantDeleteArmTimer);
+  btn.classList.remove("armed");
+  btn.textContent = "حذف بياناتي";
+  setAccountBusy(true);
+  if (participantSyncTimer) clearTimeout(participantSyncTimer);
+  participantSyncTimer = null;
+  participantSuppressSync = true;
+  participantSuppressedUid = participantUser.uid;
+  participantDb.collection("participants")
+    .doc(participantUser.uid).delete()
+    .then(function(){ return participantAuth.signOut(); })
+    .then(function(){
+      participantLastSyncedKey = "";
+      setAccountStatus("انحذفت بيانات المزامنة، وسجّلت الخروج. " +
+        "إحصائياتك على جهازك كما هي.", "ok");
+    })
+    .catch(function(e){
+      participantSuppressSync = false;
+      participantSuppressedUid = "";
+      showParticipantError(e);
+    })
+    .then(function(){ setAccountBusy(false); });
+});
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden && participantSyncTimer){
+    clearTimeout(participantSyncTimer);
+    participantSyncTimer = null;
+    syncParticipantStats(false);
+  }
+});
+window.addEventListener("pagehide", function(){
+  if (participantSyncTimer){
+    clearTimeout(participantSyncTimer);
+    participantSyncTimer = null;
+    syncParticipantStats(false);
+  }
+});
+setInterval(scheduleParticipantSync, 60000);
+renderAccount();
+setTimeout(function(){
+  ensureParticipantFirebase().catch(function(){
+    setAccountStatus("تعذّر تحميل خدمة الدخول الآن. " +
+      "إحصائياتك على جهازك، وجرّب الدخول مرة أخرى بعد قليل.",
+      "err");
+  });
+}, 900);
 </script>
 </body>
 </html>
