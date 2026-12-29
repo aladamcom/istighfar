@@ -12257,6 +12257,85 @@ try {
     }
   }
 
+  /* إعلان الموقع من لوحة التحكم (2026-12-29): شريط خفيف
+     أعلى الرئيسية يظهر فقط عندما يفعّله احمد من اللوحة،
+     ويختفي أثناء تخصيص البطاقات حتى لا يزاحم الترتيب */
+  .site-announcement{
+    display:flex;align-items:flex-start;gap:10px;
+    margin:2px 0 12px;padding:11px 14px;
+    border:1.5px solid rgba(193,154,75,.55);border-radius:18px;
+    background:linear-gradient(180deg,#fdf8ea 0%,#eef6f1 100%);
+    color:var(--green-deep);
+  }
+  .site-announcement[hidden]{display:none!important}
+  #view-home.home-editing .site-announcement{display:none!important}
+  .site-announcement-mark{
+    flex:none;width:26px;height:26px;margin-top:3px;border-radius:50%;
+    border:1.5px solid rgba(193,154,75,.75);
+    background:rgba(255,233,184,.4);
+    display:grid;place-items:center;
+  }
+  .site-announcement-mark i{
+    width:8px;height:8px;background:var(--gold);transform:rotate(45deg);
+  }
+  .site-announcement p{
+    margin:0;flex:1;min-width:0;
+    font-size:1rem;font-weight:700;line-height:1.85;
+    white-space:pre-line;
+  }
+  .site-announcement-close{
+    flex:none;width:32px;height:32px;min-height:32px;margin-top:1px;
+    border:0;border-radius:50%;background:transparent;
+    color:var(--muted);display:grid;place-items:center;padding:0;
+  }
+  .site-announcement-close svg{width:15px;height:15px}
+  .site-announcement-close:hover,.site-announcement-close:active{
+    background:rgba(11,90,67,.08);color:var(--green-deep);
+  }
+  html[data-theme="dark"] .site-announcement{
+    background:linear-gradient(180deg,#1d2a1c 0%,#13241b 100%);
+    border-color:#8a6414;color:#ffe9b8;
+  }
+  html[data-theme="dark"] .site-announcement-close{color:#9db8a9}
+  html[data-theme="dark"] .site-announcement-close:hover,
+  html[data-theme="dark"] .site-announcement-close:active{
+    background:rgba(255,233,184,.12);color:#ffe9b8;
+  }
+
+  /* كلمة الشيخ عون بعد وصول نصها من لوحة التحكم: النص
+     نفسه بحجم قراءة مريح بدل «قريباً» الكبيرة، في كل
+     أشكال البطاقة، ويُقصّ بأربعة أسطر في الشكل الصغير */
+  #view-home .sheikh-word.has-word{
+    flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:4px;padding:14px 20px 16px;
+  }
+  #view-home .sheikh-word.has-word .soon-word{
+    margin:0;max-width:640px;
+    font-size:1.1rem;font-weight:600;line-height:1.95;
+    color:var(--ink);white-space:pre-line;
+  }
+  #view-home .sheikh-word.has-word .soon-rule{
+    display:flex;width:min(220px,70%);margin:6px auto 0;
+  }
+  #view-home .home-slot[data-size="large"][data-w="4"]
+    .sheikh-word.has-word .soon-word{font-size:1.18rem}
+  #view-home .home-slot[data-w="3"] .sheikh-word.has-word .soon-word,
+  #view-home .home-slot[data-w="2"] .sheikh-word.has-word .soon-word{
+    font-size:1rem;
+  }
+  #view-home .home-slot[data-size="small"] .sheikh-word.has-word{
+    padding:10px 14px;
+  }
+  #view-home .home-slot[data-size="small"]
+    .sheikh-word.has-word .soon-word{
+    font-size:.94rem;line-height:1.85;
+    display:-webkit-box;-webkit-line-clamp:4;
+    -webkit-box-orient:vertical;overflow:hidden;
+  }
+  html[data-theme="dark"] #view-home .sheikh-word.has-word .soon-word{
+    color:#e9f2ec;
+  }
+
 </style>
 </head>
 <body>
@@ -12315,6 +12394,17 @@ try {
 <main>
 <section class="view" id="view-home" aria-label="الرئيسية">
     <div class="sheet" id="homeSheet">
+      <!-- إعلان الموقع من لوحة تحكم احمد: مخفي حتى يصل
+           نصه مفعّلاً من قاعدة البيانات، وإخفاؤه بالزر
+           لجلسة الفتح هذه فقط -->
+      <div class="site-announcement" id="siteAnnouncement" role="status" hidden>
+        <span class="site-announcement-mark" aria-hidden="true"><i></i></span>
+        <p id="siteAnnouncementText"></p>
+        <button type="button" class="site-announcement-close"
+                id="siteAnnouncementClose" aria-label="إخفاء الإعلان">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
       <!-- الرئيسية مثل Nursing بذوق المشارك: لوحة بطاقات
            تُسحب وتُكبّر وتُخفى، بأشكال جاهزة قريبة منه،
            وكلها محفوظة على جهازه. خيارات التعديل تظهر
@@ -12547,9 +12637,9 @@ try {
         </button>
       </section>
 
-      <section class="sheikh-word" data-home-card="sheikh" data-home-label="كلمة الشيخ عون" aria-labelledby="sheikhWordTitle">
+      <section class="sheikh-word" id="sheikhWordCard" data-home-card="sheikh" data-home-label="كلمة الشيخ عون" aria-labelledby="sheikhWordTitle">
         <h2 id="sheikhWordTitle">كلمة الشيخ عون القدومي</h2>
-        <p class="soon-word">قريباً</p>
+        <p class="soon-word" id="sheikhWordText">قريباً</p>
         <span class="soon-rule" aria-hidden="true"><i></i></span>
       </section>
 
@@ -21418,7 +21508,9 @@ function syncHomeIconFaces(){
       value = "سورة الكهف";
       label = "الجمعة";
     } else if (id === "sheikh"){
-      value = "قريباً";
+      var sheikhCard = document.getElementById("sheikhWordCard");
+      value = sheikhCard && sheikhCard.classList.contains("has-word")
+        ? "وصلت" : "قريباً";
       label = "كلمة الشيخ";
     }
     var valueEl = face.querySelector(".home-icon-value");
@@ -22465,6 +22557,62 @@ renderExtrasSettings();
 
 try { history.replaceState({view: "home"}, ""); } catch(e){}
 showView("home");
+
+/* محتوى لوحة تحكم احمد (2026-12-29): الإعلان داخل
+   الموقع وكلمة الشيخ عون يُقرآن من مستند محتوى الموقع
+   في قاعدة بياناته، قراءة عامة والكتابة لحسابه وحده من
+   اللوحة. إن تعذّر الوصول تبقى الصفحة كما هي تماماً:
+   لا إعلان، وبطاقة الشيخ على «قريباً» */
+(function loadSiteContent(){
+  if (!window.fetch) return;
+  var closeBtn = document.getElementById("siteAnnouncementClose");
+  if (closeBtn) closeBtn.addEventListener("click", function(){
+    var box = document.getElementById("siteAnnouncement");
+    if (box) box.hidden = true;
+  });
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+  fetch("https://firestore.googleapis.com/v1/projects/" +
+        "istighfar-1412c/databases/(default)/documents/site/content",
+        {cache: "no-store", signal: ctrl ? ctrl.signal : undefined})
+    .then(function(res){
+      if (timer) clearTimeout(timer);
+      return res.ok ? res.json() : null;
+    })
+    .then(function(docData){
+      var fields = docData && docData.fields;
+      if (!fields) return;
+      function textField(name){
+        var f = fields[name];
+        return f && typeof f.stringValue === "string"
+          ? f.stringValue.trim() : "";
+      }
+      var announcement = textField("announcement");
+      var announcementOn = !!(fields.announcementOn &&
+        fields.announcementOn.booleanValue);
+      if (announcementOn && announcement){
+        var box = document.getElementById("siteAnnouncement");
+        var text = document.getElementById("siteAnnouncementText");
+        if (box && text){
+          text.textContent = announcement;
+          box.hidden = false;
+        }
+      }
+      var sheikhWord = textField("sheikhWord");
+      if (sheikhWord){
+        var card = document.getElementById("sheikhWordCard");
+        var wordText = document.getElementById("sheikhWordText");
+        if (card && wordText){
+          wordText.textContent = sheikhWord;
+          card.classList.add("has-word");
+          if (typeof syncHomeIconFaces === "function")
+            syncHomeIconFaces();
+          if (typeof layoutHome === "function") layoutHome(false);
+        }
+      }
+    })
+    .catch(function(){ if (timer) clearTimeout(timer); });
+})();
 </script>
 </body>
 </html>
