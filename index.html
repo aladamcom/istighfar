@@ -9742,7 +9742,7 @@ try {
 
   /* From the adhkar video Ahmad sent (2026-12-26: «خلينا نشتغلهم
      بنفس الثيم الخاص بنا»), in our own green / gold / ivory:
-     numbered circles above the card — finished ones turn green
+     progress dots (no numbers — احمد: «ما يحتاج الارقام شيلها») above the card — finished ones turn green
      with a white tick, the current one wears a gold ring, and a
      tap jumps straight to that card — and one big round
      «اضغط للعدّ» button under the card with the remaining count
@@ -12705,6 +12705,60 @@ try {
     background:#101b15;border-bottom-color:#223528;color:#5f7a6a;
   }
 
+  /* احمد 2026-12-29: «ما يحتاج الارقام شيلها» — دوائر التنقّل
+     فوق البطاقة بلا أرقام: نقاط تقدّم صغيرة فقط، المكتملة
+     خضراء ممتلئة، والجزئية ذهبية، والحالية أكبر بحلقة ذهبية،
+     والضغط عليها ينقّل لبطاقتها كما كان */
+  .deck-dots{gap:1px;justify-content:center}
+  #adhkarDeckDots{gap:1px}
+  .deck-dot,
+  #adhkarDeckDots .deck-dot{
+    flex:0 0 19px;width:19px;height:24px;min-height:24px;
+    border:0;background:transparent;box-shadow:none;font-size:0;
+  }
+  #wirdDeckDots{gap:1px}
+  #wirdDeckDots .deck-dot{flex:1 1 0;min-width:0;max-width:22px;width:auto}
+  .deck-dot::before{
+    content:"";width:10px;height:10px;border-radius:50%;
+    border:1.5px solid #cfe0d4;background:#fff;box-sizing:border-box;
+    transition:background .2s,border-color .2s,box-shadow .2s;
+  }
+  .deck-dot.is-partial{background:transparent;border:0}
+  .deck-dot.is-partial::before{background:#f6e3ae;border-color:var(--gold)}
+  .deck-dot.is-done{background:transparent;border:0;font-size:0}
+  .deck-dot.is-done::before{background:var(--green);border-color:var(--green)}
+  .deck-dot.is-current{background:transparent;border:0;box-shadow:none}
+  .deck-dot.is-current::before{
+    width:14px;height:14px;background:#e3f0e7;border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(193,154,75,.35);
+  }
+  .deck-dot.is-done.is-current{background:transparent}
+  .deck-dot.is-done.is-current::before{
+    background:var(--green-deep);border-color:var(--gold);
+  }
+  html[data-theme="dark"] .deck-dot,
+  html[data-theme="dark"] .deck-dot.is-partial,
+  html[data-theme="dark"] .deck-dot.is-done,
+  html[data-theme="dark"] .deck-dot.is-current,
+  html[data-theme="dark"] .deck-dot.is-done.is-current{
+    background:transparent;border:0;box-shadow:none;
+  }
+  html[data-theme="dark"] .deck-dot::before{
+    background:#101b15;border-color:#33503f;
+  }
+  html[data-theme="dark"] .deck-dot.is-partial::before{
+    background:#3a2f14;border-color:var(--gold);
+  }
+  html[data-theme="dark"] .deck-dot.is-done::before{
+    background:#2ea36f;border-color:#2ea36f;
+  }
+  html[data-theme="dark"] .deck-dot.is-current::before{
+    background:#1d3a2a;border-color:var(--gold);
+  }
+  html[data-theme="dark"] .deck-dot.is-done.is-current::before{
+    background:#0e6b4f;border-color:var(--gold);
+  }
+
 </style>
 </head>
 <body>
@@ -14785,7 +14839,7 @@ document.addEventListener("keydown", function(e){
    count stays at the top, and one bottom toolbar carries
    تلقائي / حجم الخط / المصدر / حفظ / مشاركة. From his second
    adhkar video the same night («خلينا نشتغلهم بنفس الثيم
-   الخاص بنا»): numbered circles above the card, finished
+   الخاص بنا»): progress dots (no numbers — احمد: «ما يحتاج الارقام شيلها») above the card, finished
    ones green with a tick, tapping one jumps to its card; a
    big round «اضغط للعدّ» button under the card with
    السابق/التالي at its sides; and «اكتملت ✓» on the card
@@ -14996,7 +15050,7 @@ function paintDeck(listId, barId, countId, fillId, prevId, nextId,
   scheduleDeckAuto();
   return index;
 }
-/* The numbered circles above the card and the big round count
+/* The progress dots (no numbers — احمد: «ما يحتاج الارقام شيلها») above the card and the big round count
    button under it (the adhkar video, in our theme): a finished
    card's circle turns green with a white tick, a partly counted
    one wears gold, the current one a gold ring, and tapping a
@@ -15034,7 +15088,9 @@ function paintDeckExtras(kind, cards, index, on, noun){
     dot.classList.toggle("is-done", done);
     dot.classList.toggle("is-partial", !done && remaining < repeat);
     dot.classList.toggle("is-current", on && i === index);
-    dot.textContent = done ? "✓" : String(i + 1);
+    /* بلا أرقام (احمد: «ما يحتاج الارقام شيلها») — النقطة
+       وحدها، ورقمها يبقى في اسمها لقارئ الشاشة فقط */
+    dot.textContent = "";
     dot.setAttribute("aria-label", noun + " " + (i + 1) +
       (done ? " — اكتملت" : ""));
     if (on && i === index) dot.setAttribute("aria-current", "true");
@@ -15127,7 +15183,7 @@ function setReadMode(mode){
 /* The card is most of the screen (Ahmad, 2026-12-27): whenever
    a wird opens in card mode, a card is tapped, or the reader
    steps to another card, the page settles so the tools bar
-   and numbered circles rest whole at the top and the whole
+   and progress dots (no numbers — احمد: «ما يحتاج الارقام شيلها») rest whole at the top and the whole
    card, count button under it, is in front of him, instead
    of starting halfway down under the title. A card already
    sitting there is left exactly where it is */
@@ -15142,7 +15198,7 @@ function ensureDeckVisible(listId){
   var head = view ? view.querySelector(
     kind === "wird" ? ".page-head" : ".adhkar-head") : null;
   var rect = list.getBoundingClientRect();
-  /* The title with its tools and the numbered circles stay
+  /* The title with its tools and the progress dots (no numbers — احمد: «ما يحتاج الارقام شيلها») stay
      whole above the card — never a clipped sliver at the top */
   var desired = head
     ? Math.round(rect.top - head.getBoundingClientRect().top) + 8
