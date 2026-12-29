@@ -232,7 +232,7 @@ button .svg-icon{width:17px;height:17px}
       <div class="summary" id="homeSummary" hidden>
         <div class="tile hero"><b id="homeTotal">–</b><span>مجموع الاستغفار الكلي</span></div>
         <div class="tile"><b id="homeCount">–</b><span>مشارك</span></div>
-        <div class="tile"><b id="homeToday">–</b><span>استغفار اليوم</span></div>
+        <div class="tile"><b id="homeToday">–</b><span>أكملوا ورد اليوم</span></div>
         <div class="tile"><b id="homeDhikrToday">–</b><span>ذكر المسبحة اليوم (كل الأذكار)</span></div>
       </div>
       <div class="nav-grid">
@@ -257,7 +257,7 @@ button .svg-icon{width:17px;height:17px}
         <div class="row" style="margin-top:0;justify-content:flex-end"><button class="ghost" id="statsRefresh"><svg class="svg-icon" aria-hidden="true"><use href="#i-refresh"/></svg>تحديث</button></div>
         <div class="stats">
           <div class="stat"><b id="statCount">–</b><span>مشارك</span></div>
-          <div class="stat"><b id="statToday">–</b><span>استغفار اليوم</span></div>
+          <div class="stat"><b id="statToday">–</b><span>أكملوا ورد اليوم</span></div>
           <div class="stat"><b id="statDhikrToday">–</b><span>ذكر المسبحة اليوم (كل الأذكار)</span></div>
           <div class="stat"><b id="statActive">–</b><span>نشطون اليوم</span></div>
         </div>
@@ -1535,15 +1535,15 @@ async function loadParticipants(){
     const dhikrToday = rows.reduce((s, r) => s + todayDhikrTotal(r, todayKey), 0);
     $("homeTotal").textContent = fmt(total);
     $("homeCount").textContent = fmt(rows.length);
-    $("homeToday").textContent = fmt(today);
+    $("homeToday").textContent = fmt(wirdDone);
     $("homeDhikrToday").textContent = fmt(dhikrToday);
     $("statCount").textContent = fmt(rows.length);
-    $("statToday").textContent = fmt(today);
+    $("statToday").textContent = fmt(wirdDone);
     $("statDhikrToday").textContent = fmt(dhikrToday);
     $("statActive").textContent = fmt(active);
     $("wirdPct").textContent = fmt(wirdPct) + "٪";
     $("wirdSub").textContent = rows.length
-      ? fmt(wirdDone) + " أكملوا الورد من كل المشاركين" : "لسا ما في مشاركين";
+      ? "من كل المشاركين المسجلين" : "لسا ما في مشاركين";
     $("wirdBar").style.width = wirdPct + "%";
     $("miniStats").textContent = "إكمال ورد اليوم " + fmt(wirdPct) + "٪";
     $("miniParticipants").textContent = rows.length

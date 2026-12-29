@@ -14114,6 +14114,29 @@ try {
   .custom-settings-add{width:100%;min-height:46px;margin-top:9px}
   html[data-theme="dark"] .custom-settings-row{background:#152219;border-color:#26382e}
   @media (max-width:380px){.profile-actions-grid{grid-template-columns:1fr}.custom-settings-row{grid-template-columns:minmax(0,1fr) auto}.custom-settings-row .danger{grid-column:2}}
+
+  /* Collected fixes 2026-12-29 evening */
+  .account-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:9px}
+  .account-actions .setting-action,.account-profile-open{min-height:52px!important;font-size:.98rem;width:100%}
+  .account-actions #accountLogoutBtn{grid-column:auto!important}
+  .profile-actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .profile-actions-grid .setting-action{min-height:52px;font-size:.98rem;width:100%}
+  .profile-actions-grid .account-profile-row{margin:0;padding:0;border:0;background:transparent}
+  .profile-actions-grid .account-profile-text{display:none}
+  .profile-actions-grid .account-profile-toggle{width:100%}
+  @media(max-width:380px){.profile-actions-grid{grid-template-columns:repeat(3,1fr)}}
+  #view-tasbih{min-height:calc(100dvh - var(--bar-h,82px) - 118px)}
+  #view-tasbih .sheet{flex:1}
+  #view-tasbih .tasbih-wrap{flex:1;justify-content:space-evenly}
+  #view-tasbih .tasbih-medallion{width:min(92vw,clamp(260px,calc(100dvh - var(--bar-h,82px) - 330px),430px))}
+  .merged-periods{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+  .merged-period{flex:1;background:rgba(255,255,255,.55);border:1px solid rgba(193,154,75,.35);border-radius:16px;padding:7px 4px;text-align:center}
+  .merged-period b{display:block;font-size:1.35rem;color:var(--green-deep)}
+  .merged-period span{font-size:.82rem;color:var(--muted);font-weight:800}
+  .merged-month-btn{flex:1;border:1px dashed rgba(193,154,75,.65);background:transparent;border-radius:16px;color:var(--green-deep);font:inherit;font-weight:800;cursor:pointer}
+  .profile-session-actions{display:flex;gap:7px;margin-top:7px}
+  .profile-session-actions button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:3px 14px;font:inherit;font-weight:800;color:var(--green-deep);cursor:pointer}
+  .profile-session-actions .danger{color:#b42318}
 </style>
 </head>
 <body>
@@ -14669,9 +14692,13 @@ try {
              عمودية — وكل رقم في مكان واحد بلا تكرار -->
         <section class="merged-hero" aria-label="ملخص إحصائيتك">
           <div class="merged-total">
-            <span class="merged-total-label">إجمالي ذكر المسبحة</span>
-            <span class="merged-total-num" id="statWeekTotal">0</span>
-            <span class="merged-total-sub">في آخر سبعة أيام</span>
+            <span class="merged-total-label">المجموع العام</span>
+            <div class="merged-periods">
+              <span class="merged-period"><b id="statTodayTotal">0</b><span>اليوم</span></span>
+              <span class="merged-period"><b id="statWeekTotal">0</b><span>الأسبوع</span></span>
+              <button type="button" class="merged-month-btn" id="statMonthBtn" aria-expanded="false">الشهر</button>
+              <span class="merged-period" id="statMonthBox" hidden><b id="statMonthTotal">0</b><span>الشهر</span></span>
+            </div>
             <span class="merged-verdict" id="statVerdict">بداية طيبة</span>
           </div>
           <div class="merged-ring" id="statOverallRing" role="img"
@@ -14750,7 +14777,7 @@ try {
               <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>
               <span class="aspect-badge" id="aspectCustomBadge" hidden>يحتاج اهتمامك</span>
             </span>
-            <span class="tile-name">ذكر خاص</span>
+            <span class="tile-name">الورد الخاص</span>
             <span class="tile-pct" id="aspectCustomPct">—</span>
             <span class="tile-cap" id="aspectCustomCap"></span>
             <span class="tile-track" aria-hidden="true"><span class="tile-fill" id="aspectCustomFill"></span></span>
@@ -15067,17 +15094,6 @@ try {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           أضف عدداً عملته خارج المساحة
         </button>
-        <span class="external-count-done" id="externalCountDone" hidden>
-          <span class="external-count-done-text" id="externalCountDoneText" aria-live="polite"></span>
-          <button type="button" class="external-count-undo" id="externalCountUndo">تراجع</button>
-          <button type="button" class="external-count-more" id="externalCountMore"
-                  aria-haspopup="true" aria-expanded="false"
-                  aria-controls="externalCountForm"
-                  aria-label="أضف عدداً آخر عملته خارج المساحة"
-                  title="أضف عدداً آخر">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          </button>
-        </span>
       </div>
       <form class="custom-dhikr external-count-form" id="externalCountForm" hidden>
         <div class="custom-head">
@@ -15091,17 +15107,11 @@ try {
                  aria-label="العدد الذي عملته خارج المساحة"
                  autocomplete="off" />
         </div>
-        <div class="external-quick" role="group" aria-label="أعداد جاهزة">
-          <button type="button" data-external-quick="33" aria-pressed="false">33</button>
-          <button type="button" data-external-quick="100" aria-pressed="false">100</button>
-          <button type="button" data-external-quick="500" aria-pressed="false">500</button>
-          <button type="button" data-external-quick="1000" aria-pressed="false">1000</button>
-        </div>
         <div class="custom-dhikr-actions">
           <button type="submit" class="tool-btn">أضف إلى الإحصائية</button>
           <button type="button" class="mini-btn" id="externalCountCancel">إلغاء</button>
         </div>
-        <p class="custom-dhikr-note" id="externalCountNote" aria-live="polite">يُضاف إلى ذكر اليوم والمجموع والمداومة، ويمكنك التراجع عنه.</p>
+        <p class="custom-dhikr-note" id="externalCountNote" aria-live="polite">اكتب العدد بنفسك. يُضاف إلى ذكر اليوم والمجموع والمداومة، وتعديله أو حذفه من سجل ذكري الخاص بملفك الشخصي.</p>
       </form>
       <!-- No goal bar here: the goal is back in the adhkar
            settings (Ahmad: «رجعه للاعدادات»), and the medallion
@@ -15432,7 +15442,6 @@ try {
           <div class="profile-actions-grid">
             <button type="button" class="setting-action" id="profileStatsBtn">إحصائياتي</button>
             <button type="button" class="setting-action" id="accountMessagesBtn">رسائلي</button>
-          </div>
           <div class="account-profile-row" id="accountProfileRow" hidden>
             <span class="account-profile-text">
               <strong>تعديل ملفي</strong>
@@ -15440,7 +15449,8 @@ try {
             </span>
             <button type="button" class="setting-action account-profile-toggle"
                     id="accountProfileBtn" aria-expanded="false"
-                    aria-controls="profilePanel">عدّل</button>
+                    aria-controls="profilePanel">تعديل ملفي</button>
+          </div>
           </div>
           <div class="profile-panel" id="profilePanel" hidden>
             <div class="profile-photo-row">
@@ -17624,9 +17634,15 @@ function openShareSheet(title, text, url){
   var hint = document.getElementById("shareHint");
   hint.hidden = !longText;
   if (longText){
-    hint.textContent = "النص طويل، فنسخناه كاملاً على جهازك حتى لا ينقص أو يتشوّه في رابط واتساب. اختر التطبيق ثم الصق النص قبل الإرسال.";
+    hint.textContent = "النص طويل، فنسخناه كاملاً على جهازك حتى لا ينقص أو يتشوّه. اختر التطبيق ثم الصق النص قبل الإرسال، فيصل كاملاً برسالة واحدة.";
     if (navigator.clipboard && navigator.clipboard.writeText)
       navigator.clipboard.writeText(full).catch(function(){});
+    try {
+      var copyBox = document.createElement("textarea");
+      copyBox.value = full; copyBox.style.position = "fixed";
+      copyBox.style.opacity = "0"; document.body.appendChild(copyBox);
+      copyBox.select(); document.execCommand("copy"); copyBox.remove();
+    } catch(e){}
   }
   /* Short heading in the sheet («ورد يوم الثلاثاء»); the full title
      still travels as the mail subject */
@@ -17694,9 +17710,12 @@ function openShareSheet(title, text, url){
   } catch(e){}
 }
 function shareText(title, text, url){
-  /* قائمة مشاركة الهاتف الأصلية أولاً في كل مكان،
-     وإن رفضها المتصفح تفتح قائمتنا مباشرة */
-  if (!navigator.share){
+  /* النص الطويل لا يمرّ بمشاركة الهاتف الأصلية: التطبيق
+     المستقبِل (واتساب عند احمد) يقصّه رغم نجاح المشاركة
+     ظاهرياً، فلا يمكن كشف النقص. قائمتنا تنسخه كاملاً
+     ويُلصق برسالة واحدة بلا قصّ ولا � */
+  var fullLength = (text || "").length + (url ? url.length + 2 : 0);
+  if (fullLength > 1200 || !navigator.share){
     openShareSheet(title, text, url);
     return;
   }
@@ -20223,7 +20242,7 @@ function cleanCustomLog(raw){
 }
 tasbihState.customLog = cleanCustomLog(tasbihState.customLog);
 function recordCustomSession(dhikr, delta, source){
-  if (!isCustomDhikr(dhikr) || !delta) return "";
+  if ((!isCustomDhikr(dhikr) && source !== "external") || !delta) return "";
   var now = Date.now(); var log = tasbihState.customLog;
   if (delta > 0 && source !== "external"){
     var last = log[log.length - 1];
@@ -20257,6 +20276,28 @@ function moveCustomLog(oldName, newName){
     if (entry.dhikr === oldName) entry.dhikr = newName;
   });
 }
+function adjustSessionCount(entry, delta){
+  if (!delta) return;
+  var when = new Date(entry.startedAt);
+  var key = when.getFullYear() + "-" + (when.getMonth() + 1) + "-" + when.getDate();
+  tasbihState.counts[entry.dhikr] = Math.max(0,
+    (tasbihState.counts[entry.dhikr] || 0) + delta);
+  ensureDaily();
+  if (key === todayKey())
+    tasbihState.daily.counts[entry.dhikr] = Math.max(0,
+      (tasbihState.daily.counts[entry.dhikr] || 0) + delta);
+  addToHistory(delta, entry.dhikr, key);
+  entry.count += delta;
+  tasbihState.customLog = cleanCustomLog(
+    tasbihState.customLog.filter(function(item){ return item.count > 0; }));
+  tasbihState.externalLog = tasbihState.externalLog.filter(function(item){
+    return item.sessionId !== entry.id || entry.count > 0;
+  });
+  saveDeviceState();
+  renderCustomSessions();
+  if (typeof renderTasbih === "function") renderTasbih();
+  showToast(delta > 0 || entry.count > 0 ? "عُدّلت الجلسة ✓" : "حُذفت الجلسة");
+}
 function renderCustomSessions(){
   var box = document.getElementById("profileCustomSessions");
   if (!box) return;
@@ -20288,7 +20329,25 @@ function renderCustomSessions(){
     count.textContent = "العدد: " + String(entry.count).replace(/\B(?=(\d{3})+(?!\d))/g, ",") +
       (entry.source === "external" ? " • أُضيف من خارج المساحة"
         : entry.source === "auto" ? " • عدّ تلقائي" : " • من المسبحة");
-    item.append(name, time, count); list.appendChild(item);
+    var actions = document.createElement("span");
+    actions.className = "profile-session-actions";
+    var editBtn = document.createElement("button");
+    editBtn.type = "button"; editBtn.textContent = "تعديل العدد";
+    editBtn.addEventListener("click", function(){
+      var raw = prompt("العدد الصحيح لهذه الجلسة:", entry.count);
+      if (raw === null) return;
+      var next = parseInt(String(raw).replace(/[^0-9]/g, ""), 10);
+      if (!isFinite(next) || next < 0){ showToast("اكتب عدداً صحيحاً"); return; }
+      adjustSessionCount(entry, next - entry.count);
+    });
+    var delBtn = document.createElement("button");
+    delBtn.type = "button"; delBtn.className = "danger"; delBtn.textContent = "حذف";
+    delBtn.addEventListener("click", function(){
+      if (!confirm("حذف هذه الجلسة وعددها من إحصائياتك؟")) return;
+      adjustSessionCount(entry, -entry.count);
+    });
+    actions.append(editBtn, delBtn);
+    item.append(name, time, count, actions); list.appendChild(item);
   });
   box.appendChild(list);
 }
@@ -20878,42 +20937,16 @@ function openDhikrSheet(){
      counter itself. The last additions of today stay undoable
      from the same slim row («تراجع» if he mistyped) */
   var extBtn = document.getElementById("externalCountBtn");
-  var extMoreBtn = document.getElementById("externalCountMore");
-  var extDone = document.getElementById("externalCountDone");
-  var extDoneText = document.getElementById("externalCountDoneText");
-  var extUndoBtn = document.getElementById("externalCountUndo");
   var extForm = document.getElementById("externalCountForm");
   var extSelect = document.getElementById("externalCountDhikr");
   var extInput = document.getElementById("externalCountInput");
   var extNote = document.getElementById("externalCountNote");
-  var EXT_NOTE = "يُضاف إلى ذكر اليوم والمجموع والمداومة، ويمكنك التراجع عنه.";
+  var EXT_NOTE = "اكتب العدد بنفسك. يُضاف إلى ذكر اليوم والمجموع والمداومة، وتعديله أو حذفه من سجل ذكري الخاص بملفك الشخصي.";
   function formatExtCount(n){
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
-  function renderExternalRow(){
-    var log = tasbihState.externalLog;
-    var last = log.length ? log[log.length - 1] : null;
-    var show = !!(last && last.date === todayKey());
-    extBtn.hidden = show;
-    extDone.hidden = !show;
-    if (show){
-      extDoneText.textContent = "✓ أُضيف " + formatExtCount(last.count) +
-        " إلى «" + last.dhikr + "»";
-      extDoneText.title = extDoneText.textContent;
-      extUndoBtn.setAttribute("aria-label",
-        "تراجع عن إضافة " + last.count + " إلى «" + last.dhikr + "»");
-    }
-  }
   function setExternalExpanded(open){
     extBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    extMoreBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  function markExternalQuick(value){
-    extForm.querySelectorAll("[data-external-quick]").forEach(function(btn){
-      btn.setAttribute("aria-pressed",
-        btn.getAttribute("data-external-quick") === String(value)
-          ? "true" : "false");
-    });
   }
   function openExternalForm(){
     /* One small form at a time on the tasbih screen */
@@ -20927,7 +20960,6 @@ function openDhikrSheet(){
     });
     extSelect.value = tasbihState.dhikr;
     extInput.value = "";
-    markExternalQuick("");
     extNote.textContent = EXT_NOTE;
     extForm.hidden = false;
     setExternalExpanded(true);
@@ -20946,22 +20978,8 @@ function openDhikrSheet(){
     if (extForm.hidden) openExternalForm();
     else closeExternalForm();
   });
-  extMoreBtn.addEventListener("click", function(){
-    if (extForm.hidden) openExternalForm();
-    else closeExternalForm();
-  });
   document.getElementById("externalCountCancel")
     .addEventListener("click", closeExternalForm);
-  extForm.querySelectorAll("[data-external-quick]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      extInput.value = btn.getAttribute("data-external-quick");
-      markExternalQuick(extInput.value);
-      extNote.textContent = EXT_NOTE;
-    });
-  });
-  extInput.addEventListener("input", function(){
-    markExternalQuick(extInput.value.replace(/[^0-9]/g, ""));
-  });
   extForm.addEventListener("submit", function(event){
     event.preventDefault();
     var raw = String(extInput.value || "")
@@ -20996,32 +21014,11 @@ function openDhikrSheet(){
     closeExternalForm();
     buildDhikrList();
     renderTasbih();
-    renderExternalRow();
     saveDeviceState();
+    if (typeof renderCustomSessions === "function") renderCustomSessions();
     showToast("تقبّل الله — أُضيف " + formatExtCount(n) +
       " إلى «" + dhikr + "» في إحصائية اليوم");
   });
-  extUndoBtn.addEventListener("click", function(){
-    var last = tasbihState.externalLog.pop();
-    if (!last) return;
-    /* The statistics come back down by exactly what was added;
-       the cycle counter too, unless it was reset since (then it
-       simply stays at zero — the statistics are still exact) */
-    tasbihState.counts[last.dhikr] =
-      Math.max(0, (tasbihState.counts[last.dhikr] || 0) - last.count);
-    ensureDaily();
-    if (last.date === todayKey())
-      tasbihState.daily.counts[last.dhikr] = Math.max(0,
-        (tasbihState.daily.counts[last.dhikr] || 0) - last.count);
-    addToHistory(-last.count, last.dhikr, last.date);
-    adjustCustomSession(last.sessionId, last.dhikr, -last.count);
-    renderTasbih();
-    renderExternalRow();
-    saveDeviceState();
-    showToast("تُراجع عن إضافة " + formatExtCount(last.count) +
-      " إلى «" + last.dhikr + "»");
-  });
-  renderExternalRow();
   var dhikrList = document.getElementById("dhikrList");
   var form = document.getElementById("customDhikrForm");
   var input = document.getElementById("customDhikrInput");
@@ -21149,7 +21146,6 @@ function openDhikrSheet(){
             function(entry){ return entry.dhikr !== dhikr; });
           tasbihState.customLog = tasbihState.customLog.filter(
             function(entry){ return entry.dhikr !== dhikr; });
-          renderExternalRow();
           delete tasbihState.customTargets[dhikr];
           delete tasbihState.customNotes[dhikr];
           if (tasbihState.dhikr === dhikr) tasbihState.dhikr = DHIKRS[0];
@@ -21259,7 +21255,6 @@ function openDhikrSheet(){
         moveDhikrHistory(old, existing);
         moveExternalLog(old, existing);
         moveCustomLog(old, existing);
-        renderExternalRow();
         delete tasbihState.customTargets[old];
         if (isCustomDhikr(existing)){
           if (customTargetTouched)
@@ -21289,7 +21284,6 @@ function openDhikrSheet(){
         moveDhikrHistory(old, text);
         moveExternalLog(old, text);
         moveCustomLog(old, text);
-        renderExternalRow();
         /* The goal and the note follow the renamed dhikr */
         if (Object.prototype.hasOwnProperty.call(
               tasbihState.customTargets, old))
@@ -21410,6 +21404,7 @@ function openDhikrSheet(){
         tasbihState.target = chosen;
       }
       renderTasbih();
+      if (window.renderCustomDhikrSettings) renderCustomSettings();
       saveDeviceState();
       refreshAuto();
     });
@@ -21441,6 +21436,7 @@ function openDhikrSheet(){
       }
       input.value = String(chosen);
       renderTasbih();
+      if (window.renderCustomDhikrSettings) renderCustomSettings();
       refreshAuto();
       saveDeviceState();
       showToast("صار هدف «" + tasbihState.dhikr + "» " + chosen);
@@ -22072,6 +22068,15 @@ function renderStats(){
   }
   document.getElementById("statWeekTotal").textContent =
     homeStatNumber(total);
+  document.getElementById("statTodayTotal").textContent =
+    homeStatNumber(days[6].count);
+  var monthTotal = 0;
+  for (var mi = 29; mi >= 0; mi--){
+    var md = new Date(); md.setDate(md.getDate() - mi);
+    monthTotal += countOnDate(md);
+  }
+  document.getElementById("statMonthTotal").textContent =
+    homeStatNumber(monthTotal);
   var verdictEl = document.getElementById("statVerdict");
   if (prevTotal > 0){
     var change = Math.round((total - prevTotal) / prevTotal * 100);
@@ -22094,8 +22099,12 @@ function renderStats(){
     var t = targetForDhikr(name);
     if (t > 0) customTarget += t; else customNoGoalToday += todayForName;
   });
-  var currentGoal = currentTarget();
-  var currentToday = tasbihState.daily.counts[tasbihState.dhikr] || 0;
+  var currentGoal = tasbihState.target || 0;
+  var currentToday = 0;
+  Object.keys(tasbihState.daily.counts).forEach(function(name){
+    if (!isCustomDhikr(name))
+      currentToday += tasbihState.daily.counts[name] || 0;
+  });
   var aspects = [
     {key: "wird", name: "ورد اليوم",
      pct: Math.round(wpToday.read / wpToday.total * 100),
@@ -22114,10 +22123,10 @@ function renderStats(){
      pctLabel: currentGoal > 0 ? null : "بدون حد",
      cap: currentGoal > 0
        ? "اليوم " + homeStatNumber(currentToday) + " من هدفك " +
-         homeStatNumber(currentGoal) + " لذكرك الحالي"
+         homeStatNumber(currentGoal) + " للمسبحة"
        : "اليوم " + homeStatNumber(currentToday) +
-         " لذكرك الحالي · حدّد هدفك من إعدادات المسبحة"},
-    {key: "custom", name: "الذكر الخاص",
+         " للمسبحة · حدّد هدفك من إعدادات المسبحة"},
+    {key: "custom", name: "الورد الخاص",
      pct: !customNames.length || customTarget <= 0 ? null
        : Math.min(100, Math.round(Math.max(0, customToday - customNoGoalToday) / customTarget * 100)),
      pctLabel: !customNames.length ? "أضف ذكرك" : "بدون حد",
@@ -22324,6 +22333,12 @@ function renderStats(){
 }
 /* القائمة المنسدلة لإحصائية كل ذكر: مطوية حتى يضغطها الزائر،
    فما تطول الصفحة */
+document.getElementById("statMonthBtn").addEventListener("click", function(){
+  var box = document.getElementById("statMonthBox");
+  box.hidden = !box.hidden;
+  this.hidden = !box.hidden;
+  this.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+});
 document.getElementById("statsDhikrToggle").addEventListener("click", function(){
   var body = document.getElementById("statsDhikrBody");
   var open = body.hidden;
