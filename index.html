@@ -12410,6 +12410,129 @@ try {
     .account-actions .setting-action{flex-basis:88px;font-size:.8rem}
   }
 
+  /* ملف المشارك الشخصي (2026-12-29، احمد: «تحديث بيانات
+     المشارك اذا بيحب على ملفه الشخصي، الصورة بيقدر يوخذها
+     من جوجل الخاص به او حسب اختياره واذا رقم تلفونه كله
+     اختياري»): سطر خفيف يفتح لوحة صغيرة — الاسم والدولة
+     ورقم التلفون اختيارية، والصورة من جوجل أو من جهازه
+     مضغوطة صغيرة أو بدون صورة. الرقم للمشرف وحده،
+     والصورة لا تظهر في اللوحة إلا بسماح الظهور */
+  #view-settings .account-icon{overflow:hidden;position:relative}
+  #view-settings .account-icon.has-photo{border-radius:50%}
+  #view-settings .account-icon img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;display:block;
+  }
+  .account-profile-row{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 2px;border-top:1.5px solid var(--line);
+  }
+  html[data-theme="dark"] .account-profile-row{
+    border-top-color:#26382e;
+  }
+  .account-profile-text{flex:1;min-width:0}
+  .account-profile-text strong{
+    display:block;font-weight:900;font-size:.95rem;line-height:1.6;
+  }
+  .account-profile-text small{
+    display:block;font-weight:600;font-size:.8rem;line-height:1.65;
+    color:var(--muted);
+  }
+  .account-profile-toggle{flex:none;min-height:40px}
+  .profile-panel{
+    border:1.5px solid var(--line);border-radius:20px;
+    background:#f7fbf8;padding:14px;margin:0 0 12px;
+    display:grid;gap:12px;
+  }
+  .profile-panel[hidden]{display:none!important}
+  html[data-theme="dark"] .profile-panel{
+    background:#101b15;border-color:#26382e;
+  }
+  .profile-photo-row{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .profile-avatar{
+    width:72px;height:72px;flex:none;border-radius:50%;
+    overflow:hidden;display:grid;place-items:center;
+    background:var(--lavender);color:var(--lavender-deep);
+    font-weight:900;font-size:1.7rem;line-height:1;
+    border:2px solid #fff;box-shadow:0 6px 16px rgba(11,90,67,.16);
+  }
+  html[data-theme="dark"] .profile-avatar{
+    background:#2a2440;color:#c4b5e8;border-color:#26382e;
+  }
+  .profile-avatar img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .profile-photo-ctl{flex:1 1 220px;min-width:0;display:grid;gap:8px}
+  .profile-photo-ctl>strong{
+    font-weight:900;font-size:.92rem;line-height:1.6;
+  }
+  .profile-photo-source{display:flex;width:100%}
+  .profile-photo-source button{
+    flex:1;min-width:0;padding:7px 4px;font-size:.86rem;
+    min-height:42px;line-height:1.5;white-space:normal;
+  }
+  .profile-photo-source button:disabled{
+    opacity:.45;cursor:default;
+  }
+  .profile-choose-btn{justify-self:start;min-height:40px}
+  .profile-fields{display:grid;gap:10px}
+  @media (min-width:560px){
+    .profile-fields{grid-template-columns:1fr 1fr}
+    .profile-field.wide{grid-column:1/-1}
+  }
+  .profile-field{display:grid;gap:4px;min-width:0}
+  .profile-field label{
+    font-weight:800;font-size:.86rem;line-height:1.6;color:var(--muted);
+  }
+  .profile-field label small{font-weight:700;color:#8a6414}
+  html[data-theme="dark"] .profile-field label small{color:#e8c97a}
+  .profile-field input{
+    width:100%;max-width:100%;min-height:44px;
+    border:1.5px solid var(--line);border-radius:14px;background:#fff;
+    color:var(--ink);font:inherit;font-size:.98rem;font-weight:600;
+    line-height:1.6;padding:8px 14px;outline:none;
+    transition:border-color .2s;
+  }
+  .profile-field input:focus{border-color:var(--green-bright)}
+  .profile-field input[type="tel"]{
+    direction:ltr;text-align:end;font-variant-numeric:tabular-nums;
+  }
+  html[data-theme="dark"] .profile-field input{
+    background:#152219;border-color:#26382e;color:#e8f2ec;
+  }
+  .profile-note{
+    margin:0;font-weight:600;font-size:.8rem;line-height:1.75;
+    color:var(--muted);
+  }
+  .profile-save{width:100%;justify-content:center;min-height:46px}
+  .profile-status{
+    margin:0;font-weight:700;font-size:.84rem;line-height:1.7;
+    color:var(--muted);text-align:center;
+  }
+  .profile-status.ok{color:var(--green)}
+  .profile-status.err{color:#b3261e}
+  html[data-theme="dark"] .profile-status.ok{color:#7fd6a8}
+  html[data-theme="dark"] .profile-status.err{color:#f2b8b5}
+  /* صورة المشارك في لوحة المنافسة ورسائله للمشرف: دائرة
+     صغيرة، وبدون صورة أول حرف من اسمه */
+  .leaderboard-avatar,.message-avatar{
+    flex:none;border-radius:50%;overflow:hidden;
+    display:grid;place-items:center;
+    background:var(--mint);color:var(--mint-deep);
+    font-weight:900;line-height:1;
+  }
+  .leaderboard-avatar{width:42px;height:42px;font-size:1.05rem}
+  .message-avatar{width:34px;height:34px;font-size:.9rem}
+  .leaderboard-avatar img,.message-avatar img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  html[data-theme="dark"] .leaderboard-avatar,
+  html[data-theme="dark"] .message-avatar{
+    background:#173327;color:#7fd6a8;
+  }
+
   /* مزايا الدخول بالحساب (2026-12-29، احمد: «نعطيه اشي
      عملي اذا دخل بالايميل بيوخذ خصائص اكثر»): ثلاث مزايا
      عملية بسطور خفيفة في حسابه بالإعدادات — حفظ سحابي
@@ -14820,8 +14943,9 @@ try {
         <h3 class="settings-head">حسابي والمزامنة</h3>
         <div class="setting-card settings-group account-group">
           <div class="setting-row-card setting-group-row account-row">
-            <span class="setting-icon account-icon" aria-hidden="true">
+            <span class="setting-icon account-icon" id="accountAvatar" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.4-5.2 7-5.2s6.2 1.8 7 5.2"/></svg>
+              <img id="accountAvatarImg" alt="" hidden>
             </span>
             <span class="setting-text">
               <strong id="accountTitle">احفظ تقدمك</strong>
@@ -14871,6 +14995,16 @@ try {
             </li>
             <li>
               <span class="account-benefit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.4-5.2 7-5.2s6.2 1.8 7 5.2"/></svg>
+              </span>
+              <span class="account-benefit-text">
+                <strong>ملفك الشخصي</strong>
+                <small>حدّث اسمك ودولتك وصورتك — من جوجل أو من
+                  اختيارك — ورقم تلفونك، وكله اختياري.</small>
+              </span>
+            </li>
+            <li>
+              <span class="account-benefit-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5a2 2 0 0 1-2 2H8l-4.5 4v-13A2 2 0 0 1 5.5 5.5h13.5a2 2 0 0 1 2 2Z"/></svg>
               </span>
               <span class="account-benefit-text">
@@ -14890,12 +15024,80 @@ try {
             <button type="button" class="setting-action account-delete"
                     id="accountDeleteBtn">حذف بياناتي</button>
           </div>
+          <!-- ملف المشارك الشخصي: تحديث اختياري كله —
+               الاسم والدولة ورقم التلفون، والصورة من جوجل
+               أو من جهازه أو بدون صورة -->
+          <div class="account-profile-row" id="accountProfileRow" hidden>
+            <span class="account-profile-text">
+              <strong>ملفي الشخصي</strong>
+              <small>الاسم والصورة والدولة ورقم التلفون —
+                كله اختياري، حدّثه إذا بتحب</small>
+            </span>
+            <button type="button" class="setting-action account-profile-toggle"
+                    id="accountProfileBtn" aria-expanded="false"
+                    aria-controls="profilePanel">حدّث بياناتي</button>
+          </div>
+          <div class="profile-panel" id="profilePanel" hidden>
+            <div class="profile-photo-row">
+              <span class="profile-avatar" id="profileAvatar" aria-hidden="true">
+                <span id="profileAvatarInitial">؟</span>
+                <img id="profileAvatarImg" alt="" hidden>
+              </span>
+              <div class="profile-photo-ctl">
+                <strong>صورتك <small>(اختيارية)</small></strong>
+                <span class="segmented profile-photo-source" role="group"
+                      aria-label="مصدر صورة الملف الشخصي">
+                  <button type="button" data-profile-photo="google"
+                          aria-pressed="false">من جوجل</button>
+                  <button type="button" data-profile-photo="custom"
+                          aria-pressed="false">من اختياري</button>
+                  <button type="button" data-profile-photo="none"
+                          aria-pressed="true">بدون صورة</button>
+                </span>
+                <button type="button" class="setting-action profile-choose-btn"
+                        id="profileChooseBtn" hidden>اختر صورة من جهازك</button>
+                <input type="file" id="profilePhotoInput"
+                       accept="image/*" hidden>
+              </div>
+            </div>
+            <div class="profile-fields">
+              <div class="profile-field">
+                <label for="profileNameInput">الاسم
+                  <small>(اختياري)</small></label>
+                <input type="text" id="profileNameInput" maxlength="120"
+                       autocomplete="name" placeholder="اسمك كما تحب أن يظهر">
+              </div>
+              <div class="profile-field">
+                <label for="profileCountryInput">الدولة
+                  <small>(اختياري)</small></label>
+                <input type="text" id="profileCountryInput" maxlength="60"
+                       autocomplete="country-name" placeholder="دولتك">
+              </div>
+              <div class="profile-field wide">
+                <label for="profilePhoneInput">رقم التلفون
+                  <small>(اختياري)</small></label>
+                <input type="tel" id="profilePhoneInput" maxlength="24"
+                       autocomplete="tel" inputmode="tel"
+                       placeholder="+962 7X XXX XXXX">
+              </div>
+            </div>
+            <p class="profile-note">كله اختياري، وتقدر تتركه فاضياً
+              أو تمسحه بأي وقت. رقم تلفونك يظهر للمشرف وحده ولا
+              يظهر في لوحة المنافسة أبداً. اسمك وصورتك ودولتك لا
+              تظهر في اللوحة إلا إذا سمحت بظهورك فيها من المفتاح
+              تحت.</p>
+            <button type="button" class="setting-action profile-save"
+                    id="profileSaveBtn">حفظ بياناتي</button>
+            <p class="profile-status" id="profileStatus" role="status"
+               aria-live="polite" hidden></p>
+          </div>
           <div class="account-board-row" id="accountBoardRow" hidden>
             <span class="account-board-text">
               <strong>الظهور في لوحة المنافسة</strong>
-              <small id="accountBoardSub">بسماحك يظهر اسمك ودولتك
-                ومجموع استغفارك وترتيبك عالمياً وفي دولتك،
-                دون بريدك. بدون سماحك لا تظهر لأحد.</small>
+              <small id="accountBoardSub">بسماحك يظهر اسمك وصورتك
+                إن اخترتها ودولتك ومجموع استغفارك وترتيبك
+                عالمياً وفي دولتك، دون بريدك ورقم تلفونك.
+                بدون سماحك لا تظهر لأحد.</small>
             </span>
             <button type="button" class="auto-enable-switch"
                     id="accountBoardSwitch" role="switch"
@@ -24421,6 +24623,174 @@ var participantLeaderboardOptIn = null; /* null: لسا ما عرفنا اختي
 var participantLeaderboardKey = "";
 var participantLeaderboardBusy = false;
 var participantSyncedCountry = "";
+/* ملف المشارك الشخصي (2026-12-29): تحديث اختياري كله
+   من حسابه بالإعدادات — الاسم والدولة ورقم التلفون،
+   والصورة من جوجل أو من جهازه (تُضغط دائرة صغيرة وتُحفظ
+   مضمّنة في مستنده، بلا رفع ملفات مدفوع) أو بدون صورة.
+   يُحفظ في participants/{uid} بحقل profile، والمزامنة
+   تحترمه فلا تستبدل اسمه ودولته باسم جوجل والدولة
+   المكتشفة. الرقم للمشرف وحده ولا يدخل لوحة المنافسة
+   أبداً، والصورة لا تدخلها إلا بسماح الظهور */
+var participantProfile = null; /* null: لسا ما عرفنا ملفه */
+var participantProfileUid = "";
+var participantProfileDirty = false; /* عم يعدّل: لا نمسّ حقوله */
+var participantProfileBusy = false;
+var profileDraftPhotoSource = "none"; /* google/custom/none */
+var profileDraftCustomPhoto = "";
+
+function cleanProfilePhotoSrc(raw){
+  var src = String(raw || "").replace(/\s+/g, "");
+  if (src.length <= 70000 &&
+      /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i
+        .test(src))
+    return src;
+  /* صورة عن بُعد من مضيف صور جوجل وحده: مشارك يكتب
+     مستنده مباشرة لا يقدر يزرع رابط تتبّع غريباً في
+     اللوحة أو رسائل المشرف، وصورته الخاصة مضمّنة فقط */
+  if (src.length <= 600 &&
+      /^https:\/\/lh[0-9]\.googleusercontent\.com\/[^\s"'<>]+$/i
+        .test(src))
+    return src;
+  return "";
+}
+function cleanParticipantProfile(raw){
+  var p = raw && typeof raw === "object" ? raw : {};
+  var source = p.photoSource === "google" ||
+    p.photoSource === "custom" ? p.photoSource : "none";
+  var photo = source === "none" ? ""
+    : cleanProfilePhotoSrc(p.photo);
+  if (source === "custom" && photo.indexOf("data:image/") !== 0){
+    source = "none"; photo = "";
+  }
+  if (source === "google" && photo.indexOf("https://") !== 0)
+    photo = "";
+  return {
+    name: String(p.name || "").replace(/\s+/g, " ").trim()
+      .slice(0, 120),
+    country: String(p.country || "").replace(/\s+/g, " ").trim()
+      .slice(0, 60),
+    phone: String(p.phone || "").replace(/\s+/g, " ").trim()
+      .slice(0, 24),
+    photoSource: source,
+    photo: photo,
+    updatedAtMs: Math.floor(Number(p.updatedAtMs)) || 0
+  };
+}
+function participantProfileName(){
+  if (participantProfile && participantProfile.name)
+    return participantProfile.name;
+  return participantUser
+    ? String(participantUser.displayName || "").trim() : "";
+}
+function participantProfilePhoto(){
+  if (!participantUser || !participantProfile) return "";
+  if (participantProfile.photoSource === "custom")
+    return participantProfile.photo;
+  if (participantProfile.photoSource === "google")
+    return participantProfile.photo ||
+      cleanProfilePhotoSrc(participantUser.photoURL);
+  return "";
+}
+function resetProfileDraft(){
+  var p = participantProfile;
+  if (p){
+    profileDraftPhotoSource = p.photoSource;
+    profileDraftCustomPhoto =
+      p.photoSource === "custom" ? p.photo : "";
+  } else {
+    /* لسا ما اختار: نعرض صورة جوجل مقترحة في اللوحة،
+       ولا تُحفظ ولا تظهر لأحد إلا إذا ضغط «حفظ بياناتي» */
+    profileDraftPhotoSource = participantUser &&
+      participantUser.photoURL ? "google" : "none";
+    profileDraftCustomPhoto = "";
+  }
+  participantProfileDirty = false;
+}
+function setProfileStatus(text, kind){
+  var el = accountEl("profileStatus");
+  if (!el) return;
+  el.textContent = text || "";
+  el.className = "profile-status" + (kind ? " " + kind : "");
+  el.hidden = !text;
+}
+function profileDraftPhoto(){
+  if (profileDraftPhotoSource === "custom")
+    return profileDraftCustomPhoto;
+  if (profileDraftPhotoSource === "google" && participantUser)
+    return cleanProfilePhotoSrc(participantUser.photoURL);
+  return "";
+}
+function renderProfile(){
+  var row = accountEl("accountProfileRow");
+  var panel = accountEl("profilePanel");
+  if (!row || !panel) return;
+  row.hidden = !participantUser;
+  if (!participantUser){
+    panel.hidden = true;
+    var toggle = accountEl("accountProfileBtn");
+    if (toggle){
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "حدّث بياناتي";
+    }
+    return;
+  }
+  /* صورة حسابه بجانب اسمه في أول سطر الإعدادات */
+  var avatar = accountEl("accountAvatar");
+  var avatarImg = accountEl("accountAvatarImg");
+  var photo = participantProfilePhoto();
+  if (avatar && avatarImg){
+    avatar.classList.toggle("has-photo", !!photo);
+    avatarImg.hidden = !photo;
+    if (photo && avatarImg.getAttribute("src") !== photo)
+      avatarImg.src = photo;
+    if (!photo) avatarImg.removeAttribute("src");
+  }
+  /* الحقول تُملأ من ملفه المحفوظ ما دام ما بدأ التعديل */
+  if (!participantProfileDirty){
+    var nameInput = accountEl("profileNameInput");
+    var countryInput = accountEl("profileCountryInput");
+    var phoneInput = accountEl("profilePhoneInput");
+    var p = participantProfile || cleanParticipantProfile(null);
+    if (nameInput) nameInput.value = p.name;
+    if (countryInput) countryInput.value = p.country;
+    if (phoneInput) phoneInput.value = p.phone;
+  }
+  var draftPhoto = profileDraftPhoto();
+  var previewImg = accountEl("profileAvatarImg");
+  var previewInitial = accountEl("profileAvatarInitial");
+  if (previewImg){
+    previewImg.hidden = !draftPhoto;
+    if (draftPhoto &&
+        previewImg.getAttribute("src") !== draftPhoto)
+      previewImg.src = draftPhoto;
+    if (!draftPhoto) previewImg.removeAttribute("src");
+  }
+  if (previewInitial){
+    previewInitial.hidden = !!draftPhoto;
+    var shownName = participantProfileName();
+    previewInitial.textContent = shownName
+      ? shownName.charAt(0) : "؟";
+  }
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-profile-photo]"),
+    function(btn){
+      var source = btn.getAttribute("data-profile-photo");
+      btn.setAttribute("aria-pressed",
+        source === profileDraftPhotoSource ? "true" : "false");
+      btn.disabled = participantProfileBusy ||
+        (source === "google" &&
+         !(participantUser && participantUser.photoURL));
+    });
+  var chooseBtn = accountEl("profileChooseBtn");
+  if (chooseBtn){
+    chooseBtn.hidden = profileDraftPhotoSource !== "custom";
+    chooseBtn.textContent = profileDraftCustomPhoto
+      ? "غيّر الصورة من جهازك" : "اختر صورة من جهازك";
+    chooseBtn.disabled = participantProfileBusy;
+  }
+  var saveBtn = accountEl("profileSaveBtn");
+  if (saveBtn) saveBtn.disabled = participantProfileBusy;
+}
 
 function accountEl(id){ return document.getElementById(id); }
 function setAccountStatus(text, kind){
@@ -24438,7 +24808,7 @@ function renderAccount(){
   var note = accountEl("accountNote");
   if (!title || !sub || !loginBtn || !actions || !note) return;
   if (participantUser){
-    title.textContent = participantUser.displayName || "حسابك متصل";
+    title.textContent = participantProfileName() || "حسابك متصل";
     sub.textContent = participantUser.email || "متصل بحساب جوجل";
     sub.classList.toggle("is-email", !!participantUser.email);
     loginBtn.hidden = true;
@@ -24449,9 +24819,11 @@ function renderAccount(){
       "وبريدك ودولتك التقريبية (من منطقة جهازك الزمنية أو " +
       "موقع الصلاة، بدون عنوان دقيق). وفي لوحة المنافسة لا " +
       "تظهر إلا بسماحك من المفتاح فوق، ويبقى ظهورك حتى " +
-      "توقفه أو تحذف بياناتك. تسجيل الخروج يوقف المزامنة، " +
-      "و«حذف بياناتي» يمسح ما حُفظ في حسابك ورسائلك " +
-      "للمشرف معه.";
+      "توقفه أو تحذف بياناتك. ملفك الشخصي اختياري كله: " +
+      "اسمك وصورتك من جوجل أو من اختيارك ودولتك ورقم " +
+      "تلفونك — الرقم للمشرف وحده ولا يظهر في اللوحة. " +
+      "تسجيل الخروج يوقف المزامنة، و«حذف بياناتي» يمسح " +
+      "ما حُفظ في حسابك ورسائلك للمشرف معه.";
   } else {
     title.textContent = "احفظ تقدمك";
     sub.textContent = "اختياري، بضغطة واحدة";
@@ -24464,7 +24836,10 @@ function renderAccount(){
       "المنافسة. عند الدخول يظهر اسمك وبريدك ودولتك " +
       "التقريبية للمشرف فقط — تُعرف الدولة تلقائياً من " +
       "منطقة جهازك الزمنية أو موقع الصلاة، بدون عنوان " +
-      "دقيق ودون سؤالك — وفي اللوحة لا تظهر إلا بسماحك.";
+      "دقيق ودون سؤالك — وفي اللوحة لا تظهر إلا بسماحك. " +
+      "وبعد الدخول تقدر تحدّث ملفك الشخصي إذا بتحب: " +
+      "صورتك من جوجل أو من اختيارك ورقم تلفونك، وكله " +
+      "اختياري.";
   }
   /* المزايا العملية: دعوة لغير الداخلين، ومفعّلة للداخلين */
   var benefits = accountEl("accountBenefits");
@@ -24513,15 +24888,18 @@ function renderAccount(){
     boardSub.textContent = participantLeaderboardOptIn === null
       ? "جارٍ التحقق من اختيارك…"
       : participantLeaderboardOptIn
-        ? "أنت ظاهر في اللوحة باسمك ودولتك ومجموعك، دون بريدك. " +
-          "أوقف المفتاح فيختفي اسمك فوراً."
-        : "بسماحك يظهر اسمك ودولتك ومجموع استغفارك وترتيبك " +
-          "عالمياً وفي دولتك، دون بريدك. بدون سماحك لا تظهر لأحد.";
+        ? "أنت ظاهر في اللوحة باسمك وصورتك إن اخترتها ودولتك " +
+          "ومجموعك، دون بريدك ورقم تلفونك. أوقف المفتاح " +
+          "فيختفي اسمك فوراً."
+        : "بسماحك يظهر اسمك وصورتك إن اخترتها ودولتك ومجموع " +
+          "استغفارك وترتيبك عالمياً وفي دولتك، دون بريدك " +
+          "ورقم تلفونك. بدون سماحك لا تظهر لأحد.";
   ["accountLoginBtn", "accountSyncBtn", "accountLogoutBtn",
    "accountDeleteBtn"].forEach(function(id){
     var btn = accountEl(id);
     if (btn) btn.disabled = participantBusy;
   });
+  renderProfile();
 }
 function setAccountBusy(busy){
   participantBusy = !!busy;
@@ -24613,6 +24991,11 @@ function ensureParticipantFirebase(){
           participantLeaderboardOptIn = null;
           participantLeaderboardKey = "";
           participantSyncedCountry = "";
+          /* ملف شخصي لا ينتقل بين حسابين على نفس الجهاز */
+          participantProfile = null;
+          participantProfileUid = "";
+          setProfileStatus("", "");
+          resetProfileDraft();
         }
         if (!participantUser){
           if (participantSyncTimer)
@@ -25556,7 +25939,7 @@ function syncParticipantStats(force){
   if (!force && localKey === participantLastSyncedKey)
     return Promise.resolve(true);
   var uid = participantUser.uid;
-  var displayName = String(participantUser.displayName || "")
+  var googleName = String(participantUser.displayName || "")
     .replace(/\s+/g, " ").trim().slice(0, 120);
   var email = String(participantUser.email || "").trim();
   var detectedCountry = participantCountry();
@@ -25581,8 +25964,27 @@ function syncParticipantStats(force){
     var pruned = participantPruneDaily(merged, legacyBase);
     var summary = participantSummarizeDaily(
       pruned.daily, pruned.legacyBase);
-    /* دولة معروفة من قبل لا يمسحها جهاز لم تُعرف دولته */
-    var country = detectedCountry ||
+    /* ملفه الشخصي إن حدّثه: اسمه ودولته كما اختارهما،
+       والمزامنة لا تستبدلهما باسم جوجل والدولة المكتشفة،
+       وصورته تروح لسطر اللوحة إن كان سامحاً بظهوره */
+    var profile = existing.profile
+      ? cleanParticipantProfile(existing.profile) : null;
+    if (participantUser && participantUser.uid === uid){
+      participantProfile = profile;
+      participantProfileUid = uid;
+      if (!participantProfileDirty) resetProfileDraft();
+    }
+    var displayName = (profile && profile.name) || googleName;
+    var photo = "";
+    if (profile && profile.photoSource === "custom")
+      photo = profile.photo;
+    else if (profile && profile.photoSource === "google")
+      photo = profile.photo ||
+        cleanProfilePhotoSrc(participantUser.photoURL);
+    /* دولة اختارها بنفسه أولاً، ثم المكتشفة، ودولة
+       معروفة من قبل لا يمسحها جهاز لم تُعرف دولته */
+    var country = (profile && profile.country) ||
+      detectedCountry ||
       (typeof existing.country === "string"
         ? existing.country.replace(/\s+/g, " ").trim().slice(0, 60)
         : "");
@@ -25596,6 +25998,9 @@ function syncParticipantStats(force){
       displayName: displayName,
       email: email,
       country: country,
+      /* الرقم والصورة لا يدخلان كتابة المزامنة الأساسية:
+         يُكتبان من حفظ الملف وحده، فرفض القواعد لهما لا
+         يعطّل مزامنة إحصائيات أحد */
       leaderboardOptIn: leaderboardOptIn,
       totalIstighfar: summary.totalIstighfar,
       todayIstighfar: summary.todayIstighfar,
@@ -25666,7 +26071,7 @@ function syncParticipantStats(force){
     var backupPlan = participantBackupPlan(existing, uid);
     var boardInfo = {
       uid: uid, optIn: leaderboardOptIn,
-      displayName: displayName, country: country,
+      displayName: displayName, country: country, photo: photo,
       totalIstighfar: summary.totalIstighfar,
       backupPlan: backupPlan
     };
@@ -25793,20 +26198,23 @@ function scheduleParticipantSync(){
 }
 window.__scheduleParticipantSync = scheduleParticipantSync;
 
-/* سطر المشارك في لوحة المنافسة: الاسم والدولة والمجموع
-   فقط. يُكتب عند سماحه ويُحدَّث مع مزامنته، ولا يُعاد
-   كتابته إن لم يتغير شيء فيه */
+/* سطر المشارك في لوحة المنافسة: الاسم والصورة إن اختارها
+   والدولة والمجموع فقط — لا بريد ولا رقم تلفون أبداً.
+   يُكتب عند سماحه ويُحدَّث مع مزامنته، ولا يُعاد كتابته
+   إن لم يتغير شيء فيه */
 function upsertLeaderboardEntry(info){
   if (!participantDb || !info || !info.uid)
     return Promise.resolve(false);
   var entry = {
     displayName: (info.displayName || "مشارك").slice(0, 120),
     country: (info.country || "").slice(0, 60),
+    photo: cleanProfilePhotoSrc(info.photo),
     totalIstighfar: participantCleanCount(
       info.totalIstighfar, 10000000000)
   };
   var key = info.uid + "|" + entry.displayName + "|" +
-    entry.country + "|" + entry.totalIstighfar;
+    entry.country + "|" + entry.photo + "|" +
+    entry.totalIstighfar;
   if (key === participantLeaderboardKey)
     return Promise.resolve(true);
   entry.updatedAt =
@@ -25967,10 +26375,14 @@ function loadLeaderboard(){
           10000000000);
         var uid = String(doc.name || "").split("/").pop();
         if (!uid) return;
+        var photoField = fields.photo || {};
         entries.push({
           uid: uid,
           displayName: text("displayName").slice(0, 120) || "مشارك",
           country: text("country").slice(0, 60),
+          photo: cleanProfilePhotoSrc(
+            typeof photoField.stringValue === "string"
+              ? photoField.stringValue : ""),
           totalIstighfar: total
         });
       });
@@ -26058,9 +26470,10 @@ function renderLeaderboardMine(){
   }
   if (!participantLeaderboardOptIn){
     head("اسمك لا يظهر في اللوحة");
-    para("الظهور بسماحك وحدك: إن سمحت ظهر اسمك ودولتك ومجموع " +
-      "استغفارك وترتيبك عالمياً وفي دولتك، دون بريدك، " +
-      "وتقدر توقفه بأي وقت فيختفي اسمك فوراً.");
+    para("الظهور بسماحك وحدك: إن سمحت ظهر اسمك وصورتك إن " +
+      "اخترتها ودولتك ومجموع استغفارك وترتيبك عالمياً وفي " +
+      "دولتك، دون بريدك ورقم تلفونك، وتقدر توقفه بأي وقت " +
+      "فيختفي اسمك فوراً.");
     action("اسمح بظهوري في اللوحة", function(){
       setLeaderboardOptIn(true);
     });
@@ -26221,7 +26634,24 @@ function renderLeaderboard(){
     var unit = document.createElement("small");
     unit.textContent = "استغفار";
     total.appendChild(unit);
+    /* صورته إن اختارها في ملفه وسمح بظهوره، وإلا أول
+       حرف من اسمه */
+    var avatar = document.createElement("span");
+    avatar.className = "leaderboard-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    if (entry.photo){
+      var avatarImg = document.createElement("img");
+      avatarImg.src = entry.photo;
+      avatarImg.alt = "";
+      avatarImg.loading = "lazy";
+      avatarImg.decoding = "async";
+      avatar.appendChild(avatarImg);
+    } else {
+      avatar.textContent = entry.displayName
+        ? entry.displayName.charAt(0) : "؟";
+    }
     item.appendChild(rankEl);
+    item.appendChild(avatar);
     item.appendChild(who);
     item.appendChild(total);
     return item;
@@ -26275,6 +26705,224 @@ if (typeof viewHooks !== "undefined")
     if (participantUser && participantLeaderboardOptIn === null)
       syncParticipantStats(true).then(loadLeaderboard);
   };
+
+/* ---------- ملف المشارك الشخصي: التحديث والحفظ ----------
+   كله اختياري: الاسم والدولة ورقم التلفون حقول يقدر
+   يتركها فاضية أو يمسحها، والصورة من جوجل أو من جهازه
+   أو بدون صورة. صورة جهازه تُقصّ دائرة صغيرة وتُضغط
+   على جهازه وتُحفظ مضمّنة في مستنده، فلا رفع ملفات
+   ولا كلفة. الرقم للمشرف وحده، والصورة والاسم والدولة
+   لا تدخل لوحة المنافسة إلا بسماح الظهور */
+function compressProfilePhoto(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var width = img.naturalWidth;
+        var height = img.naturalHeight;
+        if (!width || !height) throw new Error("bad image");
+        var side = Math.min(width, height);
+        var sx = Math.round((width - side) / 2);
+        var sy = Math.round((height - side) / 2);
+        var dim = 256;
+        var dataUrl = "";
+        while (true){
+          var canvas = document.createElement("canvas");
+          canvas.width = dim;
+          canvas.height = dim;
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, dim, dim);
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, dim, dim);
+          var quality = 0.82;
+          dataUrl = canvas.toDataURL("image/jpeg", quality);
+          while (dataUrl.length > 48000 && quality > 0.45){
+            quality -= 0.07;
+            dataUrl = canvas.toDataURL("image/jpeg", quality);
+          }
+          if (dataUrl.length <= 48000 || dim <= 128) break;
+          dim = Math.round(dim * 0.75);
+        }
+        URL.revokeObjectURL(url);
+        if (dataUrl.length > 70000)
+          reject(new Error("too large"));
+        else resolve(dataUrl);
+      } catch(e){
+        URL.revokeObjectURL(url);
+        reject(e);
+      }
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      reject(new Error("bad image"));
+    };
+    img.src = url;
+  });
+}
+function loadParticipantProfile(){
+  if (!participantUser) return Promise.resolve(false);
+  var uid = participantUser.uid;
+  if (participantProfileUid === uid)
+    return Promise.resolve(true);
+  return ensureParticipantFirebase().then(function(){
+    return participantDb.collection("participants").doc(uid).get();
+  }).then(function(snap){
+    if (!participantUser || participantUser.uid !== uid)
+      return false;
+    var data = snap.exists ? (snap.data() || {}) : {};
+    participantProfile = data.profile
+      ? cleanParticipantProfile(data.profile) : null;
+    participantProfileUid = uid;
+    if (!participantProfileDirty) resetProfileDraft();
+    renderAccount();
+    return true;
+  }).catch(function(){ return false; });
+}
+function saveParticipantProfile(){
+  if (!participantUser || participantProfileBusy) return;
+  var nameInput = accountEl("profileNameInput");
+  var countryInput = accountEl("profileCountryInput");
+  var phoneInput = accountEl("profilePhoneInput");
+  var phone = phoneInput
+    ? phoneInput.value.replace(/\s+/g, " ").trim() : "";
+  if (phone){
+    var digits = phone.replace(/\D/g, "");
+    if (!/^\+?[0-9\s\-()]+$/.test(phone) ||
+        digits.length < 7 || digits.length > 15){
+      setProfileStatus("رقم التلفون شكله غير صحيح، " +
+        "اكتبه مع مفتاح الدولة مثل ‎+962…‎ أو اتركه فاضياً.",
+        "err");
+      if (phoneInput) phoneInput.focus();
+      return;
+    }
+  }
+  if (profileDraftPhotoSource === "custom" &&
+      !profileDraftCustomPhoto){
+    setProfileStatus("اختر صورة من جهازك أولاً، أو اختر " +
+      "صورة جوجل أو «بدون صورة».", "err");
+    return;
+  }
+  var profile = cleanParticipantProfile({
+    name: nameInput ? nameInput.value : "",
+    country: countryInput ? countryInput.value : "",
+    phone: phone,
+    photoSource: profileDraftPhotoSource,
+    photo: profileDraftPhotoSource === "custom"
+      ? profileDraftCustomPhoto
+      : profileDraftPhotoSource === "google"
+        ? cleanProfilePhotoSrc(participantUser.photoURL) : "",
+    updatedAtMs: Date.now()
+  });
+  var uid = participantUser.uid;
+  var displayName = profile.name ||
+    String(participantUser.displayName || "").trim().slice(0, 120);
+  var country = profile.country || participantSyncedCountry ||
+    participantCountry();
+  var photo = profile.photoSource === "none" ? "" : profile.photo;
+  participantProfileBusy = true;
+  renderProfile();
+  setProfileStatus("جارٍ حفظ بياناتك…", "");
+  ensureParticipantFirebase().then(function(){
+    return participantDb.collection("participants").doc(uid)
+      .set({
+        profile: profile,
+        displayName: displayName,
+        country: country,
+        phone: profile.phone,
+        photo: photo
+      }, {merge: true});
+  }).then(function(){
+    participantProfile = profile;
+    participantProfileUid = uid;
+    participantSyncedCountry = country;
+    resetProfileDraft();
+    renderAccount();
+    setProfileStatus("انحفظت بياناتك ✓ وتقدر تعدّلها أو " +
+      "تمسحها بأي وقت.", "ok");
+    /* ظاهر في اللوحة؟ سطره يتحدّث باسمه وصورته الجديدين */
+    if (participantLeaderboardOptIn)
+      syncParticipantStats(true);
+  }).catch(function(e){
+    var code = (e && e.code) || "";
+    setProfileStatus(code.indexOf("permission-denied") !== -1
+      ? "حفظ الملف الشخصي لسا غير مفعّل من المشرف، " +
+        "جرّب بعد قليل."
+      : "تعذّر حفظ بياناتك الآن، جرّب مرة أخرى.", "err");
+  }).then(function(){
+    participantProfileBusy = false;
+    renderProfile();
+  });
+}
+accountEl("accountProfileBtn").addEventListener("click", function(){
+  var panel = accountEl("profilePanel");
+  if (!panel || !participantUser) return;
+  var opening = panel.hidden;
+  panel.hidden = !opening;
+  this.setAttribute("aria-expanded", opening ? "true" : "false");
+  this.textContent = opening ? "إغلاق" : "حدّث بياناتي";
+  if (opening){
+    renderProfile();
+    loadParticipantProfile();
+  }
+});
+Array.prototype.forEach.call(
+  document.querySelectorAll("[data-profile-photo]"),
+  function(btn){
+    btn.addEventListener("click", function(){
+      if (this.disabled || participantProfileBusy) return;
+      profileDraftPhotoSource =
+        this.getAttribute("data-profile-photo");
+      participantProfileDirty = true;
+      renderProfile();
+      /* «من اختياري» ولسا ما اختار صورة: نفتح منتقي
+         الصور من جهازه مباشرة */
+      if (profileDraftPhotoSource === "custom" &&
+          !profileDraftCustomPhoto){
+        var input = accountEl("profilePhotoInput");
+        if (input) input.click();
+      }
+    });
+  });
+accountEl("profileChooseBtn").addEventListener("click", function(){
+  var input = accountEl("profilePhotoInput");
+  if (input) input.click();
+});
+accountEl("profilePhotoInput").addEventListener("change", function(event){
+  var file = event.target.files && event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  if (!/^image\//.test(file.type || "") ||
+      file.size > 30 * 1024 * 1024){
+    setProfileStatus("اختر صورة بصيغة JPG أو PNG.", "err");
+    return;
+  }
+  participantProfileBusy = true;
+  renderProfile();
+  setProfileStatus("جارٍ تجهيز صورتك…", "");
+  compressProfilePhoto(file).then(function(src){
+    profileDraftCustomPhoto = src;
+    profileDraftPhotoSource = "custom";
+    participantProfileDirty = true;
+    setProfileStatus("صورتك جاهزة، اضغط «حفظ بياناتي» " +
+      "لتثبيتها.", "");
+  }).catch(function(){
+    setProfileStatus("تعذّرت قراءة الصورة، جرّب صورة أخرى " +
+      "بصيغة JPG أو PNG.", "err");
+  }).then(function(){
+    participantProfileBusy = false;
+    renderProfile();
+  });
+});
+["profileNameInput", "profileCountryInput", "profilePhoneInput"]
+  .forEach(function(id){
+    var input = accountEl(id);
+    if (input) input.addEventListener("input", function(){
+      participantProfileDirty = true;
+    });
+  });
+accountEl("profileSaveBtn").addEventListener("click",
+  saveParticipantProfile);
 
 /* الدخول بجوجل من أي مكان: حسابه بالإعدادات، شريط
    الرئيسية، أو بطاقة اللوحة المقفلة. الرسالة تظهر حيث
@@ -26925,6 +27573,23 @@ function renderMessagesPage(){
     card.className = "message-card" + (isUnread ? " is-unread" : "");
     var headRow = document.createElement("div");
     headRow.className = "message-head";
+    if (admin){
+      var senderAvatar = document.createElement("span");
+      senderAvatar.className = "message-avatar";
+      senderAvatar.setAttribute("aria-hidden", "true");
+      if (item.fromPhoto){
+        var senderImg = document.createElement("img");
+        senderImg.src = item.fromPhoto;
+        senderImg.alt = "";
+        senderImg.loading = "lazy";
+        senderImg.decoding = "async";
+        senderAvatar.appendChild(senderImg);
+      } else {
+        senderAvatar.textContent = item.fromName
+          ? item.fromName.charAt(0) : "؟";
+      }
+      headRow.appendChild(senderAvatar);
+    }
     var who = document.createElement("strong");
     who.textContent = admin
       ? (item.fromName || "مشارك") : "أنت";
@@ -26938,6 +27603,7 @@ function renderMessagesPage(){
     var meta = document.createElement("small");
     var metaParts = [];
     if (admin && item.fromEmail) metaParts.push(item.fromEmail);
+    if (admin && item.fromPhone) metaParts.push(item.fromPhone);
     if (admin && item.fromCountry) metaParts.push(item.fromCountry);
     var when = sheikhDateTimeText(item.at);
     if (when) metaParts.push(when);
@@ -27052,7 +27718,14 @@ function loadMessages(force){
                 fromEmail: String(data.email || "")
                   .trim().slice(0, 160),
                 fromCountry: String(data.country || "")
-                  .trim().slice(0, 60)
+                  .trim().slice(0, 60),
+                /* رقم تلفونه وصورته من ملفه الشخصي إن
+                   حدّثه، للمشرف وحده في رسائله */
+                fromPhone: String(data.phone ||
+                  (data.profile && data.profile.phone) || "")
+                  .trim().slice(0, 24),
+                fromPhoto: cleanProfilePhotoSrc(data.photo ||
+                  (data.profile && data.profile.photo))
               });
             });
         });
@@ -27308,8 +27981,7 @@ function sendParticipantMessage(){
           .concat([message]).slice(-30));
       return ref.set({
         messages: next,
-        displayName: String(participantUser.displayName || "")
-          .trim().slice(0, 120),
+        displayName: participantProfileName().slice(0, 120),
         email: String(participantUser.email || "").trim(),
         lastMessageAt: message.at
       }, {merge: true}).then(function(){ return next; });

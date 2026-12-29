@@ -1016,20 +1016,35 @@ async function loadParticipants(){
 }
 $("statsRefresh").onclick = loadParticipants;
 
-onAuthStateChanged(auth, user => {
-  const loggedIn = !!user;
-  $("loginCard").hidden = loggedIn;
-  $("app").hidden = !loggedIn;
-  $("bottomNav").hidden = !loggedIn;
-  const isAdmin = loggedIn && (user.email || "").toLowerCase() === ADMIN_EMAIL;
-  $("homeSummary").hidden = !isAdmin;
-  if (loggedIn){
-    $("who").textContent = "داخل بحساب: " + (user.email || user.displayName || "");
-    showPage("home");
-    loadContent();
-    if (isAdmin){ loadParticipants(); }
-    else $("statsMsg").textContent = "الإحصائيات للأدمن فقط.";
+let accessDeniedMsg = "";
+onAuthStateChanged(auth, async user => {
+  const isAdmin = !!user && (user.email || "").toLowerCase() === ADMIN_EMAIL;
+  if (user && !isAdmin){
+    accessDeniedMsg = "الدخول مرفوض: هذه اللوحة للمشرف فقط. سجّل الدخول بحساب المشرف.";
+    $("loginCard").hidden = false;
+    $("app").hidden = true;
+    $("bottomNav").hidden = true;
+    $("loginMsg").className = "msg err";
+    $("loginMsg").textContent = accessDeniedMsg;
+    try { await signOut(auth); } catch(e) {}
+    return;
   }
+  $("loginCard").hidden = isAdmin;
+  $("app").hidden = !isAdmin;
+  $("bottomNav").hidden = !isAdmin;
+  $("homeSummary").hidden = !isAdmin;
+  if (!isAdmin){
+    if (accessDeniedMsg){
+      $("loginMsg").className = "msg err";
+      $("loginMsg").textContent = accessDeniedMsg;
+    }
+    return;
+  }
+  accessDeniedMsg = "";
+  $("who").textContent = "داخل بحساب: " + (user.email || user.displayName || "");
+  showPage("home");
+  loadContent();
+  loadParticipants();
 });
 </script>
 </body>
