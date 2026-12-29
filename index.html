@@ -11804,10 +11804,6 @@ try {
     }
   }
 
-  #wirdDeckDots{flex-wrap:nowrap;gap:4px;overflow:hidden}
-  #wirdDeckDots .deck-dot{flex:1 1 0;min-width:0;max-width:34px}
-  #adhkarDeckDots{flex-wrap:wrap;gap:4px;overflow:visible}
-  #adhkarDeckDots .deck-dot{flex:0 0 30px;width:30px;height:30px;min-height:30px}
   .deck-on .dua{display:flex;align-items:safe center;justify-content:center}
 
   /* ---------- مراجعة احمد 2026-12-28 (الثانية) ----------
@@ -12705,59 +12701,8 @@ try {
     background:#101b15;border-bottom-color:#223528;color:#5f7a6a;
   }
 
-  /* احمد 2026-12-29: «ما يحتاج الارقام شيلها» — دوائر التنقّل
-     فوق البطاقة بلا أرقام: نقاط تقدّم صغيرة فقط، المكتملة
-     خضراء ممتلئة، والجزئية ذهبية، والحالية أكبر بحلقة ذهبية،
-     والضغط عليها ينقّل لبطاقتها كما كان */
-  .deck-dots{gap:1px;justify-content:center}
-  #adhkarDeckDots{gap:1px}
-  .deck-dot,
-  #adhkarDeckDots .deck-dot{
-    flex:0 0 19px;width:19px;height:24px;min-height:24px;
-    border:0;background:transparent;box-shadow:none;font-size:0;
-  }
-  #wirdDeckDots{gap:1px}
-  #wirdDeckDots .deck-dot{flex:1 1 0;min-width:0;max-width:22px;width:auto}
-  .deck-dot::before{
-    content:"";width:10px;height:10px;border-radius:50%;
-    border:1.5px solid #cfe0d4;background:#fff;box-sizing:border-box;
-    transition:background .2s,border-color .2s,box-shadow .2s;
-  }
-  .deck-dot.is-partial{background:transparent;border:0}
-  .deck-dot.is-partial::before{background:#f6e3ae;border-color:var(--gold)}
-  .deck-dot.is-done{background:transparent;border:0;font-size:0}
-  .deck-dot.is-done::before{background:var(--green);border-color:var(--green)}
-  .deck-dot.is-current{background:transparent;border:0;box-shadow:none}
-  .deck-dot.is-current::before{
-    width:14px;height:14px;background:#e3f0e7;border-color:var(--gold);
-    box-shadow:0 0 0 3px rgba(193,154,75,.35);
-  }
-  .deck-dot.is-done.is-current{background:transparent}
-  .deck-dot.is-done.is-current::before{
-    background:var(--green-deep);border-color:var(--gold);
-  }
-  html[data-theme="dark"] .deck-dot,
-  html[data-theme="dark"] .deck-dot.is-partial,
-  html[data-theme="dark"] .deck-dot.is-done,
-  html[data-theme="dark"] .deck-dot.is-current,
-  html[data-theme="dark"] .deck-dot.is-done.is-current{
-    background:transparent;border:0;box-shadow:none;
-  }
-  html[data-theme="dark"] .deck-dot::before{
-    background:#101b15;border-color:#33503f;
-  }
-  html[data-theme="dark"] .deck-dot.is-partial::before{
-    background:#3a2f14;border-color:var(--gold);
-  }
-  html[data-theme="dark"] .deck-dot.is-done::before{
-    background:#2ea36f;border-color:#2ea36f;
-  }
-  html[data-theme="dark"] .deck-dot.is-current::before{
-    background:#1d3a2a;border-color:var(--gold);
-  }
-  html[data-theme="dark"] .deck-dot.is-done.is-current::before{
-    background:#0e6b4f;border-color:var(--gold);
-  }
+  /* احمد 2026-12-29: «ما يحتاج الارقام شيلها» ثم «ولا نقط» —
+     لا أرقام ولا نقاط فوق البطاقة؛ الشريط أُزيل كله */
 
 </style>
 </head>
@@ -13250,9 +13195,6 @@ try {
     <button type="button" class="reading-resume" id="readingResume">أكمل من حيث وقفت</button>
   </div>
 
-  <!-- دوائر أرقام الفقرات فوق البطاقة: المكتملة صح أخضر،
-       والحالية بحلقة ذهبية، والضغط ينقلك للفقرة مباشرة -->
-  <nav class="deck-dots" id="wirdDeckDots" aria-label="فقرات الورد"></nav>
 
   <section class="grid" id="grid" aria-label="استغفارات الورد"></section>
 
@@ -13673,8 +13615,6 @@ try {
         <span id="adhkarProgressText"></span>
         <span class="reading-track" aria-hidden="true"><i class="reading-fill" id="adhkarProgressFill"></i></span>
       </div>
-      <!-- دوائر أرقام الأذكار فوق البطاقة مثل الورد اليومي -->
-      <nav class="deck-dots" id="adhkarDeckDots" aria-label="أذكار الورد اللطيف"></nav>
       <div class="adhkar-list" id="adhkarList"></div>
       <!-- زر عدّ دائري كبير تحت البطاقة، والسابق/التالي على جوانبه -->
       <div class="deck-count-row" id="adhkarCountRow">
@@ -15050,62 +14990,18 @@ function paintDeck(listId, barId, countId, fillId, prevId, nextId,
   scheduleDeckAuto();
   return index;
 }
-/* The progress dots (no numbers — احمد: «ما يحتاج الارقام شيلها») above the card and the big round count
-   button under it (the adhkar video, in our theme): a finished
-   card's circle turns green with a white tick, a partly counted
-   one wears gold, the current one a gold ring, and tapping a
-   circle jumps straight to its card. The count button shows
+/* The big round count button under the card (the adhkar video,
+   in our theme). Above the card there is nothing now: Ahmad
+   2026-12-29 «ما يحتاج الارقام شيلها» took the numbers off the
+   progress circles, then «ولا نقط» took the dots themselves —
+   no strip above the card at all; السابق/التالي, the arrows
+   and swipe still move between cards. The count button shows
    what remains of the current card inside a gold ring that
    fills as it is counted, and rests as «اكتملت ✓» at zero */
 function paintDeckExtras(kind, cards, index, on, noun){
-  var dots = document.getElementById(kind + "DeckDots");
   var btn = document.getElementById(kind + "CountBtn");
-  if (!dots || !btn) return;
+  if (!btn) return;
   var total = cards.length;
-  if (dots.children.length !== total){
-    dots.innerHTML = "";
-    for (var b = 0; b < total; b++){
-      (function(i){
-        var dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "deck-dot";
-        dot.addEventListener("click", function(){
-          var at = deckIndexOf(kind);
-          if (i === at) return;
-          if (kind === "wird") wirdDeckGo(i, i > at ? 1 : -1);
-          else adhkarDeckGo(i, i > at ? 1 : -1);
-          ensureDeckVisible(deckListId(kind));
-        });
-        dots.appendChild(dot);
-      })(b);
-    }
-  }
-  for (var i = 0; i < total; i++){
-    var dot = dots.children[i];
-    var remaining = Number(cards[i].dataset.remaining || 0);
-    var repeat = Number(cards[i].dataset.repeat || 1);
-    var done = remaining <= 0;
-    dot.classList.toggle("is-done", done);
-    dot.classList.toggle("is-partial", !done && remaining < repeat);
-    dot.classList.toggle("is-current", on && i === index);
-    /* بلا أرقام (احمد: «ما يحتاج الارقام شيلها») — النقطة
-       وحدها، ورقمها يبقى في اسمها لقارئ الشاشة فقط */
-    dot.textContent = "";
-    dot.setAttribute("aria-label", noun + " " + (i + 1) +
-      (done ? " — اكتملت" : ""));
-    if (on && i === index) dot.setAttribute("aria-current", "true");
-    else dot.removeAttribute("aria-current");
-  }
-  if (on && total > 0 && dots.offsetParent){
-    var current = dots.children[index];
-    var dotRect = current.getBoundingClientRect();
-    var dotsRect = dots.getBoundingClientRect();
-    if (dotRect.width > 0){
-      var delta = (dotRect.left + dotRect.width / 2) -
-        (dotsRect.left + dotsRect.width / 2);
-      if (Math.abs(delta) > 4) dots.scrollLeft += delta;
-    }
-  }
   var card = cards[index];
   if (!card) return;
   var left = Number(card.dataset.remaining || 0);
@@ -15183,7 +15079,7 @@ function setReadMode(mode){
 /* The card is most of the screen (Ahmad, 2026-12-27): whenever
    a wird opens in card mode, a card is tapped, or the reader
    steps to another card, the page settles so the tools bar
-   and progress dots (no numbers — احمد: «ما يحتاج الارقام شيلها») rest whole at the top and the whole
+   rests whole at the top and the whole
    card, count button under it, is in front of him, instead
    of starting halfway down under the title. A card already
    sitting there is left exactly where it is */
@@ -15193,18 +15089,17 @@ function ensureDeckVisible(listId){
   var view = list.closest ? list.closest(".view") : null;
   if (view && view.hidden) return;
   var kind = listId === "grid" ? "wird" : "adhkar";
-  var dots = document.getElementById(kind + "DeckDots");
   var bar = document.getElementById(kind + "DeckBar");
   var head = view ? view.querySelector(
     kind === "wird" ? ".page-head" : ".adhkar-head") : null;
   var rect = list.getBoundingClientRect();
-  /* The title with its tools and the progress dots (no numbers — احمد: «ما يحتاج الارقام شيلها») stay
-     whole above the card — never a clipped sliver at the top */
+  /* The title with its tools stays whole above the card —
+     never a clipped sliver at the top */
   var desired = head
     ? Math.round(rect.top - head.getBoundingClientRect().top) + 8
     : bar
       ? Math.round(rect.top - bar.getBoundingClientRect().top) + 10
-      : (dots ? dots.offsetHeight : 0) + 22;
+      : 22;
   if (rect.top <= desired + 60 && rect.top >= -8) return;
   var reduce = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
