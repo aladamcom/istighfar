@@ -13841,6 +13841,68 @@ try {
   }
   html[data-theme="dark"] .google-btn:hover,
   html[data-theme="dark"] .google-btn:active{background:#1a2f23}
+
+  /* صفحة المشاركة بالإعدادات (احمد: «بدها تطوير وابداع
+     وتحسين» و«ازرار ما في داعي التلفون بيحوله»): بطاقة
+     واحدة فيها الرابط ونسخه وQR وزر مشاركة واحد يفتح
+     قائمة الهاتف، ومعاينة صورة الورد — بلا أزرار تطبيقات */
+  .share-card{
+    border:1.5px solid #d8e6dc;border-radius:20px;padding:16px;
+    background:linear-gradient(160deg,#fffdf4,#f2f9f4);
+    display:grid;gap:12px;text-align:center;
+  }
+  .share-card-title{font-weight:900;color:var(--green-deep);font-size:1rem}
+  .share-card-sub{font-size:.82rem;color:var(--muted);line-height:1.8;margin-top:-8px}
+  .share-qr-wrap{
+    justify-self:center;background:#fff;border:1.5px solid #e3d9b8;
+    border-radius:18px;padding:12px;line-height:0;
+    box-shadow:0 8px 20px rgba(11,90,67,.08);
+  }
+  .share-qr-wrap canvas{width:196px;height:196px;display:block}
+  .share-link-row{
+    display:flex;align-items:center;gap:8px;background:#fff;
+    border:1.5px solid #d8e6dc;border-radius:999px;padding:5px 6px 5px 14px;
+  }
+  .share-link-text{
+    flex:1;min-width:0;direction:ltr;text-align:left;
+    font-size:.8rem;font-weight:700;color:var(--green-deep);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .share-copy-btn{
+    flex:none;border:0;border-radius:999px;padding:8px 16px;
+    background:var(--mint);color:var(--green-deep);
+    font-weight:800;font-size:.82rem;min-height:40px;cursor:pointer;
+  }
+  .share-main-btn{
+    border:0;border-radius:999px;padding:13px 20px;min-height:50px;
+    background:linear-gradient(145deg,var(--green-bright),var(--green-deep));
+    color:#fff;font-weight:900;font-size:.95rem;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    box-shadow:0 8px 20px rgba(11,90,67,.22);
+  }
+  .share-main-btn svg{width:20px;height:20px;flex:none}
+  .share-wird-row{display:grid;gap:10px}
+  .share-wird-preview{
+    width:100%;max-width:340px;justify-self:center;border-radius:16px;
+    border:1.5px solid #e3d9b8;box-shadow:0 8px 20px rgba(11,90,67,.1);
+  }
+  .share-wird-btn{
+    border:1.5px solid #bcd8c6;border-radius:999px;padding:11px 18px;
+    background:#fff;color:var(--green-deep);font-weight:900;
+    font-size:.9rem;min-height:48px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .share-wird-btn svg{width:20px;height:20px;flex:none}
+  html[data-theme="dark"] .share-card{background:linear-gradient(160deg,#152219,#101b15);border-color:#26382e}
+  html[data-theme="dark"] .share-link-row{background:#101b15;border-color:#26382e}
+  html[data-theme="dark"] .share-link-text{color:#a9e6c4}
+  html[data-theme="dark"] .share-wird-btn{background:#152219;border-color:#26382e;color:#a9e6c4}
+  /* زر صورة الورد واضح بكلمة ظاهرة (احمد: «مش واضحة للمشارك») */
+  .wird-tools #shareWirdImage{
+    width:auto;padding:0 14px;gap:6px;display:inline-flex;
+    align-items:center;font-size:.86rem;font-weight:900;
+  }
+  .wird-tools #shareWirdImage svg{width:19px;height:19px}
 </style>
 </head>
 <body>
@@ -14307,6 +14369,7 @@ try {
       </button>
       <button type="button" id="shareWirdImage" aria-label="مشاركة الورد صورة" title="مشاركة الورد صورة">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="8.6" cy="10" r="1.7"/><path d="m4.5 18 5-5 3.2 3.2 3-3 3.8 3.8"/></svg>
+        <span>صورة</span>
       </button>
     </div>
     <div class="deck-nav">
@@ -15178,12 +15241,34 @@ try {
 
         <h3 class="settings-head">الصفحة والرابط</h3>
         <div class="setting-card settings-group">
-        <div class="setting-row-card setting-group-row">
-          <span class="setting-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
-          </span>
-          <span class="setting-text"><strong>شارك الصفحة</strong></span>
-          <button type="button" class="setting-action install-btn" id="sharePageBtn">شارك</button>
+        <div class="setting-group-block">
+          <div class="share-card">
+            <div class="share-card-title">🌿 شارك الصفحة مع من تحب</div>
+            <p class="share-card-sub">امسح الرمز بكاميرا هاتفك ليفتح الموقع،
+              أو انسخ الرابط، أو شاركه بضغطة واحدة من قائمة هاتفك.</p>
+            <div class="share-qr-wrap">
+              <canvas id="shareQrCanvas" width="290" height="290"
+                role="img" aria-label="رمز QR لرابط الموقع"></canvas>
+            </div>
+            <div class="share-link-row">
+              <span class="share-link-text">aladamcom.github.io/istighfar</span>
+              <button type="button" class="share-copy-btn"
+                id="shareCopyLinkBtn">انسخ الرابط</button>
+            </div>
+            <button type="button" class="share-main-btn" id="sharePageBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
+              <span>مشاركة الصفحة</span>
+            </button>
+            <div class="share-wird-row">
+              <img class="share-wird-preview" id="shareWirdPreview"
+                alt="معاينة صورة ورد اليوم" hidden>
+              <button type="button" class="share-wird-btn"
+                id="shareWirdPreviewBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="8.6" cy="10" r="1.7"/><path d="m4.5 18 5-5 3.2 3.2 3-3 3.8 3.8"/></svg>
+                <span id="shareWirdPreviewLabel">عرض صورة ورد اليوم</span>
+              </button>
+            </div>
+          </div>
         </div>
         <div class="setting-group-block">
           <div class="setting-row-card">
@@ -17453,9 +17538,70 @@ function sharePage(){
   var text = "🌿 استغفارات سيدي حسن البصري\n" +
     "ورد الاستغفار اليومي لأيام الأسبوع، بوصية الشيخ عون القدومي.\n" +
     "شاركها مع من تحب، فالدالُّ على الخير كفاعله، وتقبّل الله منكم.";
-  shareText("استغفارات سيدي حسن البصري", text, PAGE_URL);
+  shareText("استغفارات سيدي حسن البصري", text, SITE_URL);
 }
 document.getElementById("sharePageBtn").addEventListener("click", sharePage);
+/* بطاقة المشاركة بالإعدادات: QR ثابت لرابط الموقع الثابت
+   (بياناته مضمّنة، بلا مكتبة)، ونسخ الرابط، وزر مشاركة
+   واحد يفتح قائمة الهاتف — بلا أزرار تطبيقات محددة */
+var SITE_URL = "https://aladamcom.github.io/istighfar/";
+var SITE_QR = [
+"11111110010010101001101111111",
+"10000010011001011000001000001",
+"10111010101110010000001011101",
+"10111010110111010101001011101",
+"10111010101001001011101011101",
+"10000010111001110110001000001",
+"11111110101010101010101111111",
+"00000000100000101010100000000",
+"10111110011010010110101111100",
+"00110001000001001111111110001",
+"00010110010011110100110010000",
+"01111100001101010010000111010",
+"11001011011000100101000001100",
+"10111001110000001111111110001",
+"00011111001100011010101111100",
+"01001100101110101001100010010",
+"10101011010100010100000001100",
+"10110000000111101111111110101",
+"10010111000101111100010010100",
+"10010001000111010001101100010",
+"10011010111010100111111110111",
+"00000000101000001110100011111",
+"11111110011100010101101011100",
+"10000010101100111000100010011",
+"10111010110010011100111110100",
+"10111010111001101111000001111",
+"10111010100100011011111111110",
+"10000010000111000000101111010",
+"11111110100111111101001010100"
+];
+function drawSiteQr(ctx, x, y, size){
+  var n = SITE_QR.length, quiet = 2, cell = size / (n + quiet * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(x, y, size, size);
+  ctx.fillStyle = "#0b3d2c";
+  for (var r = 0; r < n; r++)
+    for (var c = 0; c < n; c++)
+      if (SITE_QR[r].charAt(c) === "1")
+        ctx.fillRect(x + (c + quiet) * cell, y + (r + quiet) * cell,
+          Math.ceil(cell), Math.ceil(cell));
+}
+(function(){
+  var canvas = document.getElementById("shareQrCanvas");
+  if (canvas) drawSiteQr(canvas.getContext("2d"), 0, 0, canvas.width);
+  var copyBtn = document.getElementById("shareCopyLinkBtn");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var done = function(){
+      copyBtn.textContent = "نُسخ ✓";
+      setTimeout(function(){ copyBtn.textContent = "انسخ الرابط"; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(SITE_URL).then(done, done);
+    else done();
+  });
+})();
+
 themeToggle.addEventListener("click", function(){
   setTheme(document.documentElement.getAttribute("data-theme") !== "dark");
 });
@@ -17697,9 +17843,10 @@ document.getElementById("shareWirdTop").addEventListener("click", function(){
     wirdText());
 });
 
-/* مشاركة الورد صورة: صورة مولّدة على الجهاز فيها عنوان
-   الورد وأول فقراته حرفياً ورابط الموقع، تُشارك بقائمة
-   الهاتف الأصلية إن توفرت وإلا تُنزَّل */
+/* مشاركة الورد صورة (أعيد تصميمها بطلب احمد: «الصورة مش
+   مناسبة بدها اعادة تصميم وبنفس الخط ويكون الرابط برضو
+   qr والترويسة للصفحة»): ترويسة الصفحة بأيقونة المجموعة،
+   خط Cairo نفسه، فقرات حرفياً، ورابط + QR أسفلها */
 function wrapCanvasText(ctx, text, maxWidth){
   var words = String(text).split(/\s+/).filter(Boolean);
   var lines = [], line = "";
@@ -17712,90 +17859,173 @@ function wrapCanvasText(ctx, text, maxWidth){
   if (line) lines.push(line);
   return lines;
 }
+function roundRectPath(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
 function buildWirdImageBlob(){
-  return new Promise(function(resolve, reject){
-    try {
-      var day = currentDay;
-      var paras = (WIRDS[day] || []).slice(0, 3);
-      var W = 1080, pad = 72, inner = W - pad * 2;
-      var measure = document.createElement("canvas").getContext("2d");
-      measure.font = "600 42px system-ui, Tahoma, Arial, sans-serif";
-      var paraLines = paras.map(function(t){
-        return wrapCanvasText(measure, t, inner - 40);
+  var day = currentDay;
+  var paras = (WIRDS[day] || []).slice(0, 3);
+  var iconImg = document.querySelector(".hero-icon img");
+  var fontsReady = (document.fonts && document.fonts.load)
+    ? Promise.all([
+        document.fonts.load("800 60px Cairo"),
+        document.fonts.load("700 44px Cairo"),
+        document.fonts.load("600 40px Cairo")
+      ]).catch(function(){})
+    : Promise.resolve();
+  var iconReady = new Promise(function(resolve){
+    if (!iconImg || !iconImg.src){ resolve(null); return; }
+    var img = new Image();
+    img.onload = function(){ resolve(img); };
+    img.onerror = function(){ resolve(null); };
+    img.src = iconImg.src;
+  });
+  return Promise.all([fontsReady, iconReady]).then(function(res){
+    var icon = res[1];
+    var W = 1080, pad = 76, inner = W - pad * 2;
+    var measure = document.createElement("canvas").getContext("2d");
+    measure.font = "600 43px Cairo, sans-serif";
+    var paraLines = paras.map(function(t){
+      return wrapCanvasText(measure, t, inner - 96);
+    });
+    var lineH = 72, paraGap = 52;
+    var bodyH = paraLines.reduce(function(sum, lines){
+      return sum + lines.length * lineH + paraGap;
+    }, 0);
+    var headerH = 352, footerH = 330;
+    var H = headerH + 56 + bodyH + footerH;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    /* الخلفية وإطار ذهبي رفيع */
+    ctx.fillStyle = "#fdf8ec"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#c19a4b"; ctx.lineWidth = 3;
+    roundRectPath(ctx, 26, 26, W - 52, H - 52, 36); ctx.stroke();
+    /* الترويسة: أخضر الصفحة مع أيقونة المجموعة دائرة */
+    var grad = ctx.createLinearGradient(0, 0, W, headerH);
+    grad.addColorStop(0, "#0b5a43"); grad.addColorStop(1, "#084734");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(26, 62); ctx.arcTo(26, 26, 62, 26, 36);
+    ctx.lineTo(W - 62, 26); ctx.arcTo(W - 26, 26, W - 26, 62, 36);
+    ctx.lineTo(W - 26, headerH); ctx.lineTo(26, headerH);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#c19a4b"; ctx.fillRect(26, headerH, W - 52, 7);
+    ctx.direction = "rtl"; ctx.textAlign = "center";
+    var iconR = 74, iconCx = W / 2, iconCy = 122;
+    if (icon){
+      ctx.save();
+      ctx.beginPath(); ctx.arc(iconCx, iconCy, iconR, 0, Math.PI * 2);
+      ctx.clip();
+      var scale = Math.max(iconR * 2 / icon.width, iconR * 2 / icon.height);
+      var iw = icon.width * scale, ih = icon.height * scale;
+      ctx.drawImage(icon, iconCx - iw / 2, iconCy - ih / 2, iw, ih);
+      ctx.restore();
+      ctx.strokeStyle = "#c19a4b"; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(iconCx, iconCy, iconR, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 56px Cairo, sans-serif";
+    ctx.fillText("استغفارات سيدي حسن البصري", W / 2, 280);
+    ctx.fillStyle = "#ffe9b8";
+    ctx.font = "700 36px Cairo, sans-serif";
+    ctx.fillText("ورد يوم " + DAY_NAMES[day] +
+      "، بوصية سيدي الشيخ عون القدومي", W / 2, 330);
+    /* الفقرات مرقّمة بدوائر ذهبية */
+    var y = headerH + 56;
+    paraLines.forEach(function(lines, idx){
+      ctx.fillStyle = "#c19a4b";
+      ctx.beginPath();
+      ctx.arc(W - pad - 26, y + 34, 27, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+      ctx.font = "800 34px Cairo, sans-serif";
+      ctx.fillText(String(idx + 1), W - pad - 26, y + 47);
+      ctx.fillStyle = "#17352a"; ctx.textAlign = "right";
+      ctx.font = "600 43px Cairo, sans-serif";
+      lines.forEach(function(line){
+        y += lineH;
+        ctx.fillText(line, W - pad - 76, y);
       });
-      var lineH = 68, paraGap = 44;
-      var bodyH = paraLines.reduce(function(sum, lines){
-        return sum + lines.length * lineH + paraGap;
-      }, 0);
-      var H = 340 + bodyH + 210;
-      var canvas = document.createElement("canvas");
-      canvas.width = W; canvas.height = H;
-      var ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#fdf8ec"; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#0b5a43"; ctx.fillRect(0, 0, W, 250);
-      ctx.fillStyle = "#c9a24b"; ctx.fillRect(0, 250, W, 8);
-      ctx.direction = "rtl"; ctx.textAlign = "center";
-      ctx.fillStyle = "#f3e5c3";
-      ctx.font = "600 40px system-ui, Tahoma, Arial, sans-serif";
-      ctx.fillText("استغفارات سيدي حسن البصري", W / 2, 92);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "800 64px system-ui, Tahoma, Arial, sans-serif";
-      ctx.fillText("ورد يوم " + DAY_NAMES[day], W / 2, 178);
-      ctx.fillStyle = "#f3e5c3";
-      ctx.font = "600 34px system-ui, Tahoma, Arial, sans-serif";
-      ctx.fillText("بوصية سيدي الشيخ عون القدومي", W / 2, 228);
-      var y = 340;
-      ctx.textAlign = "right";
-      paraLines.forEach(function(lines, idx){
-        ctx.fillStyle = "#8a6d25";
-        ctx.font = "800 40px system-ui, Tahoma, Arial, sans-serif";
-        ctx.fillText("🌿 " + (idx + 1), W - pad, y + 44);
-        ctx.fillStyle = "#17352a";
-        ctx.font = "600 42px system-ui, Tahoma, Arial, sans-serif";
-        lines.forEach(function(line){
-          y += lineH;
-          ctx.fillText(line, W - pad - 20, y);
-        });
-        y += paraGap;
-      });
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#6b8578";
-      ctx.font = "600 36px system-ui, Tahoma, Arial, sans-serif";
-      ctx.fillText("الورد كاملاً على الموقع", W / 2, H - 130);
-      ctx.direction = "ltr";
-      ctx.fillStyle = "#0b5a43";
-      ctx.font = "700 40px system-ui, Tahoma, Arial, sans-serif";
-      ctx.fillText("aladamcom.github.io/istighfar", W / 2, H - 68);
+      y += paraGap;
+    });
+    /* التذييل: بطاقة بيضاء فيها QR والرابط */
+    var fy = H - footerH + 36;
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#e3d9b8"; ctx.lineWidth = 2;
+    roundRectPath(ctx, pad, fy, inner, footerH - 92, 28);
+    ctx.fill(); ctx.stroke();
+    var qrSize = 196;
+    drawSiteQr(ctx, pad + 34, fy + 21, qrSize);
+    ctx.textAlign = "right"; ctx.direction = "rtl";
+    ctx.fillStyle = "#084734";
+    ctx.font = "800 42px Cairo, sans-serif";
+    ctx.fillText("الورد كاملاً على الموقع", W - pad - 36, fy + 86);
+    ctx.fillStyle = "#6b8578";
+    ctx.font = "600 33px Cairo, sans-serif";
+    ctx.fillText("امسح الرمز بكاميرا هاتفك", W - pad - 36, fy + 140);
+    ctx.direction = "ltr"; ctx.textAlign = "right";
+    ctx.fillStyle = "#0b5a43";
+    ctx.font = "700 36px Cairo, sans-serif";
+    ctx.fillText("aladamcom.github.io/istighfar", W - pad - 36, fy + 200);
+    return new Promise(function(resolve, reject){
       canvas.toBlob(function(blob){
         if (blob) resolve(blob); else reject(new Error("no blob"));
       }, "image/png");
-    } catch(e){ reject(e); }
+    });
+  });
+}
+function shareWirdImageFile(btn){
+  if (btn) btn.disabled = true;
+  return buildWirdImageBlob().then(function(blob){
+    var file = new File([blob],
+      "wird-" + currentDay + ".png", { type: "image/png" });
+    var title = "ورد يوم " + DAY_NAMES[currentDay] +
+      " — استغفارات سيدي حسن البصري";
+    if (navigator.share && navigator.canShare &&
+        navigator.canShare({ files: [file] })){
+      return navigator.share({ files: [file], title: title,
+        text: title + "\n" + SITE_URL });
+    }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    return null;
+  }).catch(function(){}).then(function(){
+    if (btn) btn.disabled = false;
   });
 }
 document.getElementById("shareWirdImage")
-  .addEventListener("click", function(){
-    var btn = this;
+  .addEventListener("click", function(){ shareWirdImageFile(this); });
+/* معاينة صورة الورد ببطاقة المشاركة بالإعدادات: أول ضغطة
+   تعرضها، والثانية تشاركها من قائمة الهاتف */
+(function(){
+  var btn = document.getElementById("shareWirdPreviewBtn");
+  var img = document.getElementById("shareWirdPreview");
+  var label = document.getElementById("shareWirdPreviewLabel");
+  if (!btn || !img) return;
+  var shown = false;
+  btn.addEventListener("click", function(){
+    if (shown){ shareWirdImageFile(btn); return; }
     btn.disabled = true;
+    if (label) label.textContent = "جارٍ تجهيز الصورة…";
     buildWirdImageBlob().then(function(blob){
-      var file = new File([blob],
-        "wird-" + currentDay + ".png", { type: "image/png" });
-      var title = "ورد يوم " + DAY_NAMES[currentDay] +
-        " — استغفارات سيدي حسن البصري";
-      if (navigator.share && navigator.canShare &&
-          navigator.canShare({ files: [file] })){
-        return navigator.share({ files: [file], title: title,
-          text: title + "\nhttps://aladamcom.github.io/istighfar/" });
-      }
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = file.name;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-      return null;
-    }).catch(function(){}).then(function(){
-      btn.disabled = false;
-    });
+      img.src = URL.createObjectURL(blob);
+      img.hidden = false; shown = true;
+      if (label) label.textContent = "شارك صورة الورد";
+    }).catch(function(){
+      if (label) label.textContent = "عرض صورة ورد اليوم";
+    }).then(function(){ btn.disabled = false; });
   });
+})();
 
 /* تثبيت الموقع كتطبيق: service worker خفيف، الشبكة أولاً
    للصفحة حتى لا تصل نسخة قديمة، والحفظ على الجهاز كما هو */
