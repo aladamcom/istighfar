@@ -74,7 +74,12 @@ button:disabled{opacity:.55;cursor:default}
 .pbody{flex:1;min-width:0}.pname{font-weight:700;font-size:14px;word-break:break-word}
 .pemail{font-size:12px;color:var(--muted);direction:ltr;text-align:right;word-break:break-all}
 .pnums{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:7px;font-size:13px;color:var(--muted)}.pnums b{color:var(--deep)}
-.tools{display:grid;grid-template-columns:1fr 150px;gap:9px}
+.tools{display:grid;grid-template-columns:1fr 150px 150px;gap:9px}
+.country-list{display:grid;gap:9px}
+.country-row{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fbfefc}
+.country-name{flex:1;min-width:0;font-weight:700;font-size:14px}
+.country-nums{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:13px;color:var(--muted)}.country-nums b{color:var(--deep)}
+.pcountry{font-size:12px;color:var(--muted);margin-top:2px}
 @media(max-width:480px){.tools{grid-template-columns:1fr}.bottom-nav button{padding:7px 6px;font-size:10px}}
 .hist-panel{margin-top:18px;border-top:1px dashed var(--line);padding-top:4px}
 .hist-list{display:grid;gap:9px}
@@ -147,6 +152,8 @@ button:disabled{opacity:.55;cursor:default}
             <div class="progress"><i id="wirdBar"></i></div>
           </div>
         </div>
+        <div class="subhead">🌍 المشاركون حسب الدولة</div>
+        <div class="country-list" id="countryList"></div>
         <div class="subhead">🏆 أفضل المشاركين</div>
         <div class="plist" id="topList"></div>
       </section>
@@ -157,7 +164,8 @@ button:disabled{opacity:.55;cursor:default}
       <div class="page-top"><button class="ghost back-btn" data-go="home">› الرئيسية</button><span class="page-title">👥 المشاركون</span></div>
       <section class="card">
         <div class="tools">
-          <input type="search" id="pSearch" placeholder="ابحث بالاسم أو البريد…">
+          <input type="search" id="pSearch" placeholder="ابحث بالاسم أو البريد أو الدولة…">
+          <select id="pCountry"><option value="">كل الدول</option></select>
           <select id="pSort">
             <option value="total">الأعلى مجموعاً</option>
             <option value="today">الأعلى اليوم</option>
@@ -450,6 +458,56 @@ function renderChart(rows){
     col.append(val, bar, day); chart.appendChild(col);
   }
 }
+function countryOf(r){
+  return (typeof r.country === "string" && r.country.trim()) ? r.country.trim() : "غير معروفة";
+}
+function countrySummary(rows){
+  const map = new Map();
+  for (const r of rows){
+    const name = countryOf(r);
+    const entry = map.get(name) || { name, count: 0, total: 0 };
+    entry.count += 1;
+    entry.total += Number(r.totalIstighfar) || 0;
+    map.set(name, entry);
+  }
+  return [...map.values()].sort((a, b) =>
+    b.count - a.count || b.total - a.total || a.name.localeCompare(b.name, "ar"));
+}
+function renderCountries(rows){
+  const summary = countrySummary(rows);
+  const list = $("countryList"); list.replaceChildren();
+  if (!summary.length){
+    const empty = document.createElement("div"); empty.className = "hist-empty";
+    empty.textContent = "لسا ما في مشاركين.";
+    list.appendChild(empty);
+  }
+  for (const c of summary){
+    const row = document.createElement("div"); row.className = "country-row";
+    const name = document.createElement("div"); name.className = "country-name";
+    name.textContent = "🌍 " + c.name; row.appendChild(name);
+    const nums = document.createElement("div"); nums.className = "country-nums";
+    for (const [label, value] of [["مشارك", fmt(c.count)], ["مجموع الاستغفار", fmt(c.total)]]){
+      const span = document.createElement("span");
+      span.textContent = label + ": ";
+      const b = document.createElement("b"); b.textContent = value;
+      span.appendChild(b); nums.appendChild(span);
+    }
+    row.appendChild(nums); list.appendChild(row);
+  }
+  const select = $("pCountry");
+  const current = select.value;
+  select.replaceChildren();
+  const all = document.createElement("option");
+  all.value = ""; all.textContent = "كل الدول (" + fmt(rows.length) + ")";
+  select.appendChild(all);
+  for (const c of summary){
+    const option = document.createElement("option");
+    option.value = c.name;
+    option.textContent = c.name + " (" + fmt(c.count) + ")";
+    select.appendChild(option);
+  }
+  select.value = summary.some(c => c.name === current) ? current : "";
+}
 function participantRow(r, i, todayKey){
   const row = document.createElement("div");
   row.className = "prow" + (i < 3 ? " top" + (i + 1) : "");
@@ -462,6 +520,9 @@ function participantRow(r, i, todayKey){
     const email = document.createElement("div"); email.className = "pemail";
     email.textContent = r.email; body.appendChild(email);
   }
+  const country = document.createElement("div"); country.className = "pcountry";
+  country.textContent = "🌍 الدولة: " + countryOf(r);
+  body.appendChild(country);
   const wird = r.wirdToday && typeof r.wirdToday === "object" ? r.wirdToday : {};
   const nums = document.createElement("div"); nums.className = "pnums";
   const parts = [
@@ -492,9 +553,12 @@ function renderParticipants(){
     streak: r => Number(r.streakDays) || 0,
     recent: r => r.lastActiveDate || ""
   };
-  let rows = participantRows.filter(r => !q ||
-    (r.displayName || "").toLowerCase().includes(q) ||
-    (r.email || "").toLowerCase().includes(q));
+  const country = $("pCountry").value;
+  let rows = participantRows.filter(r =>
+    (!country || countryOf(r) === country) &&
+    (!q || (r.displayName || "").toLowerCase().includes(q) ||
+      (r.email || "").toLowerCase().includes(q) ||
+      countryOf(r).toLowerCase().includes(q)));
   rows = [...rows].sort((a, b) => {
     const x = keyFns[sort](a), y = keyFns[sort](b);
     return typeof x === "string" ? y.localeCompare(x) : y - x;
@@ -506,6 +570,7 @@ function renderParticipants(){
     : "ما في مشاركين مطابقين.";
 }
 $("pSearch").addEventListener("input", renderParticipants);
+$("pCountry").addEventListener("change", renderParticipants);
 $("pSort").addEventListener("change", renderParticipants);
 
 async function loadParticipants(){
@@ -539,6 +604,7 @@ async function loadParticipants(){
       ? "الأعلى: " + (rows[0].displayName || rows[0].email || "مشارك")
       : "لسا ما في مشاركين";
     renderChart(rows);
+    renderCountries(rows);
     const top = $("topList"); top.replaceChildren();
     rows.slice(0, 5).forEach((r, i) => top.appendChild(participantRow(r, i, todayKey)));
     renderParticipants();

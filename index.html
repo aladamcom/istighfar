@@ -12407,6 +12407,304 @@ try {
     .account-actions .setting-action{flex-basis:88px;font-size:.8rem}
   }
 
+  /* مزايا الدخول بالحساب (2026-12-29، احمد: «نعطيه اشي
+     عملي اذا دخل بالايميل بيوخذ خصائص اكثر»): ثلاث مزايا
+     عملية بسطور خفيفة في حسابه بالإعدادات — حفظ سحابي
+     واسترجاع، ترتيب المنافسة، مزامنة الأجهزة. الورد
+     والمسبحة والصلاة للجميع، وهذه وحدها للداخلين */
+  .account-benefits-head{
+    margin:0;padding:2px 2px 4px;font-weight:900;
+    font-size:.92rem;line-height:1.7;color:var(--green-deep);
+  }
+  html[data-theme="dark"] .account-benefits-head{color:#a9e6c4}
+  .account-benefits{
+    list-style:none;margin:0;padding:0 0 8px;display:grid;gap:2px;
+  }
+  .account-benefits li{
+    display:flex;align-items:flex-start;gap:10px;padding:6px 2px;
+  }
+  .account-benefit-icon{
+    flex:none;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;position:relative;
+    background:#eef7f1;color:var(--green);
+  }
+  .account-benefit-icon svg{width:19px;height:19px;display:block}
+  .account-benefits.is-on .account-benefit-icon{
+    background:var(--green);color:#fff;
+  }
+  .account-benefit-text{flex:1;min-width:0}
+  .account-benefit-text strong{
+    display:block;font-weight:900;font-size:.95rem;line-height:1.6;
+  }
+  .account-benefit-text small{
+    display:block;font-weight:600;font-size:.82rem;line-height:1.7;
+    color:var(--muted);
+  }
+  html[data-theme="dark"] .account-benefit-icon{
+    background:#173327;color:#7fd6a8;
+  }
+  html[data-theme="dark"] .account-benefits.is-on .account-benefit-icon{
+    background:#14532d;color:#d9f5e5;
+  }
+
+  /* شريط تشجيع الدخول أعلى الرئيسية (2026-12-29): خفيف
+     مثل إعلان الموقع، يظهر لغير الداخلين فقط بعد التأكد
+     من حالتهم، ويُخفى بزرّه أسبوعين، ويختفي أثناء تخصيص
+     البطاقات. لا يحجب شيئاً من الورد والمسبحة والصلاة */
+  .signin-strip{
+    display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;
+    margin:2px 0 12px;padding:11px 14px;
+    border:1.5px solid #bcd8c6;border-radius:18px;
+    background:linear-gradient(180deg,#eef7f1,#f7fbf8);
+    color:var(--ink);
+  }
+  .signin-strip[hidden]{display:none!important}
+  #view-home.home-editing .signin-strip{display:none!important}
+  .signin-strip-icon{
+    flex:none;width:40px;height:40px;border-radius:50%;
+    background:#fff;color:var(--green);display:grid;place-items:center;
+    border:1.5px solid #d7e9dd;
+  }
+  .signin-strip-icon svg{width:22px;height:22px;display:block}
+  .signin-strip-text{flex:1 1 190px;min-width:0}
+  .signin-strip-text strong{
+    display:block;font-weight:900;font-size:1rem;line-height:1.6;
+    color:var(--green-deep);
+  }
+  .signin-strip-text small{
+    display:block;font-weight:600;font-size:.85rem;line-height:1.7;
+    color:var(--muted);
+  }
+  .signin-strip .google-btn{min-height:40px}
+  .signin-strip-close{
+    flex:none;width:32px;height:32px;min-height:32px;border:0;
+    border-radius:50%;background:transparent;color:var(--muted);
+    display:grid;place-items:center;padding:0;
+  }
+  .signin-strip-close svg{width:15px;height:15px}
+  .signin-strip-close:hover,.signin-strip-close:active{
+    background:rgba(11,90,67,.08);color:var(--green-deep);
+  }
+  html[data-theme="dark"] .signin-strip{
+    background:linear-gradient(180deg,#13241b,#101b15);
+    border-color:#2b4a38;
+  }
+  html[data-theme="dark"] .signin-strip-icon{
+    background:#152219;border-color:#26382e;color:#7fd6a8;
+  }
+  html[data-theme="dark"] .signin-strip-text strong{color:#a9e6c4}
+  html[data-theme="dark"] .signin-strip-close{color:#9db8a9}
+  html[data-theme="dark"] .signin-strip-close:hover,
+  html[data-theme="dark"] .signin-strip-close:active{
+    background:rgba(255,233,184,.12);color:#ffe9b8;
+  }
+
+  /* شارة «للمشاركين» على مدخل لوحة المنافسة في إحصائيتي،
+     تظهر لغير الداخلين فقط حتى يعرفوا أنها من مزايا
+     الحساب قبل فتحها */
+  .leaderboard-entry-chip{
+    flex:none;border-radius:999px;background:var(--gold-soft);
+    color:#8a6414;font-size:.72rem;font-weight:900;
+    line-height:1.7;padding:1px 10px;white-space:nowrap;
+  }
+  .leaderboard-entry-chip[hidden]{display:none!important}
+  html[data-theme="dark"] .leaderboard-entry-chip{
+    background:#2a2110;color:#e8c97a;
+  }
+  /* اللوحة مقفلة لغير الداخلين: نطاق الترتيب وزر التحديث
+     يختفيان معها، وبطاقة «ترتيبك» تحمل الدعوة للدخول */
+  .leaderboard-scope[hidden],
+  .leaderboard-refresh[hidden]{display:none!important}
+  .leaderboard-allow-btn .google-g{
+    width:18px;height:18px;vertical-align:-3px;margin-inline-end:7px;
+    background:#fff;border-radius:50%;padding:2px;box-sizing:content-box;
+  }
+
+  /* لوحة المنافسة (2026-12-29): ترتيب المشاركين بمجموع
+     الاستغفار، عالمياً وفي دولة كل مشارك. الظهور بسماح
+     المشارك وحده من مفتاح في حسابه، وبدونه لا يظهر اسمه
+     ولا مجموعه لأحد. مدخلها بطاقة خفيفة في «إحصائيتي»
+     وزر في حسابه بالإعدادات */
+  .leaderboard-entry{
+    width:100%;display:flex;align-items:center;gap:12px;text-align:start;
+    border:1.5px solid #ecd9a8;border-radius:20px;padding:13px 15px;
+    background:linear-gradient(180deg,#fff8e8,#fdf3da);color:var(--ink);
+    touch-action:manipulation;-webkit-tap-highlight-color:rgba(21,154,76,.18);
+    transition:border-color .2s,background .2s;
+  }
+  .leaderboard-entry:hover,.leaderboard-entry:active{
+    border-color:var(--gold);background:#fdf3da;
+  }
+  .leaderboard-entry-icon{
+    width:44px;height:44px;flex:none;border-radius:50%;
+    background:var(--gold-soft);color:#8a6414;display:grid;place-items:center;
+  }
+  .leaderboard-entry-icon svg{width:24px;height:24px;display:block}
+  .leaderboard-entry-text{flex:1;min-width:0}
+  .leaderboard-entry-text strong{
+    display:block;font-weight:900;font-size:1.05rem;line-height:1.55;
+    color:var(--green-deep);
+  }
+  .leaderboard-entry-text small{
+    display:block;font-weight:700;font-size:.85rem;line-height:1.65;
+    color:var(--muted);
+  }
+  .leaderboard-entry-arrow{
+    flex:none;font-weight:900;font-size:1.15rem;color:#8a6414;line-height:1;
+  }
+  html[data-theme="dark"] .leaderboard-entry{
+    background:linear-gradient(180deg,#241c0e,#1d2a1c);border-color:#4a3d1c;
+  }
+  html[data-theme="dark"] .leaderboard-entry-icon{
+    background:#2a2110;color:#e8c97a;
+  }
+  html[data-theme="dark"] .leaderboard-entry-text strong{color:#ffe9b8}
+  html[data-theme="dark"] .leaderboard-entry-arrow{color:#e8c97a}
+
+  .account-board-row{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 2px;border-top:1.5px solid var(--line);
+  }
+  html[data-theme="dark"] .account-board-row{border-top-color:#26382e}
+  .account-board-text{flex:1;min-width:0}
+  .account-board-text strong{
+    display:block;font-weight:900;font-size:.95rem;line-height:1.6;
+  }
+  .account-board-text small{
+    display:block;font-weight:600;font-size:.8rem;line-height:1.65;
+    color:var(--muted);
+  }
+  .account-board-open{width:100%;margin:0 0 10px;min-height:42px}
+
+  .leaderboard-wrap{max-width:720px;margin:0 auto;display:grid;gap:14px}
+  .leaderboard-scope{display:flex;width:100%}
+  .leaderboard-scope button{
+    flex:1;min-width:0;padding:9px 8px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .leaderboard-scope button:disabled{opacity:.45;cursor:default}
+  .leaderboard-mine{
+    border:1.5px solid #bcd8c6;border-radius:22px;padding:16px;
+    background:linear-gradient(180deg,#eef7f1,#f7fbf8);text-align:center;
+  }
+  .leaderboard-mine h3{
+    margin:0;font-weight:900;font-size:1.05rem;line-height:1.6;
+    color:var(--green-deep);
+  }
+  .leaderboard-mine p{
+    margin:4px 0 0;font-weight:700;font-size:.92rem;line-height:1.8;
+    color:var(--muted);
+  }
+  .leaderboard-ranks{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;
+  }
+  .leaderboard-rank-box{
+    border:1.5px solid var(--line);border-radius:18px;background:#fff;
+    padding:10px 6px 8px;min-width:0;
+  }
+  .leaderboard-rank-box b{
+    display:block;font-weight:900;font-size:1.7rem;line-height:1.4;
+    color:var(--green);font-variant-numeric:tabular-nums;
+  }
+  .leaderboard-rank-box span{
+    display:block;font-weight:800;font-size:.85rem;line-height:1.65;
+    color:var(--muted);overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .leaderboard-mine-total{
+    margin-top:12px;font-weight:900;font-size:1rem;line-height:1.7;
+    color:var(--green-deep);font-variant-numeric:tabular-nums;
+  }
+  .leaderboard-allow-btn{
+    margin-top:12px;border:0;border-radius:999px;background:var(--green);
+    color:#fff;font:inherit;font-weight:900;font-size:.98rem;
+    line-height:1.6;padding:10px 28px;min-height:46px;max-width:100%;
+    touch-action:manipulation;-webkit-tap-highlight-color:rgba(21,154,76,.18);
+    transition:background .2s;
+  }
+  .leaderboard-allow-btn:hover,.leaderboard-allow-btn:active{
+    background:var(--green-deep);
+  }
+  .leaderboard-allow-btn:disabled{opacity:.6;cursor:default}
+  .leaderboard-list{
+    border:1.5px solid var(--line);border-radius:22px;background:#fff;
+    overflow:hidden;
+  }
+  .leaderboard-row{
+    display:flex;align-items:center;gap:12px;padding:11px 15px;
+    border-bottom:1px solid #edf3ee;min-width:0;
+  }
+  .leaderboard-row:last-child{border-bottom:0}
+  .leaderboard-row.is-me{background:#eef7f1}
+  .leaderboard-rank{
+    width:38px;height:38px;flex:none;border-radius:50%;
+    background:#eef3ef;color:var(--muted);display:grid;place-items:center;
+    font-weight:900;font-size:.98rem;line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .leaderboard-rank.r1{background:#ffe9b8;color:#8a6414}
+  .leaderboard-rank.r2{background:#e8ecea;color:#5c6b63}
+  .leaderboard-rank.r3{background:#f7e3d3;color:#a05a2e}
+  .leaderboard-who{flex:1;min-width:0}
+  .leaderboard-who strong{
+    display:flex;align-items:center;gap:7px;font-weight:900;
+    font-size:1rem;line-height:1.55;color:var(--ink);min-width:0;
+  }
+  .leaderboard-who strong .lb-name{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .leaderboard-you{
+    flex:none;border-radius:999px;background:var(--green);color:#fff;
+    font-size:.7rem;font-weight:900;line-height:1.7;padding:1px 9px;
+  }
+  .leaderboard-who small{
+    display:block;font-weight:700;font-size:.82rem;line-height:1.6;
+    color:var(--muted);overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .leaderboard-total{
+    flex:none;text-align:end;font-weight:900;font-size:1.05rem;
+    line-height:1.5;color:var(--green-deep);
+    font-variant-numeric:tabular-nums;
+  }
+  .leaderboard-total small{
+    display:block;font-weight:700;font-size:.72rem;line-height:1.55;
+    color:var(--muted);
+  }
+  .leaderboard-gap{
+    padding:7px 15px;text-align:center;font-weight:900;
+    color:#9db3a5;letter-spacing:3px;line-height:1.4;
+    border-bottom:1px solid #edf3ee;background:#f7fbf8;
+  }
+  .leaderboard-state{
+    margin:0;text-align:center;font-weight:700;font-size:.95rem;
+    line-height:1.9;color:var(--muted);padding:8px 6px;
+  }
+  .leaderboard-refresh{width:100%;justify-content:center;min-height:44px}
+  html[data-theme="dark"] .leaderboard-mine{
+    background:linear-gradient(180deg,#13241b,#101b15);border-color:#2b4a38;
+  }
+  html[data-theme="dark"] .leaderboard-mine h3,
+  html[data-theme="dark"] .leaderboard-mine-total{color:#a9e6c4}
+  html[data-theme="dark"] .leaderboard-rank-box{
+    background:#152219;border-color:#26382e;
+  }
+  html[data-theme="dark"] .leaderboard-rank-box b{color:#7fd6a8}
+  html[data-theme="dark"] .leaderboard-list{
+    background:#152219;border-color:#26382e;
+  }
+  html[data-theme="dark"] .leaderboard-row{border-bottom-color:#223528}
+  html[data-theme="dark"] .leaderboard-row.is-me{background:#173327}
+  html[data-theme="dark"] .leaderboard-rank{background:#1a2a21;color:#9db3a5}
+  html[data-theme="dark"] .leaderboard-rank.r1{background:#2a2110;color:#e8c97a}
+  html[data-theme="dark"] .leaderboard-rank.r2{background:#26382e;color:#c4dccb}
+  html[data-theme="dark"] .leaderboard-rank.r3{background:#2e2016;color:#e8b48a}
+  html[data-theme="dark"] .leaderboard-who strong{color:#e8f2ec}
+  html[data-theme="dark"] .leaderboard-total{color:#a9e6c4}
+  html[data-theme="dark"] .leaderboard-gap{
+    background:#101b15;border-bottom-color:#223528;color:#5f7a6a;
+  }
+
 </style>
 </head>
 <body>
@@ -12473,6 +12771,30 @@ try {
         <p id="siteAnnouncementText"></p>
         <button type="button" class="site-announcement-close"
                 id="siteAnnouncementClose" aria-label="إخفاء الإعلان">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <!-- تشجيع الدخول بالحساب (2026-12-29): شريط خفيف
+           لغير الداخلين فقط، يظهر بعد التأكد أنهم غير
+           داخلين، ويُخفى أسبوعين بزرّه. المزايا عملية:
+           حفظ سحابي واسترجاع، وترتيب المنافسة، ومزامنة
+           الأجهزة — والورد والمسبحة والصلاة للجميع -->
+      <div class="signin-strip" id="signinStrip" hidden>
+        <span class="signin-strip-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h9.5a4 4 0 0 0 .9-7.9A6 6 0 0 0 5.7 12 3.8 3.8 0 0 0 7 18.5Z"/><path d="m9.8 14.6 1.7 1.7 3-3.2"/></svg>
+        </span>
+        <span class="signin-strip-text">
+          <strong>احفظ تقدمك وشارك في المنافسة</strong>
+          <small>حفظ سحابي لإحصائياتك وإعداداتك وأذكارك
+            تسترجعه إذا غيّرت تلفونك، وترتيبك عالمياً
+            وفي دولتك.</small>
+        </span>
+        <button type="button" class="google-btn" id="signinStripBtn">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
+          <span>الدخول بجوجل</span>
+        </button>
+        <button type="button" class="signin-strip-close"
+                id="signinStripClose" aria-label="إخفاء دعوة الدخول">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
         </button>
       </div>
@@ -12953,6 +13275,22 @@ try {
           <p class="merged-hero-note" id="statOverallNote">متوسط جوانبك الأربعة تحت</p>
         </section>
 
+        <!-- لوحة المنافسة: ترتيب المشاركين بمجموع الاستغفار
+             عالمياً وفي دولة كل واحد، ولا يظهر فيها إلا من
+             سمح بظهوره من حسابه -->
+        <button type="button" class="leaderboard-entry" id="statsLeaderboardBtn">
+          <span class="leaderboard-entry-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.4M17 6h2.5a2.5 2.5 0 0 1-2.6 4.4"/></svg>
+          </span>
+          <span class="leaderboard-entry-text">
+            <strong>لوحة المنافسة</strong>
+            <small id="statsLeaderboardSub">عالمياً وفي دولتك بمجموع الاستغفار</small>
+          </span>
+          <span class="leaderboard-entry-chip" id="statsLeaderboardChip"
+                hidden>للمشاركين</span>
+          <span class="leaderboard-entry-arrow" aria-hidden="true">←</span>
+        </button>
+
         <!-- جوانبك بطاقات: كل جانب بنسبة وسببه وشريط، وأقلّ
              جانب معلَّم بـ«يحتاج اهتمامك» على بطاقته نفسها،
              والضغط على أي بطاقة يوصلك إلى مكانها -->
@@ -13052,6 +13390,34 @@ try {
 
         <p class="stats-note">تعكس هذه الأرقام ما سجّلته في الصفحة فقط،
           والأيام بلا عدّ أو قراءة لا تدخل في المعدل.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- لوحة المنافسة: الأوائل بمجموع الاستغفار، عالمياً أو
+       في دولة المشارك. لا يظهر فيها إلا من سمح بظهوره من
+       حسابه، ويظهر اسمه ودولته ومجموعه فقط دون بريده -->
+  <section class="view" id="view-leaderboard" aria-label="لوحة المنافسة" hidden>
+    <div class="sheet">
+      <div class="page-head">
+        <h2>لوحة المنافسة</h2>
+        <p>الترتيب بمجموع الاستغفار، ومن سمح بظهوره فقط</p>
+      </div>
+      <div class="leaderboard-wrap">
+        <div class="segmented leaderboard-scope" role="group"
+             aria-label="نطاق الترتيب">
+          <button type="button" id="leaderboardScopeWorld"
+                  aria-pressed="true">العالم</button>
+          <button type="button" id="leaderboardScopeCountry"
+                  aria-pressed="false">دولتي</button>
+        </div>
+        <section class="leaderboard-mine" id="leaderboardMine"
+                 aria-label="ترتيبك"></section>
+        <p class="leaderboard-state" id="leaderboardState" role="status"
+           aria-live="polite">جارٍ تحميل اللوحة…</p>
+        <div class="leaderboard-list" id="leaderboardList" hidden></div>
+        <button type="button" class="setting-action leaderboard-refresh"
+                id="leaderboardRefreshBtn">تحديث اللوحة</button>
       </div>
     </div>
   </section>
@@ -13298,14 +13664,52 @@ try {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.4-5.2 7-5.2s6.2 1.8 7 5.2"/></svg>
             </span>
             <span class="setting-text">
-              <strong id="accountTitle">الدخول اختياري</strong>
-              <small class="account-sub" id="accountSub">زامن إحصائياتك</small>
+              <strong id="accountTitle">احفظ تقدمك</strong>
+              <small class="account-sub" id="accountSub">اختياري، بضغطة واحدة</small>
             </span>
             <button type="button" class="google-btn" id="accountLoginBtn">
               <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
               <span>الدخول بجوجل</span>
             </button>
           </div>
+          <!-- مزايا الدخول العملية: ما يحصل عليه المشارك
+               بحسابه فوق الورد والمسبحة والصلاة المفتوحة
+               للجميع. عند الدخول تصير أيقوناتها خضراء
+               وعنوانها «تعمل الآن» -->
+          <p class="account-benefits-head" id="accountBenefitsHead">ادخل بجوجل بضغطة واحدة، واحصل على:</p>
+          <ul class="account-benefits" id="accountBenefits">
+            <li>
+              <span class="account-benefit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h9.5a4 4 0 0 0 .9-7.9A6 6 0 0 0 5.7 12 3.8 3.8 0 0 0 7 18.5Z"/><path d="m9.8 14.6 1.7 1.7 3-3.2"/></svg>
+              </span>
+              <span class="account-benefit-text">
+                <strong>حفظ سحابي واسترجاع</strong>
+                <small>إحصائياتك وإعداداتك وأذكارك الخاصة محفوظة
+                  بحسابك، وتسترجعها كما هي إذا غيّرت تلفونك
+                  أو انمسح متصفحك.</small>
+              </span>
+            </li>
+            <li>
+              <span class="account-benefit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.4M17 6h2.5a2.5 2.5 0 0 1-2.6 4.4"/></svg>
+              </span>
+              <span class="account-benefit-text">
+                <strong>ترتيبك في لوحة المنافسة</strong>
+                <small>اعرف ترتيبك بمجموع الاستغفار عالمياً وفي
+                  دولتك، ولا يظهر اسمك فيها إلا بسماحك.</small>
+              </span>
+            </li>
+            <li>
+              <span class="account-benefit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 3.5v5h-5M4 20.5v-5h5"/></svg>
+              </span>
+              <span class="account-benefit-text">
+                <strong>مزامنة بين أجهزتك</strong>
+                <small>مجموعك ومداومتك وتقدم وردك يتحدّث على كل
+                  جهاز تدخل منه بحسابك.</small>
+              </span>
+            </li>
+          </ul>
           <p class="account-status" id="accountStatus" role="status"
              aria-live="polite" hidden></p>
           <div class="account-actions" id="accountActions" hidden>
@@ -13316,9 +13720,28 @@ try {
             <button type="button" class="setting-action account-delete"
                     id="accountDeleteBtn">حذف بياناتي</button>
           </div>
-          <p class="account-note" id="accountNote">بدون دخول تبقى
-            إحصائياتك على جهازك. عند الدخول تُزامَن أعداد الاستغفار
-            والمداومة وحالة ورد اليوم، ويظهر اسمك وبريدك للمشرف فقط.</p>
+          <div class="account-board-row" id="accountBoardRow" hidden>
+            <span class="account-board-text">
+              <strong>الظهور في لوحة المنافسة</strong>
+              <small id="accountBoardSub">بسماحك يظهر اسمك ودولتك
+                ومجموع استغفارك وترتيبك عالمياً وفي دولتك،
+                دون بريدك. بدون سماحك لا تظهر لأحد.</small>
+            </span>
+            <button type="button" class="auto-enable-switch"
+                    id="accountBoardSwitch" role="switch"
+                    aria-checked="false"
+                    aria-label="الظهور في لوحة المنافسة"><i></i></button>
+          </div>
+          <button type="button" class="setting-action account-board-open"
+                  id="accountLeaderboardBtn">افتح لوحة المنافسة</button>
+          <p class="account-note" id="accountNote">الورد والمسبحة
+            وأوقات الصلاة للجميع بدون حساب. بدون دخول تبقى
+            إحصائياتك وإعداداتك على جهازك وحده، ولا تدخل الحفظ
+            السحابي ولا لوحة المنافسة. عند الدخول يظهر اسمك
+            وبريدك ودولتك التقريبية للمشرف فقط — تُعرف الدولة
+            تلقائياً من منطقة جهازك الزمنية أو موقع الصلاة،
+            بدون عنوان دقيق ودون سؤالك — وفي اللوحة لا تظهر
+            إلا بسماحك.</p>
         </div>
 
         <h3 class="settings-head">المظهر</h3>
@@ -15973,6 +16396,7 @@ var SECTION_TITLES = {
   tasbih: "المسبحة — استغفارات سيدي حسن البصري",
   settings: "الإعدادات — استغفارات سيدي حسن البصري",
   stats: "إحصائيتي — استغفارات سيدي حسن البصري",
+  leaderboard: "لوحة المنافسة — استغفارات سيدي حسن البصري",
   qibla: "القبلة — استغفارات سيدي حسن البصري",
   prayer: "أوقات الصلاة — استغفارات سيدي حسن البصري",
   adhkar: "الورد اللطيف للإمام الحداد — استغفارات سيدي حسن البصري"
@@ -15980,7 +16404,8 @@ var SECTION_TITLES = {
 var VIEW_SECTION = {
   home: "home", istighfar: "istighfar", day: "istighfar",
   tasbih: "tasbih", settings: "settings",
-  stats: "home", qibla: "home", adhkar: "home", prayer: "home"
+  stats: "home", leaderboard: "home", qibla: "home",
+  adhkar: "home", prayer: "home"
 };
 
 
@@ -15993,7 +16418,7 @@ function showView(view, opts){
      wird always stops it */
   if (typeof stopDeckAuto === "function") stopDeckAuto();
   currentView = view;
-  ["home", "istighfar", "day", "tasbih", "settings", "stats", "qibla", "adhkar", "prayer"].forEach(function(v){
+  ["home", "istighfar", "day", "tasbih", "settings", "stats", "leaderboard", "qibla", "adhkar", "prayer"].forEach(function(v){
     document.getElementById("view-" + v).hidden = v !== view;
   });
   if (view === "day"){
@@ -22728,9 +23153,18 @@ showView("home");
    participants/{uid} في قاعدة بيانات احمد: مجموع اليوم
    والأسبوع والكل، المداومة، حالة ورد اليوم، وملخص كل يوم
    (حتى لا يتكرر العدّ عند إعادة المزامنة ولا يضيع المجموع
-   عندما تُقصّ سجلات الجهاز القديمة). الاسم والبريد يظهران
-   للمشرف فقط، وتسجيل الخروج يوقف المزامنة، و«حذف بياناتي»
+   عندما تُقصّ سجلات الجهاز القديمة). الاسم والبريد والدولة
+   التقريبية (من منطقة الجهاز الزمنية أو موقع الصلاة، دولة
+   فقط بدون مدينة أو عنوان دقيق ودون سؤال المشارك — احمد:
+   «ما في داعي نطلب بصير غلبة اكثر عليهم») تظهر للمشرف فقط
+   ليفلتر بها الإحصائيات، وتسجيل الخروج يوقف المزامنة، و«حذف بياناتي»
    يمسح المستند. بدون دخول لا يغادر شيء الجهاز.
+   مزايا عملية للداخلين وحدهم (2026-12-29، احمد: «نعطيه
+   اشي عملي اذا دخل بالايميل بيوخذ خصائص اكثر واذا ما
+   فتح ايميله ما بتعطيه صلاحية»): حفظ سحابي لإعداداته
+   وأذكاره الخاصة وسجلاته في مستنده نفسه واسترجاعها على
+   أي جهاز، ولوحة المنافسة لا تُفتح إلا للداخلين. الورد
+   والمسبحة وأوقات الصلاة للجميع بدون حساب.
    مكتبة Firebase تُحمّل بعد فتح الصفحة بقليل حتى لا تؤخر
    الورد، وبنسختها الكلاسيكية مثل باقي سكربتات الصفحة */
 var participantUser = null;
@@ -22747,6 +23181,23 @@ var participantSuppressSync = false;
 var participantSuppressedUid = "";
 var participantBusy = false;
 var participantDeleteArmTimer = null;
+var participantAuthKnown = false; /* عرفنا داخل أم لا؟ قبلها
+   لا دعوة دخول بالرئيسية ولا قفل على اللوحة حتى لا
+   يومض شيء للداخلين أصلاً */
+var participantBackupBlocked = false; /* قواعد القاعدة رفضت
+   حقول الحفظ السحابي: المزامنة الأساسية تكمل وحدها */
+var participantLeaving = false; /* أثناء الخروج أو الحذف:
+   استرجاع آخر لحظة لا يعيد فتح الصفحة في وجهه */
+/* لوحة المنافسة: الظهور بسماح المشارك وحده (مفتاح في
+   حسابه بالإعدادات، وافتراضياً لا يظهر). من سمح يُكتب له
+   مستند خفيف في مجموعة leaderboard فيه اسمه ودولته ومجموع
+   استغفاره فقط — لا بريد ولا تفاصيل أيام — ويُحدَّث مع كل
+   مزامنة، وإيقاف السماح أو حذف البيانات يمسحه فوراً.
+   اختياره محفوظ في مستند حسابه فيبقى على كل أجهزته */
+var participantLeaderboardOptIn = null; /* null: لسا ما عرفنا اختياره */
+var participantLeaderboardKey = "";
+var participantLeaderboardBusy = false;
+var participantSyncedCountry = "";
 
 function accountEl(id){ return document.getElementById(id); }
 function setAccountStatus(text, kind){
@@ -22769,18 +23220,79 @@ function renderAccount(){
     sub.classList.toggle("is-email", !!participantUser.email);
     loginBtn.hidden = true;
     actions.hidden = false;
-    note.textContent = "المزامنة تعمل تلقائياً بعد العدّ والقراءة. " +
-      "تسجيل الخروج يوقفها، و«حذف بياناتي» يمسح ما زُومن من حسابك.";
+    note.textContent = "الحفظ السحابي والمزامنة يعملان تلقائياً: " +
+      "إحصائياتك وإعداداتك وأذكارك الخاصة محفوظة بحسابك " +
+      "وتسترجعها على أي جهاز تدخل منه. يظهر للمشرف اسمك " +
+      "وبريدك ودولتك التقريبية (من منطقة جهازك الزمنية أو " +
+      "موقع الصلاة، بدون عنوان دقيق). وفي لوحة المنافسة لا " +
+      "تظهر إلا بسماحك من المفتاح فوق، ويبقى ظهورك حتى " +
+      "توقفه أو تحذف بياناتك. تسجيل الخروج يوقف المزامنة، " +
+      "و«حذف بياناتي» يمسح ما حُفظ في حسابك.";
   } else {
-    title.textContent = "الدخول اختياري";
-    sub.textContent = "زامن إحصائياتك";
+    title.textContent = "احفظ تقدمك";
+    sub.textContent = "اختياري، بضغطة واحدة";
     sub.classList.remove("is-email");
     loginBtn.hidden = false;
     actions.hidden = true;
-    note.textContent = "بدون دخول تبقى إحصائياتك على جهازك. عند " +
-      "الدخول تُزامَن أعداد الاستغفار والمداومة وحالة ورد اليوم، " +
-      "ويظهر اسمك وبريدك للمشرف فقط.";
+    note.textContent = "الورد والمسبحة وأوقات الصلاة للجميع " +
+      "بدون حساب. بدون دخول تبقى إحصائياتك وإعداداتك على " +
+      "جهازك وحده، ولا تدخل الحفظ السحابي ولا لوحة " +
+      "المنافسة. عند الدخول يظهر اسمك وبريدك ودولتك " +
+      "التقريبية للمشرف فقط — تُعرف الدولة تلقائياً من " +
+      "منطقة جهازك الزمنية أو موقع الصلاة، بدون عنوان " +
+      "دقيق ودون سؤالك — وفي اللوحة لا تظهر إلا بسماحك.";
   }
+  /* المزايا العملية: دعوة لغير الداخلين، ومفعّلة للداخلين */
+  var benefits = accountEl("accountBenefits");
+  var benefitsHead = accountEl("accountBenefitsHead");
+  if (benefits)
+    benefits.classList.toggle("is-on", !!participantUser);
+  if (benefitsHead)
+    benefitsHead.textContent = participantUser
+      ? "مزايا حسابك تعمل الآن:"
+      : "ادخل بجوجل بضغطة واحدة، واحصل على:";
+  /* شريط الرئيسية: لغير الداخلين فقط، وبعد معرفة حالتهم،
+     وما أخفاه المشارك يبقى مخفياً أسبوعين */
+  var strip = accountEl("signinStrip");
+  if (strip){
+    var dismissedAt = 0;
+    try {
+      dismissedAt = Math.floor(Number(
+        deviceState.signinPromptDismissedAt)) || 0;
+    } catch(e){}
+    strip.hidden = !participantAuthKnown || !!participantUser ||
+      Date.now() - dismissedAt < 14 * 24 * 60 * 60 * 1000;
+  }
+  var stripBtn = accountEl("signinStripBtn");
+  if (stripBtn) stripBtn.disabled = participantBusy;
+  /* مدخل اللوحة في إحصائيتي يوضح أنها للمشاركين الداخلين */
+  var entrySub = accountEl("statsLeaderboardSub");
+  var entryChip = accountEl("statsLeaderboardChip");
+  if (entrySub && participantAuthKnown)
+    entrySub.textContent = participantUser
+      ? "عالمياً وفي دولتك بمجموع الاستغفار"
+      : "للمشاركين الداخلين بحسابهم — ادخل واعرف ترتيبك";
+  if (entryChip)
+    entryChip.hidden = !participantAuthKnown || !!participantUser;
+  var boardRow = accountEl("accountBoardRow");
+  var boardSwitch = accountEl("accountBoardSwitch");
+  var boardSub = accountEl("accountBoardSub");
+  if (boardRow) boardRow.hidden = !participantUser;
+  if (boardSwitch){
+    boardSwitch.setAttribute("aria-checked",
+      participantLeaderboardOptIn === true ? "true" : "false");
+    boardSwitch.disabled = participantBusy ||
+      participantLeaderboardBusy || !participantUser ||
+      participantLeaderboardOptIn === null;
+  }
+  if (boardSub && participantUser)
+    boardSub.textContent = participantLeaderboardOptIn === null
+      ? "جارٍ التحقق من اختيارك…"
+      : participantLeaderboardOptIn
+        ? "أنت ظاهر في اللوحة باسمك ودولتك ومجموعك، دون بريدك. " +
+          "أوقف المفتاح فيختفي اسمك فوراً."
+        : "بسماحك يظهر اسمك ودولتك ومجموع استغفارك وترتيبك " +
+          "عالمياً وفي دولتك، دون بريدك. بدون سماحك لا تظهر لأحد.";
   ["accountLoginBtn", "accountSyncBtn", "accountLogoutBtn",
    "accountDeleteBtn"].forEach(function(id){
     var btn = accountEl(id);
@@ -22867,7 +23379,17 @@ function ensureParticipantFirebase(){
         participantAuth.setPersistence(
           firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
       participantAuth.onAuthStateChanged(function(user){
+        var previousUid = participantUser ? participantUser.uid : "";
         participantUser = user || null;
+        participantAuthKnown = true;
+        if (participantUser && !previousUid)
+          participantLeaving = false;
+        if (!participantUser ||
+            participantUser.uid !== previousUid){
+          participantLeaderboardOptIn = null;
+          participantLeaderboardKey = "";
+          participantSyncedCountry = "";
+        }
         if (!participantUser){
           if (participantSyncTimer)
             clearTimeout(participantSyncTimer);
@@ -22882,6 +23404,12 @@ function ensureParticipantFirebase(){
         renderAccount();
         if (participantUser && !participantSuppressSync)
           syncParticipantStats(true);
+        /* اللوحة مفتوحة أثناء معرفة حالته: الداخل تُحمَّل
+           له، وغير الداخل يبقى على بطاقة الدعوة المقفلة */
+        if (typeof currentView !== "undefined" &&
+            currentView === "leaderboard" &&
+            typeof loadLeaderboard === "function")
+          loadLeaderboard();
       });
       return participantAuth.getRedirectResult()
         .then(function(result){
@@ -23046,15 +23574,719 @@ function participantSummarizeDaily(daily, legacyBase){
     lastActiveDate: lastActiveDate
   };
 }
+/* دولة المشارك تقريبياً وتلقائياً (2026-12-29، احمد «تمام»
+   بعد سؤاله «كيف بنعرفها تلقائي؟»): من منطقة الجهاز الزمنية
+   أولاً، فإن لم تُعرف فمن موقع الصلاة المختار/المحدد. الدولة
+   وحدها تُزامَن — لا مدينة ولا إحداثيات ولا منطقة زمنية —
+   ولا يُسأل المشارك عن شيء. مكة الافتراضية أو المختارة يدوياً
+   ليست دليلاً على دولة أحد، فلا تُحسب السعودية منها أبداً */
+var PARTICIPANT_TZ_COUNTRIES = {
+  "Asia/Jerusalem": "فلسطين", "Asia/Istanbul": "تركيا",
+  "Asia/Nicosia": "قبرص", "Asia/Tehran": "إيران",
+  "Asia/Kabul": "أفغانستان", "Asia/Karachi": "باكستان",
+  "Asia/Dhaka": "بنغلاديش", "Asia/Kolkata": "الهند",
+  "Asia/Calcutta": "الهند", "Asia/Colombo": "سريلانكا",
+  "Asia/Kathmandu": "نيبال", "Asia/Thimphu": "بوتان",
+  "Asia/Male": "المالديف", "Asia/Bangkok": "تايلاند",
+  "Asia/Singapore": "سنغافورة", "Asia/Manila": "الفلبين",
+  "Asia/Tokyo": "اليابان", "Asia/Seoul": "كوريا الجنوبية",
+  "Asia/Shanghai": "الصين", "Asia/Urumqi": "الصين",
+  "Asia/Hong_Kong": "هونغ كونغ", "Asia/Taipei": "تايوان",
+  "Asia/Ho_Chi_Minh": "فيتنام", "Asia/Yangon": "ميانمار",
+  "Asia/Phnom_Penh": "كمبوديا", "Asia/Vientiane": "لاوس",
+  "Asia/Brunei": "بروناي", "Asia/Kuching": "ماليزيا",
+  "Asia/Makassar": "إندونيسيا", "Asia/Jayapura": "إندونيسيا",
+  "Asia/Pontianak": "إندونيسيا", "Asia/Dili": "تيمور الشرقية",
+  "Asia/Almaty": "كازاخستان", "Asia/Qyzylorda": "كازاخستان",
+  "Asia/Aqtobe": "كازاخستان", "Asia/Atyrau": "كازاخستان",
+  "Asia/Oral": "كازاخستان", "Asia/Tashkent": "أوزبكستان",
+  "Asia/Samarkand": "أوزبكستان", "Asia/Bishkek": "قيرغيزستان",
+  "Asia/Dushanbe": "طاجيكستان", "Asia/Ashgabat": "تركمانستان",
+  "Asia/Ulaanbaatar": "منغوليا", "Asia/Hovd": "منغوليا",
+  "Asia/Tbilisi": "جورجيا", "Asia/Yerevan": "أرمينيا",
+  "Asia/Baku": "أذربيجان",
+  "Europe/Brussels": "بلجيكا", "Europe/Vienna": "النمسا",
+  "Europe/Zurich": "سويسرا", "Europe/Copenhagen": "الدنمارك",
+  "Europe/Oslo": "النرويج", "Europe/Helsinki": "فنلندا",
+  "Europe/Dublin": "أيرلندا", "Europe/Lisbon": "البرتغال",
+  "Atlantic/Madeira": "البرتغال", "Atlantic/Azores": "البرتغال",
+  "Atlantic/Canary": "إسبانيا", "Europe/Athens": "اليونان",
+  "Europe/Warsaw": "بولندا", "Europe/Prague": "التشيك",
+  "Europe/Budapest": "المجر", "Europe/Bucharest": "رومانيا",
+  "Europe/Sofia": "بلغاريا", "Europe/Zagreb": "كرواتيا",
+  "Europe/Belgrade": "صربيا", "Europe/Kyiv": "أوكرانيا",
+  "Europe/Kiev": "أوكرانيا", "Europe/Minsk": "بيلاروس",
+  "Europe/Moscow": "روسيا", "Europe/Kaliningrad": "روسيا",
+  "Europe/Samara": "روسيا", "Asia/Yekaterinburg": "روسيا",
+  "Asia/Omsk": "روسيا", "Asia/Novosibirsk": "روسيا",
+  "Asia/Krasnoyarsk": "روسيا", "Asia/Irkutsk": "روسيا",
+  "Asia/Yakutsk": "روسيا", "Asia/Vladivostok": "روسيا",
+  "Asia/Magadan": "روسيا", "Asia/Kamchatka": "روسيا",
+  "Europe/Tallinn": "إستونيا", "Europe/Riga": "لاتفيا",
+  "Europe/Vilnius": "ليتوانيا", "Europe/Bratislava": "سلوفاكيا",
+  "Europe/Ljubljana": "سلوفينيا",
+  "Europe/Sarajevo": "البوسنة والهرسك",
+  "Europe/Skopje": "مقدونيا الشمالية",
+  "Europe/Podgorica": "الجبل الأسود", "Europe/Tirana": "ألبانيا",
+  "Europe/Chisinau": "مولدوفا", "Europe/Nicosia": "قبرص",
+  "Europe/Malta": "مالطا", "Europe/Luxembourg": "لوكسمبورغ",
+  "Atlantic/Reykjavik": "آيسلندا",
+  "Africa/Nouakchott": "موريتانيا", "Africa/Djibouti": "جيبوتي",
+  "Africa/Mogadishu": "الصومال", "Africa/Asmara": "إريتريا",
+  "Africa/Juba": "جنوب السودان", "Africa/Ndjamena": "تشاد",
+  "Africa/Niamey": "النيجر", "Africa/Bamako": "مالي",
+  "Africa/Ouagadougou": "بوركينا فاسو", "Africa/Conakry": "غينيا",
+  "Africa/Freetown": "سيراليون", "Africa/Monrovia": "ليبيريا",
+  "Africa/Lome": "توغو", "Africa/Porto-Novo": "بنين",
+  "Africa/Dakar": "السنغال", "Africa/Abidjan": "ساحل العاج",
+  "Africa/Accra": "غانا", "Africa/Lagos": "نيجيريا",
+  "Africa/Douala": "الكاميرون", "Africa/Libreville": "الغابون",
+  "Africa/Brazzaville": "الكونغو",
+  "Africa/Kinshasa": "الكونغو الديمقراطية",
+  "Africa/Luanda": "أنغولا", "Africa/Lusaka": "زامبيا",
+  "Africa/Harare": "زيمبابوي", "Africa/Maputo": "موزمبيق",
+  "Africa/Dar_es_Salaam": "تنزانيا", "Africa/Kampala": "أوغندا",
+  "Africa/Kigali": "رواندا", "Africa/Bujumbura": "بوروندي",
+  "Africa/Nairobi": "كينيا", "Africa/Addis_Ababa": "إثيوبيا",
+  "Africa/Antananarivo": "مدغشقر", "Africa/Windhoek": "ناميبيا",
+  "Africa/Gaborone": "بوتسوانا", "Africa/Maseru": "ليسوتو",
+  "Africa/Mbabane": "إسواتيني", "Africa/Blantyre": "مالاوي",
+  "Indian/Mauritius": "موريشيوس",
+  "Africa/Johannesburg": "جنوب أفريقيا",
+  "America/Detroit": "أمريكا", "America/Kentucky/Louisville": "أمريكا",
+  "America/Indiana/Indianapolis": "أمريكا",
+  "America/Indiana/Knox": "أمريكا", "America/Menominee": "أمريكا",
+  "America/Denver": "أمريكا", "America/Boise": "أمريكا",
+  "America/Phoenix": "أمريكا", "America/Anchorage": "أمريكا",
+  "America/Juneau": "أمريكا", "America/Nome": "أمريكا",
+  "America/Adak": "أمريكا", "Pacific/Honolulu": "أمريكا",
+  "America/Vancouver": "كندا", "America/Edmonton": "كندا",
+  "America/Winnipeg": "كندا", "America/Halifax": "كندا",
+  "America/St_Johns": "كندا", "America/Regina": "كندا",
+  "America/Montreal": "كندا", "America/Whitehorse": "كندا",
+  "America/Yellowknife": "كندا", "America/Iqaluit": "كندا",
+  "America/Mexico_City": "المكسيك", "America/Cancun": "المكسيك",
+  "America/Merida": "المكسيك", "America/Monterrey": "المكسيك",
+  "America/Mazatlan": "المكسيك", "America/Chihuahua": "المكسيك",
+  "America/Hermosillo": "المكسيك", "America/Tijuana": "المكسيك",
+  "America/Ciudad_Juarez": "المكسيك",
+  "America/Sao_Paulo": "البرازيل", "America/Manaus": "البرازيل",
+  "America/Belem": "البرازيل", "America/Fortaleza": "البرازيل",
+  "America/Recife": "البرازيل", "America/Bahia": "البرازيل",
+  "America/Campo_Grande": "البرازيل", "America/Cuiaba": "البرازيل",
+  "America/Porto_Velho": "البرازيل", "America/Boa_Vista": "البرازيل",
+  "America/Rio_Branco": "البرازيل",
+  "America/Argentina/Buenos_Aires": "الأرجنتين",
+  "America/Argentina/Cordoba": "الأرجنتين",
+  "America/Argentina/Mendoza": "الأرجنتين",
+  "America/Argentina/Salta": "الأرجنتين",
+  "America/Argentina/Tucuman": "الأرجنتين",
+  "America/Santiago": "تشيلي", "America/Punta_Arenas": "تشيلي",
+  "America/Bogota": "كولومبيا", "America/Lima": "بيرو",
+  "America/Caracas": "فنزويلا", "America/Quito": "الإكوادور",
+  "America/Guayaquil": "الإكوادور", "America/La_Paz": "بوليفيا",
+  "America/Asuncion": "باراغواي", "America/Montevideo": "أوروغواي",
+  "America/Havana": "كوبا", "America/Santo_Domingo": "الدومينيكان",
+  "America/Puerto_Rico": "بورتوريكو",
+  "America/Port-au-Prince": "هايتي", "America/Jamaica": "جامايكا",
+  "America/Nassau": "البهاما", "America/Panama": "بنما",
+  "America/Costa_Rica": "كوستاريكا", "America/Guatemala": "غواتيمالا",
+  "America/Tegucigalpa": "هندوراس", "America/Managua": "نيكاراغوا",
+  "America/El_Salvador": "السلفادور", "America/Belize": "بليز",
+  "America/Guyana": "غيانا", "America/Paramaribo": "سورينام",
+  "America/Nuuk": "غرينلاند", "America/Godthab": "غرينلاند",
+  "Australia/Melbourne": "أستراليا", "Australia/Brisbane": "أستراليا",
+  "Australia/Perth": "أستراليا", "Australia/Adelaide": "أستراليا",
+  "Australia/Hobart": "أستراليا", "Australia/Darwin": "أستراليا",
+  "Australia/Canberra": "أستراليا", "Australia/Currie": "أستراليا",
+  "Australia/Eucla": "أستراليا", "Australia/Lord_Howe": "أستراليا",
+  "Australia/Broken_Hill": "أستراليا",
+  "Pacific/Auckland": "نيوزيلندا", "Pacific/Chatham": "نيوزيلندا",
+  "Pacific/Port_Moresby": "بابوا غينيا الجديدة",
+  "Pacific/Fiji": "فيجي"
+};
+/* أسماء الدول كما ترجعها خدمة الموقع التقريبي بالإنجليزية،
+   تُترجم حتى تبقى الفلترة في اللوحة باسم واحد لكل دولة */
+var PARTICIPANT_COUNTRY_NAMES = {
+  "Kuwait": "الكويت", "Jordan": "الأردن", "Saudi Arabia": "السعودية",
+  "Egypt": "مصر", "United Arab Emirates": "الإمارات", "Qatar": "قطر",
+  "Bahrain": "البحرين", "Oman": "عُمان", "Iraq": "العراق",
+  "Syria": "سوريا", "Lebanon": "لبنان", "Palestine": "فلسطين",
+  "State of Palestine": "فلسطين", "Yemen": "اليمن", "Libya": "ليبيا",
+  "Tunisia": "تونس", "Algeria": "الجزائر", "Morocco": "المغرب",
+  "Sudan": "السودان", "Turkey": "تركيا", "Türkiye": "تركيا",
+  "United Kingdom": "بريطانيا", "Germany": "ألمانيا",
+  "France": "فرنسا", "Spain": "إسبانيا", "Italy": "إيطاليا",
+  "Netherlands": "هولندا", "Sweden": "السويد", "Canada": "كندا",
+  "United States": "أمريكا", "United States of America": "أمريكا",
+  "USA": "أمريكا", "Australia": "أستراليا", "Malaysia": "ماليزيا",
+  "Indonesia": "إندونيسيا", "Belgium": "بلجيكا", "Austria": "النمسا",
+  "Switzerland": "سويسرا", "Denmark": "الدنمارك", "Norway": "النرويج",
+  "Finland": "فنلندا", "Ireland": "أيرلندا", "Portugal": "البرتغال",
+  "Greece": "اليونان", "Poland": "بولندا", "Czechia": "التشيك",
+  "Czech Republic": "التشيك", "Hungary": "المجر", "Romania": "رومانيا",
+  "Bulgaria": "بلغاريا", "Croatia": "كرواتيا", "Serbia": "صربيا",
+  "Ukraine": "أوكرانيا", "Russia": "روسيا", "Belarus": "بيلاروس",
+  "Georgia": "جورجيا", "Armenia": "أرمينيا", "Azerbaijan": "أذربيجان",
+  "Iran": "إيران", "Afghanistan": "أفغانستان", "Pakistan": "باكستان",
+  "Bangladesh": "بنغلاديش", "India": "الهند",
+  "Sri Lanka": "سريلانكا", "Nepal": "نيبال", "Thailand": "تايلاند",
+  "Singapore": "سنغافورة", "Philippines": "الفلبين",
+  "Japan": "اليابان", "South Korea": "كوريا الجنوبية",
+  "China": "الصين", "Taiwan": "تايوان", "Hong Kong": "هونغ كونغ",
+  "New Zealand": "نيوزيلندا", "South Africa": "جنوب أفريقيا",
+  "Nigeria": "نيجيريا", "Kenya": "كينيا", "Ghana": "غانا",
+  "Ethiopia": "إثيوبيا", "Mauritania": "موريتانيا",
+  "Djibouti": "جيبوتي", "Somalia": "الصومال", "Eritrea": "إريتريا",
+  "South Sudan": "جنوب السودان", "Chad": "تشاد", "Niger": "النيجر",
+  "Mali": "مالي", "Senegal": "السنغال", "Ivory Coast": "ساحل العاج",
+  "Cameroon": "الكاميرون", "Angola": "أنغولا", "Zambia": "زامبيا",
+  "Zimbabwe": "زيمبابوي", "Mozambique": "موزمبيق",
+  "Tanzania": "تنزانيا", "Uganda": "أوغندا", "Rwanda": "رواندا",
+  "Madagascar": "مدغشقر", "Namibia": "ناميبيا",
+  "Botswana": "بوتسوانا", "Mexico": "المكسيك", "Brazil": "البرازيل",
+  "Argentina": "الأرجنتين", "Chile": "تشيلي", "Colombia": "كولومبيا",
+  "Peru": "بيرو", "Venezuela": "فنزويلا", "Ecuador": "الإكوادور",
+  "Bolivia": "بوليفيا", "Paraguay": "باراغواي",
+  "Uruguay": "أوروغواي", "Cuba": "كوبا",
+  "Dominican Republic": "الدومينيكان", "Panama": "بنما",
+  "Costa Rica": "كوستاريكا", "Guatemala": "غواتيمالا",
+  "Honduras": "هندوراس", "Nicaragua": "نيكاراغوا",
+  "El Salvador": "السلفادور", "Kazakhstan": "كازاخستان",
+  "Uzbekistan": "أوزبكستان", "Kyrgyzstan": "قيرغيزستان",
+  "Tajikistan": "طاجيكستان", "Turkmenistan": "تركمانستان",
+  "Mongolia": "منغوليا", "Vietnam": "فيتنام", "Myanmar": "ميانمار",
+  "Cambodia": "كمبوديا", "Laos": "لاوس", "Brunei": "بروناي",
+  "Cyprus": "قبرص", "Malta": "مالطا", "Luxembourg": "لوكسمبورغ",
+  "Iceland": "آيسلندا", "Estonia": "إستونيا", "Latvia": "لاتفيا",
+  "Lithuania": "ليتوانيا", "Slovakia": "سلوفاكيا",
+  "Slovenia": "سلوفينيا", "Bosnia and Herzegovina": "البوسنة والهرسك",
+  "North Macedonia": "مقدونيا الشمالية", "Montenegro": "الجبل الأسود",
+  "Albania": "ألبانيا", "Moldova": "مولدوفا"
+};
+function participantCountryForTz(tzName){
+  if (!tzName) return "";
+  /* مدن الصلاة نفسها تحمل دولة كل منطقة زمنية فيها */
+  if (typeof CITIES !== "undefined"){
+    for (var i = 0; i < CITIES.length; i++)
+      if (CITIES[i][4] === tzName) return CITIES[i][1];
+  }
+  return PARTICIPANT_TZ_COUNTRIES[tzName] || "";
+}
+function participantCountry(){
+  var deviceTz = null;
+  try {
+    deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+  } catch(e){}
+  var byDevice = participantCountryForTz(deviceTz);
+  if (byDevice) return byDevice;
+  /* منطقة الجهاز غير معروفة: موقع الصلاة إن كان مختاراً أو
+     محدداً فعلاً، لا مكة الافتراضية/المختارة يدوياً */
+  if (typeof prayerPlace === "undefined" || !prayerPlace ||
+      !prayerPlace.chosen || prayerPlace.source === "makkah")
+    return "";
+  var label = String(prayerPlace.label || "");
+  if (label.indexOf("مكة المكرمة") === 0) return "";
+  var byPlaceTz = participantCountryForTz(prayerPlace.tzName);
+  if (byPlaceTz) return byPlaceTz;
+  if (isFinite(prayerPlace.lat) && isFinite(prayerPlace.lng) &&
+      typeof nearestCity === "function"){
+    var city = nearestCity(prayerPlace.lat, prayerPlace.lng);
+    if (city) return city[1];
+  }
+  var parts = label.split(/[،,]/);
+  if (parts.length > 1){
+    var tail = parts.slice(1).join("،").replace(/\s+/g, " ").trim();
+    if (tail && tail !== "موقعك الحالي")
+      return (PARTICIPANT_COUNTRY_NAMES[tail] || tail).slice(0, 60);
+  }
+  return "";
+}
+/* ---------- الحفظ السحابي والاسترجاع ----------
+   مزايا الداخل بحسابه: إعداداته وأذكاره الخاصة وسجلاته
+   محفوظة في مستند حسابه نفسه، فيسترجعها على تلفون جديد
+   كما هي. الإعدادات بآخر تعديل من أي جهاز، والسجلات
+   والأذكار بدمج لا يضيّع شيئاً (الأكبر لكل يوم وذكر،
+   والأذكار الخاصة باتحاد الجهازين). موقع الصلاة وإحداثياته
+   لا تُحفظ سحابياً أبداً: لكل جهاز موقعه. كتابة الحفظ
+   خطوة منفصلة بعد مزامنة الأعداد، فإن رفضتها قواعد
+   القاعدة بقيت المزامنة الأساسية تعمل وحدها */
+var PARTICIPANT_SETTINGS_KEYS = ["theme", "color", "readMode",
+  "daysLayout", "prayerCardMode", "prayerTimeStrip",
+  "prayerMethod", "asrFactor", "prayerOffsets", "timeFormat",
+  "countdownSeconds", "prayerQibla", "prayerCountdownSize",
+  "homeLayout", "homeLayoutVersion", "homeIconsUnified",
+  "bodySize"];
+function participantStableJson(value){
+  if (value === null || typeof value !== "object")
+    return JSON.stringify(value === undefined ? null : value);
+  if (Array.isArray(value))
+    return "[" + value.map(participantStableJson).join(",") + "]";
+  return "{" + Object.keys(value).sort().map(function(key){
+    return JSON.stringify(key) + ":" +
+      participantStableJson(value[key]);
+  }).join(",") + "}";
+}
+function participantIsPlainObject(value){
+  return !!value && typeof value === "object" &&
+    !Array.isArray(value);
+}
+function participantCleanCountMap(raw, maxKeys, keepZero){
+  var clean = {};
+  if (!participantIsPlainObject(raw)) return clean;
+  Object.keys(raw).sort().slice(0, maxKeys || 200)
+    .forEach(function(key){
+      var n = participantCleanCount(raw[key]);
+      if (n > 0 || keepZero) clean[key.slice(0, 120)] = n;
+    });
+  return clean;
+}
+function participantDateValue(key){
+  var parts = String(key || "").split("-");
+  if (parts.length !== 3) return 0;
+  var date = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+  if (date.getFullYear() !== +parts[0] ||
+      date.getMonth() !== +parts[1] - 1 ||
+      date.getDate() !== +parts[2]) return 0;
+  return date.getTime();
+}
+function participantCleanDateCounts(raw, maxDays){
+  var clean = {};
+  if (!participantIsPlainObject(raw)) return clean;
+  Object.keys(raw).filter(function(key){
+    return participantDateValue(key) > 0;
+  }).sort(function(a, b){
+    return participantDateValue(a) - participantDateValue(b);
+  }).slice(-(maxDays || 400)).forEach(function(key){
+    var n = participantCleanCount(raw[key]);
+    if (n > 0) clean[key] = n;
+  });
+  return clean;
+}
+function participantCleanDhikrHistory(raw){
+  var clean = {};
+  if (!participantIsPlainObject(raw)) return clean;
+  Object.keys(raw).filter(function(key){
+    return participantDateValue(key) > 0;
+  }).sort(function(a, b){
+    return participantDateValue(a) - participantDateValue(b);
+  }).slice(-400).forEach(function(key){
+    var counts = participantCleanCountMap(raw[key], 80);
+    if (Object.keys(counts).length) clean[key] = counts;
+  });
+  return clean;
+}
+function participantCleanCustom(raw){
+  var clean = [];
+  if (!Array.isArray(raw)) return clean;
+  raw.forEach(function(text){
+    text = String(text || "").replace(/\s+/g, " ").trim()
+      .slice(0, 120);
+    if (text && clean.indexOf(text) === -1 && clean.length < 30 &&
+        (typeof DHIKRS === "undefined" ||
+         DHIKRS.indexOf(text) === -1))
+      clean.push(text);
+  });
+  return clean;
+}
+function participantCleanWirdHistory(raw){
+  var clean = {};
+  if (!participantIsPlainObject(raw)) return clean;
+  var cutoff = Date.now() - 60 * 24 * 60 * 60 * 1000;
+  Object.keys(raw).sort().slice(-200).forEach(function(key){
+    var parts = key.split("|");
+    var entry = raw[key];
+    if (parts.length !== 2 || typeof WIRDS === "undefined" ||
+        !WIRDS[parts[1]] || !participantIsPlainObject(entry))
+      return;
+    if (participantDateValue(parts[0]) < cutoff) return;
+    var total = WIRDS[parts[1]].length;
+    var read = Math.min(total,
+      participantCleanCount(entry.read, 1000));
+    if (read > 0)
+      clean[key] = {read: read, total: total, done: read === total};
+  });
+  return clean;
+}
+function participantCleanReadState(rawState, rawDates){
+  var state = {}, dates = {};
+  if (!participantIsPlainObject(rawState) ||
+      typeof WIRDS === "undefined")
+    return {readState: state, readStateDates: dates};
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  Object.keys(WIRDS).forEach(function(day){
+    var marks = rawState[day];
+    var when = participantIsPlainObject(rawDates)
+      ? String(rawDates[day] || "") : "";
+    var markedAt = participantDateValue(when);
+    if (!Array.isArray(marks) || !markedAt) return;
+    var ageDays = Math.round((today.getTime() - markedAt) /
+      86400000);
+    if (!(ageDays >= 0 && ageDays <= 6)) return;
+    state[day] = WIRDS[day].map(function(_, i){
+      return marks[i] === true;
+    });
+    dates[day] = when;
+  });
+  return {readState: state, readStateDates: dates};
+}
+function participantCleanWirdLatif(raw){
+  var clean = {};
+  if (!participantIsPlainObject(raw)) return clean;
+  ["morning", "evening"].forEach(function(period){
+    var mine = raw[period];
+    if (!participantIsPlainObject(mine) ||
+        !participantDateValue(mine.date)) return;
+    var counts = {};
+    if (participantIsPlainObject(mine.counts))
+      Object.keys(mine.counts).slice(0, 80).forEach(function(key){
+        var n = participantCleanCount(mine.counts[key], 10000);
+        if (n > 0) counts[key.slice(0, 20)] = n;
+      });
+    if (Object.keys(counts).length)
+      clean[period] = {date: String(mine.date), counts: counts};
+  });
+  return clean;
+}
+function participantCleanBookmarks(raw){
+  var clean = {wird: [], adhkar: []};
+  if (!participantIsPlainObject(raw)) return clean;
+  ["wird", "adhkar"].forEach(function(kind){
+    if (!Array.isArray(raw[kind])) return;
+    raw[kind].forEach(function(key){
+      if (typeof key === "string" && key.length < 40 &&
+          clean[kind].indexOf(key) === -1 &&
+          clean[kind].length < 200)
+        clean[kind].push(key);
+    });
+  });
+  return clean;
+}
+function participantCleanData(raw){
+  raw = participantIsPlainObject(raw) ? raw : {};
+  var custom = participantCleanCustom(raw.custom);
+  var notes = {};
+  if (participantIsPlainObject(raw.customNotes))
+    custom.forEach(function(name){
+      var note = String(raw.customNotes[name] || "")
+        .replace(/\s+/g, " ").trim().slice(0, 80);
+      if (note) notes[name] = note;
+    });
+  var daily = {date: "", counts: {}};
+  if (participantIsPlainObject(raw.daily) &&
+      participantDateValue(raw.daily.date))
+    daily = {date: String(raw.daily.date),
+      counts: participantCleanCountMap(raw.daily.counts, 80)};
+  var read = participantCleanReadState(
+    raw.readState, raw.readStateDates);
+  return {
+    custom: custom,
+    customTargets: participantCleanCountMap(
+      raw.customTargets, 60, true),
+    customNotes: notes,
+    counts: participantCleanCountMap(raw.counts, 200),
+    history: participantCleanDateCounts(raw.history, 400),
+    dhikrHistory: participantCleanDhikrHistory(raw.dhikrHistory),
+    daily: daily,
+    wirdHistory: participantCleanWirdHistory(raw.wirdHistory),
+    readState: read.readState,
+    readStateDates: read.readStateDates,
+    wirdLatif: participantCleanWirdLatif(raw.wirdLatif),
+    deckBookmarks: participantCleanBookmarks(raw.deckBookmarks)
+  };
+}
+function participantDataPayload(){
+  return participantCleanData({
+    custom: tasbihState.custom,
+    customTargets: tasbihState.customTargets,
+    customNotes: tasbihState.customNotes,
+    counts: tasbihState.counts,
+    history: tasbihState.history,
+    dhikrHistory: tasbihState.dhikrHistory,
+    daily: tasbihState.daily,
+    wirdHistory: wirdHistory,
+    readState: readState,
+    readStateDates: readStateDates,
+    wirdLatif: deviceState.wirdLatif,
+    deckBookmarks: deckBookmarks
+  });
+}
+function participantMergeCountMaps(a, b){
+  var merged = {};
+  [a, b].forEach(function(map){
+    Object.keys(map || {}).forEach(function(key){
+      merged[key] = Math.max(merged[key] || 0, map[key] || 0);
+    });
+  });
+  return merged;
+}
+function participantMergeData(cloudRaw, local){
+  var cloud = participantCleanData(cloudRaw);
+  var custom = local.custom.slice();
+  cloud.custom.forEach(function(name){
+    if (custom.indexOf(name) === -1 && custom.length < 30)
+      custom.push(name);
+  });
+  var notes = {};
+  custom.forEach(function(name){
+    var note = local.customNotes[name] ||
+      cloud.customNotes[name] || "";
+    if (note) notes[name] = note;
+  });
+  var dhikrHistory = {};
+  [cloud.dhikrHistory, local.dhikrHistory].forEach(function(map){
+    Object.keys(map).forEach(function(day){
+      dhikrHistory[day] = participantMergeCountMaps(
+        dhikrHistory[day], map[day]);
+    });
+  });
+  var daily = local.daily;
+  if (participantDateValue(cloud.daily.date) >
+      participantDateValue(local.daily.date))
+    daily = cloud.daily;
+  else if (cloud.daily.date === local.daily.date)
+    daily = {date: local.daily.date,
+      counts: participantMergeCountMaps(
+        cloud.daily.counts, local.daily.counts)};
+  var wirdHist = {};
+  [cloud.wirdHistory, local.wirdHistory].forEach(function(map){
+    Object.keys(map).forEach(function(key){
+      if (!wirdHist[key] || map[key].read > wirdHist[key].read)
+        wirdHist[key] = map[key];
+    });
+  });
+  var mergedRead = {readState: {}, readStateDates: {}};
+  if (typeof WIRDS !== "undefined")
+    Object.keys(WIRDS).forEach(function(day){
+      var cloudAt = participantDateValue(
+        cloud.readStateDates[day]);
+      var localAt = participantDateValue(
+        local.readStateDates[day]);
+      if (!cloudAt && !localAt) return;
+      if (cloudAt > localAt){
+        mergedRead.readState[day] = cloud.readState[day];
+        mergedRead.readStateDates[day] =
+          cloud.readStateDates[day];
+      } else if (localAt > cloudAt){
+        mergedRead.readState[day] = local.readState[day];
+        mergedRead.readStateDates[day] =
+          local.readStateDates[day];
+      } else {
+        mergedRead.readState[day] = WIRDS[day].map(
+          function(_, i){
+            return !!(cloud.readState[day] &&
+              cloud.readState[day][i]) ||
+              !!(local.readState[day] &&
+                local.readState[day][i]);
+          });
+        mergedRead.readStateDates[day] =
+          local.readStateDates[day];
+      }
+    });
+  var latif = {};
+  ["morning", "evening"].forEach(function(period){
+    var c = cloud.wirdLatif[period];
+    var l = local.wirdLatif[period];
+    if (c && l && c.date === l.date)
+      latif[period] = {date: l.date,
+        counts: participantMergeCountMaps(c.counts, l.counts)};
+    else if (c && (!l || participantDateValue(c.date) >
+        participantDateValue(l.date)))
+      latif[period] = c;
+    else if (l) latif[period] = l;
+  });
+  var bookmarks = {wird: [], adhkar: []};
+  ["wird", "adhkar"].forEach(function(kind){
+    bookmarks[kind] = local.deckBookmarks[kind].slice();
+    cloud.deckBookmarks[kind].forEach(function(key){
+      if (bookmarks[kind].indexOf(key) === -1 &&
+          bookmarks[kind].length < 200)
+        bookmarks[kind].push(key);
+    });
+  });
+  return participantCleanData({
+    custom: custom,
+    customTargets: participantMergeCountMaps(
+      cloud.customTargets, local.customTargets),
+    customNotes: notes,
+    counts: participantMergeCountMaps(cloud.counts, local.counts),
+    history: participantMergeCountMaps(
+      cloud.history, local.history),
+    dhikrHistory: dhikrHistory,
+    daily: daily,
+    wirdHistory: wirdHist,
+    readState: mergedRead.readState,
+    readStateDates: mergedRead.readStateDates,
+    wirdLatif: latif,
+    deckBookmarks: bookmarks
+  });
+}
+function participantApplyData(data){
+  tasbihState.custom = data.custom;
+  tasbihState.customTargets = data.customTargets;
+  tasbihState.customNotes = data.customNotes;
+  tasbihState.counts = data.counts;
+  tasbihState.history = data.history;
+  tasbihState.dhikrHistory = data.dhikrHistory;
+  tasbihState.daily = data.daily;
+  wirdHistory = data.wirdHistory;
+  readState = data.readState;
+  readStateDates = data.readStateDates;
+  deviceState.wirdLatif = data.wirdLatif;
+  deckBookmarks = data.deckBookmarks;
+  deviceState.deckBookmarks = data.deckBookmarks;
+}
+function participantSettingsPayload(){
+  var device = {};
+  PARTICIPANT_SETTINGS_KEYS.forEach(function(key){
+    if (deviceState[key] !== undefined)
+      device[key] = deviceState[key];
+  });
+  /* أثناء تخصيص الرئيسية المعاينة لا تُحفظ سحابياً: الترتيب
+     وشكل الصلاة كما كانا قبل التخصيص */
+  if (typeof homeEditPreview !== "undefined" && homeEditPreview){
+    if (homeEditPreview.storedLayout === undefined)
+      delete device.homeLayout;
+    else device.homeLayout = homeEditPreview.storedLayout;
+    if (homeEditPreview.storedPrayerMode === undefined)
+      delete device.prayerCardMode;
+    else device.prayerCardMode = homeEditPreview.storedPrayerMode;
+  }
+  if (typeof bodySize === "number" && isFinite(bodySize))
+    device.bodySize = bodySize;
+  return {
+    device: device,
+    tasbih: {
+      shape: tasbihState.shape,
+      bigNumber: tasbihState.bigNumber,
+      vibrate: tasbihState.vibrate !== false,
+      auto: tasbihState.auto,
+      target: tasbihState.target,
+      dhikr: tasbihState.dhikr
+    }
+  };
+}
+function participantCleanSettings(raw){
+  if (!participantIsPlainObject(raw) ||
+      !participantIsPlainObject(raw.values))
+    return null;
+  var ms = Math.floor(Number(raw.updatedAtMs));
+  if (!isFinite(ms) || ms <= 0) return null;
+  var values = raw.values;
+  if (participantStableJson(values).length > 30000) return null;
+  var device = {};
+  if (participantIsPlainObject(values.device))
+    PARTICIPANT_SETTINGS_KEYS.forEach(function(key){
+      var value = values.device[key];
+      if (value === undefined || value === null) return;
+      if (typeof value === "string")
+        device[key] = value.slice(0, 60);
+      else if (typeof value === "number" && isFinite(value))
+        device[key] = value;
+      else if (typeof value === "boolean")
+        device[key] = value;
+      else if (participantIsPlainObject(value) &&
+          participantStableJson(value).length <= 20000)
+        device[key] = value;
+    });
+  var tasbih = {};
+  if (participantIsPlainObject(values.tasbih)){
+    var t = values.tasbih;
+    if (["star", "beads", "dots"].indexOf(t.shape) !== -1)
+      tasbih.shape = t.shape;
+    if (t.bigNumber === "daily" || t.bigNumber === "cycle")
+      tasbih.bigNumber = t.bigNumber;
+    if (typeof t.vibrate === "boolean")
+      tasbih.vibrate = t.vibrate;
+    if (participantIsPlainObject(t.auto) &&
+        typeof cleanAutoSettings === "function")
+      tasbih.auto = cleanAutoSettings(t.auto);
+    var target = Math.floor(Number(t.target));
+    if (isFinite(target) && target >= 0)
+      tasbih.target = Math.min(1000000, target);
+    if (typeof t.dhikr === "string" && t.dhikr.trim())
+      tasbih.dhikr = t.dhikr.replace(/\s+/g, " ").trim()
+        .slice(0, 120);
+  }
+  return {ms: ms, values: {device: device, tasbih: tasbih}};
+}
+function participantApplySettings(values){
+  var before = participantStableJson(
+    participantSettingsPayload());
+  Object.keys(values.device).forEach(function(key){
+    deviceState[key] = values.device[key];
+  });
+  if (typeof values.device.bodySize === "number" &&
+      isFinite(values.device.bodySize))
+    bodySize = Math.min(1.6,
+      Math.max(1.02, values.device.bodySize));
+  Object.keys(values.tasbih).forEach(function(key){
+    tasbihState[key] = values.tasbih[key];
+  });
+  return participantStableJson(participantSettingsPayload()) !==
+    before;
+}
+/* خطة الحفظ لهذه المزامنة: ما يُسترجع من الحساب إلى هذا
+   الجهاز، وما يُكتب من هذا الجهاز إلى الحساب. الاسترجاع
+   يُطبَّق فوراً ويُحفظ على الجهاز، والكتابة خطوة لاحقة
+   لا تُفشل مزامنة الأعداد إن رُفضت */
+function participantBackupPlan(existing, uid){
+  var plan = {settingsToWrite: null, dataToWrite: null,
+    appliedSettings: false, appliedData: false};
+  var localSettings = participantSettingsPayload();
+  var localSettingsJson = participantStableJson(localSettings);
+  var stored = participantIsPlainObject(deviceState.cloudSettings)
+    ? deviceState.cloudSettings : {};
+  var storedMs = stored.uid === uid
+    ? Math.floor(Number(stored.ms)) || 0 : 0;
+  var storedHash = stored.uid === uid &&
+    typeof stored.hash === "string" ? stored.hash : "";
+  var cloudSettings = participantCleanSettings(
+    existing.settingsBackup);
+  if (cloudSettings && cloudSettings.ms > storedMs){
+    plan.appliedSettings =
+      participantApplySettings(cloudSettings.values);
+    deviceState.cloudSettings = {uid: uid, ms: cloudSettings.ms,
+      hash: participantStableJson(
+        participantSettingsPayload())};
+  } else if (localSettingsJson !== storedHash || !cloudSettings){
+    var ms = Math.max(Date.now(),
+      (cloudSettings ? cloudSettings.ms : 0) + 1);
+    plan.settingsToWrite = {updatedAtMs: ms,
+      values: localSettings};
+    deviceState.cloudSettings = {uid: uid, ms: ms,
+      hash: localSettingsJson};
+  }
+  var localData = participantDataPayload();
+  var mergedData = participantMergeData(
+    existing.dataBackup, localData);
+  plan.appliedData = participantStableJson(mergedData) !==
+    participantStableJson(localData);
+  if (plan.appliedData) participantApplyData(mergedData);
+  if (!participantIsPlainObject(existing.dataBackup) ||
+      participantStableJson(
+        participantCleanData(existing.dataBackup)) !==
+        participantStableJson(mergedData))
+    plan.dataToWrite = mergedData;
+  if (plan.appliedSettings || plan.appliedData ||
+      plan.settingsToWrite)
+    saveDeviceState();
+  return plan;
+}
 function participantLocalKey(localDaily){
   var wp = wirdProgressToday();
   return JSON.stringify({
     uid: participantUser ? participantUser.uid : "",
     name: participantUser ? participantUser.displayName || "" : "",
     email: participantUser ? participantUser.email || "" : "",
+    country: participantCountry(),
     statsDate: participantIsoDate(new Date()),
     daily: participantSortedDaily(localDaily),
-    wirdToday: {read: wp.read, total: wp.total, done: wp.done}
+    wirdToday: {read: wp.read, total: wp.total, done: wp.done},
+    settings: participantStableJson(
+      participantSettingsPayload()),
+    data: participantStableJson(participantDataPayload())
   });
 }
 function syncParticipantStats(force){
@@ -23074,6 +24306,7 @@ function syncParticipantStats(force){
   var displayName = String(participantUser.displayName || "")
     .replace(/\s+/g, " ").trim().slice(0, 120);
   var email = String(participantUser.email || "").trim();
+  var detectedCountry = participantCountry();
   var wp = wirdProgressToday();
   var ref = participantDb.collection("participants").doc(uid);
   setAccountStatus("جارٍ مزامنة إحصائياتك…", "");
@@ -23095,10 +24328,22 @@ function syncParticipantStats(force){
     var pruned = participantPruneDaily(merged, legacyBase);
     var summary = participantSummarizeDaily(
       pruned.daily, pruned.legacyBase);
+    /* دولة معروفة من قبل لا يمسحها جهاز لم تُعرف دولته */
+    var country = detectedCountry ||
+      (typeof existing.country === "string"
+        ? existing.country.replace(/\s+/g, " ").trim().slice(0, 60)
+        : "");
+    /* اختيار الظهور في لوحة المنافسة يبقى كما اختاره
+       المشارك، والمزامنة وحدها لا تغيّره أبداً */
+    var leaderboardOptIn = existing.leaderboardOptIn === true;
+    participantLeaderboardOptIn = leaderboardOptIn;
+    participantSyncedCountry = country;
     var data = {
       schemaVersion: 1,
       displayName: displayName,
       email: email,
+      country: country,
+      leaderboardOptIn: leaderboardOptIn,
       totalIstighfar: summary.totalIstighfar,
       todayIstighfar: summary.todayIstighfar,
       weekIstighfar: summary.weekIstighfar,
@@ -23121,6 +24366,8 @@ function syncParticipantStats(force){
       schemaVersion: data.schemaVersion,
       displayName: data.displayName,
       email: data.email,
+      country: data.country,
+      leaderboardOptIn: data.leaderboardOptIn,
       totalIstighfar: data.totalIstighfar,
       todayIstighfar: data.todayIstighfar,
       weekIstighfar: data.weekIstighfar,
@@ -23135,6 +24382,10 @@ function syncParticipantStats(force){
       schemaVersion: existing.schemaVersion,
       displayName: existing.displayName || "",
       email: existing.email || "",
+      country: typeof existing.country === "string"
+        ? existing.country.replace(/\s+/g, " ").trim().slice(0, 60)
+        : "",
+      leaderboardOptIn: existing.leaderboardOptIn === true,
       totalIstighfar: participantCleanCount(
         existing.totalIstighfar, 10000000000),
       todayIstighfar: participantCleanCount(
@@ -23155,31 +24406,111 @@ function syncParticipantStats(force){
       legacyBase: participantCleanCount(
         existing.legacyBase, 10000000000)
     });
+    /* الحفظ السحابي: استرجاع إعداداته وأذكاره وسجلاته من
+       حسابه إلى هذا الجهاز، وتجهيز ما يُكتب منها إلى
+       الحساب. يُطبَّق الاسترجاع هنا فوراً، وكتابته خطوة
+       منفصلة بعد مزامنة الأعداد */
+    var backupPlan = participantBackupPlan(existing, uid);
+    var boardInfo = {
+      uid: uid, optIn: leaderboardOptIn,
+      displayName: displayName, country: country,
+      totalIstighfar: summary.totalIstighfar,
+      backupPlan: backupPlan
+    };
     if (snap.exists && existing.createdAt &&
         comparable === existingComparable)
-      return true;
-    if (!snap.exists) return ref.set(data);
-    return ref.update(data).catch(function(e){
-      if (e && e.code && e.code.indexOf("not-found") !== -1)
-        return ref.set(data);
-      throw e;
+      return boardInfo;
+    var writing = !snap.exists ? ref.set(data)
+      : ref.update(data).catch(function(e){
+          if (e && e.code && e.code.indexOf("not-found") !== -1)
+            return ref.set(data);
+          throw e;
+        });
+    return writing.then(function(){ return boardInfo; });
+  }).then(function(boardInfo){
+    /* من سمح بظهوره يُحدَّث سطره في اللوحة مع المزامنة؛
+       تعذّر اللوحة وحدها لا يُفشل المزامنة ولا يمسّ حسابه */
+    var boardStep = boardInfo && boardInfo.optIn
+      ? upsertLeaderboardEntry(boardInfo)
+      : Promise.resolve(true);
+    return boardStep.then(function(boardOk){
+      /* كتابة الحفظ السحابي خطوة وحدها: رفضها من قواعد
+         القاعدة لا يُفشل مزامنة الأعداد ولا اللوحة */
+      var plan = boardInfo && boardInfo.backupPlan;
+      var backupStep = Promise.resolve(true);
+      if (plan && !participantBackupBlocked &&
+          (plan.settingsToWrite || plan.dataToWrite)){
+        var backupData = {};
+        if (plan.settingsToWrite)
+          backupData.settingsBackup = plan.settingsToWrite;
+        if (plan.dataToWrite)
+          backupData.dataBackup = plan.dataToWrite;
+        backupStep = ref.set(backupData, {merge: true})
+          .then(function(){ return true; })
+          .catch(function(e){
+            if (e && e.code &&
+                e.code.indexOf("permission-denied") !== -1)
+              participantBackupBlocked = true;
+            return false;
+          });
+      }
+      return backupStep.then(function(backupOk){
+        participantLastSyncedKey = localKey;
+        participantLastSyncAt = Date.now();
+        participantSyncRetryAfter = 0;
+        renderAccount();
+        var restored = plan &&
+          (plan.appliedSettings || plan.appliedData);
+        if (participantUser && participantUser.uid === uid){
+          var time = new Date().toLocaleTimeString(
+            "ar-EG-u-nu-latn",
+            {hour: "numeric", minute: "2-digit"});
+          setAccountStatus("إحصائياتك متزامنة ✓ آخر مزامنة " +
+            time +
+            (boardOk ? "" :
+              " — ولوحة المنافسة لسا غير مفعّلة من المشرف.") +
+            (backupOk ? "" :
+              " والحفظ السحابي للإعدادات والأذكار لسا غير " +
+              "مفعّل من المشرف."),
+            boardOk && backupOk ? "ok" : "");
+        }
+        if (typeof renderLeaderboardMine === "function")
+          renderLeaderboardMine();
+        /* استُرجع شيء من الحساب إلى هذا الجهاز: إعادة فتح
+           واحدة لتظهر الإعدادات والأذكار والسجلات كما هي،
+           مع رسالة بعد الفتح ورجوع لصفحته. الاسترجاع
+           مدموج بلا فقدان، فلا يتكرر عند الفتح التالي */
+        if (restored && !participantLeaving && participantUser &&
+            participantUser.uid === uid){
+          var notice = plan.appliedSettings
+            ? "استرجعنا إعداداتك وأذكارك وإحصائياتك من حسابك ✓"
+            : "حدّثنا إحصائياتك وأذكارك من حسابك ✓";
+          deviceState.cloudRestoreNotice = {
+            at: Date.now(), text: notice,
+            view: typeof currentView !== "undefined"
+              ? currentView : "home"
+          };
+          saveDeviceState();
+          setAccountStatus(notice, "ok");
+          if (typeof showToast === "function")
+            showToast(notice);
+          setTimeout(function(){
+            window.location.reload();
+          }, 1100);
+        }
+        return true;
+      });
     });
-  }).then(function(){
-    participantLastSyncedKey = localKey;
-    participantLastSyncAt = Date.now();
-    participantSyncRetryAfter = 0;
-    if (participantUser && participantUser.uid === uid){
-      var time = new Date().toLocaleTimeString(
-        "ar-EG-u-nu-latn", {hour: "numeric", minute: "2-digit"});
-      setAccountStatus("إحصائياتك متزامنة ✓ آخر مزامنة " + time, "ok");
-    }
-    return true;
   }).catch(function(e){
     var code = (e && e.code) || "";
     if (code.indexOf("permission-denied") !== -1 ||
         code.indexOf("unavailable") !== -1 ||
         code.indexOf("network") !== -1)
       participantSyncRetryAfter = Date.now() + 5 * 60 * 1000;
+    if (participantLeaderboardOptIn === null){
+      participantLeaderboardOptIn = false;
+      renderAccount();
+    }
     if (participantUser && participantUser.uid === uid)
       showParticipantError(e);
     return false;
@@ -23209,31 +24540,550 @@ function scheduleParticipantSync(){
 }
 window.__scheduleParticipantSync = scheduleParticipantSync;
 
-accountEl("accountLoginBtn").addEventListener("click", function(){
-  if (participantBusy) return;
+/* سطر المشارك في لوحة المنافسة: الاسم والدولة والمجموع
+   فقط. يُكتب عند سماحه ويُحدَّث مع مزامنته، ولا يُعاد
+   كتابته إن لم يتغير شيء فيه */
+function upsertLeaderboardEntry(info){
+  if (!participantDb || !info || !info.uid)
+    return Promise.resolve(false);
+  var entry = {
+    displayName: (info.displayName || "مشارك").slice(0, 120),
+    country: (info.country || "").slice(0, 60),
+    totalIstighfar: participantCleanCount(
+      info.totalIstighfar, 10000000000)
+  };
+  var key = info.uid + "|" + entry.displayName + "|" +
+    entry.country + "|" + entry.totalIstighfar;
+  if (key === participantLeaderboardKey)
+    return Promise.resolve(true);
+  entry.updatedAt =
+    firebase.firestore.FieldValue.serverTimestamp();
+  return participantDb.collection("leaderboard")
+    .doc(info.uid).set(entry)
+    .then(function(){
+      participantLeaderboardKey = key;
+      return true;
+    })
+    .catch(function(){ return false; });
+}
+function deleteLeaderboardEntry(uid){
+  if (!participantDb || !uid) return Promise.resolve(false);
+  return participantDb.collection("leaderboard").doc(uid)
+    .delete()
+    .then(function(){
+      if (participantUser && participantUser.uid === uid)
+        participantLeaderboardKey = "";
+      return true;
+    })
+    .catch(function(){ return false; });
+}
+/* مفتاح السماح: التشغيل يحفظ الاختيار في حسابه ثم يزامن
+   فيظهر سطره بمجموعه الحالي، والإيقاف يمسح سطره من
+   اللوحة فوراً قبل أي شيء آخر */
+function setLeaderboardOptIn(allow){
+  if (!participantUser || participantLeaderboardBusy)
+    return Promise.resolve(false);
+  participantLeaderboardBusy = true;
+  renderAccount();
+  var uid = participantUser.uid;
+  var step;
+  if (allow){
+    step = ensureParticipantFirebase().then(function(){
+      return participantDb.collection("participants").doc(uid)
+        .set({leaderboardOptIn: true}, {merge: true});
+    }).then(function(){
+      participantLeaderboardOptIn = true;
+      participantLeaderboardKey = "";
+      return syncParticipantStats(true);
+    }).then(function(){
+      setAccountStatus(participantLeaderboardKey
+        ? "صرت ظاهراً في لوحة المنافسة باسمك ودولتك ومجموعك."
+        : "حفظنا سماحك، ولوحة المنافسة لسا غير مفعّلة من " +
+          "المشرف — سيظهر اسمك فيها فور تفعيلها.",
+        participantLeaderboardKey ? "ok" : "");
+      return true;
+    });
+  } else {
+    step = ensureParticipantFirebase().then(function(){
+      return deleteLeaderboardEntry(uid);
+    }).then(function(){
+      return participantDb.collection("participants").doc(uid)
+        .set({leaderboardOptIn: false}, {merge: true});
+    }).then(function(){
+      participantLeaderboardOptIn = false;
+      setAccountStatus(
+        "أوقفنا ظهورك في لوحة المنافسة، واختفى اسمك منها.", "ok");
+      return true;
+    });
+  }
+  return step.catch(function(e){
+    showParticipantError(e);
+    return false;
+  }).then(function(result){
+    participantLeaderboardBusy = false;
+    renderAccount();
+    if (typeof renderLeaderboardMine === "function")
+      renderLeaderboardMine();
+    if (result && typeof loadLeaderboard === "function" &&
+        currentView === "leaderboard")
+      loadLeaderboard();
+    return result;
+  });
+}
+
+/* ---------- لوحة المنافسة: القراءة والعرض ----------
+   اللوحة من مزايا الداخلين بحسابهم وحدهم (2026-12-29،
+   احمد: «اذا ما فتح ايميله ما بتعطيه صلاحية»): غير
+   الداخل لا تُحمَّل له ولا يرى أسماء ولا مجاميع، بل
+   بطاقة دعوة للدخول بمزاياه. الترتيب بمجموع الاستغفار:
+   عالمياً، أو بين أهل دولة المشارك وحدهم، ولا يظهر في
+   القائمة إلا من سمح بظهوره */
+var leaderboardEntries = null;
+var leaderboardScope = "world";
+var leaderboardLoading = false;
+var leaderboardFailed = ""; /* "" أو "off" غير مفعّلة أو "net" */
+
+function leaderboardMyCountry(){
+  if (participantSyncedCountry) return participantSyncedCountry;
+  if (participantUser && leaderboardEntries){
+    for (var i = 0; i < leaderboardEntries.length; i++)
+      if (leaderboardEntries[i].uid === participantUser.uid &&
+          leaderboardEntries[i].country)
+        return leaderboardEntries[i].country;
+  }
+  return participantCountry();
+}
+function leaderboardRankIn(entries, uid){
+  var mine = null;
+  entries.forEach(function(entry){
+    if (entry.uid === uid) mine = entry;
+  });
+  if (!mine) return null;
+  var rank = 1;
+  entries.forEach(function(entry){
+    if (entry.totalIstighfar > mine.totalIstighfar) rank++;
+  });
+  return {rank: rank, of: entries.length, entry: mine};
+}
+function leaderboardNum(n){
+  return Number(n || 0).toLocaleString("ar-EG-u-nu-latn");
+}
+function loadLeaderboard(){
+  /* غير الداخل لا صلاحية له على اللوحة: لا تحميل ولا
+     أسماء، بطاقة الدعوة وحدها */
+  if (!participantUser){
+    leaderboardEntries = null;
+    leaderboardFailed = "";
+    renderLeaderboard();
+    return;
+  }
+  if (leaderboardLoading || !window.fetch) return;
+  leaderboardLoading = true;
+  leaderboardFailed = "";
+  renderLeaderboard();
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 10000) : null;
+  fetch("https://firestore.googleapis.com/v1/projects/" +
+        "istighfar-1412c/databases/(default)/documents/" +
+        "leaderboard?pageSize=1000",
+        {cache: "no-store", signal: ctrl ? ctrl.signal : undefined})
+    .then(function(res){
+      if (timer) clearTimeout(timer);
+      if (res.status === 403 || res.status === 401){
+        leaderboardFailed = "off";
+        leaderboardEntries = null;
+        return null;
+      }
+      if (!res.ok) throw new Error("leaderboard");
+      return res.json();
+    })
+    .then(function(data){
+      if (leaderboardFailed) return;
+      var entries = [];
+      ((data && data.documents) || []).forEach(function(doc){
+        var fields = doc.fields || {};
+        function text(name){
+          var f = fields[name];
+          return f && typeof f.stringValue === "string"
+            ? f.stringValue.replace(/\s+/g, " ").trim() : "";
+        }
+        var totalField = fields.totalIstighfar || {};
+        var total = participantCleanCount(
+          totalField.integerValue !== undefined
+            ? totalField.integerValue : totalField.doubleValue,
+          10000000000);
+        var uid = String(doc.name || "").split("/").pop();
+        if (!uid) return;
+        entries.push({
+          uid: uid,
+          displayName: text("displayName").slice(0, 120) || "مشارك",
+          country: text("country").slice(0, 60),
+          totalIstighfar: total
+        });
+      });
+      entries.sort(function(a, b){
+        return b.totalIstighfar - a.totalIstighfar ||
+          a.displayName.localeCompare(b.displayName, "ar");
+      });
+      leaderboardEntries = entries;
+    })
+    .catch(function(){
+      if (timer) clearTimeout(timer);
+      if (!leaderboardFailed) leaderboardFailed = "net";
+      leaderboardEntries = null;
+    })
+    .then(function(){
+      leaderboardLoading = false;
+      renderLeaderboard();
+    });
+}
+function renderLeaderboardMine(){
+  var box = accountEl("leaderboardMine");
+  if (!box) return;
+  box.textContent = "";
+  function head(text){
+    var h = document.createElement("h3");
+    h.textContent = text;
+    box.appendChild(h);
+  }
+  function para(text){
+    var p = document.createElement("p");
+    p.textContent = text;
+    box.appendChild(p);
+  }
+  function action(label, fn){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "leaderboard-allow-btn";
+    btn.textContent = label;
+    btn.disabled = participantLeaderboardBusy;
+    btn.addEventListener("click", fn);
+    box.appendChild(btn);
+  }
+  if (!participantUser){
+    if (!participantAuthKnown){
+      head("لوحة المنافسة");
+      para("جارٍ التحقق من حسابك…");
+      return;
+    }
+    head("اللوحة للمشاركين الداخلين بحسابهم");
+    para("ادخل بجوجل بضغطة واحدة لتحصل على الحفظ السحابي " +
+      "لإحصائياتك وإعداداتك وأذكارك تسترجعه إذا غيّرت " +
+      "تلفونك، وتعرف ترتيبك هنا بمجموع استغفارك عالمياً " +
+      "وفي دولتك. الورد والمسبحة وأوقات الصلاة للجميع " +
+      "بدون حساب.");
+    var loginBtn = document.createElement("button");
+    loginBtn.type = "button";
+    loginBtn.className = "leaderboard-allow-btn";
+    loginBtn.disabled = participantBusy;
+    loginBtn.innerHTML =
+      '<svg class="google-g" viewBox="0 0 48 48" ' +
+      'aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1' +
+      'H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12' +
+      '-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7' +
+      'C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9' +
+      ' 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" ' +
+      'd="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 ' +
+      '5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 ' +
+      '9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2' +
+      ' 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 ' +
+      '36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 ' +
+      '24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24' +
+      'v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 ' +
+      '44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>' +
+      "الدخول بجوجل";
+    loginBtn.addEventListener("click", function(){
+      startParticipantLogin("leaderboard");
+    });
+    box.appendChild(loginBtn);
+    return;
+  }
+  if (participantLeaderboardOptIn === null){
+    head("ترتيبك أنت");
+    para("جارٍ التحقق من اختيارك ومزامنة مجموعك…");
+    return;
+  }
+  if (!participantLeaderboardOptIn){
+    head("اسمك لا يظهر في اللوحة");
+    para("الظهور بسماحك وحدك: إن سمحت ظهر اسمك ودولتك ومجموع " +
+      "استغفارك وترتيبك عالمياً وفي دولتك، دون بريدك، " +
+      "وتقدر توقفه بأي وقت فيختفي اسمك فوراً.");
+    action("اسمح بظهوري في اللوحة", function(){
+      setLeaderboardOptIn(true);
+    });
+    return;
+  }
+  head("ترتيبك");
+  if (!leaderboardEntries){
+    para(leaderboardFailed === "off"
+      ? "سماحك محفوظ، واللوحة لسا غير مفعّلة من المشرف — " +
+        "سيظهر ترتيبك هنا فور تفعيلها."
+      : "جارٍ تحميل اللوحة لعرض ترتيبك…");
+    return;
+  }
+  var world = leaderboardRankIn(
+    leaderboardEntries, participantUser.uid);
+  if (!world){
+    para("سماحك محفوظ، وسطرك في اللوحة عم يتجهز — " +
+      "اضغط «تحديث اللوحة» بعد لحظات.");
+    return;
+  }
+  var country = leaderboardMyCountry();
+  var countryEntries = country
+    ? leaderboardEntries.filter(function(entry){
+        return entry.country === country;
+      })
+    : [];
+  var inCountry = country
+    ? leaderboardRankIn(countryEntries, participantUser.uid)
+    : null;
+  var ranks = document.createElement("div");
+  ranks.className = "leaderboard-ranks";
+  function rankBox(rank, label){
+    var cell = document.createElement("div");
+    cell.className = "leaderboard-rank-box";
+    var b = document.createElement("b");
+    b.textContent = rank ? "#" + leaderboardNum(rank.rank) : "—";
+    var span = document.createElement("span");
+    span.textContent = rank
+      ? label + " من " + leaderboardNum(rank.of)
+      : label;
+    cell.appendChild(b);
+    cell.appendChild(span);
+    ranks.appendChild(cell);
+  }
+  rankBox(world, "عالمياً");
+  rankBox(inCountry, country ? "في " + country : "في دولتك");
+  box.appendChild(ranks);
+  var total = document.createElement("p");
+  total.className = "leaderboard-mine-total";
+  total.textContent = "مجموع استغفارك: " +
+    leaderboardNum(world.entry.totalIstighfar);
+  box.appendChild(total);
+}
+function renderLeaderboard(){
+  var state = accountEl("leaderboardState");
+  var list = accountEl("leaderboardList");
+  var worldBtn = accountEl("leaderboardScopeWorld");
+  var countryBtn = accountEl("leaderboardScopeCountry");
+  if (!state || !list || !worldBtn || !countryBtn) return;
+  var country = leaderboardMyCountry();
+  countryBtn.textContent = country ? "في " + country : "دولتي";
+  countryBtn.disabled = !country;
+  if (!country && leaderboardScope === "country")
+    leaderboardScope = "world";
+  worldBtn.setAttribute("aria-pressed",
+    leaderboardScope === "world" ? "true" : "false");
+  countryBtn.setAttribute("aria-pressed",
+    leaderboardScope === "country" ? "true" : "false");
+  renderLeaderboardMine();
+  list.textContent = "";
+  /* غير الداخل: لا نطاق ولا تحديث ولا قائمة، بطاقة
+     الدعوة في «ترتيبك» وحدها */
+  var scopeBox = accountEl("leaderboardScopeWorld");
+  var scopeWrap = scopeBox ? scopeBox.parentNode : null;
+  if (scopeWrap) scopeWrap.hidden = !participantUser;
+  var refreshBtn = accountEl("leaderboardRefreshBtn");
+  if (refreshBtn) refreshBtn.hidden = !participantUser;
+  if (!participantUser){
+    state.hidden = true;
+    list.hidden = true;
+    return;
+  }
+  if (leaderboardLoading && !leaderboardEntries){
+    state.hidden = false;
+    state.textContent = "جارٍ تحميل اللوحة…";
+    list.hidden = true;
+    return;
+  }
+  if (leaderboardFailed === "off"){
+    state.hidden = false;
+    state.textContent = "لوحة المنافسة لسا غير مفعّلة من المشرف. " +
+      "من سمح بظهوره محفوظ سماحه، وستظهر اللوحة فور تفعيلها.";
+    list.hidden = true;
+    return;
+  }
+  if (leaderboardFailed || !leaderboardEntries){
+    state.hidden = false;
+    state.textContent = "تعذّر تحميل اللوحة الآن، " +
+      "جرّب «تحديث اللوحة» بعد قليل.";
+    list.hidden = true;
+    return;
+  }
+  var entries = leaderboardScope === "country" && country
+    ? leaderboardEntries.filter(function(entry){
+        return entry.country === country;
+      })
+    : leaderboardEntries;
+  if (!entries.length){
+    state.hidden = false;
+    state.textContent = leaderboardScope === "country"
+      ? "لسا ما حدا من " + country + " فعّل ظهوره في اللوحة."
+      : "لسا ما حدا فعّل ظهوره في اللوحة. كن أول من يسمح " +
+        "بظهوره فيتصدّرها بمجموع استغفاره.";
+    list.hidden = true;
+    return;
+  }
+  state.hidden = true;
+  list.hidden = false;
+  var myUid = participantUser ? participantUser.uid : "";
+  var shown = entries.slice(0, 50);
+  var mineShown = shown.some(function(entry){
+    return entry.uid === myUid;
+  });
+  function row(entry){
+    var rank = 1;
+    entries.forEach(function(other){
+      if (other.totalIstighfar > entry.totalIstighfar) rank++;
+    });
+    var item = document.createElement("div");
+    item.className = "leaderboard-row" +
+      (entry.uid === myUid ? " is-me" : "");
+    var rankEl = document.createElement("span");
+    rankEl.className = "leaderboard-rank" +
+      (rank <= 3 ? " r" + rank : "");
+    rankEl.textContent = leaderboardNum(rank);
+    var who = document.createElement("span");
+    who.className = "leaderboard-who";
+    var strong = document.createElement("strong");
+    var name = document.createElement("span");
+    name.className = "lb-name";
+    name.textContent = entry.displayName;
+    strong.appendChild(name);
+    if (entry.uid === myUid){
+      var you = document.createElement("span");
+      you.className = "leaderboard-you";
+      you.textContent = "أنت";
+      strong.appendChild(you);
+    }
+    who.appendChild(strong);
+    if (entry.country){
+      var sub = document.createElement("small");
+      sub.textContent = entry.country;
+      who.appendChild(sub);
+    }
+    var total = document.createElement("span");
+    total.className = "leaderboard-total";
+    total.textContent = leaderboardNum(entry.totalIstighfar);
+    var unit = document.createElement("small");
+    unit.textContent = "استغفار";
+    total.appendChild(unit);
+    item.appendChild(rankEl);
+    item.appendChild(who);
+    item.appendChild(total);
+    return item;
+  }
+  shown.forEach(function(entry){ list.appendChild(row(entry)); });
+  if (myUid && !mineShown){
+    var mine = null;
+    entries.forEach(function(entry){
+      if (entry.uid === myUid) mine = entry;
+    });
+    if (mine){
+      var gap = document.createElement("div");
+      gap.className = "leaderboard-gap";
+      gap.setAttribute("aria-hidden", "true");
+      gap.textContent = "•••";
+      list.appendChild(gap);
+      list.appendChild(row(mine));
+    }
+  }
+}
+accountEl("leaderboardScopeWorld").addEventListener("click", function(){
+  leaderboardScope = "world";
+  renderLeaderboard();
+});
+accountEl("leaderboardScopeCountry").addEventListener("click", function(){
+  if (this.disabled) return;
+  leaderboardScope = "country";
+  renderLeaderboard();
+});
+accountEl("leaderboardRefreshBtn").addEventListener("click", function(){
+  if (participantUser && participantLeaderboardOptIn)
+    syncParticipantStats(true).then(loadLeaderboard);
+  else loadLeaderboard();
+});
+accountEl("statsLeaderboardBtn").addEventListener("click", function(){
+  pushView("leaderboard");
+});
+accountEl("accountLeaderboardBtn").addEventListener("click", function(){
+  pushView("leaderboard");
+});
+accountEl("accountBoardSwitch").addEventListener("click", function(){
+  if (this.disabled) return;
+  setLeaderboardOptIn(participantLeaderboardOptIn !== true);
+});
+if (typeof viewHooks !== "undefined")
+  viewHooks.leaderboard = function(){
+    renderLeaderboard();
+    loadLeaderboard();
+    /* داخل بحسابه ولسا ما عرفنا اختياره: المزامنة تجيبه
+       وتحدّث سطره في اللوحة إن كان سامحاً */
+    if (participantUser && participantLeaderboardOptIn === null)
+      syncParticipantStats(true).then(loadLeaderboard);
+  };
+
+/* الدخول بجوجل من أي مكان: حسابه بالإعدادات، شريط
+   الرئيسية، أو بطاقة اللوحة المقفلة. الرسالة تظهر حيث
+   ضغط: سطر الحالة بالإعدادات، ورسالة عابرة بغيرها */
+function startParticipantLogin(source){
+  if (participantBusy || participantUser) return;
+  participantLeaving = false;
   setAccountBusy(true);
-  setAccountStatus("جارٍ تجهيز الدخول بجوجل…", "");
+  function tell(text, kind){
+    setAccountStatus(text, kind || "");
+    if (source !== "settings" &&
+        typeof showToast === "function")
+      showToast(text);
+  }
+  tell("جارٍ تجهيز الدخول بجوجل…", "");
   ensureParticipantFirebase().then(function(){
     var provider = new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({prompt: "select_account"});
     return participantAuth.signInWithPopup(provider);
   }).then(function(){
-    setAccountStatus("تم الدخول، وعم نزامن إحصائياتك…", "");
+    tell("تم الدخول، وعم نزامن إحصائياتك ونحفظها بحسابك…", "");
   }).catch(function(e){
     var code = (e && e.code) || "";
     if (code.indexOf("popup-blocked") !== -1 &&
         participantAuth){
-      setAccountStatus("جارٍ تحويلك لصفحة دخول جوجل…", "");
+      tell("جارٍ تحويلك لصفحة دخول جوجل…", "");
       var provider = new firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({prompt: "select_account"});
       return participantAuth.signInWithRedirect(provider)
-        .catch(function(err){ showParticipantError(err); });
+        .catch(function(err){
+          var info = showParticipantError(err);
+          if (source !== "settings" &&
+              typeof showToast === "function")
+            showToast(info.text);
+        });
     }
     if (!participantAuth)
-      setAccountStatus("تعذّر تحميل خدمة الدخول الآن. " +
-        "إحصائياتك على جهازك، وجرّب مرة أخرى بعد قليل.", "err");
-    else showParticipantError(e);
-  }).then(function(){ setAccountBusy(false); });
+      tell("تعذّر تحميل خدمة الدخول الآن. إحصائياتك على " +
+        "جهازك، وجرّب مرة أخرى بعد قليل.", "err");
+    else {
+      var info = showParticipantError(e);
+      if (source !== "settings" &&
+          typeof showToast === "function")
+        showToast(info.text);
+    }
+  }).then(function(){
+    setAccountBusy(false);
+    if (typeof currentView !== "undefined" &&
+        currentView === "leaderboard")
+      renderLeaderboard();
+  });
+}
+accountEl("accountLoginBtn").addEventListener("click", function(){
+  startParticipantLogin("settings");
+});
+accountEl("signinStripBtn").addEventListener("click", function(){
+  startParticipantLogin("home");
+});
+accountEl("signinStripClose").addEventListener("click", function(){
+  deviceState.signinPromptDismissedAt = Date.now();
+  saveDeviceState();
+  renderAccount();
 });
 accountEl("accountSyncBtn").addEventListener("click", function(){
   if (participantBusy || !participantUser) return;
@@ -23246,6 +25096,7 @@ accountEl("accountSyncBtn").addEventListener("click", function(){
 });
 accountEl("accountLogoutBtn").addEventListener("click", function(){
   if (participantBusy || !participantUser || !participantAuth) return;
+  participantLeaving = true;
   setAccountBusy(true);
   if (participantSyncTimer) clearTimeout(participantSyncTimer);
   participantSyncTimer = null;
@@ -23272,8 +25123,9 @@ accountEl("accountDeleteBtn").addEventListener("click", function(){
   if (!btn.classList.contains("armed")){
     btn.classList.add("armed");
     btn.textContent = "اضغط مرة أخرى للحذف";
-    setAccountStatus("هذا يمسح بيانات المزامنة من حسابك، " +
-      "ولا يمسّ إحصائياتك على جهازك.", "err");
+    setAccountStatus("هذا يمسح بيانات المزامنة والحفظ السحابي " +
+      "من حسابك، ولا يمسّ إحصائياتك وإعداداتك على جهازك.",
+      "err");
     if (participantDeleteArmTimer)
       clearTimeout(participantDeleteArmTimer);
     participantDeleteArmTimer = setTimeout(function(){
@@ -23286,18 +25138,27 @@ accountEl("accountDeleteBtn").addEventListener("click", function(){
     clearTimeout(participantDeleteArmTimer);
   btn.classList.remove("armed");
   btn.textContent = "حذف بياناتي";
+  participantLeaving = true;
   setAccountBusy(true);
   if (participantSyncTimer) clearTimeout(participantSyncTimer);
   participantSyncTimer = null;
   participantSuppressSync = true;
   participantSuppressedUid = participantUser.uid;
-  participantDb.collection("participants")
-    .doc(participantUser.uid).delete()
+  /* سطره في لوحة المنافسة يُمسح مع بياناته، قبل الخروج */
+  deleteLeaderboardEntry(participantUser.uid)
+    .then(function(){
+      return participantDb.collection("participants")
+        .doc(participantUser.uid).delete();
+    })
     .then(function(){ return participantAuth.signOut(); })
     .then(function(){
       participantLastSyncedKey = "";
-      setAccountStatus("انحذفت بيانات المزامنة، وسجّلت الخروج. " +
-        "إحصائياتك على جهازك كما هي.", "ok");
+      delete deviceState.cloudSettings;
+      delete deviceState.cloudRestoreNotice;
+      saveDeviceState();
+      setAccountStatus("انحذفت بيانات المزامنة والحفظ السحابي، " +
+        "وسجّلت الخروج. إحصائياتك وإعداداتك على جهازك كما هي.",
+        "ok");
     })
     .catch(function(e){
       participantSuppressSync = false;
@@ -23322,8 +25183,35 @@ window.addEventListener("pagehide", function(){
 });
 setInterval(scheduleParticipantSync, 60000);
 renderAccount();
+/* بعد استرجاع من الحساب وإعادة الفتح: رسالة تؤكد ما
+   رجع، ورجوع لصفحته التي كان عليها قبل الاسترجاع */
+(function(){
+  var notice = deviceState.cloudRestoreNotice;
+  if (!participantIsPlainObject(notice) ||
+      Date.now() - (Math.floor(Number(notice.at)) || 0) >
+        3 * 60 * 1000)
+    return;
+  delete deviceState.cloudRestoreNotice;
+  saveDeviceState();
+  setTimeout(function(){
+    if (typeof showToast === "function" && notice.text)
+      showToast(String(notice.text).slice(0, 120));
+    if (["settings", "stats", "leaderboard", "tasbih",
+        "istighfar"].indexOf(notice.view) !== -1 &&
+        typeof pushView === "function")
+      pushView(notice.view);
+  }, 450);
+})();
 setTimeout(function(){
   ensureParticipantFirebase().catch(function(){
+    /* خدمة الدخول لم تُحمَّل: يُعامل كغير داخل حتى لا
+       تبقى الدعوة واللوحة معلّقتين، وزر الدخول يعيد
+       المحاولة عند ضغطه */
+    participantAuthKnown = true;
+    renderAccount();
+    if (typeof currentView !== "undefined" &&
+        currentView === "leaderboard")
+      renderLeaderboard();
     setAccountStatus("تعذّر تحميل خدمة الدخول الآن. " +
       "إحصائياتك على جهازك، وجرّب الدخول مرة أخرى بعد قليل.",
       "err");
