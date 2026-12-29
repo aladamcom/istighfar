@@ -92,6 +92,20 @@
   .prow .pemail{font-size:12px;color:var(--muted);direction:ltr;text-align:right;word-break:break-all}
   .prow .pnums{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:7px;font-size:13px;color:var(--muted)}
   .prow .pnums b{color:var(--deep)}
+  .hist-panel{margin-top:18px;border-top:1px dashed var(--line);padding-top:4px}
+  .hist-list{display:grid;gap:9px}
+  .hist-item{border:1px solid var(--line);border-radius:16px;padding:12px 14px;
+    background:linear-gradient(160deg,#ffffff,#fbfefc)}
+  .hist-item.active{border-color:rgba(201,162,75,.7);
+    background:linear-gradient(160deg,#fffdf4,#fdf6e0)}
+  .hist-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .hist-text{flex:1;min-width:0;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+  .hist-date{font-size:12px;color:var(--muted);margin-top:5px}
+  .hist-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .hist-actions button{padding:7px 14px;font-size:13px}
+  .hist-actions button.danger{background:#fdf0ef;color:#b3261e;box-shadow:none;border:1px solid #f3d2cf}
+  .hist-empty{border:1px dashed var(--line);border-radius:16px;padding:14px;text-align:center;
+    color:var(--muted);font-size:13px;background:#fbfefc}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -159,6 +173,11 @@
       <button id="annSave">حفظ الإعلان</button>
       <span class="msg" id="annMsg"></span>
     </div>
+    <div class="hist-panel">
+      <div class="subhead">🗂️ سجل الإعلانات</div>
+      <p>كل إعلان تحفظه بينحفظ هون، حتى لو وقّفته، وبتقدر ترجع تفعّله بأي وقت.</p>
+      <div class="hist-list" id="annHistory"></div>
+    </div>
   </section>
 
   <section class="card" id="sheikhCard" hidden>
@@ -218,16 +237,108 @@ $("loginBtn").onclick = async () => {
 };
 $("logoutBtn").onclick = () => signOut(auth);
 
+let announcementHistory = [];
+let currentAnnouncement = "";
+let currentAnnouncementOn = false;
+
+function normalizeHistory(value){
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter(item => item && typeof item.text === "string" && item.text.trim())
+    .map(item => ({
+      text: item.text.trim(),
+      createdAt: typeof item.createdAt === "string" ? item.createdAt : ""
+    }));
+}
+
+function historyDate(iso){
+  const date = new Date(iso);
+  if (!iso || Number.isNaN(date.getTime())) return "بدون تاريخ";
+  return date.toLocaleString("ar", {
+    day: "numeric", month: "short", year: "numeric",
+    hour: "numeric", minute: "2-digit"
+  });
+}
+
+function renderAnnouncementHistory(){
+  const list = $("annHistory");
+  list.replaceChildren();
+  if (!announcementHistory.length){
+    const empty = document.createElement("div");
+    empty.className = "hist-empty";
+    empty.textContent = "لسا ما في إعلانات محفوظة بالسجل.";
+    list.appendChild(empty);
+    return;
+  }
+  [...announcementHistory].reverse().forEach(item => {
+    const isActive = currentAnnouncementOn && item.text === currentAnnouncement;
+    const card = document.createElement("div");
+    card.className = "hist-item" + (isActive ? " active" : "");
+
+    const top = document.createElement("div"); top.className = "hist-top";
+    const text = document.createElement("div"); text.className = "hist-text";
+    text.textContent = item.text;
+    top.appendChild(text);
+    if (isActive){
+      const badge = document.createElement("span"); badge.className = "badge";
+      badge.textContent = "مفعّل الآن";
+      top.appendChild(badge);
+    }
+    card.appendChild(top);
+
+    const date = document.createElement("div"); date.className = "hist-date";
+    date.textContent = "انحفظ: " + historyDate(item.createdAt);
+    card.appendChild(date);
+
+    const actions = document.createElement("div"); actions.className = "hist-actions";
+    const useBtn = document.createElement("button");
+    useBtn.textContent = "استخدم وفعّل";
+    useBtn.onclick = async () => {
+      $("annText").value = item.text;
+      $("annOn").checked = true;
+      await saveAnnouncement(useBtn);
+    };
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "ghost"; copyBtn.textContent = "انسخ للمحرر";
+    copyBtn.onclick = () => {
+      $("annText").value = item.text;
+      $("annText").focus();
+      $("annMsg").className = "msg ok";
+      $("annMsg").textContent = "اننسخ للمحرر، عدّله واحفظه وقت ما بدك.";
+    };
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "danger"; deleteBtn.textContent = "احذف من السجل";
+    deleteBtn.onclick = async () => {
+      if (!confirm("نحذف هالإعلان من السجل؟")) return;
+      const nextHistory = announcementHistory.filter(entry =>
+        !(entry.text === item.text && entry.createdAt === item.createdAt));
+      const saved = await save(
+        { announcementHistory: nextHistory }, $("annMsg"), deleteBtn);
+      if (saved){
+        announcementHistory = nextHistory;
+        renderAnnouncementHistory();
+      }
+    };
+    actions.append(useBtn, copyBtn, deleteBtn);
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
 async function loadContent(){
   try {
     const snap = await getDoc(contentRef);
     if (snap.exists()){
       const d = snap.data();
-      $("annText").value = d.announcement || "";
-      $("annOn").checked = !!d.announcementOn;
+      currentAnnouncement = d.announcement || "";
+      currentAnnouncementOn = !!d.announcementOn;
+      announcementHistory = normalizeHistory(d.announcementHistory);
+      $("annText").value = currentAnnouncement;
+      $("annOn").checked = currentAnnouncementOn;
       $("sheikhText").value = d.sheikhWord || "";
     }
   } catch(e){ /* first run: database/rules may not exist yet; saving will explain */ }
+  renderAnnouncementHistory();
 }
 
 async function save(fields, msgEl, btn){
@@ -235,14 +346,36 @@ async function save(fields, msgEl, btn){
   try {
     await setDoc(contentRef, { ...fields, updatedAt: serverTimestamp() }, { merge: true });
     msgEl.className = "msg ok"; msgEl.textContent = "انحفظ ✅";
+    return true;
   } catch(e){
     msgEl.className = "msg err"; msgEl.textContent = friendlyError(e);
+    return false;
   } finally { btn.disabled = false; }
 }
 
-$("annSave").onclick = e => save(
-  { announcement: $("annText").value.trim(), announcementOn: $("annOn").checked },
-  $("annMsg"), e.target);
+async function saveAnnouncement(btn){
+  const text = $("annText").value.trim();
+  const on = $("annOn").checked;
+  let nextHistory = announcementHistory;
+  const latest = announcementHistory[announcementHistory.length - 1];
+  if (text && (!latest || latest.text !== text)){
+    nextHistory = announcementHistory
+      .filter(item => item.text !== text)
+      .concat({ text, createdAt: new Date().toISOString() })
+      .slice(-100);
+  }
+  const saved = await save(
+    { announcement: text, announcementOn: on, announcementHistory: nextHistory },
+    $("annMsg"), btn);
+  if (saved){
+    announcementHistory = nextHistory;
+    currentAnnouncement = text;
+    currentAnnouncementOn = on;
+    renderAnnouncementHistory();
+  }
+}
+
+$("annSave").onclick = e => saveAnnouncement(e.target);
 $("sheikhSave").onclick = e => save(
   { sheikhWord: $("sheikhText").value.trim() },
   $("sheikhMsg"), e.target);
