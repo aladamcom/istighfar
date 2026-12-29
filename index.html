@@ -14137,6 +14137,92 @@ try {
   .profile-session-actions{display:flex;gap:7px;margin-top:7px}
   .profile-session-actions button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:3px 14px;font:inherit;font-weight:800;color:var(--green-deep);cursor:pointer}
   .profile-session-actions .danger{color:#b42318}
+
+  /* --- تعديلات 2026-12-29: حساب أخف، مسبحة تملأ الشاشة،
+         إحصائيات المشارك بأربعة تصنيفات --- */
+  .account-group .account-actions{gap:7px}
+  .account-group .account-actions .setting-action,
+  .account-group .account-profile-open{
+    min-height:40px!important;padding:5px 10px;
+    font-size:.88rem;border-radius:14px}
+  .account-group .google-btn{min-height:40px;padding:5px 13px;font-size:.88rem}
+  #accountLogoutBtn,#profileLogoutBtn{
+    background:#fdf1ef!important;border-color:#e5aca2!important;
+    color:#b42318!important}
+  #accountLogoutBtn:hover,#accountLogoutBtn:active,
+  #profileLogoutBtn:hover,#profileLogoutBtn:active{
+    background:#fbe3de!important;border-color:#d98a7d!important}
+  html[data-theme="dark"] #accountLogoutBtn,
+  html[data-theme="dark"] #profileLogoutBtn{
+    background:#2a1714!important;border-color:#6b3730!important;
+    color:#f0a79c!important}
+  /* المسبحة تملأ المتاح فوق الكبسولة: الجسم عمود مرن،
+     والورقة تأخذ الباقي، فلا شريط أبيض تحتها */
+  body.view-tasbih-active{
+    display:flex;flex-direction:column;min-height:100dvh;
+    background:#fdfaf1}
+  html[data-color]:not([data-theme="dark"]) body.view-tasbih-active{
+    background:var(--sheet-bg)}
+  html[data-theme="dark"] body.view-tasbih-active{background:#101b15}
+  body.view-tasbih-active main{
+    flex:1;display:flex;flex-direction:column;min-height:0}
+  body.view-tasbih-active #view-tasbih{
+    flex:1;display:flex;flex-direction:column;min-height:0}
+  body.view-tasbih-active #view-tasbih .sheet{flex:1;min-height:0}
+  #view-tasbih .tasbih-medallion,
+  #view-tasbih[data-shape="dots"] .tasbih-medallion{
+    width:min(92vw,clamp(220px,
+      calc(100dvh - var(--bar-h,58px) - 410px),430px))}
+  /* إحصائيات المشارك */
+  .stats-total-periods{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+  .stats-total-periods>span{
+    background:#f7fbf8;border:1px solid var(--line);border-radius:16px;
+    padding:8px 4px;text-align:center}
+  .stats-total-periods b{
+    display:block;font-size:1.35rem;line-height:1.4;color:var(--green-deep);
+    font-variant-numeric:tabular-nums}
+  .stats-total-periods small{font-weight:800;color:var(--muted)}
+  .stats-range{display:flex;width:100%;margin:12px 0 4px}
+  .stats-range button{flex:1}
+  .stats-chart{margin-top:8px}
+  .stats-chart .week-col.future{opacity:.38}
+  .stats-chart-note{
+    margin:8px 2px 0;text-align:center;color:var(--muted);
+    font-size:.84rem;font-weight:700}
+  .participant-stat>h3{margin:0 0 6px;color:var(--green-deep);font-size:1.05rem}
+  .participant-stat-rows{margin:0;display:grid}
+  .participant-stat-rows>div{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:8px 2px;border-top:1px solid var(--line)}
+  .participant-stat-rows>div:first-child{border-top:0}
+  .participant-stat-rows dt{font-weight:800;color:var(--muted)}
+  .participant-stat-rows dd{
+    margin:0;font-weight:900;color:var(--green-deep);text-align:end;
+    font-variant-numeric:tabular-nums}
+  .latif-stat-branches{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .latif-stat-branch h4{margin:2px 0 2px;color:var(--green-deep)}
+  .participant-sessions-head{margin:14px 0 8px;color:var(--green-deep)}
+  @media (max-width:420px){
+    .latif-stat-branches{grid-template-columns:1fr}}
+  html[data-theme="dark"] .stats-total-periods>span{
+    background:#152219;border-color:#26382e}
+  html[data-theme="dark"] .stats-total-periods b,
+  html[data-theme="dark"] .participant-stat>h3,
+  html[data-theme="dark"] .participant-stat-rows dd,
+  html[data-theme="dark"] .latif-stat-branch h4,
+  html[data-theme="dark"] .participant-sessions-head{color:#a9e6c4}
+  /* تصنيفات شغل المشارك في ملفه، بلا أرقام مكررة */
+  .profile-category-list{display:grid;gap:8px}
+  .profile-category-list button{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    width:100%;text-align:start;border:1.5px solid var(--line);
+    background:#f7fbf8;color:var(--green-deep);border-radius:16px;
+    padding:9px 12px;font:inherit;font-weight:900;cursor:pointer}
+  .profile-category-list small{
+    color:var(--muted);font-weight:700;text-align:end;line-height:1.6}
+  html[data-theme="dark"] .profile-category-list button{
+    background:#152219;border-color:#26382e;color:#a9e6c4}
 </style>
 </head>
 <body>
@@ -14586,7 +14672,7 @@ try {
              والمشاركة في الشريط كما كانا -->
         <span class="wird-top-tools">
           <button type="button" class="wird-top-btn" id="copyWirdTop" aria-label="نسخ هذه الفقرة وحدها" title="نسخ هذه الفقرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span class="btn-copy-label">نسخ</span></button>
-          <button type="button" class="wird-top-btn" id="shareWirdTop" aria-label="مشاركة الورد" title="مشاركة الورد" aria-haspopup="true" aria-expanded="false" aria-controls="wirdShareMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button>
+          <button type="button" class="wird-top-btn" id="shareWirdTop" aria-label="مشاركة الورد" title="مشاركة الورد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button>
         </span>
       </div>
     </div>
@@ -14605,7 +14691,7 @@ try {
       <button type="button" id="fontUp" aria-label="تكبير الخط" title="تكبير الخط">أ+</button>
       <button type="button" id="fontDown" aria-label="تصغير الخط" title="تصغير الخط">أ−</button>
       <span class="sep" aria-hidden="true"></span>
-      <button type="button" id="shareWird" aria-label="مشاركة الورد" title="مشاركة الورد" aria-haspopup="true" aria-expanded="false" aria-controls="wirdShareMenu">
+      <button type="button" id="shareWird" aria-label="مشاركة الورد" title="مشاركة الورد">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
       </button>
     </div>
@@ -14686,41 +14772,30 @@ try {
         <p>تحسّنك واضح، وتقصيرك معروف مكانه</p>
       </div>
       <div class="stats-wrap">
-        <!-- إحصائيتي مدموجة من الصورتين بثيم الصفحة: حلقة
-             مستواك العام وإجمالي الأسبوع وحكم التحسّن في بطاقة
-             واحدة، وجوانبك بطاقات ملوّنة، وأعمدة الأسبوع
-             عمودية — وكل رقم في مكان واحد بلا تكرار -->
-        <section class="merged-hero" aria-label="ملخص إحصائيتك">
-          <div class="merged-total">
-            <span class="merged-total-label">المجموع العام</span>
-            <div class="merged-periods">
-              <span class="merged-period"><b id="statTodayTotal">0</b><span>اليوم</span></span>
-              <span class="merged-period"><b id="statWeekTotal">0</b><span>الأسبوع</span></span>
-              <button type="button" class="merged-month-btn" id="statMonthBtn" aria-expanded="false">الشهر</button>
-              <span class="merged-period" id="statMonthBox" hidden><b id="statMonthTotal">0</b><span>الشهر</span></span>
-            </div>
-            <span class="merged-verdict" id="statVerdict">بداية طيبة</span>
+        <!-- إحصائيات المشارك: مجموع عام من المسبحة والورد
+             الخاص، ثم أربعة تصنيفات، وكل رقم مرة واحدة -->
+        <section class="stat-panel stats-total-panel"
+                 aria-label="المجموع العام من المسبحة والورد الخاص">
+          <div class="panel-head">
+            <h3>المجموع العام</h3>
+            <span class="panel-hint">المسبحة + الورد الخاص</span>
           </div>
-          <div class="merged-ring" id="statOverallRing" role="img"
-               aria-label="مستواك العام">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle class="ring-track" cx="60" cy="60" r="52"></circle>
-              <circle class="ring-value" id="statOverallArc"
-                      cx="60" cy="60" r="52"></circle>
-            </svg>
-            <div class="merged-ring-center">
-              <span class="merged-ring-pct" id="statOverallPct">0%</span>
-              <span class="merged-ring-label">مستواك العام</span>
-            </div>
-            <span class="merged-ring-check" id="statOverallCheck"
-                  aria-hidden="true" hidden>✓</span>
+          <div class="stats-total-periods">
+            <span><b id="statTotalToday">0</b><small>اليوم</small></span>
+            <span><b id="statTotalWeek">0</b><small>الأسبوع</small></span>
+            <span><b id="statTotalMonth">0</b><small>الشهر</small></span>
           </div>
-          <p class="merged-hero-note" id="statOverallNote">متوسط جوانبك الأربعة تحت</p>
+          <div class="segmented stats-range" role="group"
+               aria-label="فترة رسم المجموع العام">
+            <button type="button" id="statsRangeWeek"
+                    aria-pressed="true">أسبوعياً</button>
+            <button type="button" id="statsRangeMonth"
+                    aria-pressed="false">شهرياً</button>
+          </div>
+          <div class="week-chart stats-chart" id="statsTotalChart"></div>
+          <p class="stats-chart-note" id="statsChartNote"></p>
         </section>
 
-        <!-- لوحة المنافسة: ترتيب المشاركين بمجموع الاستغفار
-             عالمياً وفي دولة كل واحد، ولا يظهر فيها إلا من
-             سمح بظهوره من حسابه -->
         <button type="button" class="leaderboard-entry" id="statsLeaderboardBtn">
           <span class="leaderboard-entry-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.4M17 6h2.5a2.5 2.5 0 0 1-2.6 4.4"/></svg>
@@ -14734,105 +14809,67 @@ try {
           <span class="leaderboard-entry-arrow" aria-hidden="true">←</span>
         </button>
 
-        <!-- جوانبك بطاقات: كل جانب بنسبة وسببه وشريط، وأقلّ
-             جانب معلَّم بـ«يحتاج اهتمامك» على بطاقته نفسها،
-             والضغط على أي بطاقة يوصلك إلى مكانها -->
-        <div class="panel-head merged-head">
-          <h3>جوانبك</h3>
-          <span class="panel-hint">أين تقصيرك بالضبط</span>
-        </div>
-        <div class="aspect-tiles">
-          <button type="button" class="aspect-tile t-wird" id="aspectWird">
-            <span class="tile-top">
-              <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
-              <span class="aspect-badge" id="aspectWirdBadge" hidden>يحتاج اهتمامك</span>
-            </span>
-            <span class="tile-name">ورد اليوم</span>
-            <span class="tile-pct" id="aspectWirdPct">—</span>
-            <span class="tile-cap" id="aspectWirdCap"></span>
-            <span class="tile-track" aria-hidden="true"><span class="tile-fill" id="aspectWirdFill"></span></span>
-          </button>
-          <button type="button" class="aspect-tile t-streak" id="aspectStreak">
-            <span class="tile-top">
-              <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4m-7.5 9.5 2.5 2.5 4.5-5"/></svg></span>
-              <span class="aspect-badge" id="aspectStreakBadge" hidden>يحتاج اهتمامك</span>
-            </span>
-            <span class="tile-name">أيام الالتزام</span>
-            <span class="tile-pct" id="aspectStreakPct">—</span>
-            <span class="tile-cap" id="aspectStreakCap"></span>
-            <span class="tile-track" aria-hidden="true"><span class="tile-fill" id="aspectStreakFill"></span></span>
-          </button>
-          <button type="button" class="aspect-tile t-tasbih" id="aspectTasbih">
-            <span class="tile-top">
-              <span class="tile-icon" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-tasbih"/></svg></span>
-              <span class="aspect-badge" id="aspectTasbihBadge" hidden>يحتاج اهتمامك</span>
-            </span>
-            <span class="tile-name">المسبحة</span>
-            <span class="tile-pct" id="aspectTasbihPct">—</span>
-            <span class="tile-cap" id="aspectTasbihCap"></span>
-            <span class="tile-track" aria-hidden="true"><span class="tile-fill" id="aspectTasbihFill"></span></span>
-          </button>
-          <button type="button" class="aspect-tile t-custom" id="aspectCustom">
-            <span class="tile-top">
-              <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>
-              <span class="aspect-badge" id="aspectCustomBadge" hidden>يحتاج اهتمامك</span>
-            </span>
-            <span class="tile-name">الورد الخاص</span>
-            <span class="tile-pct" id="aspectCustomPct">—</span>
-            <span class="tile-cap" id="aspectCustomCap"></span>
-            <span class="tile-track" aria-hidden="true"><span class="tile-fill" id="aspectCustomFill"></span></span>
-          </button>
-        </div>
-
-        <!-- نشاط الأسبوع أعمدة عمودية، وأسماء الأيام هنا فقط -->
-        <section class="stat-panel" aria-label="نشاط الاستغفار خلال الأسبوع">
+        <section class="stat-panel participant-stat" aria-label="الورد اليومي">
           <div class="panel-head">
-            <h3>نشاط الاستغفار خلال الأسبوع</h3>
-            <span class="panel-hint">آخر سبعة أيام</span>
+            <h3>الورد اليومي</h3>
+            <span class="panel-hint">الأيام المسجلة</span>
           </div>
-          <div class="week-chart" id="statsWeekChart"></div>
-          <p class="week-empty-note" id="statsWeekEmpty" hidden>ابدأ العدّ من المسبحة وسيظهر نشاط أسبوعك هنا</p>
+          <dl class="participant-stat-rows">
+            <div><dt>أنجز اليوم</dt><dd id="statDailyDone">—</dd></div>
+            <div><dt>أيام الالتزام</dt><dd id="statDailyCommitment">0</dd></div>
+            <div><dt>السلسلة</dt><dd id="statDailyStreak">0</dd></div>
+          </dl>
         </section>
 
-        <!-- المداومة الحالية وأفضلها وخطّها المتقطّع «إذا
-             استمريت» — بلا أسماء أيام، فهي على الأعمدة فوق -->
-        <section class="stat-panel streak-panel" aria-label="المداومة">
+        <section class="stat-panel participant-stat"
+                 aria-label="الورد اللطيف صباحاً ومساءً">
           <div class="panel-head">
-            <h3>المداومة</h3>
-            <span class="panel-hint">آخر سبعة أيام</span>
+            <h3>الورد اللطيف</h3>
+            <span class="panel-hint">الأيام المسجلة</span>
           </div>
-          <div class="streak-main">
-            <span class="duo-value"><b id="statStreak">0</b> <span id="statStreakUnit">يوم متتالٍ</span></span>
-            <span class="duo-label" id="statStreakNote">ابدأ اليوم وتبدأ مداومتك</span>
-          </div>
-          <div class="streak-line" id="statStreakLine" role="img"
-               aria-label="خط المداومة في آخر سبعة أيام"></div>
-          <p class="streak-line-note" id="statStreakLineNote"></p>
-        </section>
-
-        <p class="merged-quote">كلُّ ذكرٍ خطوةٌ نحو المداومة، والقليلُ المستمرُّ خيرٌ من الكثيرِ المتقطّع.</p>
-
-        <!-- إحصائية كل ذكر في المسبحة بقائمة منسدلة مطوية، حتى
-             ما تطول الصفحة: كل ذكر مختلف وله عدده — اليوم وفي
-             آخر سبعة أيام — والملخّص بجانب العنوان يغني عن فتحها -->
-        <section class="stat-panel" id="statsDhikrPanel" aria-label="إحصائية كل ذكر في المسبحة">
-          <button type="button" class="stats-dropdown-btn" id="statsDhikrToggle"
-                  aria-expanded="false" aria-controls="statsDhikrBody">
-            <span class="stats-dropdown-title">إحصائية كل ذكر</span>
-            <span class="stats-dropdown-hint" id="statsDhikrHint">من المسبحة</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
-          </button>
-          <div class="stats-dropdown-body" id="statsDhikrBody" hidden>
-            <div class="dhikr-stats-head" aria-hidden="true">
-              <span>الذكر</span><span>اليوم</span><span>الأسبوع</span>
+          <div class="latif-stat-branches">
+            <div class="latif-stat-branch">
+              <h4>صباحاً</h4>
+              <dl class="participant-stat-rows">
+                <div><dt>أنجز اليوم</dt><dd id="statLatifMorningDone">—</dd></div>
+                <div><dt>أيام الالتزام</dt><dd id="statLatifMorningCommitment">0</dd></div>
+                <div><dt>السلسلة</dt><dd id="statLatifMorningStreak">0</dd></div>
+              </dl>
             </div>
-            <div class="dhikr-breakdown" id="statsDhikrBreakdown"></div>
-            <p class="stats-dropdown-note" id="statsDhikrNote" hidden></p>
+            <div class="latif-stat-branch">
+              <h4>مساءً</h4>
+              <dl class="participant-stat-rows">
+                <div><dt>أنجز اليوم</dt><dd id="statLatifEveningDone">—</dd></div>
+                <div><dt>أيام الالتزام</dt><dd id="statLatifEveningCommitment">0</dd></div>
+                <div><dt>السلسلة</dt><dd id="statLatifEveningStreak">0</dd></div>
+              </dl>
+            </div>
           </div>
         </section>
 
-        <p class="stats-note">تعكس هذه الأرقام ما سجّلته في الصفحة فقط،
-          والأيام بلا عدّ أو قراءة لا تدخل في المعدل.</p>
+        <section class="stat-panel participant-stat" aria-label="المسبحة">
+          <h3>المسبحة</h3>
+          <dl class="participant-stat-rows">
+            <div><dt>عدّ اليوم</dt><dd id="statTasbihToday">0</dd></div>
+            <div><dt>هدف المشارك</dt><dd id="statTasbihGoal">—</dd></div>
+            <div><dt>النسبة على الهدف</dt><dd id="statTasbihPct">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="stat-panel participant-stat" aria-label="الورد الخاص">
+          <h3>الورد الخاص</h3>
+          <dl class="participant-stat-rows">
+            <div><dt>عدّ اليوم</dt><dd id="statCustomToday">0</dd></div>
+            <div><dt>هدف المشارك</dt><dd id="statCustomGoal">—</dd></div>
+            <div><dt>النسبة على الهدف</dt><dd id="statCustomPct">—</dd></div>
+          </dl>
+          <h4 class="participant-sessions-head">سجل جلسات الورد الخاص</h4>
+          <div id="statsCustomSessions"></div>
+        </section>
+
+        <p class="stats-note">الأسبوع من الأحد إلى السبت،
+          والشهر هو الشهر الحالي. عدّ المسبحة وهدفها منفصلان
+          عن عدّ الورد الخاص وهدفه، وبلا هدف لا نسبة.</p>
       </div>
     </div>
   </section>
@@ -15536,9 +15573,26 @@ try {
           </div>
         </section>
 
-        <section class="profile-sessions-card" aria-label="سجل جلسات الذكر الخاص">
-          <h3 class="profile-group-title">سجل جلسات ذكري الخاص</h3>
-          <div id="profileCustomSessions"></div>
+        <section class="profile-group-card" aria-label="تصنيفات شغلي">
+          <h3 class="profile-group-title">شغلي</h3>
+          <div class="profile-category-list">
+            <button type="button" data-profile-stat-category>
+              <span>الورد اليومي</span>
+              <small>أنجز اليوم · أيام الالتزام · السلسلة</small>
+            </button>
+            <button type="button" data-profile-stat-category>
+              <span>الورد اللطيف</span>
+              <small>صباحاً ومساءً · أنجز اليوم · أيام الالتزام · السلسلة</small>
+            </button>
+            <button type="button" data-profile-stat-category>
+              <span>المسبحة</span>
+              <small>عدّ اليوم · هدف المشارك · النسبة على الهدف</small>
+            </button>
+            <button type="button" data-profile-stat-category>
+              <span>الورد الخاص</span>
+              <small>عدّ اليوم · هدف المشارك · النسبة على الهدف · سجل الجلسات</small>
+            </button>
+          </div>
         </section>
 
         <section class="profile-group-card" aria-label="الخصوصية والحساب">
@@ -16130,27 +16184,6 @@ try {
             id="privacySheetClose">إغلاق</button>
   </div>
 </div>
-<!-- خيارات مشاركة الورد من زر المشاركة: الرابط أو الصورة أو نسخ الرابط -->
-<div class="wird-share-menu" id="wirdShareMenu" hidden>
-  <div class="wird-share-backdrop" id="wirdShareBackdrop"></div>
-  <div class="wird-share-sheet" role="dialog" aria-modal="true"
-       aria-label="مشاركة الورد">
-    <h3 id="wirdShareMenuTitle">مشاركة الورد</h3>
-    <button type="button" class="wird-share-option" id="wirdShareLinkBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
-      <span>مشاركة الرابط<small>الورد كاملاً مع رابط الموقع</small></span>
-    </button>
-    <button type="button" class="wird-share-option" id="wirdShareImageBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="8.6" cy="10" r="1.7"/><path d="m4.5 18 5-5 3.2 3.2 3-3 3.8 3.8"/></svg>
-      <span>مشاركة صورة الورد<small>صورة بهوية الصفحة ورمز QR</small></span>
-    </button>
-    <button type="button" class="wird-share-option" id="wirdShareCopyBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>
-      <span>نسخ الرابط<small>رابط الموقع وحده</small></span>
-    </button>
-    <button type="button" class="wird-share-cancel" id="wirdShareCancelBtn">إلغاء</button>
-  </div>
-</div>
 
 
 <script>
@@ -16199,6 +16232,12 @@ function saveDeviceState(){
       snapshot.readStateDates = readStateDates;
     if (typeof wirdHistory !== "undefined" && wirdHistory)
       snapshot.wirdHistory = wirdHistory;
+    if (typeof dailyWirdDoneDates !== "undefined")
+      snapshot.dailyWirdDoneDates = dailyWirdDoneDates;
+    if (typeof latifMorningDates !== "undefined")
+      snapshot.latifMorningDates = latifMorningDates;
+    if (typeof latifEveningDates !== "undefined")
+      snapshot.latifEveningDates = latifEveningDates;
     if (typeof tasbihState !== "undefined" && tasbihState)
       snapshot.tasbihState = tasbihState;
     /* Only a place the visitor actually has (chosen or detected) is
@@ -16244,6 +16283,50 @@ document.addEventListener("visibilitychange", function(){
    closing the page — offers «أكمل من حيث وقفت». Marks older than a
    week are dropped, so last Sunday's reading never greets this
    Sunday already done */
+/* تواريخ إنجاز الورد اليومي واللطيف صباحاً/مساءً بصيغة
+   ISO (YYYY-MM-DD)، محفوظة على الجهاز وتُزامَن بحقولها
+   الواضحة نفسها: dailyWirdDoneDates وlatifMorningDates
+   وlatifEveningDates */
+function isoDateKey(d){
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" +
+    pad(d.getDate());
+}
+function normalizeIsoDateKey(key){
+  var parts = String(key || "").split("-");
+  if (parts.length !== 3) return "";
+  var date = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+  if (date.getFullYear() !== +parts[0] ||
+      date.getMonth() !== +parts[1] - 1 ||
+      date.getDate() !== +parts[2]) return "";
+  return isoDateKey(date);
+}
+function cleanDoneDates(raw){
+  var seen = {}, clean = [];
+  (Array.isArray(raw) ? raw : []).forEach(function(key){
+    var iso = normalizeIsoDateKey(key);
+    if (iso && !seen[iso]){ seen[iso] = true; clean.push(iso); }
+  });
+  return clean.sort().slice(-400);
+}
+function markDoneDate(list, iso, done){
+  iso = normalizeIsoDateKey(iso);
+  if (!iso) return false;
+  var at = list.indexOf(iso);
+  if (done && at === -1){
+    list.push(iso); list.sort();
+    while (list.length > 400) list.shift();
+    return true;
+  }
+  if (!done && at !== -1){ list.splice(at, 1); return true; }
+  return false;
+}
+function requestImmediateParticipantSync(){
+  if (window.__syncParticipantNow) window.__syncParticipantNow();
+}
+var dailyWirdDoneDates = cleanDoneDates(deviceState.dailyWirdDoneDates);
+var latifMorningDates = cleanDoneDates(deviceState.latifMorningDates);
+var latifEveningDates = cleanDoneDates(deviceState.latifEveningDates);
 var readStateDates = {};
 var readState = (function(){
   var saved = storedObject("readState");
@@ -18156,88 +18239,21 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
     total: WIRDS[key].length}, 420);
 });
 
+/* نصوص الورد للمشاركة حرفياً كما سلّمها احمد في
+   wird-texts/{saturday..friday}.txt، برابط الموقع بآخرها،
+   مضمّنة كما هي دون تغيير حرف */
+var WIRD_SHARE_TEXTS = {"saturday": "📜 قالَ رَسُولُ اللَّهِ ﷺ: منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ رواه أبو داود.\n\n🤍 رب يجعل تذكيري على قلوبكم خفيف لطيف قريب من القلب، وبكثرة الاستغفار يزيد الصفاء وتستجلب الأرزاق الحسية والمعنوية 🤍\n\n👳🏻‍♂️ وصية سيدي الشيخ عون القدومي 👳🏻‍♂️\n\n📅 ورد يوم السبت\n\n📿 من استغفارات سيدي الحسن البصري 📿\n\n🌿 اللهمّ إني أستغفركَ لكلِّ ذنبٍ أَلهاني عمَّا هديتني إليهِ أو أمرتني بهِ أو دلَلْتني عليه ممّا فيه الحظُّ لي والبلوغُ إلى رضاك واتِّباعِ محبّتك وإيثار القُربِ مِنك، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفرهُ لي يا خير الغافرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنبٍ نَسيتُهُ فأَحْصيتَهُ، وتَهاونْتُ بهِ فَأثبتَّهُ، وجاهرْتُ به فَسترْتَهُ عليَّ، ولو تُبْتُ إليكَ منهُ لَغَفرْتَهُ، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنبٍ تَوقَّعْتُ منكَ قبل انقِضائِهِ تَعجيلَ العقوبةِ، فأَمهَلتني وأسْبَلتَ عليَّ سِتراً فلم أرَ في هَتْكِهِ عنِّي جُهْداً، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n🌿 اللهم إني أستغفرك لِكلِّ ذَنبٍ نَهَيْتني عنه فخالفْتك إليه وحذّرتني إياهُ فَأقمْتُ عليهِ، وقَبَّحْتَه لي فَزيَّنَتْهُ لي نفسي، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنبٍ يَصرفُ عنّي رَحمتكَ أو يُحلُّ بي نِقمتكَ، أو يَحرمَني كرامتكَ أو يُزيلُ عنِّي نِعمتَكَ ، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n🌿 اللهمَّ إني أستغفرك لكل ذنبٍ عيَّرتُ بهِ أحداً من خلقك، أو قبَّحْتهُ مِن فِعلِ أحدٍ من بَرِيَّتِكَ ، ثم تَقَحَّمتُ عليه وانْتهَكْتهُ جُرأةً منٌِي عليك، فصلّ يا ربّ وسلّم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين. 🌿\n\n🌿 اللهمّ إني أستغفرك لكل ذنبٍ تُبتُ إليكَ مِنهُ، وأقدمْتُ على فعله فاستحييْتُ منكَ وأنا عليهِ ، ورَهِبتُكَ وأنا فيه، ثم استَقَلْتكَ مِنهُ وعُدتُ إٍليه، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n🌿 اللهم إني أَستغفركَ لكلِّ ذنبٍ أغضبكَ عليَّ، ولكلِّ شيءٍ كان يجبُ عليَّ فِعلهُ بِسببِ عهدٍ عاهدْتُكَ عليهِ، أو عَقدتُهُ لكَ، أو ذمَّةٍ آليتُ بها لأجلك لا لأحدٌ من خلقكَ ، ثم نَقضْتُ ذلك من غيرِ ضرورةٍ لَزِمَتني فيهِ ، بل استزَّلَّني عن الوفاء بهِ البَطرُ ، واستحطَّنِّي عن رعايتها الأشَرُ، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n🌿 اللهمّ إني أستغفرك لكلِّ ذنبٍ لَحقَني بِسبب نعمةٍ أنعمتَ بها عليَّ فتَقوَّيْتُ بها على معاصيكَ ، وخالفْتُ فيها أمرك وتقدَّمتُ بها على وعيدِكَ، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n🌿 اللهم إني أستغفرك لكلِّ ذنبٍ قدَّمتُ فيهِ شَهوَتي على طاعتكَ ، وآثَرتُ فيه محَبَّتي على أمرك، فأَرضَيْتُ نَفسي بغَضَبك، وعرَّضْتُها لِسخطِكَ، إذ نَهيْتني بِنَهيكَ ، وتَقدَّمْتَ إليَّ فيه بإِنذاركَ ، وأَقَمْتَ الحُجَّةَ عليَّ فيه بوَعيدكَ ، فأستغفركَ اللهمّ وأتوب إليك، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n🌀 لمتابعة الاستغفار يرجى الإشتراك بالقنوات التالية :\n💬 https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800\n\n💬 https://t.me/istighfer\n\n🌐 https://aladamcom.github.io/istighfar/\n", "sunday": "📜 قالَ رَسُولُ اللَّهِ ﷺ: منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ رواه أبو داود.\n\n🤍 رب يجعل تذكيري على قلوبكم خفيف لطيف قريب من القلب، وبكثرة الاستغفار يزيد الصفاء وتستجلب الأرزاق الحسية والمعنوية 🤍\n\n👳🏻‍♂️ وصية سيدي الشيخ عون القدومي 👳🏻‍♂️\n\n📅 ورد يوم الأحد\n\n📿 من استغفارات سيدي الحسن البصري 📿\n🌿 اللَّهُمَّ إني أستغفرك لِكل ذنبٍ علِمتـُهُ من نفسي فأُنسيتـُهُ أو ذكرتـُهُ أو تعمَّدتُهُ أو أخطأتـُهُ وهو مما لا شكَّ أنك سائِلي عنه وأنَّ نفسي به مُرتَهنة لَديك وإن كنت قد نسيتـُهُ وغفَلتْ عنه نفسي فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين 🌿\n\n🌿 اللَّهُمَّ إني أستغفرك لِكل ذنبٍ واجهتـُك فيه وقد أيقـَنتُ أنـَّك تراني عليه فنوَيتُ أن أتوبَ إليك منهُ فأُنسيتُ أن أستغفرَك منهُ قد أنسانيه الشيطانُ فصلِّ ياربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين 🌿\n\n🌿 اللَّهُمَّ إني أستغفرك لِكل ذنبٍ دخلتُ فيه بحسنِ ظنـِّي فيك أنك لا تعذِّبـُني عليه، ورَجوَتك فأقدمتُ عليه وقد عوَّلتْ نفسي على معرفتي بكرمك أن لا تفضحني به بعد إذ سترتـَهُ عليَّ فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين 🌿\n\n🌿 اللَّهُمَّ إني أستغفرك لِكل ذنبٍ استوجبتُ به منك ردَّ الدُّعاء وحرمانَ الإجابةِ وخيبةَ الطَّمع وانقطاع الرجاء فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين 🌿\n\n🌿 اللَّهُمَّ إني أستغفرك لِكل ذنبٍ يُورثُ الأسقامِ والضَّنا ويُوجب النقَمَ والبلاء ويكون يوم القيامة حسرةً وندامةً فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين 🌿\n\n🌿 اللَّهُمَّ إني أستغفرك لِكل ذنبٍ يُعقبُ الحسرةَ ويُورثُ النـَّدامةَ ويحبسُ الرزقَ ويرُدُّ الدُّعاء فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين 🌿\n\n🌿 اللَّهُمَّ إني أستغفرك لِكل ذنبٍ مدحتـُهُ بلساني أو أضمرتـُهُ بجنَاني أو هشَّت إليه نفسي، أو أثبتـُّهُ بلساني أو أتيتـُهُ بفعالي أو كتبتـُهُ بيدي أو ارتكبتـُهُ بقوَّتي أو أغريتُ به أحداً من عبادك فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين 🌿\n\n🌿 اللَّهُمَّ إني أستغفرك لِكل ذنبٍ خلَوتُ به في ليلي ونهاري وأرخَيتَ عليَّ فيه الأستارَ حيثُ لا يراني فيه إلا أنت يا جبَّارُ فارتابت نفسي فيه وتحيَّرتُ بين تركي له لخوفِكَ وانتهاكي لهُ لِحُسن الظنِّ فيك، فسَوَّلت لي نفسي الإقدامَ عليه وأنا عارفٌ بمعصيتي فيه لك فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين 🌿\n\n🌿 اللهُمَّ إني أستغفرك لِكل ذنبٍ استـَقللتـُهُ فاستعظمتـَه واستصغَرتـُهُ فاستكبَرتـَهُ، أوردني فيه جهلي به فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين 🌿\n\n🌿 اللَّهُمَّ إني أستغفرك لِكل ذنبٍ أضللتُ به أحداً من خلقك أو أسأتُ به إلى أحدٍ من بريَّتك أو زيَّنتهُ لي نفسي أو أشرتُ به إلى غيري أو دللتُ عليه بسهوي أو أصررتُ عليه بعمدي أو أقمت عليه بجهلي فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين 🌿\n\n 🌀 لمتابعة الاستغفار يرجى الإشتراك بالقنوات التالية :\n\n💬 https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800\n\n💬 https://t.me/istighfer\n\n🌐 https://aladamcom.github.io/istighfar/\n", "monday": "📜 قالَ رَسُولُ اللَّهِ ﷺ: منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ رواه أبو داود.\n\n🤍 رب يجعل تذكيري على قلوبكم خفيف لطيف قريب من القلب، وبكثرة الاستغفار يزيد الصفاء وتستجلب الأرزاق الحسية والمعنوية 🤍\n\n👳🏻‍♂️ وصية سيدي الشيخ عون القدومي 👳🏻‍♂️\n\n📅 ورد يوم الإثنين\n\n📿 من استغفارات سيدي الحسن البصري📿\n\n🌿 (اللهُمَّ) إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ خُنْتُ فيه أَمَانتي، أو حَسَّنَتْ نفسي لي فِعْلَهُ، أو قَدَّمْتُ فيه عليكَ شَهْوتي، أو آثَرْتُ فيه لذَّتي, أو سَعَيتُ فيه لِغَيرِي، أو اسْتَغْويتُ إليهِ مَنْ تَابَعَنِي, أو كَابَرْتُ فيه مَنْ مَانَعَنِي، أو قَهَرْت عليهِ مَنْ غَالَبَنِي, أو غُلِبتُ عَلَيهِ بِفِكْرَتِي أو اسْتَزَلَّني إليه مَيلِي, فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.🌿\n\n🌿 (اللهُمَّ) إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ اسْتَعَنْتُ عليه بِحِيلَةٍ تُدْنِي مِنْ غَضَبِكَ، أو اسْتَظْهَرْتُ بِنَيلِهِ على أهلِ طَاعَتِكَ، أو اسْتَمَلْتُ بهِ أحَدًا من خَلْقِكَ إلى مَعْصِيَتِكَ، أَو رُمْتُهُ أو رَاءَيْتُ بِهِ عِبَادَكَ، أو لَبَّسْتُ عليهم بِفِعَالِي، كأني بِحِيلَتِي أريدُكَ والمُرَادُ بِهِ مَعْصِيَتُكَ، والهوى مُنْصَرِفٌ عن طَاعَتِكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 (اللهُمَّ) إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ كَتَبْتَهُ عَلَيَّ بسببِ عُجْبٍ كانَ مِنِّي أو رِيَاءٍ، أو سُمْعَةٍ أو حِقْدٍ أو شَحْنَاءَ، أو خِيَانَة أو خُيَلَاء، أو فَرَح أو مَرَح أو تَرَح، أو عِنْدٍ أو حَسَدٍ أو شُحٍّ أو سخاء، أو ظُلْمٍ أو حيلةٍ أو سَرِقَةٍ، أو كَذِبٍ أو غِيبَةٍ أو لَهْوٍ أو نَمِيمَةٍ أو لَعِبٍ أو أي نوع من الأنواع، مما تُكْتَسَبُ بِمِثْلِهِ الذُّنوبُ، ويكونُ في اتِّبَاعه العَطبُ والحُوبُ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.🌿\n\n🌿 (اللهُمَّ) إني أستغفرُكَ لكلِّ ذنبٍ رَهِبْتُ فيه سواكَ وعادَيتُ فيه أولياءكَ وَوَالَيتُ فِيهِ أَعْدَاءَكَ، وخَذَلْتُ فيه أَحِبَّاءَكَ، وتَعَرَّضْتُ فِيهِ لِشَيءٍ مِنْ غَضَبِكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.🌿\n\n🌿 (اللهُمَّ) إني أستغفرُكَ لكُلِّ ذَنبٍ سَبَقَ في عِلْمِكَ أَنِّي فاعلُه بِقُدْرَتِكَ التي قَدَرْتَ عَلَيَّ واقْتَدَرْتَ بها على كُلِّ شيء، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.🌿\n\n🌿 (اللهُمَّ) إني أستغفرُكَ لكل ذنب تُبْتُ إليكَ منهُ ثم عُدْتُ فيه ونَقَضْتُ العهدَ فيما بيني وبينكَ جُرْأَةً مِنِّي عَليكَ لمعرفتي بعفوكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.🌿\n\n🌿 (اللهُمَّ) إني أستغفرُكَ لكل ذنبٍ أَدْنَانِي مِنْ عَذَابِكَ أو أَنْآني عن ثوابك، أو حَجَبَ عَنِّي رَحْمَتَك أو كَدَّرَ عَليَّ نعمَتَكَ فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 (اللهُمَّ) إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ حَلَلْتُ به عَقْدًا شَدَدْتَهُ أو شَدَدْتُ بِهِ عَقْدًا حَلَلْتَهُ أو حُرِمْتُ بِهِ خَيرًا وَعَدْتَهُ، أو حَرَمْتُ به نفسًا خَيرًا تَسْتَحِقُّه، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.🌿\n\n🌿 (اللهم) إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ ارتكبته بشمولِ عَافِيَتِكَ أو تَمَكَّنْتُ منهُ بِفَضْلِ نِعْمَتِكَ، أو تَقَوَّيتُ به على دَفْع سُوءٍ عَنِّي، أو مَدَدتُ إليه يدي بسبوغِ رِزْقِكَ عَلَيَّ، أو إلى خَيرٍ أَرَدْتُ بهِ وَجْهَكَ الكريم فَخَالَطَنِي فيه شُحُّ نفسي بما ليس فيه رِضَاكَ، فَصَلِّ يَا رَبِّ وَبَارِكْ عَلَى سَيَّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 (اللهم) إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ, دَعَاني إليهِ الترخُّص والحِرصُ فَرغبتُ فيه وَحَلَّلْتُ لنفسي ما هو مَحَرَّمُ عندَكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ, وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌐 https://aladamcom.github.io/istighfar/\n", "tuesday": "📜 قالَ رَسُولُ اللَّهِ ﷺ: منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ رواه أبو داود.\n\n🤍 رب يجعل تذكيري على قلوبكم خفيف لطيف قريب من القلب، وبكثرة الاستغفار يزيد الصفاء وتستجلب الأرزاق الحسية والمعنوية 🤍\n\n👳🏻‍♂️ وصية سيدي الشيخ عون القدومي 👳🏻‍♂️\n\n📅 ورد يوم الثلاثاء\n\n📿 من استغفارات سيدي الحسن البصري 📿\n\n🌿 اللهم إني أستغفرك لكل ذنب، خفي على خلقك ولم يعزب عنك فاستقلْتُكَ منه فأَقَلْتَني ثم عدت فيه فسترته علي، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n\n🌿 اللهم إني أستغفرك لكل ذنب خَطوْتُ إليه بِرِجلي، أو مددت إليه يدي، أو تأمَّلْتُهُ بِبَصري، أو أصغيت إليه بأذني، أو أنْطَقْتُ به لساني، أو أتْلفتُ فيه ما رزقتني، ثم استرزقتك على عصياني فرزقتني، ثم استعنت برزقك على عصيانك فسترته عليَّ، وسألتك الزيادة فلم تحرمني، ثم جاهرتك بعد الزيادة فلم تفضحني، فلا أزال مصراً على عصيانك، ولا تزال عائداً عليَّ بحلمك وإحسانك يا أكرم الأكرمين، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب يُوجِبُ عليَّ صغيرُهُ أَليمَ عذابِك، وَيُحِلُّ بي كبيرُهُ شديدَ عِقابكِ، وفي اتِّباعِهِ تعجيلُ نِقْمَتِكَ، وفي الإصرار عليه زوال نعمتِكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنبٍ لم يطَّلِعْ عليهِ أحدٌ سواك ولم يعلم به أحدٌ غَيْرُك، مما لا يُنْجيني منه إلا عفوك، ولا يسعه إلا مغفرتك وحِلْمُك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنبٍ يُزيلُ النِّعَم، ويُحِلُّ النِّقَم ويَهْتِكُ الحُرَمَ، ويُورِث النَّدَم، ويُطيلُ السَّقَم، ويُعَدِّلُ الأَلَم، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ, وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب يَمحقُ الحسنات وُيضاعِفُ السَّيِّئات ويُحِلُّ النَّقَمات ويُغْضِبُك يا ربَّ السَّماوات، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب أنت أحقُّ بِمَغفِرتِه إِذْ كنتَ أولى بسترِهِ، فإنّك أهل التقوى وأهل المغفرة.. فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إنّي أستغفرك لكل ذنبٍ ظَلَمْتُ بِِسَبِبهِ ولياً من أوليائك مساعدةً لأعدائك وميلاً مع أهل معصيتك على أهل طاعتك فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب ألبسني كثرة انهماكي فيه ذِلة وآيَسَني من جودِ رحمتك أو قَصُرَ بِيَ البَأْسُ عن الرُّجوع ليُعَرِّفَني بعظيم جُرمي، وسوءِ ظَنِّي بنفسي، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب أوْرَثَني الهَلَكة لولا حلمُكَ ورحمتك، وأدخلني دار البَوَارِ لولا نعمتُك، وسَلَك بي سبيل الغَيِّ لولا إرشادُكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n_____\n 🌀 لمتابعة الاستغفار يرجى الإشتراك بالقنوات التالية : \n💬 https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800\n\n💬 https://t.me/istighfer\n\n🌐 https://aladamcom.github.io/istighfar/\n", "wednesday": "📜 قالَ رَسُولُ اللَّهِ ﷺ: منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ رواه أبو داود.\n\n🤍 رب يجعل تذكيري على قلوبكم خفيف لطيف قريب من القلب، وبكثرة الاستغفار يزيد الصفاء وتستجلب الأرزاق الحسية والمعنوية 🤍\n\n👳🏻‍♂️ وصية سيدي الشيخ عون القدومي 👳🏻‍♂️\n\n📅 ورد يوم الأربعاء\n\n📿 من استغفارات سيدي الحسن البصري 📿\n\n🌿 اللهم إني أستغفرك لكل ذنب يكون من اجْترائه قطع الرجاء، وَردُّ الدعاء، وتَوارُد البلاء، وتَرادُف الهموم وتَضاعُف الغموم فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي ياخَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب يَرُدُّ عنك دُعائي ويَقطع منك رجائي ويُطيل في سَخَطِك عنائي، ويُقَصِّر بي عنك أملي، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب يُميتُ القلب، ويُشعِلُ الكَرْبَ ويُشغِلُ الفِكر، ويُرضي الشيطان، ويُسخِطُ الرحمن، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب يُعقِبُ اليَأْسَ من رحمتك، والقُنوطَ من مغفرتك، والحِرمان من سَعَةِ ما عندك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب مَقَتُّ عليه نفسي إجلالاً لك وأظْهَرْتُ لك التوبة فقَبِلْتَ، وسألتُكَ العفو فَعَفَوْتَ، ثم عاد بيَ الهوىٰ إلى مُعاوَدَتِهِ طَمَعاً في رحمتك وكرم عفوك، ناسِياً لِوَعيدِك راجيا لِجميلِ وَعْدِك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لِكُلِّ ذنب يُوجِبُ سواد الوجه يوم تَبْيَضُّ وُجوهُ أوليائِك، وتَسْوَدُّ وُجوه أعدائك إذا أقبل بعضهم على بعض يتلاوَمُون فتقول: \"لا تَختَصِموا لَديَّ وقد قدَّمْتُ إليكم بالوعيد (ق:28)\nفَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب فَهِمْتُه وصَمَتُّ عنه حياءً منك عند ذِكرِه، وكَتمْتُه في صدري، وعَلِمْتَهُ مِنِّي، فإنك تعلم السِرَّ وأَخْفىٰ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ واغفره لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب يُبَغِّضُني إلى عبادك، ويُنَفِّرُ عَنِّي أولياءك، ويُوحِشُنِي من أهل طاعتك بوَحشةِ المعاصي، ورُكوبِ الحُوب، وارتكابِ الذنوب، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ, وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنبٍ يَدْعو إلى الكُفر ويُطيلُ الفِكرَ، ويُورِثُ الفقر، ويَجْلِبُ العُسْرَ، ويَصُدَّ الخير، ويَهتِك السِّترَ، ويَمنَع اليُسر، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين. 🌿\n\n🌿 اللهم إني أَسْتَغْفِرُك لكل ذنب يدني الآجال، ويقطع الآمال، ويَشينُ الأعمالَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌀 لمتابعة مجموعات الاستغفار :\n💬 https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800\n\n💬 https://t.me/istighfer\n\n🌐 https://aladamcom.github.io/istighfar/\n", "thursday": "📜 قالَ رَسُولُ اللَّهِ ﷺ: منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ رواه أبو داود.\n\n🤍 رب يجعل تذكيري على قلوبكم خفيف لطيف قريب من القلب، وبكثرة الاستغفار يزيد الصفاء وتستجلب الأرزاق الحسية والمعنوية 🤍\n\n👳🏻‍♂️ وصية سيدي الشيخ عون القدومي 👳🏻‍♂️\n\n📅 ورد يوم الخميس\n\n📿 من استغفارات سيدي الحسن البصري 📿\n🌿 اللهم إني أستغفرك لكل ذنب يُدَنِّسُ مني ما طَهَّرتَه، ويَكشفُ عنّي ما سَترته، أو يُقَبِّحُ مني ما زَيَّنتَه، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب لا يُنالُ به عَهدُك ولا يُؤْمَنُ معه من غضَبِك، ولا تنزل به رحمَتُك، ولا تدوم معه نِعمتُك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنبٍ استَخفيْتُ به في ضوء النهار عن عبادك، وبادرتك به في ظلمة الليل جُرأْةً مِنِّي عَليْك، على أَنِّي أعلم السٍرَّ عٍنْدَكَ علانية، وأن الخَفِيَّةَ عِندك بارزة، وأنه لا يَمنَعُ مِنك مانعٌ، ولا يَنفعُ عندك مال ولا بنون، إلا من أتاك بقلب سليم، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب يُورِث النِّسيان لِذِكركَ أو يُعقِبُ الغفلة عن تحذيرك أو يتمادى به الأمن من مَكرِك، أو يُؤَيِّسُني من خير ما عِندك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب لَحِقَني بسبب عَتبي عليك في احتباس الرزق علي، وشِكايَتي منك، وإعراضي عنك، وميلي إلى عبادك بالاسْتِكانة لهم والتَّضرِّع إليهم، وقد أَسْمعتَني قولك في محكم كتابك: \" فما استكانوا لربهم وما يَتَضرَّعون\" (المؤمنون:76)\nفَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب لَزِمَني بِسبب كُربةٍ استعنتُ عِندها بِغيركَ، واستَغثتُ فيها بِسواك، واشتددت فيها بعبدٍ من عبادك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب حَملني عليه الخوف من غيرِكَ، أو دعاني إلى التَّضرُّعِ بأحد من خلقك، أو اِستمالني إلى الطَّمع فيما عند غيرِك، فآثرتُ طاعتَهُ في مَعصيتكَ اِستِجلاباً لما في يده وأنا أعلم بحاجتي إليك كما لا غنى لي عنك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب مَثَّلَتْ لي نفسي استِقلالهُ، وصوَّرت لي استِصغاره، وقلَّلته حتى ورَّطَتْنِي فيه، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب جرى به قلمك وأحاط به علمك فيَّ وعليَّ إلى آخرِ عُمري ولِجميعِ ذنوبي كلّها أوَّلها وآخرها عَمْدِها وخَطئها، وقليلها وكثيرها، صغيرها وكبيرها، دقيقها وجليلها، قديمها وحديثها، خفيِّها وعلانِيَتها، ولِما أنا به مُذنبٌ في جميع عمري، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌿 اللهم إني أستغفرك لكل ذنب لي، وأسألك أن تغفر لي ما أَحصيتَ عليَّ من مظالم العباد قبلي، فإنَّ لعبادك عليَّ حقوقاً ومظالم وأنا بها مُرْتَهِن. اللهم وإن كانت كثيرة فإنها في جنب عفوك يسيرة.\nاللهم أَيـُّما عبدٍ من عبادك أو أَمةٍ من إِمائِكَ كانت له مَظْلَمةٌ عِندي قد غَصبتُهُ عليها في أرضه أو ماله أو عرضه أو بدنه مات أو غاب أو حضر هو أو خصمُهُ يُطالِبني بها ولم أستطع أن أَرُدَّها إليه ولم أستحلِلْها منه فأسألك بكرمك وجودك وسعة ما عندك أن تُرضِهم عني ولا تجعل لهم عليَّ شيئاً يُنقِصُ حسناتي، فإن عندك ما يرضيهم عني، وليس عندي ما يرضيهم عني، ولا تجعل يوم القيامة لِسيِّئاتهم على حسناتي سبيلاً، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين 🌿\n\n🌐 https://aladamcom.github.io/istighfar/\n", "friday": "📜 قالَ رَسُولُ اللَّهِ ﷺ: منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ رواه أبو داود. \n\n🤍 رب يجعل تذكيري على قلوبكم خفيف لطيف قريب من القلب، وبكثرة الاستغفار يزيد الصفاء وتستجلب الأرزاق الحسية والمعنوية 🤍\n\n👳🏻‍♂️ وصية سيدي الشيخ عون القدومي 👳🏻‍♂️\n\n📅 ورد يوم الجمعة\n\n📿 من استغفارات سيدي الحسن البصري 📿\n\n🌿 اللهم إني أستغفرك لكل ذنبٍ قَويَ عليه بدني بِعافيتك، ونالتْهُ قُدْرَتي بِفضل نعمتك، وانْبَسطَتْ إليه يدي بِسعةِ رِزقكَ، واحْتَجبْتُ فيه عن الناس بِسِتْرِك، واتَّكلتُ فيه عند خَوفي منك على أمانك، ووثِقتُ من سَطْوَتك عليَّ فيه بِحلْمكَ، وَعَوَّلتُ فيهِ على كرم وجهك وعَفوِكَ فصلِّ يا ربِّ وسلِّم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين. 🌿\n\n \n\n🌿 اللهم إني أستغفرك لكل ذنبٍ يدعو إلى غضبك أو يُدني إلى سَخطك، أو يَميلُ بي إلى ما نَهيْتَني عنه، أو يُباعِدني عمّا دعوتني إليه، فصلِّ يا رب وسلم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين. 🌿\n\n \n\n🌿 اللهم إني أستغفرك لكل ذنبٍ اِستَمَلْتُ إليه أحداً من خلقك بِغوايتي، أو خدعته بِحيلتي، فعلَّمْتُهُ منه ما جَهِل، وزَيَّنتُ له منه ما قد عَمِل ولَقيتُكَ غداً بِأوْزاري، وأوزارٍ مع أوزاري، فصل يا رب وسلم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين. 🌿\n\n \n\n🌿 اللهم إني أستغفرك لكل ذنب يدعو إلى الغَيّ، ويُضِلُّ عن الرُّشْدِ، ويُقِلُّ الوَفْرَ ويَمحقُ التّالِدَ ويُخْمِلُ الذِّكْرَ، ويُقِلُّ المدد، فصلّ يا ربّ وسلم على سيِّدنا محمدٍ وعلى آل سيّدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n \n\n🌿 اللهم إني أستغفرك لكل ذنبٍ أَتعبْتُ فيه جَوارحي في ليلي ونهاري وقد اِسْتَتَرْتُ حياءً من عبادك بِستْركَ فلا سِتْرَ إلا ما سَترْتَني به، فصلّ يا ربّ وسلم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفرهُ لي يا خير الغافرين. 🌿\n\n \n\n🌿 اللهم إني أستغفركَ لكلِّ ذنبٍ رَصَدني فيهِ أَعدائي لِهَتْكي، فَصَرفْتَ كَيْدَهُم عنِّي، ولم تُعِنهم على فَضيحَتي، حتّى كأنِّي لك مُطيع، ونَصَرْتَني عليهم كأنِّي لكَ وليٌّ، فإلى متى يا رب أعصي فَتُمْهِلْني، وطالما عَصَيْتُكَ  فلم تُؤاخِذني، وسألتك على سوء فعلي فأَعْطَيتَني، فأيُّ شكرٍ عندي يقوم عِندكَ بِنعمةٍ من نعمك عليّ، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n \n\n🌿 اللهم إني أستغفرك لكل ذنبٍ قدَّمتُ إليكَ تَوْبتي مِنه، وواجهتكَ بِقَسَمي وآليتُ بك وأَشهدتُ على نفسي بذلك أولياءكَ من عبادكَ أنِّي غيرُ عائدٍ إلى معصيتِك، فلما قَصَدني إليهِ بِكيْدهِ الشَّيْطانُ، ومالَ بي إليه الخُذلانُ، ودَعَتْني نفسي إلى العصيانِ، اِسْتَتَرتُ حياءً من عبادِك جرأةً مِنِّي عليكَ، وأنا أعلم أنه لا يُكْنِفني مِنكَ سَتْرٌ ولا باب، ولا يَحجُب نَظرك حجابٌ، فخالفْتُكَ إلى ما نَهَيْتَني عنه، ثم ما كشفتَ السِّترَ عنِّي، وساويْتَني بِأوْليائكَ حتى كأنِّي لا أزال لك مطيعاً ، وإلى أمرك مسرعاً، ومِن وعيدِكَ فازعاً، فلبَّسْتُ على عِبادك، ولا يعلم سريرتي غَيْرُكَ، فلم تَسِمْنِي بِغَيْرِ سمَتِهِم، بل أسْبغتَ عليَّ مثلَ نِعمتهم ثمَّ فَضَّلتني بِذٰلك عَليهِم حتى كأَنّي عِندَكَ في دَرجتِهِم وما ذاكَ إلّا لِحِلمك وفضلِ نعمتكَ عليّ، فلك الحمد يا مولاي، فأسألك يا الله كما سَترْتهُ في الدُّنيا أن لا تَفضَحني به يوم القيامة يا أرحم الراحمين، فصل يا رب وسلم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين. 🌿\n\n \n\n🌿 اللهم إني أستغفرك لكل ذنبٍ أسهرتُ فيه ليْلتي في لذِّتي والتَّأنِّي لإِتيانهِ، والتَّخَلُّصِ إلى وُجودِهِ، حتى إذا أصبحتُ حضرتُ إليكَ بِحليةِ الصالحين وأنا مُضمِرٌ خلافَ رضاك يا رب العالمين، فصلّ يا ربّ وسلِّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n \n\n🌿 اللهم إني أستغفرك لكل ذنبٍ ظلمتُ بِسببهِ ولياً من أوليائك، ونصرتُ به عدواً من أعدائِك، أو تَكلَّمتُ فيه لغيرِ محبَّتكَ، أو نَهضْتُ فيه إلى غير طاعتك، أو ذهبتُ فيه إلى غير أمركَ، فصلّ يا ربّ وسلِّم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين 🌿\n\n \n\n🌿 اللهم إني أستغفرك لكل ذنبٍ يُورثُ الضَّنا، وَيُحلًُ البلاء، ويُشمتُ الأعداء، وَيَكشِفُ الغِطاء، وَيَحبسُ القَطٰرَ من السماء، فصلّ يا ربّ وسلِّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين. 🌿\n\n____\n🌀 لمتابعة مجموعات الاستغفار :\n💬 https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800\n\n💬 https://t.me/istighfer\n\n🌐 https://aladamcom.github.io/istighfar/\n"};
 function wirdText(dayKey){
-  var day = dayKey || currentDay;
-  var lines = [];
-  lines.push("قالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ — رواه أبو داود");
-  lines.push("");
-  lines.push("رب يجعل تذكيري على قلوبكم خفيف لطيف قريب من القلب، وبكثرة الاستغفار يزيد الصفاء وتستجلب الأرزاق الحسية والمعنوية");
-  lines.push("");
-  lines.push("وصية سيدي الشيخ عون القدومي");
-  lines.push("ورد يوم " + DAY_NAMES[day]);
-  lines.push("من استغفارات سيدي الحسن البصري");
-  lines.push(SITE_URL);
-  lines.push("");
-  WIRDS[day].forEach(function(d){ lines.push(d); lines.push(""); });
-  lines.push("لمتابعة مجموعات الاستغفار:");
-  lines.push("https://t.me/istighfer");
-  lines.push("https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800");
-  return lines.join("\n");
+  return WIRD_SHARE_TEXTS[dayKey || currentDay] || "";
 }
-/* Share the wird's text itself (no page link), through shareText:
-   the phone's sheet where it works, our app sheet where the device
-   refuses it. A single paragraph travels by the card's «نسخ» */
-/* زر المشاركة يفتح خياراته: الرابط أو الصورة أو نسخ
-   الرابط (احمد: «بدي الغيه واضيفه لزر المشاركة») */
-var wirdShareReturnFocus = null;
-function openWirdShareMenu(btn){
-  wirdShareReturnFocus = btn || null;
-  document.getElementById("wirdShareMenuTitle").textContent =
-    "مشاركة ورد يوم " + DAY_NAMES[currentDay];
-  document.getElementById("wirdShareMenu").hidden = false;
-  ["shareWird", "shareWirdTop"].forEach(function(id){
-    var b = document.getElementById(id);
-    if (b) b.setAttribute("aria-expanded", "true");
-  });
-  var first = document.getElementById("wirdShareLinkBtn");
-  if (first) try { first.focus({preventScroll: true}); } catch(e){}
-}
-function closeWirdShareMenu(){
-  document.getElementById("wirdShareMenu").hidden = true;
-  ["shareWird", "shareWirdTop"].forEach(function(id){
-    var b = document.getElementById(id);
-    if (b) b.setAttribute("aria-expanded", "false");
-  });
-  if (wirdShareReturnFocus)
-    try { wirdShareReturnFocus.focus({preventScroll: true}); }
-    catch(e){}
-  wirdShareReturnFocus = null;
-}
+/* زر مشاركة واحد مباشر: صورة الورد الحالي بهوية الصفحة
+   وQR والرابط، ومعها نص الورد حرفياً إن دعم الجهاز
+   مشاركة ملف ونص معاً، وإلا الصورة وحدها. بلا قائمة
+   وبلا نسخ/لصق وبلا أزرار تطبيقات */
 document.getElementById("shareWird")
-  .addEventListener("click", function(){ openWirdShareMenu(this); });
-document.getElementById("wirdShareBackdrop")
-  .addEventListener("click", closeWirdShareMenu);
-document.getElementById("wirdShareCancelBtn")
-  .addEventListener("click", closeWirdShareMenu);
-document.addEventListener("keydown", function(e){
-  if (e.key === "Escape" &&
-      !document.getElementById("wirdShareMenu").hidden)
-    closeWirdShareMenu();
-});
-document.getElementById("wirdShareLinkBtn")
-  .addEventListener("click", function(){
-    closeWirdShareMenu();
-    shareText(
-      "ورد يوم " + DAY_NAMES[currentDay] +
-        " — استغفارات سيدي حسن البصري",
-      wirdText(), "");
-  });
-document.getElementById("wirdShareCopyBtn")
-  .addEventListener("click", function(){
-    closeWirdShareMenu();
-    var done = function(){
-      if (typeof showToast === "function")
-        showToast("نُسخ الرابط — الصقه أين تشاء");
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText)
-      navigator.clipboard.writeText(SITE_URL).then(done, done);
-    else done();
-  });
-/* بكامل الشاشة: المشاركة فوق بجانب العنوان تشارك الورد
-   كله مثل زر الشريط، والنسخ فوق ينسخ الفقرة الظاهرة
-   وحدها مثل نسخ بطاقتها بوضع القائمة */
+  .addEventListener("click", function(){ shareWirdImageFile(this); });
 document.getElementById("shareWirdTop")
-  .addEventListener("click", function(){ openWirdShareMenu(this); });
+  .addEventListener("click", function(){ shareWirdImageFile(this); });
 
 /* مشاركة الورد صورة (أعيد تصميمها بطلب احمد: «الصورة مش
    مناسبة بدها اعادة تصميم وبنفس الخط ويكون الرابط برضو
@@ -18384,10 +18400,15 @@ function shareWirdImageFile(btn){
       "wird-" + currentDay + ".png", { type: "image/png" });
     var title = "ورد يوم " + DAY_NAMES[currentDay] +
       " — استغفارات سيدي حسن البصري";
+    var text = wirdText(currentDay);
+    if (navigator.share && navigator.canShare &&
+        navigator.canShare({ files: [file], text: text })){
+      return navigator.share({ files: [file], title: title,
+        text: text });
+    }
     if (navigator.share && navigator.canShare &&
         navigator.canShare({ files: [file] })){
-      return navigator.share({ files: [file], title: title,
-        text: title + "\n" + SITE_URL });
+      return navigator.share({ files: [file], title: title });
     }
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -18399,12 +18420,6 @@ function shareWirdImageFile(btn){
     if (btn) btn.disabled = false;
   });
 }
-document.getElementById("wirdShareImageBtn")
-  .addEventListener("click", function(){
-    var btn = this;
-    closeWirdShareMenu();
-    shareWirdImageFile(btn);
-  });
 /* معاينة صورة الورد ببطاقة المشاركة بالإعدادات: أول ضغطة
    تعرضها، والثانية تشاركها من قائمة الهاتف */
 (function(){
@@ -18508,6 +18523,7 @@ function showView(view, opts){
      wird always stops it */
   if (typeof stopDeckAuto === "function") stopDeckAuto();
   currentView = view;
+  document.body.classList.toggle("view-tasbih-active", view === "tasbih");
   ["home", "istighfar", "day", "tasbih", "settings", "profile", "stats", "leaderboard", "sheikh", "article", "messages", "qibla", "adhkar", "prayer"].forEach(function(v){
     document.getElementById("view-" + v).hidden = v !== view;
   });
@@ -20111,6 +20127,7 @@ var tasbihState = (function(){
     vibrate: saved.vibrate,
     history: saved.history,
     dhikrHistory: saved.dhikrHistory,
+    splitHistory: saved.splitHistory,
     externalLog: saved.externalLog,
     customLog: saved.customLog,
     daily: {date: typeof daily.date === "string" ? daily.date : "",
@@ -20194,6 +20211,43 @@ Object.keys(tasbihState.dhikrHistory).forEach(function(key){
   if (!Object.keys(dayCounts).length)
     delete tasbihState.dhikrHistory[key];
 });
+/* عدّ كل يوم مقسوماً من لحظة العدّ: المسبحة (الأذكار
+   الجاهزة) وحدها والورد الخاص وحده، فلا يختلطان ولو
+   حُذف ذكر خاص لاحقاً. ما قبل هذا التسجيل يُبذر من
+   dhikrHistory بقائمة الأذكار الخاصة الحالية */
+if (!tasbihState.splitHistory ||
+    typeof tasbihState.splitHistory !== "object" ||
+    Array.isArray(tasbihState.splitHistory))
+  tasbihState.splitHistory = {};
+Object.keys(tasbihState.splitHistory).forEach(function(key){
+  var entry = tasbihState.splitHistory[key];
+  if (!/^\d{4}-\d{1,2}-\d{1,2}$/.test(key) || !entry ||
+      typeof entry !== "object" || Array.isArray(entry)){
+    delete tasbihState.splitHistory[key];
+    return;
+  }
+  var tasbih = Math.floor(Number(entry.tasbih));
+  var custom = Math.floor(Number(entry.custom));
+  tasbihState.splitHistory[key] = {
+    tasbih: isFinite(tasbih) && tasbih > 0 ? tasbih : 0,
+    custom: isFinite(custom) && custom > 0 ? custom : 0
+  };
+  if (!tasbihState.splitHistory[key].tasbih &&
+      !tasbihState.splitHistory[key].custom)
+    delete tasbihState.splitHistory[key];
+});
+if (!Object.keys(tasbihState.splitHistory).length){
+  Object.keys(tasbihState.dhikrHistory).forEach(function(key){
+    var split = {tasbih: 0, custom: 0};
+    Object.keys(tasbihState.dhikrHistory[key]).forEach(function(name){
+      var n = tasbihState.dhikrHistory[key][name] || 0;
+      if (tasbihState.custom.indexOf(name) !== -1) split.custom += n;
+      else split.tasbih += n;
+    });
+    if (split.tasbih || split.custom)
+      tasbihState.splitHistory[key] = split;
+  });
+}
 /* Counts the visitor added by hand («عملته خارج المساحة»),
    kept only for today so «تراجع» beside the tasbih can undo
    the last one; yesterday's are settled into the statistics */
@@ -20286,7 +20340,9 @@ function adjustSessionCount(entry, delta){
   if (key === todayKey())
     tasbihState.daily.counts[entry.dhikr] = Math.max(0,
       (tasbihState.daily.counts[entry.dhikr] || 0) + delta);
-  addToHistory(delta, entry.dhikr, key);
+  addToHistory(delta, entry.dhikr, key,
+    (isCustomDhikr(entry.dhikr) || entry.source !== "external")
+      ? "custom" : "tasbih");
   entry.count += delta;
   tasbihState.customLog = cleanCustomLog(
     tasbihState.customLog.filter(function(item){ return item.count > 0; }));
@@ -20299,7 +20355,7 @@ function adjustSessionCount(entry, delta){
   showToast(delta > 0 || entry.count > 0 ? "عُدّلت الجلسة ✓" : "حُذفت الجلسة");
 }
 function renderCustomSessions(){
-  var box = document.getElementById("profileCustomSessions");
+  var box = document.getElementById("statsCustomSessions");
   if (!box) return;
   box.textContent = "";
   var rows = (tasbihState.customLog || []).slice().reverse().slice(0, 50);
@@ -20406,7 +20462,7 @@ function targetForDhikr(name){
 /* The week's history, saved on the device: one total per day across
    every dhikr (the bars show the last seven days), and beside it
    each dhikr's own count per day for «إحصائية كل ذكر» */
-function addToHistory(delta, dhikrName, dateKey){
+function addToHistory(delta, dhikrName, dateKey, category){
   ensureDaily();
   var key = dateKey || todayKey();
   tasbihState.history[key] =
@@ -20418,10 +20474,21 @@ function addToHistory(delta, dhikrName, dateKey){
     Math.max(0, (tasbihState.dhikrHistory[key][dhikr] || 0) + delta);
   if (!tasbihState.dhikrHistory[key][dhikr])
     delete tasbihState.dhikrHistory[key][dhikr];
+  var splitCategory = category === "custom" ||
+      (category !== "tasbih" && isCustomDhikr(dhikr))
+    ? "custom" : "tasbih";
+  if (!tasbihState.splitHistory[key])
+    tasbihState.splitHistory[key] = {tasbih: 0, custom: 0};
+  tasbihState.splitHistory[key][splitCategory] = Math.max(0,
+    (tasbihState.splitHistory[key][splitCategory] || 0) + delta);
+  if (!tasbihState.splitHistory[key].tasbih &&
+      !tasbihState.splitHistory[key].custom)
+    delete tasbihState.splitHistory[key];
   var cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - 14);
+  cutoff.setDate(cutoff.getDate() - 400);
   cutoff.setHours(0, 0, 0, 0);
-  [tasbihState.history, tasbihState.dhikrHistory].forEach(function(store){
+  [tasbihState.history, tasbihState.dhikrHistory,
+   tasbihState.splitHistory].forEach(function(store){
     Object.keys(store).forEach(function(k){
       var p = k.split("-");
       var when = new Date(+p[0], +p[1] - 1, +p[2]);
@@ -21403,6 +21470,8 @@ function openDhikrSheet(){
       } else {
         tasbihState.target = chosen;
       }
+      /* الجاهز وحده يكفي: فراغ المخصص يبقى خالياً بلا خطأ */
+      document.getElementById("tasbihCustomTarget").value = "";
       renderTasbih();
       if (window.renderCustomDhikrSettings) renderCustomSettings();
       saveDeviceState();
@@ -21422,6 +21491,14 @@ function openDhikrSheet(){
         .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
         .replace(/[^0-9]/g, "");
       var chosen = parseInt(raw, 10);
+      if (!raw){
+        /* فراغ خالٍ مع هدف جاهز مختار: الهدف محفوظ، بلا خطأ */
+        renderTasbih();
+        saveDeviceState();
+        showToast("هدفك محفوظ كما اخترته ✓");
+        input.blur();
+        return;
+      }
       if (!isFinite(chosen) || chosen < 1){
         showToast("اكتب عدداً صحيحاً أكبر من صفر");
         input.focus();
@@ -21724,10 +21801,21 @@ var wirdHistory = (function(){
 function recordWirdHistory(dayName){
   var total = WIRDS[dayName].length;
   var read = (readState[dayName] || []).filter(Boolean).length;
-  wirdHistory[readingDateKey(new Date()) + "|" + dayName] =
+  var dateKey = readingDateKey(new Date());
+  wirdHistory[dateKey + "|" + dayName] =
     {read: read, total: total, done: read === total};
+  var anyDone = Object.keys(wirdHistory).some(function(key){
+    return key.split("|")[0] === dateKey && wirdHistory[key].done;
+  });
+  var changed = markDoneDate(dailyWirdDoneDates, dateKey, anyDone);
   saveDeviceState();
+  if (changed && anyDone) requestImmediateParticipantSync();
 }
+/* بذرة من سجل الورد المحفوظ قبل حقول التواريخ الصريحة */
+Object.keys(wirdHistory).forEach(function(key){
+  if (wirdHistory[key].done)
+    markDoneDate(dailyWirdDoneDates, key.split("|")[0], true);
+});
 /* How far through a given date's wird the visitor got */
 function wirdProgressFor(date){
   var dayName = DAY_KEYS[date.getDay()];
@@ -21779,7 +21867,7 @@ function statsStreak(){
     return tasbihState.history[key] || 0;
   }
   if (!countOn(d)) d.setDate(d.getDate() - 1);
-  while (countOn(d) > 0 && streak < 14){
+  while (countOn(d) > 0 && streak < 400){
     streak++;
     d.setDate(d.getDate() - 1);
   }
@@ -21914,446 +22002,243 @@ document.getElementById("homeStats").addEventListener("click", function(){
   openProfileStats();
 });
 
-function renderStats(){
-  var week = statsWeekData();
-  var days = week.days, max = week.max, total = week.total;
-  var average = Math.round(total / 7);
-  var activeDays = days.filter(function(d){ return d.count > 0; }).length;
-  var best = null;
-  days.forEach(function(day){
-    if (day.count > 0 && (!best || day.count > best.count)) best = day;
-  });
-  /* المداومة وحدها بلا تكرار: الحالية والأفضل في لوحتها،
-     من عدّ المسبحة المسجّل على الجهاز */
-  function countOnDate(date){
-    var key = date.getFullYear() + "-" + (date.getMonth() + 1) +
-      "-" + date.getDate();
-    return tasbihState.history[key] || 0;
-  }
-  function streaksFor(doneOn, windowDays){
-    var seq = [];
-    for (var i = windowDays - 1; i >= 0; i--){
-      var d = new Date();
-      d.setDate(d.getDate() - i);
-      seq.push(!!doneOn(d));
-    }
-    var bestRun = 0, run = 0;
-    seq.forEach(function(done){
-      run = done ? run + 1 : 0;
-      if (run > bestRun) bestRun = run;
-    });
-    var current = 0;
-    var idx = seq.length - 1;
-    if (!seq[idx]) idx--;
-    while (idx >= 0 && seq[idx]){ current++; idx--; }
-    return {current: current, best: bestRun,
-      any: seq.some(function(done){ return done; })};
-  }
-  var tasbihStreaks = streaksFor(function(d){ return countOnDate(d) > 0; }, 14);
-  document.getElementById("statStreak").textContent = tasbihStreaks.current;
-
-  var wpToday = wirdProgressToday();
-  var leftToday = wpToday.total - wpToday.read;
-
-  /* خط المداومة («حط خط اذا استمريت»): نقطة لكل يوم من آخر
-     سبعة على ارتفاع مداومته يومها، يصلها خط يصعد ما دام
-     يعدّ وينزل عند يوم فائت، وآخره متقطّع بالذهبي إلى غداً —
-     أين تصل مداومته إذا استمرّ */
-  document.getElementById("statStreakUnit").textContent =
-    tasbihStreaks.current === 2 ? "يومان متتاليان"
-    : tasbihStreaks.current >= 3 && tasbihStreaks.current <= 10
-      ? "أيام متتالية" : "يوم متتالٍ";
-  document.getElementById("statStreakNote").textContent =
-    tasbihStreaks.best > 0
-      ? "أفضل مداومة: " + tasbihStreaks.best +
-        (tasbihStreaks.best === 2 ? " يومان"
-          : tasbihStreaks.best >= 3 && tasbihStreaks.best <= 10
-            ? " أيام" : " يوماً")
-      : "ابدأ اليوم وتبدأ مداومتك";
-  (function renderStreakLine(){
-    var box = document.getElementById("statStreakLine");
-    var note = document.getElementById("statStreakLineNote");
-    if (!box || !note) return;
-    /* مداومة كل يوم من آخر سبعة، محسوبة من قبلها حتى لا
-       تبدأ السلسلة من الصفر عند أول يوم في الرسم */
-    var run = 0, points = [];
-    for (var i = 36; i >= 0; i--){
-      var d = new Date();
-      d.setDate(d.getDate() - i);
-      var counted = countOnDate(d) > 0;
-      run = counted ? run + 1 : 0;
-      if (i <= 6) points.push({slot: 6 - i, date: d,
-        counted: counted, value: run, today: i === 0});
-    }
-    var current = tasbihStreaks.current;
-    var todayCounted = points[6].counted;
-    /* المتقطّع: غداً وحده إن عدَدتَ اليوم، واليوم وغداً إن
-       لم تعدّ بعد — في الحالتين يصعد يوماً بعد يوم */
-    var next = todayCounted
-      ? [{slot: 7, value: current + 1, label: "غداً"}]
-      : [{slot: 6, value: current + 1, label: "اليوم"},
-         {slot: 7, value: current + 2, label: "غداً"}];
-    var solid = todayCounted ? points : points.slice(0, 6);
-    var maxVal = 2;
-    solid.concat(next).forEach(function(p){
-      if (p.value > maxVal) maxVal = p.value;
-    });
-    var W = 336, top = 20, base = 78;
-    function x(slot){ return 312 - slot * (288 / 7); }
-    function y(value){ return base - value / maxVal * (base - top); }
-    function path(list){
-      return list.map(function(p, idx){
-        return (idx ? "L" : "M") + x(p.slot).toFixed(1) + " " +
-          y(p.value).toFixed(1);
-      }).join(" ");
-    }
-    var svg = '<svg viewBox="0 0 ' + W + ' 104" aria-hidden="true">';
-    svg += '<path class="sl-area" d="' + path(solid) +
-      " L" + x(solid[solid.length - 1].slot).toFixed(1) + " " + base +
-      " L" + x(0).toFixed(1) + " " + base + ' Z"/>';
-    svg += '<line class="sl-base" x1="14" x2="322" y1="' + base +
-      '" y2="' + base + '"/>';
-    svg += '<path class="sl-solid" d="' + path(solid) + '"/>';
-    svg += '<path class="sl-dashed" d="' +
-      path([solid[solid.length - 1]].concat(next)) + '"/>';
-    solid.forEach(function(p){
-      svg += '<circle class="sl-dot' +
-        (p.today ? " today" : p.counted ? "" : " off") +
-        '" cx="' + x(p.slot).toFixed(1) + '" cy="' +
-        y(p.value).toFixed(1) + '" r="' + (p.today ? 5.5 : 4.2) + '"/>';
-      if (p.value > 0)
-        svg += '<text class="sl-val" text-anchor="middle" x="' +
-          x(p.slot).toFixed(1) + '" y="' + (y(p.value) - 10).toFixed(1) +
-          '">' + p.value + "</text>";
-    });
-    next.forEach(function(p){
-      svg += '<circle class="sl-dot next" cx="' + x(p.slot).toFixed(1) +
-        '" cy="' + y(p.value).toFixed(1) + '" r="5"/>';
-      svg += '<text class="sl-val next" text-anchor="middle" x="' +
-        x(p.slot).toFixed(1) + '" y="' + (y(p.value) - 10).toFixed(1) +
-        '">' + p.value + "</text>";
-    });
-    /* بلا أسماء أيام هنا: تظهر مرة واحدة في «عدّ أسبوعك»،
-       ويبقى «اليوم» و«غداً» فقط على الخط المتقطّع */
-    svg += '<text text-anchor="middle" x="' + x(6).toFixed(1) +
-      '" y="97">اليوم</text>';
-    svg += '<text text-anchor="middle" x="' + x(7).toFixed(1) +
-      '" y="97">غداً</text></svg>';
-    box.innerHTML = svg;
-    var reach = next[next.length - 1].value;
-    var reachText = reach === 2 ? "يومين"
-      : reach >= 3 && reach <= 10 ? reach + " أيام" : reach + " يوماً";
-    note.innerHTML = todayCounted
-      ? "الخط المتقطّع: إذا استمريت غداً تصير مداومتك <b>" +
-        reachText + "</b>"
-      : current > 0
-        ? "الخط المتقطّع: عدّ اليوم واستمرّ غداً وتصير مداومتك <b>" +
-          reachText + "</b>"
-        : "الخط المتقطّع: ابدأ اليوم واستمرّ غداً وتبدأ مداومتك <b>" +
-          reachText + "</b>";
-    box.setAttribute("aria-label",
-      "خط المداومة: مداومتك الآن " + current +
-      "، وإذا استمريت تصل إلى " + reach);
-  })();
-
-  /* البطل المدموج وجوانبك: إجمالي الأسبوع وحكم التحسّن
-     وحلقة المستوى العام (متوسط الجوانب) في بطاقة واحدة،
-     وكل جانب بطاقة بنسبة وسببه، وأقلّ جانب معلَّم على
-     بطاقته بدل بطاقة اهتمام منفصلة تكرّره */
-  var prevTotal = 0;
-  for (var pi = 13; pi >= 7; pi--){
-    var pd = new Date();
-    pd.setDate(pd.getDate() - pi);
-    prevTotal += countOnDate(pd);
-  }
-  document.getElementById("statWeekTotal").textContent =
-    homeStatNumber(total);
-  document.getElementById("statTodayTotal").textContent =
-    homeStatNumber(days[6].count);
-  var monthTotal = 0;
-  for (var mi = 29; mi >= 0; mi--){
-    var md = new Date(); md.setDate(md.getDate() - mi);
-    monthTotal += countOnDate(md);
-  }
-  document.getElementById("statMonthTotal").textContent =
-    homeStatNumber(monthTotal);
-  var verdictEl = document.getElementById("statVerdict");
-  if (prevTotal > 0){
-    var change = Math.round((total - prevTotal) / prevTotal * 100);
-    verdictEl.textContent = change > 0
-      ? "أنت تتحسّن +" + change + "% عن الأسبوع الماضي"
-      : change < 0
-        ? "أخفّ من الأسبوع الماضي " + change + "%"
-        : "ثابت على مستواك عن الأسبوع الماضي";
-  } else if (total > 0){
-    verdictEl.textContent = "بداية طيبة — أول أسبوع مسجّل";
-  } else {
-    verdictEl.textContent = "ابدأ اليوم ولو بعدد يسير";
-  }
+/* إحصائيات المشارك بأربعة تصنيفات: الورد اليومي واللطيف
+   صباحاً/مساءً بنفس التصنيفات (أنجز اليوم، أيام الالتزام،
+   السلسلة)، والمسبحة والورد الخاص بنفس التصنيفات (عدّ
+   اليوم، هدف المشارك، النسبة عليه وبلا هدف لا نسبة)
+   وعدّاهما وهدفاهما منفصلان، والمجموع العام منهما معاً
+   اليوم/الأسبوع/الشهر بجانب بعض ورسمه بفلتر أسبوعي/شهري */
+var statsRange = "week";
+function statsSplitByDate(){
   ensureDaily();
-  var customNames = tasbihState.custom || [];
-  var customToday = 0, customTarget = 0, customNoGoalToday = 0;
-  customNames.forEach(function(name){
-    var todayForName = tasbihState.daily.counts[name] || 0;
-    customToday += todayForName;
-    var t = targetForDhikr(name);
-    if (t > 0) customTarget += t; else customNoGoalToday += todayForName;
+  var byDate = {};
+  function put(iso, tasbih, custom){
+    if (!iso) return;
+    if (!byDate[iso]) byDate[iso] = {tasbih: 0, custom: 0};
+    byDate[iso].tasbih = Math.max(byDate[iso].tasbih, tasbih || 0);
+    byDate[iso].custom = Math.max(byDate[iso].custom, custom || 0);
+  }
+  Object.keys(tasbihState.splitHistory || {}).forEach(function(key){
+    var entry = tasbihState.splitHistory[key] || {};
+    put(normalizeIsoDateKey(key), entry.tasbih, entry.custom);
   });
-  var currentGoal = tasbihState.target || 0;
-  var currentToday = 0;
+  /* اليوم من عدّ اليوم نفسه إن كان أكبر من المسجل */
+  var todayTasbih = 0, todayCustom = 0;
   Object.keys(tasbihState.daily.counts).forEach(function(name){
-    if (!isCustomDhikr(name))
-      currentToday += tasbihState.daily.counts[name] || 0;
+    if (isCustomDhikr(name))
+      todayCustom += tasbihState.daily.counts[name] || 0;
+    else todayTasbih += tasbihState.daily.counts[name] || 0;
   });
-  var aspects = [
-    {key: "wird", name: "ورد اليوم",
-     pct: Math.round(wpToday.read / wpToday.total * 100),
-     cap: wpToday.done
-       ? "اكتمل ✓ · " + wpToday.total + " من " + wpToday.total
-       : wpToday.read > 0
-         ? "قرأت " + wpToday.read + " من " + wpToday.total +
-           " · باقي " + leftToday
-         : "لم تبدأه بعد · ابدأ وردك"},
-    {key: "streak", name: "أيام الالتزام",
-     pct: Math.round(activeDays / 7 * 100),
-     cap: "عدَدتَ في " + activeDays + " من 7 أيام"},
-    {key: "tasbih", name: "المسبحة",
-     pct: currentGoal > 0
-       ? Math.min(100, Math.round(currentToday / currentGoal * 100)) : null,
-     pctLabel: currentGoal > 0 ? null : "بدون حد",
-     cap: currentGoal > 0
-       ? "اليوم " + homeStatNumber(currentToday) + " من هدفك " +
-         homeStatNumber(currentGoal) + " للمسبحة"
-       : "اليوم " + homeStatNumber(currentToday) +
-         " للمسبحة · حدّد هدفك من إعدادات المسبحة"},
-    {key: "custom", name: "الورد الخاص",
-     pct: !customNames.length || customTarget <= 0 ? null
-       : Math.min(100, Math.round(Math.max(0, customToday - customNoGoalToday) / customTarget * 100)),
-     pctLabel: !customNames.length ? "أضف ذكرك" : "بدون حد",
-     cap: !customNames.length ? "أضف ذكرك من إعدادات المسبحة"
-       : customTarget > 0
-         ? "اليوم " + homeStatNumber(Math.max(0, customToday - customNoGoalToday)) +
-           " من هدفك " + homeStatNumber(customTarget) +
-           (customNoGoalToday ? " · و" + homeStatNumber(customNoGoalToday) + " بدون حد" : "")
-         : "اليوم " + homeStatNumber(customToday) +
-           " · حدّد هدفك من إعدادات المسبحة"}
-  ];
-  function aspectLevel(pct){
-    return pct >= 80 ? "good" : pct >= 50 ? "mid" : "low";
-  }
-  var weakest = null;
-  aspects.forEach(function(aspect){
-    if (aspect.pct === null) return;
-    if (!weakest || aspect.pct < weakest.pct) weakest = aspect;
-  });
-  var aspectIds = {wird: "Wird", streak: "Streak",
-    tasbih: "Tasbih", custom: "Custom"};
-  aspects.forEach(function(aspect){
-    var suffix = aspectIds[aspect.key];
-    var fill = document.getElementById("aspect" + suffix + "Fill");
-    var pctEl = document.getElementById("aspect" + suffix + "Pct");
-    var badge = document.getElementById("aspect" + suffix + "Badge");
-    var needsCare = weakest && aspect === weakest && weakest.pct < 80;
-    badge.hidden = !needsCare;
-    document.getElementById("aspect" + suffix + "Cap").textContent =
-      aspect.cap;
-    if (aspect.pct === null){
-      fill.style.width = "0%";
-      fill.className = "tile-fill";
-      pctEl.textContent = aspect.pctLabel || "بدون حد";
-      pctEl.className = "tile-pct none";
-    } else {
-      fill.style.width =
-        (aspect.pct > 0 ? Math.max(3, aspect.pct) : 0) + "%";
-      fill.className = "tile-fill " + aspectLevel(aspect.pct);
-      pctEl.textContent = aspect.pct + "%";
-      pctEl.className = "tile-pct";
-    }
-    document.getElementById("aspect" + suffix).setAttribute(
-      "aria-label", aspect.name +
-        (aspect.pct === null ? " — " + aspect.cap
-          : " " + aspect.pct + "%، " + aspect.cap) +
-        (needsCare ? " — يحتاج اهتمامك" : ""));
-  });
-  /* حلقة المستوى العام: متوسط الجوانب المحسوبة، والذكر
-     الخاص لا يدخلها قبل أن يضيفه الزائر */
-  var countedAspects = aspects.filter(function(a){ return a.pct !== null; });
-  var overall = countedAspects.length
-    ? Math.round(countedAspects.reduce(function(sum, a){
-        return sum + a.pct;
-      }, 0) / countedAspects.length)
-    : 0;
-  document.getElementById("statOverallPct").textContent = overall + "%";
-  var overallNote = document.getElementById("statOverallNote");
-  if (overallNote) overallNote.textContent =
-    "متوسط " + countedAspects.length + " جوانب محسوبة تحت" +
-    (countedAspects.length < aspects.length ? " · بلا هدف لا نسبة مخترعة" : "");
-  document.getElementById("statOverallArc").style.strokeDashoffset =
-    (326.7 * (1 - overall / 100)).toFixed(1);
-  document.getElementById("statOverallCheck").hidden = overall < 100;
-  document.getElementById("statOverallNote").textContent =
-    countedAspects.length === 4 ? "متوسط جوانبك الأربعة تحت"
-    : "متوسط جوانبك الثلاثة تحت";
-  document.getElementById("statOverallRing").setAttribute("aria-label",
-    "مستواك العام " + overall + "% — متوسط جوانبك تحت");
-
-  /* إحصائية كل ذكر في المسبحة، داخل القائمة المنسدلة: كل ذكر
-     مختلف وله عدده — اليوم وفي آخر سبعة أيام — الأكثر عدّاً
-     أولاً، ومن لم يُعدّ بعد يبقى في آخر القائمة بصفره، والذكر
-     الحالي مميّز، وذكر الزائر الخاص بجانبه عدده الذي اختاره */
-  var breakdown = document.getElementById("statsDhikrBreakdown");
-  if (breakdown){
-    ensureDaily();
-    var entries = allDhikrs().map(function(name, order){
-      return {
-        name: name,
-        order: order,
-        today: tasbihState.daily.counts[name] || 0,
-        week: dhikrWeekCount(name),
-        current: name === tasbihState.dhikr,
-        custom: isCustomDhikr(name),
-        target: isCustomDhikr(name) &&
-          Object.prototype.hasOwnProperty.call(
-            tasbihState.customTargets, name)
-          ? tasbihState.customTargets[name] : null
-      };
-    }).sort(function(a, b){
-      return b.week - a.week || b.today - a.today || a.order - b.order;
+  put(isoDateKey(new Date()), todayTasbih, todayCustom);
+  return byDate;
+}
+function statsCalendarSums(byDate){
+  var now = new Date();
+  var todayIso = isoDateKey(now);
+  var weekStart = new Date(now);
+  weekStart.setDate(now.getDate() - now.getDay());
+  var sums = {
+    tasbih: {today: 0, week: 0, month: 0},
+    custom: {today: 0, week: 0, month: 0},
+    total: {today: 0, week: 0, month: 0}
+  };
+  Object.keys(byDate).forEach(function(iso){
+    var parts = iso.split("-");
+    var date = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    ["tasbih", "custom"].forEach(function(kind){
+      var n = byDate[iso][kind] || 0;
+      if (iso === todayIso) sums[kind].today += n;
+      if (date >= new Date(weekStart.getFullYear(),
+            weekStart.getMonth(), weekStart.getDate()) &&
+          date <= new Date(now.getFullYear(), now.getMonth(),
+            now.getDate()))
+        sums[kind].week += n;
+      if (date.getFullYear() === now.getFullYear() &&
+          date.getMonth() === now.getMonth() &&
+          date.getDate() <= now.getDate())
+        sums[kind].month += n;
     });
-    var topWeek = entries.length ? entries[0].week : 0;
-    var countedToday = entries.filter(function(e){
-      return e.today > 0;
-    }).length;
-    var rowsWeekSum = entries.reduce(function(sum, e){
-      return sum + e.week;
-    }, 0);
-    breakdown.innerHTML = "";
-    entries.forEach(function(entry){
-      var row = document.createElement("div");
-      row.className = "dhikr-break-row" +
-        (entry.current ? " current" : "") +
-        (!entry.today && !entry.week ? " zero" : "");
-      row.setAttribute("aria-label", entry.name + " — اليوم " +
-        entry.today + "، وفي آخر سبعة أيام " + entry.week +
-        (entry.current ? "، وهو ذكرك الحالي" : ""));
-      var main = document.createElement("span");
-      main.className = "dhikr-break-main";
-      var name = document.createElement("span");
-      name.className = "dhikr-break-name";
-      name.textContent = entry.name;
-      if (entry.custom){
-        var meta = document.createElement("small");
-        meta.textContent = " · ذكرك الخاص" +
-          (entry.target ? " × " + entry.target :
-           entry.target === 0 ? " · بدون حد" : "");
-        name.appendChild(meta);
+  });
+  ["today", "week", "month"].forEach(function(period){
+    sums.total[period] = sums.tasbih[period] + sums.custom[period];
+  });
+  return sums;
+}
+function statsDoneStreak(dates, endIso){
+  var set = {};
+  dates.forEach(function(iso){ set[iso] = true; });
+  var parts = endIso.split("-");
+  var cursor = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+  if (!set[isoDateKey(cursor)]) cursor.setDate(cursor.getDate() - 1);
+  var streak = 0;
+  while (set[isoDateKey(cursor)] && streak < 400){
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+function statsDayWord(n){
+  return n === 1 ? "يوم واحد" : n === 2 ? "يومان"
+    : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً";
+}
+function renderStats(){
+  var byDate = statsSplitByDate();
+  var sums = statsCalendarSums(byDate);
+  var now = new Date();
+  var todayIso = isoDateKey(now);
+  document.getElementById("statTotalToday").textContent =
+    homeStatNumber(sums.total.today);
+  document.getElementById("statTotalWeek").textContent =
+    homeStatNumber(sums.total.week);
+  document.getElementById("statTotalMonth").textContent =
+    homeStatNumber(sums.total.month);
+
+  /* رسم المجموع: أسبوعياً عمود لكل يوم، وشهرياً عمود
+     لكل أسبوع من الشهر، وكل عمود موسوم بقيمته واسم فترته */
+  var columns = [];
+  if (statsRange === "week"){
+    var weekStart = new Date(now);
+    weekStart.setDate(now.getDate() - now.getDay());
+    for (var i = 0; i < 7; i++){
+      var d = new Date(weekStart);
+      d.setDate(weekStart.getDate() + i);
+      var iso = isoDateKey(d);
+      var entry = byDate[iso] || {tasbih: 0, custom: 0};
+      columns.push({label: DAY_NAMES[DAY_KEYS[d.getDay()]],
+        count: entry.tasbih + entry.custom,
+        today: iso === todayIso, future: d > now});
+    }
+    document.getElementById("statsChartNote").textContent =
+      "كل عمود يوم من هذا الأسبوع (الأحد إلى السبت)";
+  } else {
+    var lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0)
+      .getDate();
+    for (var start = 1; start <= lastDay; start += 7){
+      var end = Math.min(start + 6, lastDay);
+      var count = 0;
+      for (var day = start; day <= end; day++){
+        var mIso = isoDateKey(new Date(now.getFullYear(),
+          now.getMonth(), day));
+        var mEntry = byDate[mIso] || {tasbih: 0, custom: 0};
+        count += mEntry.tasbih + mEntry.custom;
       }
-      var track = document.createElement("span");
-      track.className = "dhikr-break-track";
-      track.setAttribute("aria-hidden", "true");
-      var fill = document.createElement("span");
-      fill.className = "dhikr-break-fill";
-      fill.style.width = (topWeek && entry.week
-        ? Math.max(3, Math.round(entry.week / topWeek * 100)) : 0) + "%";
-      track.appendChild(fill);
-      main.appendChild(name);
-      main.appendChild(track);
-      var todayCount = document.createElement("span");
-      todayCount.className = "dhikr-break-count today";
-      todayCount.textContent = homeStatNumber(entry.today);
-      var weekCount = document.createElement("span");
-      weekCount.className = "dhikr-break-count week";
-      weekCount.textContent = homeStatNumber(entry.week);
-      row.appendChild(main);
-      row.appendChild(todayCount);
-      row.appendChild(weekCount);
-      breakdown.appendChild(row);
-    });
-    document.getElementById("statsDhikrHint").textContent =
-      countedToday === 1 ? "ذكر واحد اليوم"
-      : countedToday === 2 ? "ذكران اليوم"
-      : countedToday >= 3 && countedToday <= 10
-        ? countedToday + " أذكار اليوم"
-      : countedToday > 10 ? countedToday + " ذكراً اليوم"
-      : rowsWeekSum > 0 ? "آخر سبعة أيام"
-      : "من المسبحة";
-    var dhikrNote = document.getElementById("statsDhikrNote");
-    if (!rowsWeekSum && !total){
-      dhikrNote.textContent =
-        "ابدأ العدّ من المسبحة وسيظهر هنا عدد كل ذكر.";
-      dhikrNote.hidden = false;
-    } else if (rowsWeekSum < total){
-      /* تفصيل كل ذكر بدأ تسجيله من اليوم، فمجموعه في الأسبوع
-         قد يقلّ عن عدّ الأسبوع الكلي المسجّل قبله */
-      dhikrNote.textContent = "يُسجَّل تفصيل كل ذكر من اليوم، " +
-        "لذلك قد يقلّ مجموعه عن عدّ أسبوعك فوق.";
-      dhikrNote.hidden = false;
-    } else {
-      dhikrNote.textContent = "";
-      dhikrNote.hidden = true;
+      columns.push({label: start + "–" + end, count: count,
+        today: now.getDate() >= start && now.getDate() <= end,
+        future: start > now.getDate()});
     }
+    document.getElementById("statsChartNote").textContent =
+      "كل عمود أسبوع من هذا الشهر (بأيام الشهر)";
   }
-
-  /* نشاط الأسبوع أعمدة عمودية: العدد فوق العمود واسم
-     اليوم تحته، واليوم بالذهبي، وبلا ملخّص تحتها يكرّر
-     المجموع أو المعدل — وأفضل يومك وأضعفه بالاسم فقط في
-     لوحة المقارنة تحتها، بلا إعادة عددهما */
-  var chart = document.getElementById("statsWeekChart");
+  var max = 0;
+  columns.forEach(function(col){ if (col.count > max) max = col.count; });
+  var chart = document.getElementById("statsTotalChart");
   chart.innerHTML = "";
-  days.forEach(function(day){
-    var col = document.createElement("div");
-    col.className = "week-col" + (day.today ? " today" : "") +
-      (day.count ? "" : " zero");
-    col.setAttribute("aria-label",
-      (day.today ? "اليوم، " : "") + day.fullName + ": " +
-      homeStatNumber(day.count));
+  columns.forEach(function(col){
+    var el = document.createElement("div");
+    el.className = "week-col" + (col.today ? " today" : "") +
+      (col.count ? "" : " zero") + (col.future ? " future" : "");
+    el.setAttribute("aria-label",
+      col.label + ": " + homeStatNumber(col.count));
     var value = document.createElement("span");
     value.className = "week-col-value";
-    value.textContent = homeStatNumber(day.count);
+    value.textContent = homeStatNumber(col.count);
     var wrap = document.createElement("span");
     wrap.className = "week-bar-wrap";
     var bar = document.createElement("span");
     bar.className = "week-bar";
-    bar.style.height = (max && day.count
-      ? Math.max(12, Math.round(day.count / max * 112)) : 7) + "px";
+    bar.style.height = (max && col.count
+      ? Math.max(12, Math.round(col.count / max * 112)) : 7) + "px";
     wrap.appendChild(bar);
     var name = document.createElement("span");
     name.className = "week-col-name";
-    name.textContent = day.fullName;
+    name.textContent = col.label;
     var dot = document.createElement("span");
     dot.className = "week-col-dot";
     dot.setAttribute("aria-hidden", "true");
-    col.appendChild(value);
-    col.appendChild(wrap);
-    col.appendChild(name);
-    col.appendChild(dot);
-    chart.appendChild(col);
+    el.appendChild(value); el.appendChild(wrap);
+    el.appendChild(name); el.appendChild(dot);
+    chart.appendChild(el);
   });
-  document.getElementById("statsWeekEmpty").hidden = total > 0;
+
+  /* 1) الورد اليومي */
+  var wpToday = wirdProgressToday();
+  var dailyDates = dailyWirdDoneDates.slice();
+  if (wpToday.done && dailyDates.indexOf(todayIso) === -1)
+    dailyDates.push(todayIso);
+  document.getElementById("statDailyDone").textContent =
+    wpToday.done || dailyDates.indexOf(todayIso) !== -1
+      ? "أنجزته ✓" : "لم يُنجز بعد";
+  document.getElementById("statDailyCommitment").textContent =
+    statsDayWord(dailyDates.length);
+  document.getElementById("statDailyStreak").textContent =
+    statsDayWord(statsDoneStreak(dailyDates, todayIso));
+
+  /* 2) الورد اللطيف، فرعان كلٌّ بتصنيفاته */
+  [["morning", "Morning", latifMorningDates],
+   ["evening", "Evening", latifEveningDates]].forEach(function(branch){
+    var period = branch[0], suffix = branch[1];
+    var dates = branch[2].slice();
+    var periodIso = normalizeIsoDateKey(adhkarDateKey(period));
+    var progress = adhkarDoneCount(period);
+    var doneNow = progress.done === progress.total;
+    if (doneNow && dates.indexOf(periodIso) === -1)
+      dates.push(periodIso);
+    document.getElementById("statLatif" + suffix + "Done").textContent =
+      doneNow || dates.indexOf(periodIso) !== -1
+        ? "أنجزته ✓" : "لم يُنجز بعد";
+    document.getElementById("statLatif" + suffix + "Commitment")
+      .textContent = statsDayWord(dates.length);
+    document.getElementById("statLatif" + suffix + "Streak")
+      .textContent = statsDayWord(statsDoneStreak(dates, periodIso));
+  });
+
+  /* 3) المسبحة: عدّها وهدفها وحدهما */
+  var tasbihGoal = tasbihState.target || 0;
+  document.getElementById("statTasbihToday").textContent =
+    homeStatNumber(sums.tasbih.today);
+  document.getElementById("statTasbihGoal").textContent =
+    tasbihGoal > 0 ? homeStatNumber(tasbihGoal) : "بدون هدف";
+  document.getElementById("statTasbihPct").textContent =
+    tasbihGoal > 0
+      ? Math.round(sums.tasbih.today / tasbihGoal * 100) + "%"
+      : "—";
+
+  /* 4) الورد الخاص: عدّه وهدفه وحدهما، وسجل جلساته */
+  var customGoal = 0, customGoalToday = 0, customNoGoalToday = 0;
+  (tasbihState.custom || []).forEach(function(name){
+    var goal = targetForDhikr(name);
+    var todayForName = tasbihState.daily.counts[name] || 0;
+    if (goal > 0){ customGoal += goal; customGoalToday += todayForName; }
+    else customNoGoalToday += todayForName;
+  });
+  document.getElementById("statCustomToday").textContent =
+    homeStatNumber(sums.custom.today);
+  document.getElementById("statCustomGoal").textContent =
+    customGoal > 0 ? homeStatNumber(customGoal) : "بدون هدف";
+  document.getElementById("statCustomPct").textContent =
+    customGoal > 0
+      ? Math.round(customGoalToday / customGoal * 100) + "%" +
+        (customNoGoalToday ? " (على ذي الهدف)" : "")
+      : "—";
+  if (typeof renderCustomSessions === "function")
+    renderCustomSessions();
 }
-/* القائمة المنسدلة لإحصائية كل ذكر: مطوية حتى يضغطها الزائر،
-   فما تطول الصفحة */
-document.getElementById("statMonthBtn").addEventListener("click", function(){
-  var box = document.getElementById("statMonthBox");
-  box.hidden = !box.hidden;
-  this.hidden = !box.hidden;
-  this.setAttribute("aria-expanded", box.hidden ? "false" : "true");
-});
-document.getElementById("statsDhikrToggle").addEventListener("click", function(){
-  var body = document.getElementById("statsDhikrBody");
-  var open = body.hidden;
-  body.hidden = !open;
-  this.setAttribute("aria-expanded", open ? "true" : "false");
-});
-/* الضغط على أي جانب في «جوانبك» يوصلك إلى مكانه */
-document.getElementById("aspectWird").addEventListener("click", function(){
-  openDay(todayDayKey());
-});
-["aspectStreak", "aspectTasbih", "aspectCustom"].forEach(function(id){
-  document.getElementById(id).addEventListener("click", function(){
-    openSection("tasbih");
+document.getElementById("statsRangeWeek")
+  .addEventListener("click", function(){
+    statsRange = "week";
+    this.setAttribute("aria-pressed", "true");
+    document.getElementById("statsRangeMonth")
+      .setAttribute("aria-pressed", "false");
+    renderStats();
   });
-});
+document.getElementById("statsRangeMonth")
+  .addEventListener("click", function(){
+    statsRange = "month";
+    this.setAttribute("aria-pressed", "true");
+    document.getElementById("statsRangeWeek")
+      .setAttribute("aria-pressed", "false");
+    renderStats();
+  });
 
 document.getElementById("incompleteResume").addEventListener("click", function(){
   var cards = document.querySelectorAll("#grid .card");
@@ -22725,7 +22610,14 @@ function saveAdhkarState(period, counts){
   var saved = storedObject("wirdLatif");
   saved[period] = {date: adhkarDateKey(period), counts: counts};
   deviceState.wirdLatif = saved;
+  var complete = adhkarItems(period).every(function(entry){
+    return (counts[entry.index] || 0) >= entry.item.repeat;
+  });
+  var changed = markDoneDate(
+    period === "morning" ? latifMorningDates : latifEveningDates,
+    adhkarDateKey(period), complete);
   saveDeviceState();
+  if (changed && complete) requestImmediateParticipantSync();
 }
 function adhkarItems(period){
   var items = [];
@@ -26765,6 +26657,150 @@ function participantCleanCustomLog(raw){
   if (typeof cleanCustomLog === "function") return cleanCustomLog(raw);
   return [];
 }
+function participantCleanDoneDates(raw){
+  var seen = {}, clean = [];
+  (Array.isArray(raw) ? raw : []).forEach(function(key){
+    var iso = participantNormalizeDateKey(key);
+    if (iso && !seen[iso]){ seen[iso] = true; clean.push(iso); }
+  });
+  return clean.sort().slice(-400);
+}
+function participantMergeDoneDates(a, b){
+  return participantCleanDoneDates(
+    (Array.isArray(a) ? a : []).concat(Array.isArray(b) ? b : []));
+}
+function participantCleanSplitHistory(raw){
+  var clean = {};
+  if (!participantIsPlainObject(raw)) return clean;
+  Object.keys(raw).filter(function(key){
+    return participantDateValue(key) > 0;
+  }).sort(function(a, b){
+    return participantDateValue(a) - participantDateValue(b);
+  }).slice(-400).forEach(function(key){
+    var entry = raw[key];
+    if (!participantIsPlainObject(entry)) return;
+    var tasbih = participantCleanCount(entry.tasbih);
+    var custom = participantCleanCount(entry.custom);
+    if (tasbih || custom)
+      clean[participantNormalizeDateKey(key)] =
+        {tasbih: tasbih, custom: custom};
+  });
+  return clean;
+}
+function participantMergeSplitHistory(a, b){
+  var merged = participantCleanSplitHistory(a);
+  var other = participantCleanSplitHistory(b);
+  Object.keys(other).forEach(function(key){
+    if (!merged[key]) merged[key] = {tasbih: 0, custom: 0};
+    merged[key].tasbih = Math.max(merged[key].tasbih, other[key].tasbih);
+    merged[key].custom = Math.max(merged[key].custom, other[key].custom);
+  });
+  return participantCleanSplitHistory(merged);
+}
+/* حقول إحصائيات المشارك الواضحة في مستنده، يقرأها الأدمن
+   مباشرة: تواريخ إنجاز الورد اليومي واللطيف صباحاً/مساءً،
+   وعدّ المسبحة والورد الخاص منفصلين يوماً بيوم وملخصهما
+   اليوم/الأسبوع (الأحد–السبت)/الشهر الحالي، وهدفاهما
+   منفصلين، وسجل جلسات الورد الخاص */
+function participantStatsFields(existing, includeLocal){
+  existing = participantIsPlainObject(existing) ? existing : {};
+  var dailyDates = participantCleanDoneDates(existing.dailyWirdDoneDates);
+  var morningDates = participantCleanDoneDates(existing.latifMorningDates);
+  var eveningDates = participantCleanDoneDates(existing.latifEveningDates);
+  var split = {};
+  ["tasbih", "custom"].forEach(function(kind){
+    var map = existing[kind + "CountsByDate"];
+    if (!participantIsPlainObject(map)) return;
+    Object.keys(map).forEach(function(key){
+      var iso = participantNormalizeDateKey(key);
+      var n = participantCleanCount(map[key]);
+      if (!iso || !n) return;
+      if (!split[iso]) split[iso] = {tasbih: 0, custom: 0};
+      split[iso][kind] = Math.max(split[iso][kind], n);
+    });
+  });
+  var customGoals = participantCleanCountMap(existing.customGoals, 60, true);
+  var sessionsById = {};
+  participantCleanCustomLog(existing.customSessions).forEach(function(e){
+    sessionsById[e.id] = e;
+  });
+  var tasbihGoal = participantCleanCount(existing.tasbihGoal, 999999);
+  if (includeLocal){
+    dailyDates = participantMergeDoneDates(dailyDates, dailyWirdDoneDates);
+    Object.keys(wirdHistory || {}).forEach(function(key){
+      if (wirdHistory[key].done)
+        dailyDates = participantMergeDoneDates(dailyDates,
+          [key.split("|")[0]]);
+    });
+    if (wirdProgressToday().done)
+      dailyDates = participantMergeDoneDates(dailyDates,
+        [participantIsoDate(new Date())]);
+    morningDates = participantMergeDoneDates(morningDates, latifMorningDates);
+    eveningDates = participantMergeDoneDates(eveningDates, latifEveningDates);
+    [["morning", morningDates], ["evening", eveningDates]]
+      .forEach(function(branch){
+        var progress = adhkarDoneCount(branch[0]);
+        if (progress.done === progress.total){
+          var merged = participantMergeDoneDates(branch[1],
+            [adhkarDateKey(branch[0])]);
+          if (branch[0] === "morning") morningDates = merged;
+          else eveningDates = merged;
+        }
+      });
+    var localSplit = typeof statsSplitByDate === "function"
+      ? statsSplitByDate()
+      : participantCleanSplitHistory(tasbihState.splitHistory);
+    split = participantMergeSplitHistory(split, localSplit);
+    tasbihGoal = participantCleanCount(tasbihState.target, 999999);
+    Object.keys(tasbihState.customTargets || {}).forEach(function(name){
+      customGoals[name] = participantCleanCount(
+        tasbihState.customTargets[name], 999999);
+    });
+    participantCleanCustomLog(tasbihState.customLog).forEach(function(e){
+      var old = sessionsById[e.id];
+      if (!old || e.count > old.count || e.endedAt > old.endedAt)
+        sessionsById[e.id] = e;
+    });
+  }
+  split = participantCleanSplitHistory(split);
+  var tasbihByDate = {}, customByDate = {};
+  Object.keys(split).sort().forEach(function(iso){
+    if (split[iso].tasbih) tasbihByDate[iso] = split[iso].tasbih;
+    if (split[iso].custom) customByDate[iso] = split[iso].custom;
+  });
+  var sums = typeof statsCalendarSums === "function"
+    ? statsCalendarSums(split)
+    : {tasbih: {today: 0, week: 0, month: 0},
+       custom: {today: 0, week: 0, month: 0},
+       total: {today: 0, week: 0, month: 0}};
+  var customGoalTotal = 0;
+  Object.keys(customGoals).forEach(function(name){
+    customGoalTotal += customGoals[name] || 0;
+  });
+  return {
+    dailyWirdDoneDates: dailyDates,
+    latifMorningDates: morningDates,
+    latifEveningDates: eveningDates,
+    tasbihCountsByDate: tasbihByDate,
+    customCountsByDate: customByDate,
+    tasbihToday: sums.tasbih.today,
+    tasbihWeek: sums.tasbih.week,
+    tasbihMonth: sums.tasbih.month,
+    customToday: sums.custom.today,
+    customWeek: sums.custom.week,
+    customMonth: sums.custom.month,
+    participantTotalToday: sums.total.today,
+    participantTotalWeek: sums.total.week,
+    participantTotalMonth: sums.total.month,
+    tasbihGoal: tasbihGoal,
+    customGoals: customGoals,
+    customGoalTotal: customGoalTotal,
+    customSessions: participantCleanCustomLog(
+      Object.keys(sessionsById).map(function(id){
+        return sessionsById[id];
+      }))
+  };
+}
 function participantCleanData(raw){
   raw = participantIsPlainObject(raw) ? raw : {};
   var custom = participantCleanCustom(raw.custom);
@@ -26795,6 +26831,10 @@ function participantCleanData(raw){
     readState: read.readState,
     readStateDates: read.readStateDates,
     wirdLatif: participantCleanWirdLatif(raw.wirdLatif),
+    dailyWirdDoneDates: participantCleanDoneDates(raw.dailyWirdDoneDates),
+    latifMorningDates: participantCleanDoneDates(raw.latifMorningDates),
+    latifEveningDates: participantCleanDoneDates(raw.latifEveningDates),
+    splitHistory: participantCleanSplitHistory(raw.splitHistory),
     deckBookmarks: participantCleanBookmarks(raw.deckBookmarks),
     customLog: participantCleanCustomLog(raw.customLog)
   };
@@ -26812,6 +26852,10 @@ function participantDataPayload(){
     readState: readState,
     readStateDates: readStateDates,
     wirdLatif: deviceState.wirdLatif,
+    dailyWirdDoneDates: dailyWirdDoneDates,
+    latifMorningDates: latifMorningDates,
+    latifEveningDates: latifEveningDates,
+    splitHistory: tasbihState.splitHistory,
     deckBookmarks: deckBookmarks,
     customLog: tasbihState.customLog
   });
@@ -26932,6 +26976,14 @@ function participantMergeData(cloudRaw, local){
     readState: mergedRead.readState,
     readStateDates: mergedRead.readStateDates,
     wirdLatif: latif,
+    dailyWirdDoneDates: participantMergeDoneDates(
+      cloud.dailyWirdDoneDates, local.dailyWirdDoneDates),
+    latifMorningDates: participantMergeDoneDates(
+      cloud.latifMorningDates, local.latifMorningDates),
+    latifEveningDates: participantMergeDoneDates(
+      cloud.latifEveningDates, local.latifEveningDates),
+    splitHistory: participantMergeSplitHistory(
+      cloud.splitHistory, local.splitHistory),
     deckBookmarks: bookmarks,
     customLog: Object.keys(customLogById).map(function(id){
       return customLogById[id];
@@ -26950,6 +27002,10 @@ function participantApplyData(data){
   readState = data.readState;
   readStateDates = data.readStateDates;
   deviceState.wirdLatif = data.wirdLatif;
+  dailyWirdDoneDates = data.dailyWirdDoneDates || [];
+  latifMorningDates = data.latifMorningDates || [];
+  latifEveningDates = data.latifEveningDates || [];
+  tasbihState.splitHistory = data.splitHistory || {};
   tasbihState.customLog = data.customLog || [];
   deckBookmarks = data.deckBookmarks;
   deviceState.deckBookmarks = data.deckBookmarks;
@@ -27185,6 +27241,7 @@ function syncParticipantStats(force){
     var leaderboardOptIn = existing.leaderboardOptIn === true;
     participantLeaderboardOptIn = leaderboardOptIn;
     participantSyncedCountry = country;
+    var statsFields = participantStatsFields(existing, true);
     var data = {
       schemaVersion: 1,
       displayName: displayName,
@@ -27213,6 +27270,9 @@ function syncParticipantStats(force){
       legacyDhikrBase: pruned.legacyDhikrBase,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
+    Object.keys(statsFields).forEach(function(key){
+      data[key] = statsFields[key];
+    });
     if (!snap.exists || !existing.createdAt)
       data.createdAt =
         firebase.firestore.FieldValue.serverTimestamp();
@@ -27234,7 +27294,8 @@ function syncParticipantStats(force){
       wirdToday: data.wirdToday,
       daily: data.daily,
       legacyBase: data.legacyBase,
-      legacyDhikrBase: data.legacyDhikrBase
+      legacyDhikrBase: data.legacyDhikrBase,
+      stats: statsFields
     });
     var existingComparable = JSON.stringify({
       schemaVersion: existing.schemaVersion,
@@ -27270,7 +27331,8 @@ function syncParticipantStats(force){
       legacyBase: participantCleanCount(
         existing.legacyBase, 10000000000),
       legacyDhikrBase: participantCleanCount(
-        existing.legacyDhikrBase, 10000000000)
+        existing.legacyDhikrBase, 10000000000),
+      stats: participantStatsFields(existing, false)
     });
     /* الحفظ السحابي: استرجاع إعداداته وأذكاره وسجلاته من
        حسابه إلى هذا الجهاز، وتجهيز ما يُكتب منها إلى
@@ -27409,6 +27471,11 @@ function scheduleParticipantSync(){
   }, delay);
 }
 window.__scheduleParticipantSync = scheduleParticipantSync;
+/* إنجاز الورد اليومي أو اللطيف يُزامَن فوراً بلا انتظار
+   جدولة العدّ، ما دامت المزامنة التلقائية مفعّلة */
+window.__syncParticipantNow = function(){
+  if (participantAutoSyncOn()) syncParticipantStats(true);
+};
 
 /* سطر المشارك في لوحة المنافسة: الاسم والصورة إن اختارها
    والدولة والمجموع فقط — لا بريد ولا رقم تلفون أبداً.
@@ -29261,6 +29328,10 @@ accountEl("settingsProfileBtn").addEventListener("click", function(){
 accountEl("profileStatsBtn").addEventListener("click", function(){
   pushView("stats");
 });
+document.querySelectorAll("[data-profile-stat-category]")
+  .forEach(function(btn){
+    btn.addEventListener("click", function(){ pushView("stats"); });
+  });
 accountEl("contactAdminBtn").addEventListener("click", function(){
   pushView("messages");
 });

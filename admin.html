@@ -198,6 +198,34 @@ button .svg-icon{width:17px;height:17px}
 .big-switch input:checked + i{background:linear-gradient(145deg,var(--green),var(--deep));border-color:rgba(201,162,75,.75)}
 .big-switch input:checked + i::after{transform:translateX(-28px)}
 .big-switch input:focus-visible + i{outline:2px solid rgba(201,162,75,.8);outline-offset:2px}
+
+/* التصنيفات الأربعة: فلترة الفترة وبطاقات المجموع ورسم الأعمدة */
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.seg button{background:var(--mint);color:var(--deep);box-shadow:none;border:1px solid var(--line);padding:8px 16px;font-size:13px}
+.seg button[aria-pressed="true"]{background:linear-gradient(145deg,var(--green),var(--deep));color:#fff;border-color:rgba(201,162,75,.7)}
+.period-label{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+@media(max-width:480px){.cat-grid{grid-template-columns:1fr}}
+.cat-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:linear-gradient(160deg,#fff,var(--mint))}
+.cat-card.absent{background:#fbfefc;border-style:dashed}
+.cat-head{font-size:14px;font-weight:800;color:var(--deep);display:flex;align-items:center;gap:8px}
+.cat-num{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--green),var(--deep));color:#fff;font-size:12px}
+.cat-value{font-size:30px;font-weight:800;color:var(--deep);line-height:1.2;margin-top:6px}
+.cat-unit{font-size:12.5px;color:var(--muted)}
+.cat-sub{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.7}
+.cat-branch{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.cat-branch b{font-size:24px;color:var(--deep);line-height:1.2}
+.cat-branch span{font-size:12.5px;color:var(--muted)}
+.chart-unit{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.bar-day small{display:block;font-size:10px;color:var(--muted)}
+
+/* ملف المشارك: التصنيفات الأربعة تحت بعض */
+.profile-cat{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;background:#fbfefc}
+.profile-cat-head{font-size:15px;font-weight:800;color:var(--deep);display:flex;align-items:center;gap:8px}
+.profile-branch-label{font-size:13px;font-weight:700;color:var(--gold-dark);margin-top:12px}
+.profile-cat .profile-grid{margin-top:8px}
+.profile-cat .progress{margin-top:10px}
+.profile-cat-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -233,10 +261,10 @@ button .svg-icon{width:17px;height:17px}
         <div class="tile hero"><b id="homeTotal">–</b><span>مجموع الاستغفار الكلي</span></div>
         <div class="tile"><b id="homeCount">–</b><span>مشارك</span></div>
         <div class="tile"><b id="homeToday">–</b><span>أكملوا ورد اليوم</span></div>
-        <div class="tile"><b id="homeDhikrToday">–</b><span>ذكر المسبحة اليوم (كل الأذكار)</span></div>
+        <div class="tile"><b id="homeDhikrToday">–</b><span>ذكر المسبحة اليوم (دون الورد الخاص)</span></div>
       </div>
       <div class="nav-grid">
-        <button class="nav-card" data-go="stats"><span class="icon"><svg class="svg-icon" aria-hidden="true"><use href="#i-chart"/></svg></span><b>الإحصائيات</b><span id="miniStats">آخر 7 أيام وإكمال الورد</span></button>
+        <button class="nav-card" data-go="stats"><span class="icon"><svg class="svg-icon" aria-hidden="true"><use href="#i-chart"/></svg></span><b>الإحصائيات</b><span id="miniStats">التصنيفات الأربعة: يومياً وأسبوعياً وشهرياً</span></button>
         <button class="nav-card" data-go="participants"><span class="icon"><svg class="svg-icon" aria-hidden="true"><use href="#i-users"/></svg></span><b>المشاركون</b><span id="miniParticipants">كل المشاركين وتفاصيلهم</span></button>
         <button class="nav-card" data-go="competition"><span class="icon gold"><svg class="svg-icon" aria-hidden="true"><use href="#i-trophy"/></svg></span><b>لوحة المنافسة</b><span id="miniLeaderboard">موقوفة بالموقع</span></button>
         <button class="nav-card" data-go="announcements"><span class="icon gold"><svg class="svg-icon" aria-hidden="true"><use href="#i-megaphone"/></svg></span><b>الإعلانات</b><span id="miniAnn">الإعلان الحالي والسجل</span></button>
@@ -256,28 +284,31 @@ button .svg-icon{width:17px;height:17px}
       <section class="card" id="statsCard">
         <div class="row" style="margin-top:0;justify-content:flex-end"><button class="ghost" id="statsRefresh"><svg class="svg-icon" aria-hidden="true"><use href="#i-refresh"/></svg>تحديث</button></div>
         <div class="stats">
-          <div class="stat"><b id="statCount">–</b><span>مشارك</span></div>
-          <div class="stat"><b id="statToday">–</b><span>أكملوا ورد اليوم</span></div>
-          <div class="stat"><b id="statDhikrToday">–</b><span>ذكر المسبحة اليوم (كل الأذكار)</span></div>
+          <div class="stat"><b id="statCount">–</b><span>مشارك مسجل</span></div>
           <div class="stat"><b id="statActive">–</b><span>نشطون اليوم</span></div>
         </div>
         <span class="msg" id="statsMsg"></span>
-        <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-trending"/></svg>استغفار آخر 7 أيام</div>
-        <div class="chart" id="chart"></div>
-        <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-chart"/></svg>نمو المشاركين أسبوعياً (تراكمي)</div>
-        <div class="chart" id="growthParticipants"></div>
-        <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-leaf"/></svg>الاستغفار أسبوعياً (مجموع الأسبوع)</div>
-        <div class="chart" id="growthTotal"></div>
-        <p class="growth-note" id="growthNote"></p>
-        <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-leaf"/></svg>إكمال ورد اليوم</div>
-        <div class="wird-box">
-          <div class="wird-pct" id="wirdPct">–</div>
-          <div class="wird-info">
-            <div class="wird-label">نسبة من أكملوا ورد اليوم</div>
-            <div class="wird-sub" id="wirdSub"></div>
-            <div class="progress"><i id="wirdBar"></i></div>
-          </div>
+        <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-chart"/></svg>مجموع التصنيفات الأربعة</div>
+        <div class="seg" role="group" aria-label="فترة الإحصائيات العامة">
+          <button type="button" data-stats-period="daily" aria-pressed="true">يومياً</button>
+          <button type="button" data-stats-period="weekly" aria-pressed="false">أسبوعياً</button>
+          <button type="button" data-stats-period="monthly" aria-pressed="false">شهرياً</button>
         </div>
+        <p class="period-label" id="statsPeriodLabel"></p>
+        <div class="cat-grid" id="categoryStats"></div>
+        <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-trending"/></svg><span id="categoryChartTitle">رسم الأعمدة</span></div>
+        <div class="seg" role="group" aria-label="تصنيف رسم الأعمدة">
+          <button type="button" data-stats-metric="dailyWird" aria-pressed="true">الورد اليومي</button>
+          <button type="button" data-stats-metric="latifMorning" aria-pressed="false">اللطيف صباحاً</button>
+          <button type="button" data-stats-metric="latifEvening" aria-pressed="false">اللطيف مساءً</button>
+          <button type="button" data-stats-metric="tasbih" aria-pressed="false">المسبحة</button>
+          <button type="button" data-stats-metric="special" aria-pressed="false">الورد الخاص</button>
+        </div>
+        <p class="chart-unit" id="categoryChartUnit"></p>
+        <div class="chart" id="categoryChart"></div>
+        <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-users"/></svg>نمو المشاركين أسبوعياً (تراكمي)</div>
+        <div class="chart" id="growthParticipants"></div>
+        <p class="growth-note" id="growthNote"></p>
         <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-globe"/></svg>المشاركون حسب الدولة</div>
         <div class="country-list" id="countryList"></div>
         <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-trophy"/></svg>أفضل المشاركين</div>
@@ -317,9 +348,7 @@ button .svg-icon{width:17px;height:17px}
             <p id="profileMeta"></p>
           </div>
         </div>
-        <div class="profile-grid" id="profileGrid"></div>
-        <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-trending"/></svg>نشاطه آخر 7 أيام</div>
-        <div class="profile-week" id="profileWeek"></div>
+        <div id="profileCategories"></div>
         <button type="button" class="profile-chat-btn" id="profileThreadBtn"><svg class="svg-icon" aria-hidden="true"><use href="#i-message"/></svg>المحادثة معه</button>
         <div class="row"><button type="button" class="ghost" id="profileCloseBtn">إغلاق الملف</button></div>
       </section>
@@ -1266,34 +1295,482 @@ function todayTotal(r, todayKey){
   return Number(day && day.total) || 0;
 }
 function todayDhikrTotal(r, todayKey){
-  const day = r.daily && typeof r.daily === "object" ? r.daily[todayKey] : null;
-  if (day && Number.isFinite(Number(day.dhikrAll))) return Number(day.dhikrAll) || 0;
-  return r.statsDate === todayKey ? (Number(r.todayDhikr) || 0) : 0;
+  /* المسبحة وحدها بالحقول النهائية، دون الورد الخاص */
+  return tasbihCountOn(r, todayKey, todayKey);
 }
-function renderChart(rows){
-  const chart = $("chart"); chart.replaceChildren();
-  const days = [];
-  for (let i = 6; i >= 0; i--){
-    const d = new Date(); d.setDate(d.getDate() - i);
-    const key = localDateKey(d);
-    days.push({ label: i === 0 ? "اليوم" : d.toLocaleDateString("ar", { weekday:"short" }),
-      today: i === 0, value: rows.reduce((s, r) => s + todayTotal(r, key), 0) });
+/* ===== التصنيفات الأربعة (نفس تصنيفات الموقع) =====
+   1 الورد اليومي، 2 الورد اللطيف صباحاً ومساءً،
+   3 المسبحة، 4 الورد الخاص.
+   ما تقرأه اللوحة من مستند المشارك بالضبط:
+   - الورد اليومي: dailyWirdDoneDates (مصفوفة تواريخ YYYY-MM-DD)
+     أو daily[التاريخ].wirdDone / dailyWirdDone، وتوافقاً رجعياً
+     wirdToday.done عندما يكون statsDate أو lastActiveDate اليوم.
+   - اللطيف: latifMorningDates وlatifEveningDates (مصفوفات تواريخ)،
+     أو daily[التاريخ].latifMorningDone / latifEveningDone،
+     أو latifToday {date, morningDone, eveningDone}.
+   - المسبحة (وحدها، دون الخاص): tasbihCountsByDate
+     (خريطة تاريخ ISO:عدد) أولاً، ثم ملخصات
+     tasbihToday/Week/Month، وتوافقاً رجعياً فقط عند غياب
+     الخريطة: daily[التاريخ].dhikrAll / tasbihCount / tasbih
+     وtodayDhikr. الهدف: tasbihGoal (0 = بلا هدف).
+   - الورد الخاص (وحده): customCountsByDate أولاً، ثم
+     customToday/Week/Month، ورجعياً daily[التاريخ].specialCount
+     وأخواتها وtodaySpecial وأخواتها. الهدف: customGoalTotal
+     أولاً، ثم مجموع customGoals، ثم specialGoal القديم.
+   الغائب لا يُخترع: يظهر صفراً بالمجموع العام و«غير مسجل»
+   بملف المشارك، مع وسم واضح أنه لا بيانات واصلة بعد. */
+let statsPeriod = "daily";   /* daily | weekly | monthly */
+let statsMetric = "dailyWird";
+const DONE_KINDS = {
+  dailyWird: { datesField: "dailyWirdDoneDates",
+    dayFlags: ["wirdDone", "dailyWirdDone"] },
+  latifMorning: { datesField: "latifMorningDates",
+    dayFlags: ["latifMorningDone", "latifMorning"] },
+  latifEvening: { datesField: "latifEveningDates",
+    dayFlags: ["latifEveningDone", "latifEvening"] }
+};
+const METRIC_LABELS = {
+  dailyWird: "الورد اليومي", latifMorning: "الورد اللطيف صباحاً",
+  latifEvening: "الورد اللطيف مساءً", tasbih: "المسبحة",
+  special: "الورد الخاص"
+};
+function isDateKey(v){
+  return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)
+    && !Number.isNaN(Date.parse(v + "T00:00:00"));
+}
+function shiftDateKey(key, days){
+  const d = new Date(key + "T00:00:00");
+  d.setDate(d.getDate() + days);
+  return localDateKey(d);
+}
+function dailyEntry(r, key){
+  const day = r.daily && typeof r.daily === "object" ? r.daily[key] : null;
+  return day && typeof day === "object" ? day : null;
+}
+function finiteCount(v){
+  if (v === null || v === undefined || v === "" || typeof v === "boolean")
+    return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+/* تواريخ إنجاز تصنيف قراءة (1 أو فرع من 2) عند مشارك */
+function doneInfo(r, kind, todayKey){
+  const spec = DONE_KINDS[kind];
+  const dates = new Set();
+  let hasHistory = false, hasSource = false, todayKnown = false;
+  if (Array.isArray(r[spec.datesField])){
+    hasHistory = true; hasSource = true; todayKnown = true;
+    for (const v of r[spec.datesField]) if (isDateKey(v)) dates.add(v);
   }
-  const max = Math.max(...days.map(d => d.value), 1);
-  for (const d of days){
+  const daily = r.daily && typeof r.daily === "object" ? r.daily : {};
+  for (const [key, day] of Object.entries(daily)){
+    if (!isDateKey(key) || !day || typeof day !== "object") continue;
+    for (const flag of spec.dayFlags){
+      if (flag in day){
+        hasHistory = true; hasSource = true;
+        if (key === todayKey) todayKnown = true;
+        if (day[flag] === true) dates.add(key);
+      }
+    }
+  }
+  if (kind === "dailyWird"){
+    const w = r.wirdToday && typeof r.wirdToday === "object"
+      ? r.wirdToday : null;
+    if (w && (r.statsDate === todayKey || r.lastActiveDate === todayKey)){
+      hasSource = true; todayKnown = true;
+      if (w.done) dates.add(todayKey);
+    }
+  } else {
+    const lt = r.latifToday && typeof r.latifToday === "object"
+      ? r.latifToday : null;
+    if (lt){
+      const ltDate = isDateKey(lt.date) ? lt.date
+        : (isDateKey(r.statsDate) ? r.statsDate : "");
+      const done = kind === "latifMorning"
+        ? (lt.morningDone === true || lt.morning === true)
+        : (lt.eveningDone === true || lt.evening === true);
+      if (ltDate){
+        hasSource = true;
+        if (ltDate === todayKey) todayKnown = true;
+        if (done) dates.add(ltDate);
+      }
+    }
+  }
+  return { dates, hasHistory, hasSource, todayKnown };
+}
+/* خريطة عدّ بالتاريخ (tasbihCountsByDate / customCountsByDate):
+   المفتاح تاريخ ISO، ويُقبل مفتاح يبدأ بالتاريخ نفسه */
+function countMapOf(r, kind){
+  const map = kind === "tasbih" ? r.tasbihCountsByDate
+    : r.customCountsByDate;
+  return map && typeof map === "object" && !Array.isArray(map)
+    ? map : null;
+}
+function countMapValue(map, key){
+  const direct = finiteCount(map[key]);
+  if (direct !== null) return direct;
+  let sum = null;
+  for (const [k, v] of Object.entries(map)){
+    if (k.slice(0, 10) !== key) continue;
+    const n = finiteCount(v);
+    if (n !== null) sum = (sum || 0) + n;
+  }
+  return sum;
+}
+/* ملخصات الموقع tasbihToday/Week/Month وcustomToday/Week/Month:
+   تُقرأ إن كانت حديثة (statsDate اليوم أو غائب) */
+function summaryValue(r, kind, span, todayKey){
+  if (r.statsDate && r.statsDate !== todayKey) return null;
+  const field = (kind === "tasbih" ? "tasbih" : "custom")
+    + span; /* Today | Week | Month */
+  return finiteCount(r[field]);
+}
+function tasbihCountOn(r, key, todayKey){
+  const map = countMapOf(r, "tasbih");
+  if (map){
+    /* الخريطة موجودة: المسبحة منها وحدها، ولا رجوع لdhikrAll
+       القديم حتى لا يدخل الورد الخاص داخل المسبحة */
+    const v = countMapValue(map, key);
+    if (v !== null) return v;
+    return key === todayKey
+      ? (summaryValue(r, "tasbih", "Today", todayKey) || 0) : 0;
+  }
+  if (key === todayKey){
+    const today = summaryValue(r, "tasbih", "Today", todayKey);
+    if (today !== null) return today;
+  }
+  const day = dailyEntry(r, key);
+  if (day){
+    for (const f of ["dhikrAll", "tasbihCount"]){
+      const v = finiteCount(day[f]);
+      if (v !== null) return v;
+    }
+  }
+  if (key === todayKey && r.statsDate === todayKey
+      && finiteCount(r.todayDhikr) !== null)
+    return Number(r.todayDhikr) || 0;
+  if (day){
+    const v = finiteCount(day.tasbih);
+    if (v !== null) return v;
+  }
+  return 0;
+}
+function specialCountOn(r, key, todayKey){
+  const map = countMapOf(r, "special");
+  if (map){
+    const v = countMapValue(map, key);
+    if (v !== null) return v;
+    return key === todayKey
+      ? (summaryValue(r, "special", "Today", todayKey) || 0) : 0;
+  }
+  if (key === todayKey){
+    const today = summaryValue(r, "special", "Today", todayKey);
+    if (today !== null) return today;
+  }
+  const day = dailyEntry(r, key);
+  if (day){
+    for (const f of ["specialCount", "special", "specialWird",
+        "specialDhikr", "customDhikrCount", "customCount"]){
+      const v = finiteCount(day[f]);
+      if (v !== null) return v;
+    }
+  }
+  if (key === todayKey){
+    for (const f of ["todaySpecial", "specialTodayCount"]){
+      const v = finiteCount(r[f]);
+      if (v !== null && r.statsDate === todayKey) return v;
+    }
+    const st = r.specialWirdToday;
+    if (typeof st === "number" && r.statsDate === todayKey) return st || 0;
+    if (st && typeof st === "object"
+        && (st.date === todayKey || r.statsDate === todayKey))
+      return Number(st.count) || 0;
+  }
+  return 0;
+}
+function hasCountSource(r, kind, todayKey){
+  if (countMapOf(r, kind)) return true;
+  for (const span of ["Today", "Week", "Month"])
+    if (summaryValue(r, kind, span, todayKey || localDateKey()) !== null)
+      return true;
+  const daily = r.daily && typeof r.daily === "object" ? r.daily : {};
+  const fields = kind === "tasbih"
+    ? ["dhikrAll", "tasbihCount", "tasbih"]
+    : ["specialCount", "special", "specialWird", "specialDhikr",
+       "customDhikrCount", "customCount"];
+  for (const day of Object.values(daily))
+    if (day && typeof day === "object"
+        && fields.some(f => finiteCount(day[f]) !== null)) return true;
+  if (kind === "tasbih")
+    return finiteCount(r.todayDhikr) !== null
+      || finiteCount(r.totalDhikr) !== null;
+  return finiteCount(r.todaySpecial) !== null
+    || finiteCount(r.specialTodayCount) !== null
+    || finiteCount(r.specialWirdToday) !== null
+    || !!(r.specialWirdToday && typeof r.specialWirdToday === "object");
+}
+/* مجموع أهداف الورد الخاص إن غاب customGoalTotal:
+   customGoals خريطة أو قائمة أرقام/أهداف */
+function customGoalsSum(r){
+  const g = r.customGoals;
+  if (!g || typeof g !== "object") return null;
+  const items = Array.isArray(g) ? g : Object.values(g);
+  let sum = null;
+  for (const item of items){
+    const v = finiteCount(item && typeof item === "object"
+      ? (item.goal ?? item.target ?? item.count) : item);
+    if (v !== null) sum = (sum || 0) + v;
+  }
+  return sum;
+}
+function goalInfo(r, kind){
+  const goals = r.goals && typeof r.goals === "object" ? r.goals : {};
+  const candidates = kind === "tasbih"
+    ? [r.tasbihGoal, r.tasbihDailyGoal, goals.tasbih, goals.tasbihDaily,
+       (r.tasbih && typeof r.tasbih === "object") ? r.tasbih.goal : null]
+    : [r.customGoalTotal, customGoalsSum(r),
+       r.specialGoal, r.specialWirdGoal, r.specialDailyGoal,
+       goals.special, goals.specialWird,
+       (r.specialWird && typeof r.specialWird === "object")
+         ? r.specialWird.goal : null];
+  for (const c of candidates){
+    const v = finiteCount(c);
+    if (v !== null) return { goal: v, present: true };
+  }
+  return { goal: null, present: false };
+}
+function streakFromDates(dates, todayKey){
+  let key = dates.has(todayKey) ? todayKey : shiftDateKey(todayKey, -1);
+  let streak = 0;
+  while (dates.has(key)){ streak++; key = shiftDateKey(key, -1); }
+  return streak;
+}
+/* فترات الفلترة: يومياً = اليوم، أسبوعياً = آخر 7 أيام
+   (عمود لكل يوم)، شهرياً = الشهر الحالي حتى اليوم
+   (عمود لكل أسبوع من الشهر) */
+function periodBuckets(period, todayKey){
+  const today = new Date(todayKey + "T00:00:00");
+  if (period === "weekly"){
+    const buckets = [];
+    for (let i = 6; i >= 0; i--){
+      const key = shiftDateKey(todayKey, -i);
+      const d = new Date(key + "T00:00:00");
+      buckets.push({ keys: [key], current: i === 0,
+        label: i === 0 ? "اليوم"
+          : d.toLocaleDateString("ar", { weekday: "short" }),
+        sub: d.getDate() + "/" + (d.getMonth() + 1),
+        title: d.toLocaleDateString("ar",
+          { weekday: "long", day: "numeric", month: "long" }) });
+    }
+    return { caption: "آخر 7 أيام حتى اليوم — عمود لكل يوم", buckets };
+  }
+  if (period === "monthly"){
+    const buckets = [];
+    const monthName = today.toLocaleDateString("ar", { month: "long" });
+    for (let start = 1, week = 1; start <= today.getDate();
+        start += 7, week++){
+      const end = Math.min(start + 6, today.getDate());
+      const keys = [];
+      for (let day = start; day <= end; day++)
+        keys.push(localDateKey(
+          new Date(today.getFullYear(), today.getMonth(), day)));
+      buckets.push({ keys, current: end === today.getDate(),
+        label: "الأسبوع " + fmt(week),
+        sub: (start === end ? fmt(start)
+          : fmt(start) + "–" + fmt(end)) + " " + monthName,
+        title: "الأسبوع " + fmt(week) + " من " + monthName
+          + " (" + fmt(start) + "–" + fmt(end) + ")" });
+    }
+    return { caption: "الشهر الحالي (" + monthName
+      + ") حتى اليوم — عمود لكل أسبوع", buckets };
+  }
+  return { caption: "اليوم — "
+      + today.toLocaleDateString("ar",
+        { weekday: "long", day: "numeric", month: "long" }),
+    buckets: [{ keys: [todayKey], current: true, label: "اليوم",
+      sub: today.getDate() + "/" + (today.getMonth() + 1),
+      title: "اليوم" }] };
+}
+function aggregateCategories(rows, period, todayKey){
+  const { caption, buckets } = periodBuckets(period, todayKey);
+  const perRow = rows.map(r => ({
+    r,
+    dailyWird: doneInfo(r, "dailyWird", todayKey),
+    latifMorning: doneInfo(r, "latifMorning", todayKey),
+    latifEvening: doneInfo(r, "latifEvening", todayKey)
+  }));
+  const metrics = {};
+  for (const kind of Object.keys(METRIC_LABELS)){
+    const isDone = kind in DONE_KINDS;
+    const bucketValues = buckets.map(bucket => perRow.reduce((sum, x) => {
+      if (isDone)
+        return sum + bucket.keys.filter(k => x[kind].dates.has(k)).length;
+      return sum + bucket.keys.reduce((s, k) => s + (kind === "tasbih"
+        ? tasbihCountOn(x.r, k, todayKey)
+        : specialCountOn(x.r, k, todayKey)), 0);
+    }, 0));
+    const allKeys = buckets.flatMap(b => b.keys);
+    let total = bucketValues.reduce((s, v) => s + v, 0);
+    let summaryOnly = false;
+    if (!isDone && period !== "daily"){
+      /* بلا خريطة أيام، مجموع الفترة من ملخص الموقع
+         الأسبوعي/الشهري مفضّلاً على الحقول القديمة،
+         والأعمدة تبقى بما يمكن توزيعه على الأيام */
+      const span = period === "weekly" ? "Week" : "Month";
+      total = rows.reduce((sum, r) => {
+        if (countMapOf(r, kind))
+          return sum + allKeys.reduce((s2, k) => s2 + (kind === "tasbih"
+            ? tasbihCountOn(r, k, todayKey)
+            : specialCountOn(r, k, todayKey)), 0);
+        const summary = summaryValue(r, kind, span, todayKey);
+        if (summary !== null){ summaryOnly = true; return sum + summary; }
+        return sum + allKeys.reduce((s2, k) => s2 + (kind === "tasbih"
+          ? tasbihCountOn(r, k, todayKey)
+          : specialCountOn(r, k, todayKey)), 0);
+      }, 0);
+    }
+    metrics[kind] = {
+      total, summaryOnly,
+      bucketValues,
+      unique: isDone ? perRow.filter(x =>
+        allKeys.some(k => x[kind].dates.has(k))).length : null,
+      hasSource: isDone
+        ? perRow.some(x => x[kind].hasSource)
+        : rows.some(r => hasCountSource(r, kind, todayKey))
+    };
+  }
+  return { caption, buckets, metrics };
+}
+function catCard(num, title){
+  const card = document.createElement("div"); card.className = "cat-card";
+  const head = document.createElement("div"); head.className = "cat-head";
+  const n = document.createElement("span"); n.className = "cat-num";
+  n.textContent = fmt(num);
+  head.append(n, document.createTextNode(title));
+  card.appendChild(head);
+  return card;
+}
+function catSub(card, text){
+  const sub = document.createElement("div"); sub.className = "cat-sub";
+  sub.textContent = text; card.appendChild(sub);
+}
+const ABSENT_NOTE = "غير مسجل بعد — لا بيانات واصلة لهذا التصنيف، فيظهر صفراً";
+function renderCategoryStats(rows){
+  rows = rows || participantRows;
+  const todayKey = localDateKey();
+  const { caption, buckets, metrics } =
+    aggregateCategories(rows, statsPeriod, todayKey);
+  document.querySelectorAll("[data-stats-period]").forEach(b =>
+    b.setAttribute("aria-pressed",
+      String(b.dataset.statsPeriod === statsPeriod)));
+  document.querySelectorAll("[data-stats-metric]").forEach(b =>
+    b.setAttribute("aria-pressed",
+      String(b.dataset.statsMetric === statsMetric)));
+  $("statsPeriodLabel").textContent = "الفترة: " + caption + ".";
+  const grid = $("categoryStats"); grid.replaceChildren();
+  const doneUnit = statsPeriod === "daily"
+    ? "مشارك أكمله اليوم" : "إنجاز (مشارك × يوم) بالفترة";
+  /* 1 الورد اليومي: عدد من أكملوا، لا فقرات */
+  const c1 = catCard(1, "الورد اليومي");
+  const v1 = document.createElement("div"); v1.className = "cat-value";
+  v1.textContent = fmt(metrics.dailyWird.total);
+  const u1 = document.createElement("div"); u1.className = "cat-unit";
+  u1.textContent = statsPeriod === "daily"
+    ? "مشارك أكملوا ورد اليوم" : doneUnit;
+  c1.append(v1, u1);
+  if (statsPeriod !== "daily")
+    catSub(c1, "أنجزه " + fmt(metrics.dailyWird.unique)
+      + " مشاركاً مختلفاً خلال الفترة");
+  if (!metrics.dailyWird.hasSource){
+    c1.classList.add("absent"); catSub(c1, ABSENT_NOTE);
+  }
+  grid.appendChild(c1);
+  /* 2 الورد اللطيف بفرعيه */
+  const c2 = catCard(2, "الورد اللطيف");
+  for (const [kind, branch] of [["latifMorning", "صباحاً"],
+      ["latifEvening", "مساءً"]]){
+    const row = document.createElement("div"); row.className = "cat-branch";
+    const b = document.createElement("b");
+    b.textContent = fmt(metrics[kind].total);
+    const span = document.createElement("span");
+    span.textContent = branch + " — " + doneUnit;
+    row.append(b, span); c2.appendChild(row);
+  }
+  if (statsPeriod !== "daily")
+    catSub(c2, "مشاركون مختلفون بالفترة: صباحاً "
+      + fmt(metrics.latifMorning.unique) + " • مساءً "
+      + fmt(metrics.latifEvening.unique));
+  const absentBranches = [["latifMorning", "صباحاً"],
+    ["latifEvening", "مساءً"]]
+    .filter(([kind]) => !metrics[kind].hasSource)
+    .map(([, branch]) => branch);
+  if (absentBranches.length){
+    c2.classList.add("absent");
+    catSub(c2, "فرع " + absentBranches.join(" و") + ": " + ABSENT_NOTE);
+  }
+  grid.appendChild(c2);
+  /* 3 المسبحة و4 الورد الخاص: مجموع العدّ */
+  for (const [num, kind, unit] of [
+      [3, "tasbih", "عدّة مسبحة بالفترة (دون الورد الخاص)"],
+      [4, "special", "عدّة ورد خاص بالفترة"]]){
+    const card = catCard(num, METRIC_LABELS[kind]);
+    const v = document.createElement("div"); v.className = "cat-value";
+    v.textContent = fmt(metrics[kind].total);
+    const u = document.createElement("div"); u.className = "cat-unit";
+    u.textContent = unit;
+    card.append(v, u);
+    if (metrics[kind].summaryOnly)
+      catSub(card, "المجموع من ملخص الموقع "
+        + (statsPeriod === "weekly" ? "الأسبوعي" : "الشهري")
+        + " عند من لا خريطة أيام عنده، فلا يتوزع كله على الأعمدة");
+    if (!metrics[kind].hasSource){
+      card.classList.add("absent"); catSub(card, ABSENT_NOTE);
+    }
+    grid.appendChild(card);
+  }
+  /* رسم الأعمدة للتصنيف المختار بحسب الفلتر */
+  const metric = metrics[statsMetric];
+  const isDone = statsMetric in DONE_KINDS;
+  $("categoryChartTitle").textContent =
+    "رسم أعمدة — " + METRIC_LABELS[statsMetric];
+  $("categoryChartUnit").textContent = "وحدة العمود: " + (isDone
+    ? (statsPeriod === "monthly"
+        ? "إنجازات الأسبوع (مشارك × يوم)"
+        : "مشارك أكمله بذلك اليوم")
+    : (statsMetric === "tasbih"
+        ? "عدّات المسبحة (دون الورد الخاص)" : "عدّات الورد الخاص"))
+    + (metric.hasSource ? "" : " — " + ABSENT_NOTE);
+  const chart = $("categoryChart"); chart.replaceChildren();
+  const max = Math.max(...metric.bucketValues, 1);
+  buckets.forEach((bucket, i) => {
+    const value = metric.bucketValues[i];
     const col = document.createElement("div"); col.className = "bar-col";
     const val = document.createElement("div"); val.className = "bar-val";
-    val.textContent = fmt(d.value);
+    val.textContent = fmt(value);
     const bar = document.createElement("div");
-    bar.className = "bar" + (d.today ? " today" : "");
-    bar.style.height = Math.max(4, Math.round(d.value / max * 78)) + "px";
-    bar.title = d.label + ": " + fmt(d.value) + " استغفار";
+    bar.className = "bar" + (bucket.current ? " today" : "");
+    bar.style.height = Math.max(4, Math.round(value / max * 78)) + "px";
+    bar.title = bucket.title + ": " + fmt(value);
     const day = document.createElement("div");
-    day.className = "bar-day" + (d.today ? " today" : "");
-    day.textContent = d.label;
+    day.className = "bar-day" + (bucket.current ? " today" : "");
+    day.textContent = bucket.label;
+    const sub = document.createElement("small");
+    sub.textContent = bucket.sub;
+    day.appendChild(sub);
     col.append(val, bar, day); chart.appendChild(col);
-  }
+  });
 }
+document.querySelectorAll("[data-stats-period]").forEach(b =>
+  b.addEventListener("click", () => {
+    statsPeriod = b.dataset.statsPeriod;
+    renderCategoryStats(participantRows);
+  }));
+document.querySelectorAll("[data-stats-metric]").forEach(b =>
+  b.addEventListener("click", () => {
+    statsMetric = b.dataset.statsMetric;
+    renderCategoryStats(participantRows);
+  }));
+
 function countryOf(r){
   return (typeof r.country === "string" && r.country.trim()) ? r.country.trim() : "غير معروفة";
 }
@@ -1446,7 +1923,26 @@ $("backupBtn").onclick = () => {
       weekDhikr: Number(r.weekDhikr) || 0,
       streakDays: Number(r.streakDays) || 0,
       lastActiveDate: r.lastActiveDate || "",
-      wirdToday: r.wirdToday || null, daily: r.daily || {}
+      wirdToday: r.wirdToday || null, daily: r.daily || {},
+      dailyWirdDoneDates: Array.isArray(r.dailyWirdDoneDates)
+        ? r.dailyWirdDoneDates : null,
+      latifMorningDates: Array.isArray(r.latifMorningDates)
+        ? r.latifMorningDates : null,
+      latifEveningDates: Array.isArray(r.latifEveningDates)
+        ? r.latifEveningDates : null,
+      latifToday: r.latifToday || null,
+      tasbihGoal: goalInfo(r, "tasbih").goal,
+      specialGoal: goalInfo(r, "special").goal,
+      tasbihCountsByDate: countMapOf(r, "tasbih"),
+      customCountsByDate: countMapOf(r, "special"),
+      tasbihToday: finiteCount(r.tasbihToday),
+      tasbihWeek: finiteCount(r.tasbihWeek),
+      tasbihMonth: finiteCount(r.tasbihMonth),
+      customToday: finiteCount(r.customToday),
+      customWeek: finiteCount(r.customWeek),
+      customMonth: finiteCount(r.customMonth),
+      customGoalTotal: finiteCount(r.customGoalTotal),
+      customGoals: r.customGoals || null
     }))
   };
   const blob = new Blob([JSON.stringify(data, null, 2)],
@@ -1527,29 +2023,22 @@ async function loadParticipants(){
     const rows = participantRows;
     const active = rows.filter(r =>
       todayTotal(r, todayKey) > 0 || r.lastActiveDate === todayKey).length;
-    const wirdDone = rows.filter(r => r.wirdToday && r.wirdToday.done &&
-      (r.statsDate === todayKey || r.lastActiveDate === todayKey)).length;
-    const wirdPct = rows.length ? Math.round(wirdDone / rows.length * 100) : 0;
+    /* «أكملوا ورد اليوم» عدد من أكملوا، لا فقرات */
+    const wirdDone = rows.filter(r =>
+      doneInfo(r, "dailyWird", todayKey).dates.has(todayKey)).length;
     const total = rows.reduce((s, r) => s + (Number(r.totalIstighfar) || 0), 0);
-    const today = rows.reduce((s, r) => s + todayTotal(r, todayKey), 0);
     const dhikrToday = rows.reduce((s, r) => s + todayDhikrTotal(r, todayKey), 0);
     $("homeTotal").textContent = fmt(total);
     $("homeCount").textContent = fmt(rows.length);
     $("homeToday").textContent = fmt(wirdDone);
     $("homeDhikrToday").textContent = fmt(dhikrToday);
     $("statCount").textContent = fmt(rows.length);
-    $("statToday").textContent = fmt(wirdDone);
-    $("statDhikrToday").textContent = fmt(dhikrToday);
     $("statActive").textContent = fmt(active);
-    $("wirdPct").textContent = fmt(wirdPct) + "٪";
-    $("wirdSub").textContent = rows.length
-      ? "من كل المشاركين المسجلين" : "لسا ما في مشاركين";
-    $("wirdBar").style.width = wirdPct + "%";
-    $("miniStats").textContent = "إكمال ورد اليوم " + fmt(wirdPct) + "٪";
+    $("miniStats").textContent = "أكملوا ورد اليوم: " + fmt(wirdDone) + " مشارك";
     $("miniParticipants").textContent = rows.length
       ? "الأعلى: " + (rows[0].displayName || rows[0].email || "مشارك")
       : "لسا ما في مشاركين";
-    renderChart(rows);
+    renderCategoryStats(rows);
     renderGrowth(rows);
     renderCountries(rows);
     const top = $("topList"); top.replaceChildren();
@@ -1818,13 +2307,6 @@ function openParticipantProfile(uid){
   profileUid = uid;
   showPage("participants");
   const todayKey = localDateKey();
-  const wird = r.wirdToday && typeof r.wirdToday === "object" ? r.wirdToday : {};
-  const daily = r.daily && typeof r.daily === "object" ? r.daily : {};
-  const activeDays = Object.values(daily)
-    .filter(d => d && (Number(d.total) || 0) > 0).length;
-  const bestDay = Object.entries(daily)
-    .reduce((best, [k, d]) => (Number(d && d.total) || 0) > best.value
-      ? { key: k, value: Number(d.total) || 0 } : best, { key: "", value: 0 });
   const thread = messageRows.find(x => x.uid === uid);
   const ownCount = thread
     ? thread.messages.filter(m => !m.fromAdmin).length : 0;
@@ -1844,53 +2326,87 @@ function openParticipantProfile(uid){
     countryOf(r) +
     (r.createdAt ? " • سجّل " + messageTime(r.createdAt) : "") +
     " • آخر نشاط " + (r.lastActiveDate || "—")));
-  const grid = $("profileGrid"); grid.replaceChildren();
-  const parts = [
-    ["مجموع الاستغفار", fmt(r.totalIstighfar), true],
-    ["استغفار اليوم", fmt(todayTotal(r, todayKey))],
-    ["ذكر المسبحة اليوم (كل الأذكار)", fmt(todayDhikrTotal(r, todayKey))],
-    ["مجموع ذكر المسبحة", fmt(r.totalDhikr)],
-    ["استغفار الأسبوع", fmt(r.weekIstighfar)],
-    ["ذكر المسبحة بالأسبوع", fmt(r.weekDhikr)],
-    ["المداومة", fmt(r.streakDays) + " يوم"],
-    ["ورد اليوم", fmt(wird.read) + " / " + fmt(wird.total) + (wird.done ? " ✅" : "")],
-    ["أيام نشطة محفوظة", fmt(activeDays) + " يوم"],
-    ["أفضل يوم محفوظ", bestDay.key
-      ? fmt(bestDay.value) + " (" + bestDay.key + ")" : "—"],
-    ["رسائله إليك", fmt(ownCount) + " رسالة"],
-    ["ردودك عليه", fmt(replyCount) + " رد"]
-  ];
-  for (const [label, value, hero] of parts){
-    const tile = document.createElement("div");
-    tile.className = "profile-tile" + (hero ? " hero" : "");
-    const b = document.createElement("b"); b.textContent = value;
-    const span = document.createElement("span"); span.textContent = label;
-    tile.append(b, span); grid.appendChild(tile);
+  /* شغله بنفس تصنيفات الموقع الأربعة تحت بعض، بلا تكرار أرقام:
+     1+2 إنجاز اليوم وأيام الالتزام والسلسلة (اللطيف فرعان)،
+     3+4 عدّ اليوم والهدف والنسبة إن وجد هدف */
+  const cats = $("profileCategories"); cats.replaceChildren();
+  const tileRow = tiles => {
+    const grid = document.createElement("div");
+    grid.className = "profile-grid";
+    for (const [label, value] of tiles){
+      const tile = document.createElement("div");
+      tile.className = "profile-tile";
+      const b = document.createElement("b"); b.textContent = value;
+      const span = document.createElement("span"); span.textContent = label;
+      tile.append(b, span); grid.appendChild(tile);
+    }
+    return grid;
+  };
+  const catSection = (num, title) => {
+    const sec = document.createElement("div");
+    sec.className = "profile-cat";
+    const head = document.createElement("div");
+    head.className = "profile-cat-head";
+    const n = document.createElement("span"); n.className = "cat-num";
+    n.textContent = fmt(num);
+    head.append(n, document.createTextNode(title));
+    sec.appendChild(head);
+    cats.appendChild(sec);
+    return sec;
+  };
+  const doneTiles = kind => {
+    const info = doneInfo(r, kind, todayKey);
+    return [
+      ["أنجز اليوم", info.dates.has(todayKey) ? "نعم ✅"
+        : (info.todayKnown ? "لم يُنجز بعد" : "غير مسجل")],
+      ["أيام الالتزام المسجلة", info.hasHistory
+        ? fmt(info.dates.size) + " يوم" : "غير مسجل"],
+      ["السلسلة الحالية المسجلة", info.hasHistory
+        ? fmt(streakFromDates(info.dates, todayKey)) + " يوم"
+        : "غير مسجل"]
+    ];
+  };
+  catSection(1, "الورد اليومي").appendChild(tileRow(doneTiles("dailyWird")));
+  const latifSec = catSection(2, "الورد اللطيف");
+  for (const [kind, branch] of [["latifMorning", "صباحاً"],
+      ["latifEvening", "مساءً"]]){
+    const label = document.createElement("div");
+    label.className = "profile-branch-label";
+    label.textContent = branch;
+    latifSec.append(label, tileRow(doneTiles(kind)));
   }
-  /* نشاط آخر 7 أيام من أيامه المحفوظة، اليوم مميز بالذهبي */
-  const week = $("profileWeek"); week.replaceChildren();
-  const dayNames = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-  const last7 = [];
-  for (let i = 6; i >= 0; i--){
-    const d = new Date(); d.setDate(d.getDate() - i);
-    const key = localDateKey(d);
-    const entry = daily[key];
-    last7.push({ key, name: dayNames[d.getDay()],
-      value: Number(entry && entry.total) || 0, today: i === 0 });
-  }
-  const max = Math.max(1, ...last7.map(d => d.value));
-  for (const d of last7){
-    const col = document.createElement("div"); col.className = "bar-col";
-    const val = document.createElement("div"); val.className = "bar-val";
-    val.textContent = fmt(d.value);
-    const bar = document.createElement("div");
-    bar.className = "bar" + (d.today ? " today" : "");
-    bar.style.height = Math.max(4, Math.round(d.value / max * 62)) + "px";
-    const day = document.createElement("div");
-    day.className = "bar-day" + (d.today ? " today" : "");
-    day.textContent = d.today ? "اليوم" : d.name;
-    col.append(val, bar, day); week.appendChild(col);
-  }
+  const countSection = (num, kind) => {
+    const sec = catSection(num, METRIC_LABELS[kind]);
+    const hasSource = hasCountSource(r, kind, todayKey);
+    const count = kind === "tasbih"
+      ? tasbihCountOn(r, todayKey, todayKey)
+      : specialCountOn(r, todayKey, todayKey);
+    const { goal, present } = goalInfo(r, kind);
+    const tiles = [
+      ["عدّ اليوم", hasSource ? fmt(count) : "غير مسجل"],
+      ["الهدف اليومي", goal > 0 ? fmt(goal)
+        : (present ? "بدون هدف" : "غير مسجل")]
+    ];
+    if (goal > 0)
+      tiles.push(["نسبة الهدف اليوم",
+        fmt(Math.round(count / goal * 100)) + "٪"]);
+    sec.appendChild(tileRow(tiles));
+    if (goal > 0){
+      const bar = document.createElement("div");
+      bar.className = "progress";
+      const fill = document.createElement("i");
+      fill.style.width = Math.min(100, count / goal * 100) + "%";
+      bar.appendChild(fill); sec.appendChild(bar);
+    }
+    if (!hasSource){
+      const note = document.createElement("div");
+      note.className = "profile-cat-note";
+      note.textContent = "لا بيانات واصلة لهذا التصنيف عند هذا المشارك بعد.";
+      sec.appendChild(note);
+    }
+  };
+  countSection(3, "tasbih");
+  countSection(4, "special");
   const btn = $("profileThreadBtn");
   btn.replaceChildren();
   btn.appendChild(document.createTextNode("المحادثة معه"));
@@ -1991,10 +2507,8 @@ async function renderGrowth(rows){
       .catch(() => {});
   } catch(e){ /* الرسم يشتغل بالاشتقاق وحده */ }
   renderGrowthBars($("growthParticipants"), weeks, participantsByWeek, "مشارك");
-  renderGrowthBars($("growthTotal"), weeks, istighfarByWeek, "استغفار");
   $("growthNote").textContent =
-    "المشاركون تراكميون حسب تاريخ التسجيل، والاستغفار مجموع كل أسبوع "
-    + "حسب الأيام المحفوظة عند كل مشارك"
+    "المشاركون تراكميون حسب تاريخ التسجيل"
     + (noDate ? "، و" + fmt(noDate) + " مشارك بلا تاريخ تسجيل محسوبون بهالأسبوع فقط" : "")
     + ". لقطة هالأسبوع انحفظت لتثبيت أرقام الأسابيع الجاية.";
 }
