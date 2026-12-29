@@ -41,9 +41,15 @@ try {
 <meta property="og:site_name" content="استغفارات سيدي حسن البصري" />
 <meta property="og:title" content="استغفارات سيدي حسن البصري" />
 <meta property="og:description" content="استغفارات سيدي حسن البصري — ورد الاستغفار اليومي لأيام الأسبوع، وصية سيدي الشيخ عون القدومي" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:url" content="https://aladamcom.github.io/istighfar/" />
+<meta property="og:image" content="https://aladamcom.github.io/istighfar/icon-512.png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:image:alt" content="استغفارات سيدي حسن البصري" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="استغفارات سيدي حسن البصري" />
 <meta name="twitter:description" content="استغفارات سيدي حسن البصري — ورد الاستغفار اليومي لأيام الأسبوع، وصية سيدي الشيخ عون القدومي" />
+<meta name="twitter:image" content="https://aladamcom.github.io/istighfar/icon-512.png" />
 <title>استغفارات سيدي حسن البصري</title>
 <!-- Cairo (variable, weights 400-900) self-hosted in assets/ so it always loads,
      even if Google Fonts is blocked or unreachable on the phone -->
@@ -14051,6 +14057,63 @@ try {
   html[data-theme="dark"] .wird-share-option{
     background:#152219;border-color:#26382e;color:#a9e6c4;
   }
+
+  /* تعديلات تشييك احمد المجمعة 2026-12-29 */
+  .share-main-btn{width:100%}
+  .compact-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0}
+  .compact-link-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;padding:10px 6px;border:1.5px solid var(--line);border-radius:18px;background:#f7fbf8;color:var(--green-deep);font:inherit;font-weight:900;font-size:.86rem;line-height:1.5;text-decoration:none;cursor:pointer;text-align:center}
+  .compact-link-btn:active{background:#eef7f1}
+  .compact-link-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:var(--mint);color:var(--green-deep)}
+  .compact-link-btn.tg .compact-link-icon{background:#e1f0fb;color:#1976a8}
+  .compact-link-icon svg{width:22px;height:22px;display:block}
+  html[data-theme="dark"] .compact-link-btn{background:#101b15;border-color:#26382e;color:#a9e6c4}
+  /* خيارات الصورة: ثلاث خانات متساوية، النص يلتف ولا يتداخل */
+  #view-settings .profile-photo-source,.profile-photo-source{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;flex:none;overflow:hidden}
+  #view-settings .profile-photo-source button,.profile-photo-source button{flex:none;min-width:0;width:100%;padding:7px 3px;font-size:.82rem;min-height:44px;line-height:1.45;white-space:normal;overflow-wrap:break-word}
+  .profile-photo-row{align-items:flex-start}
+  .profile-photo-ctl{flex:1 1 240px}
+  /* المسبحة: لا فراغ زائد تحت؛ المحتوى يملأ الارتفاع المتاح */
+  #view-tasbih .sheet{padding-bottom:8px}
+  #view-tasbih .tasbih-wrap{flex:1;justify-content:space-evenly;margin-top:4px;min-height:0}
+  #view-tasbih .tasbih-tap{flex:1;justify-content:space-evenly;width:100%}
+  #view-tasbih .tasbih-medallion{width:min(100%,420px);width:min(100%,clamp(260px,calc(100dvh - var(--bar-h,82px) - 356px),420px))}
+  @media (max-height:700px){#view-tasbih .tasbih-medallion{width:min(100%,clamp(230px,calc(100dvh - var(--bar-h,82px) - 330px),360px))}}
+
+  /* الملف الشخصي صفحة مستقلة مرتبة: ترويسة خفيفة، أزرار
+     مجمعة، المفاتيح معاً، والخروج والحذف في آخرها */
+  .profile-page-wrap{display:grid;gap:12px}
+  .profile-head-card,.profile-group-card,.profile-sessions-card{background:var(--card,#fff);border:1.5px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 10px 28px rgba(11,61,44,.07)}
+  .profile-head-main{display:flex;align-items:center;gap:12px;min-width:0}
+  .profile-head-avatar{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--mint);color:var(--green-deep);font-size:1.35rem;font-weight:900;border:2px solid rgba(193,154,75,.55)}
+  .profile-head-avatar img{width:100%;height:100%;object-fit:cover}
+  .profile-head-text{min-width:0;display:grid;gap:2px}
+  .profile-head-text strong{font-size:1.08rem;color:var(--green-deep);overflow-wrap:anywhere}
+  .profile-head-text small{color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+  .profile-head-status{margin:10px 0 0;color:var(--muted);font-size:.88rem;line-height:1.7}
+  .profile-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .profile-actions-grid .setting-action{min-height:52px;font-size:.98rem}
+  .profile-group-title{margin:0 2px 10px;font-size:.95rem;color:var(--green-deep)}
+  .profile-switches{display:grid;gap:8px}
+  .profile-switches .account-board-row{margin:0}
+  .profile-end-actions{display:grid;gap:9px}
+  .profile-end-actions .setting-action{width:100%;min-height:50px}
+  .profile-session-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+  .profile-session{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:#f7fbf8}
+  .profile-session strong{color:var(--green-deep);line-height:1.6;overflow-wrap:anywhere}
+  .profile-session time{color:var(--muted);font-size:.82rem;line-height:1.7;text-align:end}
+  .profile-session-count{grid-column:1/-1;color:var(--muted);font-size:.88rem}
+  .profile-session-empty{margin:0;color:var(--muted);line-height:1.8}
+  html[data-theme="dark"] .profile-head-card,html[data-theme="dark"] .profile-group-card,html[data-theme="dark"] .profile-sessions-card{background:#101b15;border-color:#26382e}
+  html[data-theme="dark"] .profile-session{background:#152219;border-color:#26382e}
+  /* إدارة الذكر الخاص داخل إعدادات المسبحة */
+  .custom-settings-list{display:grid;gap:8px;margin-top:9px}
+  .custom-settings-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:16px;background:#f7fbf8}
+  .custom-settings-main{min-width:0;text-align:start;border:0;background:transparent;color:var(--green-deep);font:inherit;cursor:pointer;padding:2px}
+  .custom-settings-main strong{display:block;line-height:1.6;overflow-wrap:anywhere}
+  .custom-settings-main small{display:block;color:var(--muted);line-height:1.6}
+  .custom-settings-add{width:100%;min-height:46px;margin-top:9px}
+  html[data-theme="dark"] .custom-settings-row{background:#152219;border-color:#26382e}
+  @media (max-width:380px){.profile-actions-grid{grid-template-columns:1fr}.custom-settings-row{grid-template-columns:minmax(0,1fr) auto}.custom-settings-row .danger{grid-column:2}}
 </style>
 </head>
 <body>
@@ -14606,7 +14669,7 @@ try {
              عمودية — وكل رقم في مكان واحد بلا تكرار -->
         <section class="merged-hero" aria-label="ملخص إحصائيتك">
           <div class="merged-total">
-            <span class="merged-total-label">إجمالي الاستغفار</span>
+            <span class="merged-total-label">إجمالي ذكر المسبحة</span>
             <span class="merged-total-num" id="statWeekTotal">0</span>
             <span class="merged-total-sub">في آخر سبعة أيام</span>
             <span class="merged-verdict" id="statVerdict">بداية طيبة</span>
@@ -14974,7 +15037,10 @@ try {
           <button type="button" data-custom-target="7" aria-pressed="false">7</button>
           <button type="button" data-custom-target="10" aria-pressed="false">10</button>
           <button type="button" data-custom-target="33" aria-pressed="false">33</button>
-          <button type="button" data-custom-target="100" aria-pressed="true">100</button>
+          <button type="button" data-custom-target="100" aria-pressed="false">100</button>
+          <button type="button" data-custom-target="500" aria-pressed="false">500</button>
+          <button type="button" data-custom-target="1000" aria-pressed="false">1000</button>
+          <button type="button" data-custom-target="0" aria-pressed="true">بدون حد</button>
         </div>
         <input type="text" class="custom-note-input" id="customDhikrNoteInput"
                maxlength="80" autocomplete="off"
@@ -14984,7 +15050,7 @@ try {
           <button type="submit" class="tool-btn" id="customDhikrSave">حفظ الذكر ✓</button>
           <button type="button" class="mini-btn" id="customDhikrCancel">إلغاء</button>
         </div>
-        <p class="custom-dhikr-note" id="customDhikrNote" aria-live="polite">اختر عدد المرات، ويبقى ذكرك على جهازك.</p>
+        <p class="custom-dhikr-note" id="customDhikrNote" aria-live="polite">اختر هدفك إن أردت، أو اتركه بدون حد. ويبقى ذكرك على جهازك.</p>
       </form>
       <div class="tasbih-meta">
         <span>الدورة: <strong id="tasbihCycle">0</strong></span>
@@ -15208,7 +15274,7 @@ try {
                 <strong>حفظ سحابي واسترجاع</strong>
               </span>
             </li>
-            <li>
+            <li id="accountBenefitLeaderboard">
               <span class="account-benefit-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.4M17 6h2.5a2.5 2.5 0 0 1-2.6 4.4"/></svg>
               </span>
@@ -15247,13 +15313,126 @@ try {
             <button type="button" class="setting-action"
                     id="accountSyncBtn">زامن الآن</button>
             <button type="button" class="setting-action"
-                    id="accountMessagesBtn">رسائلي</button>
-            <button type="button" class="setting-action"
                     id="accountLogoutBtn">تسجيل الخروج</button>
           </div>
-          <!-- ملف المشارك الشخصي: تحديث اختياري كله —
-               الاسم والدولة ورقم التلفون، والصورة من جوجل
-               أو من جهازه أو بدون صورة -->
+          <button type="button" class="setting-action account-profile-open"
+                  id="settingsProfileBtn">ملفي الشخصي وإحصائياتي</button>
+        </div>
+
+        <h3 class="settings-head">المظهر</h3>
+        <div class="setting-card settings-group">
+        <div class="setting-row-card setting-group-row">
+          <span class="setting-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 10.5 5 16 19M7 14.5h7M18.5 19 21 12.5 23.5 19" transform="translate(-1.5 0)"/></svg>
+          </span>
+          <span class="setting-text"><strong>خط الورد</strong></span>
+          <span class="font-ctl" role="group" aria-label="حجم خط الورد">
+            <button type="button" id="settingsFontDown" aria-label="تصغير خط الورد">أ−</button>
+            <span class="font-value" id="settingsFontValue" aria-hidden="true">100٪</span>
+            <button type="button" id="settingsFontUp" aria-label="تكبير خط الورد">أ+</button>
+          </span>
+        </div>
+        <!-- ألوان الصفحة بلا عنوان (احمد 2026-12-28:
+             «شيل كلمة ألوان الصفحة»): الخيارات وحدها
+             تحت خط الورد، واسمها لقارئ الشاشة فقط -->
+        <div class="setting-group-block setting-colors-block">
+          <div class="color-options" role="group" aria-label="ألوان الصفحة">
+            <button type="button" class="color-option" data-color-option="green" aria-pressed="true">
+              <span class="color-swatch green" aria-hidden="true"></span>أخضر وذهبي
+            </button>
+            <button type="button" class="color-option" data-color-option="night" aria-pressed="false">
+              <span class="color-swatch night" aria-hidden="true"></span>أزرق ليلي
+            </button>
+            <button type="button" class="color-option" data-color-option="sand" aria-pressed="false">
+              <span class="color-swatch sand" aria-hidden="true"></span>رملي دافئ
+            </button>
+            <button type="button" class="color-option" data-color-option="dark" aria-pressed="false">
+              <span class="color-swatch dark" aria-hidden="true"></span>داكن
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-row-card setting-group-row">
+          <span class="setting-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>
+          </span>
+          <span class="setting-text"><strong>شكل بطاقة الصلاة</strong></span>
+          <span class="segmented" role="group" aria-label="شكل بطاقة الصلاة على الرئيسية">
+            <button type="button" data-prayer-strip="off" aria-pressed="true">البطاقة</button>
+            <button type="button" data-prayer-strip="on" aria-pressed="false">الأوقات</button>
+          </span>
+        </div>
+        </div>
+
+        <h3 class="settings-head">الصفحة والرابط</h3>
+        <div class="setting-card settings-group">
+        <div class="setting-group-block">
+          <button type="button" class="share-main-btn" id="sharePageBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
+            <span>مشاركة الصفحة</span>
+          </button>
+        </div>
+        <div class="setting-group-block">
+          <div class="setting-row-card">
+            <span class="setting-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg>
+            </span>
+            <span class="setting-text"><strong>ثبّت على الشاشة الرئيسية</strong><small id="installNote">كتطبيق بضغطة واحدة</small></span>
+            <button type="button" class="setting-action install-btn" id="installBtn" aria-expanded="false" aria-controls="installHelp">ثبّت</button>
+          </div>
+          <div class="install-help" id="installHelp" hidden>
+            <p><strong>أندرويد (كروم):</strong> اضغط ⋮ أعلى المتصفح، ثم «إضافة إلى الشاشة الرئيسية».</p>
+            <p><strong>آيفون (سفاري):</strong> اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</p>
+          </div>
+        </div>
+        <div class="compact-links" aria-label="روابط وتواصل">
+          <a class="compact-link-btn wa" href="https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800" rel="noopener" aria-label="قناة واتساب — اضغط للفتح"><span class="compact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></span><span>قناة واتساب</span></a>
+          <a class="compact-link-btn tg" href="https://t.me/istighfer" rel="noopener" aria-label="تيليغرام — اضغط للفتح"><span class="compact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.6Z"/></svg></span><span>تيليغرام</span></a>
+          <button type="button" class="compact-link-btn contact" id="contactAdminBtn" aria-label="تواصل معي — رسالة للأدمن">
+            <span class="compact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5a2 2 0 0 1-2 2H8l-4.5 4v-13A2 2 0 0 1 5.5 5.5h13.5a2 2 0 0 1 2 2Z"/></svg></span>
+            <span>تواصل معي</span>
+          </button>
+        </div>
+        </div>
+        <div class="setting-card setting-about-card">
+          <span class="setting-icon" aria-hidden="true">
+            <svg aria-hidden="true"><use href="#icon-tasbih"/></svg>
+          </span>
+          <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="view" id="view-profile" aria-label="ملفي الشخصي" hidden>
+    <div class="sheet">
+      <div class="page-head">
+        <h2>ملفي الشخصي</h2>
+        <p>إحصائياتك ورسائلك وبياناتك في مكان واحد</p>
+      </div>
+      <div class="profile-page-wrap">
+        <section class="profile-head-card" aria-label="بيانات الحساب">
+          <div class="profile-head-main">
+            <span class="profile-head-avatar" id="profileHeadAvatar" aria-hidden="true">
+              <span id="profileHeadInitial">؟</span>
+              <img id="profileHeadImg" alt="" hidden>
+            </span>
+            <span class="profile-head-text">
+              <strong id="profileHeadName">زائر</strong>
+              <small id="profileHeadEmail">إحصائياتك محفوظة على جهازك</small>
+              <small id="profileHeadMeta"></small>
+            </span>
+          </div>
+          <p class="profile-head-status" id="profileSaveStatus" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="profile-group-card" aria-label="أدواتي">
+          <h3 class="profile-group-title">أدواتي</h3>
+          <div class="profile-actions-grid">
+            <button type="button" class="setting-action" id="profileStatsBtn">إحصائياتي</button>
+            <button type="button" class="setting-action" id="accountMessagesBtn">رسائلي</button>
+          </div>
           <div class="account-profile-row" id="accountProfileRow" hidden>
             <span class="account-profile-text">
               <strong>تعديل ملفي</strong>
@@ -15315,6 +15494,11 @@ try {
             <p class="profile-status" id="profileStatus" role="status"
                aria-live="polite" hidden></p>
           </div>
+        </section>
+
+        <section class="profile-group-card" aria-label="المفاتيح">
+          <h3 class="profile-group-title">المفاتيح</h3>
+          <div class="profile-switches">
           <div class="account-board-row" id="accountBoardRow" hidden>
             <span class="account-board-text">
               <strong>الظهور في لوحة المنافسة</strong>
@@ -15339,124 +15523,26 @@ try {
                     aria-checked="true"
                     aria-label="المزامنة التلقائية"><i></i></button>
           </div>
+          </div>
+        </section>
+
+        <section class="profile-sessions-card" aria-label="سجل جلسات الذكر الخاص">
+          <h3 class="profile-group-title">سجل جلسات ذكري الخاص</h3>
+          <div id="profileCustomSessions"></div>
+        </section>
+
+        <section class="profile-group-card" aria-label="الخصوصية والحساب">
+          <h3 class="profile-group-title">الخصوصية والحساب</h3>
           <button type="button" class="account-privacy-btn"
                   data-privacy-open>الخصوصية<span aria-hidden="true">‹</span></button>
+          <div class="profile-end-actions">
+            <button type="button" class="setting-action" id="profileLogoutBtn" hidden>تسجيل الخروج</button>
           <div class="account-delete-row" id="accountDeleteRow" hidden>
             <button type="button" class="setting-action account-delete"
                     id="accountDeleteBtn">حذف بياناتي</button>
           </div>
-        </div>
-
-        <h3 class="settings-head">المظهر</h3>
-        <div class="setting-card settings-group">
-        <div class="setting-row-card setting-group-row">
-          <span class="setting-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 10.5 5 16 19M7 14.5h7M18.5 19 21 12.5 23.5 19" transform="translate(-1.5 0)"/></svg>
-          </span>
-          <span class="setting-text"><strong>خط الورد</strong></span>
-          <span class="font-ctl" role="group" aria-label="حجم خط الورد">
-            <button type="button" id="settingsFontDown" aria-label="تصغير خط الورد">أ−</button>
-            <span class="font-value" id="settingsFontValue" aria-hidden="true">100٪</span>
-            <button type="button" id="settingsFontUp" aria-label="تكبير خط الورد">أ+</button>
-          </span>
-        </div>
-        <!-- ألوان الصفحة بلا عنوان (احمد 2026-12-28:
-             «شيل كلمة ألوان الصفحة»): الخيارات وحدها
-             تحت خط الورد، واسمها لقارئ الشاشة فقط -->
-        <div class="setting-group-block setting-colors-block">
-          <div class="color-options" role="group" aria-label="ألوان الصفحة">
-            <button type="button" class="color-option" data-color-option="green" aria-pressed="true">
-              <span class="color-swatch green" aria-hidden="true"></span>أخضر وذهبي
-            </button>
-            <button type="button" class="color-option" data-color-option="night" aria-pressed="false">
-              <span class="color-swatch night" aria-hidden="true"></span>أزرق ليلي
-            </button>
-            <button type="button" class="color-option" data-color-option="sand" aria-pressed="false">
-              <span class="color-swatch sand" aria-hidden="true"></span>رملي دافئ
-            </button>
-            <button type="button" class="color-option" data-color-option="dark" aria-pressed="false">
-              <span class="color-swatch dark" aria-hidden="true"></span>داكن
-            </button>
           </div>
-        </div>
-
-        <div class="setting-row-card setting-group-row">
-          <span class="setting-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>
-          </span>
-          <span class="setting-text"><strong>شكل بطاقة الصلاة</strong></span>
-          <span class="segmented" role="group" aria-label="شكل بطاقة الصلاة على الرئيسية">
-            <button type="button" data-prayer-strip="off" aria-pressed="true">البطاقة</button>
-            <button type="button" data-prayer-strip="on" aria-pressed="false">الأوقات</button>
-          </span>
-        </div>
-        </div>
-
-        <h3 class="settings-head">الصفحة والرابط</h3>
-        <div class="setting-card settings-group">
-        <div class="setting-group-block">
-          <div class="share-card">
-            <div class="share-card-title">🌿 شارك الصفحة مع من تحب</div>
-            <p class="share-card-sub">امسح الرمز بكاميرا هاتفك ليفتح الموقع،
-              أو انسخ الرابط، أو شاركه بضغطة واحدة من قائمة هاتفك.</p>
-            <div class="share-qr-wrap">
-              <canvas id="shareQrCanvas" width="290" height="290"
-                role="img" aria-label="رمز QR لرابط الموقع"></canvas>
-            </div>
-            <div class="share-link-row">
-              <span class="share-link-text">aladamcom.github.io/istighfar</span>
-              <button type="button" class="share-copy-btn"
-                id="shareCopyLinkBtn">انسخ الرابط</button>
-            </div>
-            <button type="button" class="share-main-btn" id="sharePageBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
-              <span>مشاركة الصفحة</span>
-            </button>
-            <div class="share-wird-row">
-              <img class="share-wird-preview" id="shareWirdPreview"
-                alt="معاينة صورة ورد اليوم" hidden>
-              <button type="button" class="share-wird-btn"
-                id="shareWirdPreviewBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="8.6" cy="10" r="1.7"/><path d="m4.5 18 5-5 3.2 3.2 3-3 3.8 3.8"/></svg>
-                <span id="shareWirdPreviewLabel">عرض صورة ورد اليوم</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="setting-group-block">
-          <div class="setting-row-card">
-            <span class="setting-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg>
-            </span>
-            <span class="setting-text"><strong>ثبّت على الشاشة الرئيسية</strong><small id="installNote">كتطبيق بضغطة واحدة</small></span>
-            <button type="button" class="setting-action install-btn" id="installBtn" aria-expanded="false" aria-controls="installHelp">ثبّت</button>
-          </div>
-          <div class="install-help" id="installHelp" hidden>
-            <p><strong>أندرويد (كروم):</strong> اضغط ⋮ أعلى المتصفح، ثم «إضافة إلى الشاشة الرئيسية».</p>
-            <p><strong>آيفون (سفاري):</strong> اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</p>
-          </div>
-        </div>
-        <a class="setting-row-card setting-group-row" href="https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800" rel="noopener" aria-label="قناة واتساب — اضغط للفتح">
-          <span class="setting-icon wa" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-          </span>
-          <span class="setting-text"><strong>قناة واتساب</strong></span>
-          <span class="setting-arrow" aria-hidden="true">←</span>
-        </a>
-        <a class="setting-row-card setting-group-row" href="https://t.me/istighfer" rel="noopener" aria-label="تيليغرام — اضغط للفتح">
-          <span class="setting-icon tg" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.6Z"/></svg>
-          </span>
-          <span class="setting-text"><strong>تيليغرام</strong></span>
-          <span class="setting-arrow" aria-hidden="true">←</span>
-        </a>
-        </div>
-        <div class="setting-card setting-about-card">
-          <span class="setting-icon" aria-hidden="true">
-            <svg aria-hidden="true"><use href="#icon-tasbih"/></svg>
-          </span>
-          <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
-        </div>
+        </section>
       </div>
     </div>
   </section>
@@ -15690,6 +15776,12 @@ try {
                         title="اعتماد العدد المخصص" aria-label="اعتماد العدد المخصص">✓</button>
               </form>
             </div>
+          </div>
+
+          <div class="auto-setting-card" id="customDhikrSettingsCard">
+            <p class="auto-card-head"><strong>ذكري الخاص</strong><span>إضافة وتعديل وحذف</span></p>
+            <div class="custom-settings-list" id="customSettingsList"></div>
+            <button type="button" class="setting-action custom-settings-add" id="customSettingsAdd">أضف ذكراً خاصاً</button>
           </div>
 
           <div class="auto-setting-card">
@@ -15997,7 +16089,8 @@ try {
       وإتمام الدخول يُنشأ حسابك. الحفظ السحابي والمزامنة
       يعملان تلقائياً ما لم توقف المزامنة التلقائية من
       إعدادات حسابك: إحصائياتك وإعداداتك وأذكارك الخاصة
-      محفوظة بحسابك وتسترجعها على أي جهاز تدخل منه.</p>
+      وسجل جلساتها بالتاريخ والوقت والعدد محفوظة بحسابك
+      وتسترجعها على أي جهاز تدخل منه.</p>
     <h4>ما يظهر للأدمن</h4>
     <p>يظهر للأدمن اسمك وبريدك ودولتك التقريبية — تُعرف
       الدولة تلقائياً من منطقة جهازك الزمنية أو موقع الصلاة،
@@ -17524,10 +17617,17 @@ function closeShareSheet(){
 }
 function openShareSheet(title, text, url){
   var full = url ? text + "\n" + url : text;
+  var longText = full.length > 1200;
   var enc = encodeURIComponent;
   var ua = navigator.userAgent || "";
   sharePayload = {title: title, text: text, url: url || "", full: full};
-  document.getElementById("shareHint").hidden = true;
+  var hint = document.getElementById("shareHint");
+  hint.hidden = !longText;
+  if (longText){
+    hint.textContent = "النص طويل، فنسخناه كاملاً على جهازك حتى لا ينقص أو يتشوّه في رابط واتساب. اختر التطبيق ثم الصق النص قبل الإرسال.";
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(full).catch(function(){});
+  }
   /* Short heading in the sheet («ورد يوم الثلاثاء»); the full title
      still travels as the mail subject */
   document.getElementById("shareSheetTitle").textContent =
@@ -17535,18 +17635,24 @@ function openShareSheet(title, text, url){
   document.getElementById("sharePreview").textContent = full;
   /* WhatsApp's own share endpoint (wa.me needs a phone number) */
   document.getElementById("shareWhatsApp").href =
-    "https://api.whatsapp.com/send?text=" + enc(full);
+    "https://api.whatsapp.com/send?text=" + enc(longText
+      ? title + "\n" + (url || "") +
+        "\n\nالنص الكامل منسوخ على جهازك — الصقه هنا قبل الإرسال."
+      : full);
   /* Telegram through the app itself, never t.me: the share page
      died inside the app's browser with ERR_CONNECTION_CLOSED on
      Ahmad's phone («وعند الضغط على تيليغرام» — the error page).
      tg://msg hands the full ready text to the Telegram app's own
      chat picker, the same way sms: and mailto: hand over theirs */
   document.getElementById("shareTelegram").href =
-    "tg://msg?text=" + enc(full);
+    "tg://msg?text=" + enc(longText
+      ? title + "\n" + (url || "") +
+        "\n\nالنص الكامل منسوخ على جهازك — الصقه هنا قبل الإرسال."
+      : full);
   /* iOS wants sms:&body=, Android sms:?body= */
   document.getElementById("shareSms").href =
     (/iPhone|iPad|iPod/i.test(ua) ? "sms:&body=" : "sms:?body=") +
-    enc(full);
+    enc(longText ? title + "\n" + (url || "") : full);
   document.getElementById("shareMail").href =
     "mailto:?subject=" + enc(title) + "&body=" + enc(full);
   /* The extra apps behind «تطبيقات أخرى»: https routes only.
@@ -17594,8 +17700,11 @@ function shareText(title, text, url){
     openShareSheet(title, text, url);
     return;
   }
-  var data = {title: title, text: text};
-  if (url) data.url = url;
+  var fullText = url ? text + "\n\n" + url : text;
+  var data = fullText.length > 1200
+    ? {text: fullText}
+    : {title: title, text: text};
+  if (url && fullText.length <= 1200) data.url = url;
   var canNative = false;
   try {
     canNative = !navigator.canShare || navigator.canShare(data);
@@ -17886,7 +17995,7 @@ document.getElementById("fabSettings").addEventListener("click", function(){
 document.getElementById("fabStats").addEventListener("click", function(){
   closeFabUI();
   fabHistory = false;
-  pushView("stats");
+  openProfileStats();
 });
 document.querySelectorAll("#fabMenu a").forEach(function(link){
   link.addEventListener("click", function(){
@@ -18031,17 +18140,16 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
 function wirdText(dayKey){
   var day = dayKey || currentDay;
   var lines = [];
-  lines.push("📜 قالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ — رواه أبو داود");
+  lines.push("قالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ — رواه أبو داود");
   lines.push("");
   lines.push("رب يجعل تذكيري على قلوبكم خفيف لطيف قريب من القلب، وبكثرة الاستغفار يزيد الصفاء وتستجلب الأرزاق الحسية والمعنوية");
   lines.push("");
-  lines.push("🔶 وصية سيدي الشيخ عون القدومي");
-  lines.push("📅 ورد يوم " + DAY_NAMES[day]);
-  lines.push("📗 من استغفارات سيدي الحسن البصري");
-  lines.push("＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿");
+  lines.push("وصية سيدي الشيخ عون القدومي");
+  lines.push("ورد يوم " + DAY_NAMES[day]);
+  lines.push("من استغفارات سيدي الحسن البصري");
+  lines.push(SITE_URL);
   lines.push("");
-  WIRDS[day].forEach(function(d){ lines.push("🌿 " + d + " 🌿"); lines.push(""); });
-  lines.push("＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿");
+  WIRDS[day].forEach(function(d){ lines.push(d); lines.push(""); });
   lines.push("لمتابعة مجموعات الاستغفار:");
   lines.push("https://t.me/istighfer");
   lines.push("https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800");
@@ -18093,7 +18201,7 @@ document.getElementById("wirdShareLinkBtn")
     shareText(
       "ورد يوم " + DAY_NAMES[currentDay] +
         " — استغفارات سيدي حسن البصري",
-      wirdText(), SITE_URL);
+      wirdText(), "");
   });
 document.getElementById("wirdShareCopyBtn")
   .addEventListener("click", function(){
@@ -18353,6 +18461,7 @@ var SECTION_TITLES = {
   tasbih: "المسبحة — استغفارات سيدي حسن البصري",
   settings: "الإعدادات — استغفارات سيدي حسن البصري",
   stats: "إحصائيتي — استغفارات سيدي حسن البصري",
+  profile: "ملفي الشخصي — استغفارات سيدي حسن البصري",
   leaderboard: "لوحة المنافسة — استغفارات سيدي حسن البصري",
   sheikh: "الشيخ عون القدومي — استغفارات سيدي حسن البصري",
   article: "مقالات الشيخ عون — استغفارات سيدي حسن البصري",
@@ -18364,7 +18473,8 @@ var SECTION_TITLES = {
 var VIEW_SECTION = {
   home: "home", istighfar: "istighfar", day: "istighfar",
   tasbih: "tasbih", settings: "settings",
-  stats: "home", leaderboard: "home", qibla: "home",
+  stats: "settings", profile: "settings",
+  leaderboard: "home", qibla: "home",
   sheikh: "home", article: "home", messages: "settings",
   adhkar: "home", prayer: "home"
 };
@@ -18379,7 +18489,7 @@ function showView(view, opts){
      wird always stops it */
   if (typeof stopDeckAuto === "function") stopDeckAuto();
   currentView = view;
-  ["home", "istighfar", "day", "tasbih", "settings", "stats", "leaderboard", "sheikh", "article", "messages", "qibla", "adhkar", "prayer"].forEach(function(v){
+  ["home", "istighfar", "day", "tasbih", "settings", "profile", "stats", "leaderboard", "sheikh", "article", "messages", "qibla", "adhkar", "prayer"].forEach(function(v){
     document.getElementById("view-" + v).hidden = v !== view;
   });
   if (view === "day"){
@@ -18423,6 +18533,10 @@ function pushView(view, opts){
   } catch(e){}
 }
 
+function openProfileStats(){
+  if (currentView !== "profile") pushView("profile");
+  pushView("stats");
+}
 function openSection(section){
   if (currentView === section){
     window.scrollTo({top: 0, behavior: "smooth"});
@@ -19979,6 +20093,7 @@ var tasbihState = (function(){
     history: saved.history,
     dhikrHistory: saved.dhikrHistory,
     externalLog: saved.externalLog,
+    customLog: saved.customLog,
     daily: {date: typeof daily.date === "string" ? daily.date : "",
       counts: cleanCounts(daily.counts)}
   };
@@ -20074,8 +20189,109 @@ tasbihState.externalLog = tasbihState.externalLog.filter(function(entry){
 }).map(function(entry){
   return {dhikr: entry.dhikr.slice(0, 120),
     count: Math.min(9999999, Math.floor(Number(entry.count))),
-    date: entry.date};
+    date: entry.date,
+    sessionId: typeof entry.sessionId === "string"
+      ? entry.sessionId.slice(0, 80) : ""};
 }).slice(-20);
+function cleanCustomLog(raw){
+  if (!Array.isArray(raw)) return [];
+  var seen = {};
+  return raw.filter(function(entry){
+    return entry && typeof entry === "object" &&
+      typeof entry.dhikr === "string" && entry.dhikr.trim() &&
+      isFinite(Math.floor(Number(entry.count))) &&
+      Math.floor(Number(entry.count)) > 0 &&
+      isFinite(Number(entry.startedAt)) && Number(entry.startedAt) > 0;
+  }).map(function(entry){
+    var started = Math.floor(Number(entry.startedAt));
+    var ended = Math.floor(Number(entry.endedAt));
+    if (!isFinite(ended) || ended < started) ended = started;
+    var id = typeof entry.id === "string" && entry.id
+      ? entry.id.slice(0, 80) : "s" + started + "-" +
+        Math.floor(Number(entry.count));
+    return {id: id, dhikr: entry.dhikr.replace(/\s+/g, " ")
+        .trim().slice(0, 120),
+      count: Math.min(9999999, Math.floor(Number(entry.count))),
+      startedAt: started, endedAt: ended,
+      source: ["tap", "auto", "external"].indexOf(entry.source) !== -1
+        ? entry.source : "tap"};
+  }).filter(function(entry){
+    if (seen[entry.id]) return false;
+    seen[entry.id] = true; return true;
+  }).sort(function(a, b){ return a.startedAt - b.startedAt; })
+    .slice(-200);
+}
+tasbihState.customLog = cleanCustomLog(tasbihState.customLog);
+function recordCustomSession(dhikr, delta, source){
+  if (!isCustomDhikr(dhikr) || !delta) return "";
+  var now = Date.now(); var log = tasbihState.customLog;
+  if (delta > 0 && source !== "external"){
+    var last = log[log.length - 1];
+    if (last && last.dhikr === dhikr && last.source !== "external" &&
+        now - last.endedAt <= 30 * 60 * 1000){
+      last.count += delta; last.endedAt = now;
+      if (source === "auto") last.source = "auto";
+      return last.id;
+    }
+  }
+  var entry = {id: "s" + now + "-" + Math.random().toString(36).slice(2, 8),
+    dhikr: dhikr, count: Math.abs(delta), startedAt: now,
+    endedAt: now, source: source || "tap"};
+  if (delta > 0) log.push(entry);
+  tasbihState.customLog = cleanCustomLog(log);
+  return entry.id;
+}
+function adjustCustomSession(sessionId, dhikr, delta){
+  var log = tasbihState.customLog; var entry = null;
+  log.forEach(function(item){ if (sessionId && item.id === sessionId) entry = item; });
+  if (!entry && dhikr){
+    for (var i = log.length - 1; i >= 0; i--)
+      if (log[i].dhikr === dhikr && log[i].source === "external"){ entry = log[i]; break; }
+  }
+  if (!entry) return;
+  entry.count += delta; entry.endedAt = Date.now();
+  tasbihState.customLog = cleanCustomLog(log.filter(function(item){ return item.count > 0; }));
+}
+function moveCustomLog(oldName, newName){
+  tasbihState.customLog.forEach(function(entry){
+    if (entry.dhikr === oldName) entry.dhikr = newName;
+  });
+}
+function renderCustomSessions(){
+  var box = document.getElementById("profileCustomSessions");
+  if (!box) return;
+  box.textContent = "";
+  var rows = (tasbihState.customLog || []).slice().reverse().slice(0, 50);
+  if (!rows.length){
+    var empty = document.createElement("p");
+    empty.className = "profile-session-empty";
+    empty.textContent = tasbihState.custom.length
+      ? "لسا ما في جلسات مسجلة لذكرك الخاص. عدّ من المسبحة وستظهر جلستك هنا بالتاريخ والوقت والعدد."
+      : "أضف ذكرك الخاص من إعدادات المسبحة، وستظهر جلساته هنا بالتاريخ والوقت والعدد.";
+    box.appendChild(empty); return;
+  }
+  var list = document.createElement("ul");
+  list.className = "profile-session-list";
+  rows.forEach(function(entry){
+    var item = document.createElement("li");
+    item.className = "profile-session";
+    var name = document.createElement("strong"); name.textContent = entry.dhikr;
+    var time = document.createElement("time");
+    var when = new Date(entry.startedAt);
+    time.dateTime = when.toISOString();
+    time.textContent = when.toLocaleDateString("ar-EG-u-nu-latn",
+      {weekday: "long", day: "numeric", month: "long", year: "numeric"}) +
+      " • " + when.toLocaleTimeString("ar-EG-u-nu-latn",
+      {hour: "numeric", minute: "2-digit"});
+    var count = document.createElement("span");
+    count.className = "profile-session-count";
+    count.textContent = "العدد: " + String(entry.count).replace(/\B(?=(\d{3})+(?!\d))/g, ",") +
+      (entry.source === "external" ? " • أُضيف من خارج المساحة"
+        : entry.source === "auto" ? " • عدّ تلقائي" : " • من المسبحة");
+    item.append(name, time, count); list.appendChild(item);
+  });
+  box.appendChild(list);
+}
 ensureDaily();
 if (tasbihState.history[todayKey()] === undefined){
   var seededToday = 0;
@@ -20121,18 +20337,11 @@ function dailyTotal(){
 /* The cycle goal for the selected dhikr: a custom dhikr uses the
    count it was added with (0 = no limit); built-in adhkar use the
    shared preset goal */
-function currentTarget(){
-  if (isCustomDhikr(tasbihState.dhikr) &&
-      Object.prototype.hasOwnProperty.call(
-        tasbihState.customTargets, tasbihState.dhikr))
-    return tasbihState.customTargets[tasbihState.dhikr];
-  return tasbihState.target;
-}
+function currentTarget(){ return targetForDhikr(tasbihState.dhikr); }
 function targetForDhikr(name){
-  if (isCustomDhikr(name) &&
-      Object.prototype.hasOwnProperty.call(
-        tasbihState.customTargets, name))
-    return tasbihState.customTargets[name];
+  if (isCustomDhikr(name))
+    return Object.prototype.hasOwnProperty.call(tasbihState.customTargets, name)
+      ? tasbihState.customTargets[name] : 0;
   return tasbihState.target;
 }
 /* The week's history, saved on the device: one total per day across
@@ -20449,8 +20658,17 @@ function setAutoEnabled(on, announce){
 }
 /* One count, by tap or by the auto timer. Reaching the target vibrates
    and, if auto-count is on and set to stop, turns it off there */
+var tasbihSaveTimer = null;
+function scheduleTasbihSave(){
+  if (tasbihSaveTimer) clearTimeout(tasbihSaveTimer);
+  tasbihSaveTimer = setTimeout(function(){
+    tasbihSaveTimer = null; saveDeviceState();
+  }, 700);
+}
 function incrementTasbih(fromAuto){
   tasbihState.counts[tasbihState.dhikr] = tasbihTotal() + 1;
+  recordCustomSession(tasbihState.dhikr, 1, fromAuto ? "auto" : "tap");
+  scheduleTasbihSave();
   ensureDaily();
   tasbihState.daily.counts[tasbihState.dhikr] = dailyTotal() + 1;
   addToHistory(1);
@@ -20599,6 +20817,8 @@ function closeTasbihSettings(){
   }
 }
 function openTasbihSettings(){
+  if (typeof window.renderCustomDhikrSettings === "function")
+    window.renderCustomDhikrSettings();
   renderAutoSettings();
   renderExtrasSettings();
   document.getElementById("tasbihSettingsSheet").hidden = false;
@@ -20767,8 +20987,9 @@ function openDhikrSheet(){
       (tasbihState.daily.counts[dhikr] || 0) + n;
     addToHistory(n, dhikr);
     tasbihState.dhikr = dhikr;
+    var sessionId = recordCustomSession(dhikr, n, "external");
     tasbihState.externalLog.push(
-      {dhikr: dhikr, count: n, date: todayKey()});
+      {dhikr: dhikr, count: n, date: todayKey(), sessionId: sessionId});
     if (tasbihState.externalLog.length > 20)
       tasbihState.externalLog =
         tasbihState.externalLog.slice(-20);
@@ -20793,6 +21014,7 @@ function openDhikrSheet(){
       tasbihState.daily.counts[last.dhikr] = Math.max(0,
         (tasbihState.daily.counts[last.dhikr] || 0) - last.count);
     addToHistory(-last.count, last.dhikr, last.date);
+    adjustCustomSession(last.sessionId, last.dhikr, -last.count);
     renderTasbih();
     renderExternalRow();
     saveDeviceState();
@@ -20807,7 +21029,7 @@ function openDhikrSheet(){
   var saveBtn = document.getElementById("customDhikrSave");
   var formNote = document.getElementById("customDhikrNote");
   var noteInput = document.getElementById("customDhikrNoteInput");
-  var customTargetChoice = 100;
+  var customTargetChoice = 0;
   var customTargetTouched = false;
   function paintCustomTargetChips(){
     form.querySelectorAll("[data-custom-target]").forEach(function(btn){
@@ -20925,6 +21147,8 @@ function openDhikrSheet(){
           deleteDhikrHistory(dhikr);
           tasbihState.externalLog = tasbihState.externalLog.filter(
             function(entry){ return entry.dhikr !== dhikr; });
+          tasbihState.customLog = tasbihState.customLog.filter(
+            function(entry){ return entry.dhikr !== dhikr; });
           renderExternalRow();
           delete tasbihState.customTargets[dhikr];
           delete tasbihState.customNotes[dhikr];
@@ -20962,13 +21186,13 @@ function openDhikrSheet(){
     customTargetChoice = editing &&
         Object.prototype.hasOwnProperty.call(
           tasbihState.customTargets, editing)
-      ? tasbihState.customTargets[editing] : 100;
+      ? tasbihState.customTargets[editing] : 0;
     paintCustomTargetChips();
     noteInput.value = editing
       ? (tasbihState.customNotes[editing] || "") : "";
     formNote.textContent = editing
-      ? "يبقى على جهازك — عدّل العدد أو الملاحظة إن أردت."
-      : "اختر عدد المرات، ويبقى ذكرك على جهازك.";
+      ? "عدّل هدفك أو ملاحظتك إن أردت؛ بدون حد يعني بلا نسبة مخترعة."
+      : "اختر هدفك إن أردت، أو اتركه بدون حد.";
     input.value = editing || "";
     form.hidden = false;
     refreshAuto(); /* pause counting while editing a dhikr */
@@ -21034,6 +21258,7 @@ function openDhikrSheet(){
         delete tasbihState.daily.counts[old];
         moveDhikrHistory(old, existing);
         moveExternalLog(old, existing);
+        moveCustomLog(old, existing);
         renderExternalRow();
         delete tasbihState.customTargets[old];
         if (isCustomDhikr(existing)){
@@ -21063,6 +21288,7 @@ function openDhikrSheet(){
         delete tasbihState.daily.counts[old];
         moveDhikrHistory(old, text);
         moveExternalLog(old, text);
+        moveCustomLog(old, text);
         renderExternalRow();
         /* The goal and the note follow the renamed dhikr */
         if (Object.prototype.hasOwnProperty.call(
@@ -21071,11 +21297,14 @@ function openDhikrSheet(){
         delete tasbihState.customTargets[old];
         delete tasbihState.customNotes[old];
       }
-      if (customTargetTouched)
-        tasbihState.customTargets[text] = customTargetChoice;
+      if (customTargetTouched){
+        if (customTargetChoice > 0) tasbihState.customTargets[text] = customTargetChoice;
+        else delete tasbihState.customTargets[text];
+      }
       if (note) tasbihState.customNotes[text] = note;
       else delete tasbihState.customNotes[text];
       tasbihState.dhikr = text;
+      saveDeviceState();
       closeCustomForm();
       buildDhikrList();
       renderTasbih();
@@ -21095,7 +21324,8 @@ function openDhikrSheet(){
       return;
     }
     tasbihState.custom.push(text);
-    tasbihState.customTargets[text] = customTargetChoice;
+    if (customTargetChoice > 0) tasbihState.customTargets[text] = customTargetChoice;
+    else delete tasbihState.customTargets[text];
     if (note) tasbihState.customNotes[text] = note;
     tasbihState.dhikr = text;
     closeCustomForm();
@@ -21103,10 +21333,71 @@ function openDhikrSheet(){
     renderTasbih();
     if (typeof renderDailyIstighfar === "function")
       renderDailyIstighfar();
-    showToast("أُضيف ذكرك «" + text + "» بعدد " +
-      customTargetChoice + " — يبقى على جهازك");
+    saveDeviceState();
+    showToast(customTargetChoice > 0
+      ? "أُضيف ذكرك «" + text + "» بهدف " + customTargetChoice
+      : "أُضيف ذكرك «" + text + "» بدون حد");
+  });
+  var customSettingsArmed = null;
+  function renderCustomSettings(){
+    var list = document.getElementById("customSettingsList");
+    if (!list) return;
+    list.textContent = "";
+    if (!tasbihState.custom.length){
+      var empty = document.createElement("p");
+      empty.className = "profile-session-empty";
+      empty.textContent = "لسا ما أضفت ذكراً خاصاً.";
+      list.appendChild(empty); return;
+    }
+    tasbihState.custom.forEach(function(dhikr){
+      var row = document.createElement("div"); row.className = "custom-settings-row";
+      var main = document.createElement("button");
+      main.type = "button"; main.className = "custom-settings-main";
+      var name = document.createElement("strong"); name.textContent = dhikr;
+      var meta = document.createElement("small");
+      var goal = targetForDhikr(dhikr);
+      meta.textContent = (dhikr === tasbihState.dhikr ? "الذكر الحالي • " : "") +
+        (goal > 0 ? "هدفك " + goal : "بدون حد") +
+        (tasbihState.customNotes[dhikr] ? " • " + tasbihState.customNotes[dhikr] : "");
+      main.append(name, meta);
+      main.addEventListener("click", function(){
+        tasbihState.dhikr = dhikr; buildDhikrList(); renderTasbih();
+        saveDeviceState(); closeTasbihSettings();
+      });
+      var edit = document.createElement("button");
+      edit.type = "button"; edit.className = "dhikr-row-btn"; edit.textContent = "تعديل";
+      edit.addEventListener("click", function(){
+        closeTasbihSettings(); openCustomForm(dhikr);
+      });
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "dhikr-row-btn danger";
+      del.textContent = customSettingsArmed === dhikr ? "متأكد؟" : "حذف";
+      del.addEventListener("click", function(){
+        if (customSettingsArmed !== dhikr){
+          customSettingsArmed = dhikr; renderCustomSettings();
+          setTimeout(function(){
+            if (customSettingsArmed === dhikr){ customSettingsArmed = null; renderCustomSettings(); }
+          }, 3000); return;
+        }
+        tasbihState.custom.splice(tasbihState.custom.indexOf(dhikr), 1);
+        delete tasbihState.counts[dhikr]; ensureDaily();
+        delete tasbihState.daily.counts[dhikr]; deleteDhikrHistory(dhikr);
+        tasbihState.externalLog = tasbihState.externalLog.filter(function(entry){ return entry.dhikr !== dhikr; });
+        tasbihState.customLog = tasbihState.customLog.filter(function(entry){ return entry.dhikr !== dhikr; });
+        delete tasbihState.customTargets[dhikr]; delete tasbihState.customNotes[dhikr];
+        if (tasbihState.dhikr === dhikr) tasbihState.dhikr = DHIKRS[0];
+        customSettingsArmed = null; buildDhikrList(); renderCustomSettings();
+        renderTasbih(); saveDeviceState(); showToast("حُذف ذكرك «" + dhikr + "»");
+      });
+      row.append(main, edit, del); list.appendChild(row);
+    });
+  }
+  window.renderCustomDhikrSettings = renderCustomSettings;
+  document.getElementById("customSettingsAdd").addEventListener("click", function(){
+    closeTasbihSettings(); openCustomForm(null);
   });
   buildDhikrList();
+  renderCustomSettings();
   document.querySelectorAll("#tasbihTargets button").forEach(function(chip){
     chip.addEventListener("click", function(){
       var chosen = parseInt(chip.getAttribute("data-target"), 10);
@@ -21119,6 +21410,7 @@ function openDhikrSheet(){
         tasbihState.target = chosen;
       }
       renderTasbih();
+      saveDeviceState();
       refreshAuto();
     });
   });
@@ -21623,7 +21915,7 @@ function renderHomeStats(){
     "، والمداومة " + streak + " — اضغط لعرض التفاصيل");
 }
 document.getElementById("homeStats").addEventListener("click", function(){
-  pushView("stats");
+  openProfileStats();
 });
 
 function renderStats(){
@@ -21795,12 +22087,15 @@ function renderStats(){
   }
   ensureDaily();
   var customNames = tasbihState.custom || [];
-  var customToday = 0, customTarget = 0;
+  var customToday = 0, customTarget = 0, customNoGoalToday = 0;
   customNames.forEach(function(name){
-    customToday += tasbihState.daily.counts[name] || 0;
-    var t = tasbihState.customTargets[name];
-    if (typeof t === "number" && t > 0) customTarget += t;
+    var todayForName = tasbihState.daily.counts[name] || 0;
+    customToday += todayForName;
+    var t = targetForDhikr(name);
+    if (t > 0) customTarget += t; else customNoGoalToday += todayForName;
   });
+  var currentGoal = currentTarget();
+  var currentToday = tasbihState.daily.counts[tasbihState.dhikr] || 0;
   var aspects = [
     {key: "wird", name: "ورد اليوم",
      pct: Math.round(wpToday.read / wpToday.total * 100),
@@ -21814,24 +22109,25 @@ function renderStats(){
      pct: Math.round(activeDays / 7 * 100),
      cap: "عدَدتَ في " + activeDays + " من 7 أيام"},
     {key: "tasbih", name: "المسبحة",
-     pct: average > 0
-       ? Math.min(100, Math.round(days[6].count / average * 100)) : 0,
-     cap: total > 0
-       ? "اليوم " + homeStatNumber(days[6].count) +
-         " · معدّلك اليومي " + homeStatNumber(average)
-       : "لا عدّ بعد · سبّح الآن"},
+     pct: currentGoal > 0
+       ? Math.min(100, Math.round(currentToday / currentGoal * 100)) : null,
+     pctLabel: currentGoal > 0 ? null : "بدون حد",
+     cap: currentGoal > 0
+       ? "اليوم " + homeStatNumber(currentToday) + " من هدفك " +
+         homeStatNumber(currentGoal) + " لذكرك الحالي"
+       : "اليوم " + homeStatNumber(currentToday) +
+         " لذكرك الحالي · حدّد هدفك من إعدادات المسبحة"},
     {key: "custom", name: "الذكر الخاص",
-     pct: !customNames.length ? null
+     pct: !customNames.length || customTarget <= 0 ? null
+       : Math.min(100, Math.round(Math.max(0, customToday - customNoGoalToday) / customTarget * 100)),
+     pctLabel: !customNames.length ? "أضف ذكرك" : "بدون حد",
+     cap: !customNames.length ? "أضف ذكرك من إعدادات المسبحة"
        : customTarget > 0
-         ? Math.min(100, Math.round(customToday / customTarget * 100))
-         : customToday > 0 ? 100 : 0,
-     cap: !customNames.length ? "أضف ذكرك من المسبحة"
-       : customTarget > 0
-         ? "اليوم " + homeStatNumber(customToday) +
-           " من " + homeStatNumber(customTarget)
-         : customToday > 0
-           ? "عدَدتَ اليوم " + homeStatNumber(customToday)
-           : "لم تعدّ اليوم بعد"}
+         ? "اليوم " + homeStatNumber(Math.max(0, customToday - customNoGoalToday)) +
+           " من هدفك " + homeStatNumber(customTarget) +
+           (customNoGoalToday ? " · و" + homeStatNumber(customNoGoalToday) + " بدون حد" : "")
+         : "اليوم " + homeStatNumber(customToday) +
+           " · حدّد هدفك من إعدادات المسبحة"}
   ];
   function aspectLevel(pct){
     return pct >= 80 ? "good" : pct >= 50 ? "mid" : "low";
@@ -21855,7 +22151,7 @@ function renderStats(){
     if (aspect.pct === null){
       fill.style.width = "0%";
       fill.className = "tile-fill";
-      pctEl.textContent = "أضف ذكرك";
+      pctEl.textContent = aspect.pctLabel || "بدون حد";
       pctEl.className = "tile-pct none";
     } else {
       fill.style.width =
@@ -21879,6 +22175,10 @@ function renderStats(){
       }, 0) / countedAspects.length)
     : 0;
   document.getElementById("statOverallPct").textContent = overall + "%";
+  var overallNote = document.getElementById("statOverallNote");
+  if (overallNote) overallNote.textContent =
+    "متوسط " + countedAspects.length + " جوانب محسوبة تحت" +
+    (countedAspects.length < aspects.length ? " · بلا هدف لا نسبة مخترعة" : "");
   document.getElementById("statOverallArc").style.strokeDashoffset =
     (326.7 * (1 - overall / 100)).toFixed(1);
   document.getElementById("statOverallCheck").hidden = overall < 100;
@@ -25068,6 +25368,7 @@ var DEFAULT_WELCOME_TEXT =
 var DEFAULT_WELCOME_SINCE = "2026-12-29T18:30:00+03:00";
 var welcomeConfig = { text: DEFAULT_WELCOME_TEXT, on: true,
   since: DEFAULT_WELCOME_SINCE };
+var leaderboardEnabled = false;
 var sheikhArticlesData = null;
 var sheikhArticlesFailed = false;
 /* محتوى لوحة تحكم احمد (2026-12-29): الإعلان داخل
@@ -25097,6 +25398,8 @@ function loadSiteContent(){
     .then(function(docData){
       var fields = docData && docData.fields;
       if (!fields){
+        leaderboardEnabled = false;
+        if (typeof renderAccount === "function") renderAccount();
         sheikhArticlesData = [];
         sheikhArticlesFailed = false;
         if (typeof renderSheikhPage === "function")
@@ -25158,6 +25461,10 @@ function loadSiteContent(){
             renderHomeWird();
         }
       }
+      leaderboardEnabled = !!(fields.leaderboardEnabled &&
+        fields.leaderboardEnabled.booleanValue === true);
+      if (typeof renderAccount === "function") renderAccount();
+      if (typeof renderLeaderboard === "function") renderLeaderboard();
       welcomeConfig = {
         text: textField("welcomeText") || DEFAULT_WELCOME_TEXT,
         on: !(fields.welcomeOn &&
@@ -25597,6 +25904,34 @@ function renderAccount(){
       meta.hidden = false;
     } else meta.hidden = true;
   }
+  var profileName = accountEl("profileHeadName");
+  var profileEmail = accountEl("profileHeadEmail");
+  var profileMeta = accountEl("profileHeadMeta");
+  var profileInitial = accountEl("profileHeadInitial");
+  var profileImg = accountEl("profileHeadImg");
+  if (profileName) profileName.textContent = participantUser
+    ? (participantProfileName() || "حسابك متصل") : "زائر";
+  if (profileEmail) profileEmail.textContent = participantUser
+    ? (participantUser.email || "متصل بحساب جوجل")
+    : "إحصائياتك وسجل ذكري الخاص محفوظة على جهازك";
+  if (profileMeta) profileMeta.textContent = participantUser
+    ? meta.textContent : "ادخل من الإعدادات للمزامنة ورسائلي";
+  var headPhoto = participantProfilePhoto();
+  if (profileImg){
+    profileImg.hidden = !headPhoto;
+    if (headPhoto && profileImg.getAttribute("src") !== headPhoto)
+      profileImg.src = headPhoto;
+    if (!headPhoto) profileImg.removeAttribute("src");
+  }
+  if (profileInitial){
+    profileInitial.hidden = !!headPhoto;
+    profileInitial.textContent = profileName && profileName.textContent
+      ? profileName.textContent.charAt(0) : "؟";
+  }
+  var profileLogout = accountEl("profileLogoutBtn");
+  if (profileLogout) profileLogout.hidden = !participantUser;
+  var benefitBoard = accountEl("accountBenefitLeaderboard");
+  if (benefitBoard) benefitBoard.hidden = !leaderboardEnabled;
   var deleteRow = accountEl("accountDeleteRow");
   if (deleteRow) deleteRow.hidden = !participantUser;
   var autoRow = accountEl("accountAutoSyncRow");
@@ -25638,6 +25973,8 @@ function renderAccount(){
   if (stripBtn)
     stripBtn.disabled = participantBusy || !consentGiven;
   /* مدخل اللوحة في إحصائيتي يوضح أنها للمشاركين الداخلين */
+  var entryBtn = accountEl("statsLeaderboardBtn");
+  if (entryBtn) entryBtn.hidden = !leaderboardEnabled;
   var entrySub = accountEl("statsLeaderboardSub");
   var entryChip = accountEl("statsLeaderboardChip");
   if (entrySub && participantAuthKnown)
@@ -25649,13 +25986,15 @@ function renderAccount(){
   var boardRow = accountEl("accountBoardRow");
   var boardSwitch = accountEl("accountBoardSwitch");
   var boardSub = accountEl("accountBoardSub");
-  if (boardRow) boardRow.hidden = !participantUser;
+  if (boardRow) boardRow.hidden = !participantUser || !leaderboardEnabled;
+  var boardOpen = accountEl("accountLeaderboardBtn");
+  if (boardOpen) boardOpen.hidden = !leaderboardEnabled;
   if (boardSwitch){
     boardSwitch.setAttribute("aria-checked",
       participantLeaderboardOptIn === true ? "true" : "false");
     boardSwitch.disabled = participantBusy ||
       participantLeaderboardBusy || !participantUser ||
-      participantLeaderboardOptIn === null;
+      !leaderboardEnabled || participantLeaderboardOptIn === null;
   }
   if (boardSub && participantUser)
     boardSub.textContent = participantLeaderboardOptIn === null
@@ -25663,13 +26002,15 @@ function renderAccount(){
       : participantLeaderboardOptIn
         ? "أنت ظاهر باسمك ودولتك ومجموعك، دون بريدك ورقمك."
         : "بسماحك يظهر اسمك ودولتك ومجموعك وترتيبك، دون بريدك ورقمك.";
-  ["accountSyncBtn", "accountLogoutBtn",
+  ["accountSyncBtn", "accountLogoutBtn", "profileLogoutBtn",
    "accountDeleteBtn"].forEach(function(id){
     var btn = accountEl(id);
     if (btn) btn.disabled = participantBusy;
   });
   loginBtn.disabled = participantBusy || !consentGiven;
   renderProfile();
+  if (typeof renderCustomSessions === "function")
+    renderCustomSessions();
 }
 function setAccountBusy(busy){
   participantBusy = !!busy;
@@ -25863,25 +26204,29 @@ function participantIsIstighfar(name){
 }
 function participantLocalDaily(){
   var daily = {};
-  function add(dateKey, tasbih, wird){
+  function add(dateKey, tasbih, wird, dhikrAll){
     var key = participantNormalizeDateKey(dateKey);
     if (!key) return;
-    if (!daily[key]) daily[key] = {tasbih: 0, wird: 0, total: 0};
+    if (!daily[key])
+      daily[key] = {tasbih: 0, wird: 0, total: 0, dhikrAll: 0};
     daily[key].tasbih = participantCleanCount(
       daily[key].tasbih + participantCleanCount(tasbih));
     daily[key].wird = participantCleanCount(
       daily[key].wird + participantCleanCount(wird));
     daily[key].total = participantCleanCount(
       daily[key].tasbih + daily[key].wird);
+    daily[key].dhikrAll = participantCleanCount(
+      daily[key].dhikrAll + participantCleanCount(dhikrAll));
   }
   Object.keys(tasbihState.dhikrHistory || {}).forEach(function(key){
     var dayCounts = tasbihState.dhikrHistory[key] || {};
-    var tasbih = 0;
+    var tasbih = 0, dhikrAll = 0;
     Object.keys(dayCounts).forEach(function(name){
+      dhikrAll += participantCleanCount(dayCounts[name]);
       if (participantIsIstighfar(name))
         tasbih += participantCleanCount(dayCounts[name]);
     });
-    if (tasbih > 0) add(key, tasbih, 0);
+    if (dhikrAll > 0) add(key, tasbih, 0, dhikrAll);
   });
   Object.keys(wirdHistory || {}).forEach(function(key){
     var parts = key.split("|");
@@ -25893,15 +26238,24 @@ function participantLocalDaily(){
   var today = participantIsoDate(new Date());
   var todayWird = Math.max(totals.wird,
     daily[today] ? daily[today].wird : 0);
-  if (totals.tasbih > 0 || todayWird > 0){
+  ensureDaily();
+  var todayAll = 0;
+  Object.keys(tasbihState.daily.counts || {}).forEach(function(name){
+    todayAll += participantCleanCount(tasbihState.daily.counts[name]);
+  });
+  todayAll = Math.max(todayAll,
+    daily[today] ? daily[today].dhikrAll : 0,
+    participantCleanCount(tasbihState.history[todayKey()]));
+  if (totals.tasbih > 0 || todayWird > 0 || todayAll > 0){
     daily[today] = {
       tasbih: participantCleanCount(totals.tasbih),
       wird: participantCleanCount(todayWird),
-      total: participantCleanCount(totals.tasbih + todayWird)
+      total: participantCleanCount(totals.tasbih + todayWird),
+      dhikrAll: participantCleanCount(todayAll)
     };
   }
   Object.keys(daily).forEach(function(key){
-    if (!daily[key].total) delete daily[key];
+    if (!daily[key].total && !daily[key].dhikrAll) delete daily[key];
   });
   return daily;
 }
@@ -25925,9 +26279,18 @@ function participantMergeDaily(existingDaily, localDaily){
       tasbih = Math.min(tasbih, total);
       wird = Math.max(0, total - tasbih);
     }
-    if (!total) return;
-    if (!merged[dateKey] || total > merged[dateKey].total)
-      merged[dateKey] = {tasbih: tasbih, wird: wird, total: total};
+    var dhikrAll = participantCleanCount(entry.dhikrAll);
+    if (!dhikrAll) dhikrAll = tasbih;
+    if (!total && !dhikrAll) return;
+    var old = merged[dateKey] || {tasbih: 0, wird: 0, total: 0, dhikrAll: 0};
+    merged[dateKey] = {
+      tasbih: Math.max(old.tasbih, tasbih),
+      wird: Math.max(old.wird, wird),
+      total: Math.max(old.total, total),
+      dhikrAll: Math.max(old.dhikrAll, dhikrAll)
+    };
+    merged[dateKey].total = participantCleanCount(
+      merged[dateKey].tasbih + merged[dateKey].wird);
   }
   Object.keys(existingDaily || {}).forEach(function(key){
     put(key, existingDaily[key]);
@@ -25937,42 +26300,59 @@ function participantMergeDaily(existingDaily, localDaily){
   });
   return participantSortedDaily(merged);
 }
-function participantPruneDaily(daily, legacyBase){
+function participantPruneDaily(daily, legacyBase, legacyDhikrBase){
   var keys = Object.keys(daily).sort();
   var legacy = participantCleanCount(legacyBase, 10000000000);
+  var legacyDhikr = participantCleanCount(
+    legacyDhikrBase, 10000000000);
   while (keys.length > 400){
     var oldest = keys.shift();
     legacy = participantCleanCount(
       legacy + daily[oldest].total, 10000000000);
+    legacyDhikr = participantCleanCount(
+      legacyDhikr + (daily[oldest].dhikrAll || 0), 10000000000);
     delete daily[oldest];
   }
-  return {daily: participantSortedDaily(daily), legacyBase: legacy};
+  return {daily: participantSortedDaily(daily), legacyBase: legacy,
+    legacyDhikrBase: legacyDhikr};
 }
-function participantSummarizeDaily(daily, legacyBase){
+function participantSummarizeDaily(daily, legacyBase, legacyDhikrBase){
   var total = participantCleanCount(legacyBase, 10000000000);
+  var totalDhikr = participantCleanCount(
+    legacyDhikrBase, 10000000000);
   var lastActiveDate = "";
   Object.keys(daily).sort().forEach(function(key){
     total = participantCleanCount(
       total + daily[key].total, 10000000000);
-    if (daily[key].total > 0) lastActiveDate = key;
+    totalDhikr = participantCleanCount(
+      totalDhikr + (daily[key].dhikrAll || 0), 10000000000);
+    if (daily[key].total > 0 || daily[key].dhikrAll > 0)
+      lastActiveDate = key;
   });
   var todayKey = participantIsoDate(new Date());
-  var week = 0;
+  var week = 0, weekDhikr = 0;
   for (var i = 0; i < 7; i++){
     var entry = daily[participantDateOffsetKey(i)];
-    if (entry) week += entry.total;
+    if (entry){
+      week += entry.total;
+      weekDhikr += entry.dhikrAll || 0;
+    }
   }
   var streak = 0;
-  var start = daily[todayKey] && daily[todayKey].total > 0 ? 0 : 1;
+  var start = daily[todayKey] &&
+    (daily[todayKey].total > 0 || daily[todayKey].dhikrAll > 0) ? 0 : 1;
   while (streak < 10000){
     var day = daily[participantDateOffsetKey(start + streak)];
-    if (!day || !day.total) break;
+    if (!day || (!day.total && !day.dhikrAll)) break;
     streak++;
   }
   return {
     totalIstighfar: total,
     todayIstighfar: daily[todayKey] ? daily[todayKey].total : 0,
     weekIstighfar: participantCleanCount(week, 100000000),
+    totalDhikr: totalDhikr,
+    todayDhikr: daily[todayKey] ? daily[todayKey].dhikrAll || 0 : 0,
+    weekDhikr: participantCleanCount(weekDhikr, 100000000),
     streakDays: streak,
     lastActiveDate: lastActiveDate
   };
@@ -26366,6 +26746,10 @@ function participantCleanBookmarks(raw){
   });
   return clean;
 }
+function participantCleanCustomLog(raw){
+  if (typeof cleanCustomLog === "function") return cleanCustomLog(raw);
+  return [];
+}
 function participantCleanData(raw){
   raw = participantIsPlainObject(raw) ? raw : {};
   var custom = participantCleanCustom(raw.custom);
@@ -26396,7 +26780,8 @@ function participantCleanData(raw){
     readState: read.readState,
     readStateDates: read.readStateDates,
     wirdLatif: participantCleanWirdLatif(raw.wirdLatif),
-    deckBookmarks: participantCleanBookmarks(raw.deckBookmarks)
+    deckBookmarks: participantCleanBookmarks(raw.deckBookmarks),
+    customLog: participantCleanCustomLog(raw.customLog)
   };
 }
 function participantDataPayload(){
@@ -26412,7 +26797,8 @@ function participantDataPayload(){
     readState: readState,
     readStateDates: readStateDates,
     wirdLatif: deviceState.wirdLatif,
-    deckBookmarks: deckBookmarks
+    deckBookmarks: deckBookmarks,
+    customLog: tasbihState.customLog
   });
 }
 function participantMergeCountMaps(a, b){
@@ -26508,6 +26894,15 @@ function participantMergeData(cloudRaw, local){
         bookmarks[kind].push(key);
     });
   });
+  var customLogById = {};
+  [cloud.customLog, local.customLog].forEach(function(list){
+    (list || []).forEach(function(entry){
+      var old = customLogById[entry.id];
+      if (!old || entry.count > old.count ||
+          entry.endedAt > old.endedAt)
+        customLogById[entry.id] = entry;
+    });
+  });
   return participantCleanData({
     custom: custom,
     customTargets: participantMergeCountMaps(
@@ -26522,7 +26917,10 @@ function participantMergeData(cloudRaw, local){
     readState: mergedRead.readState,
     readStateDates: mergedRead.readStateDates,
     wirdLatif: latif,
-    deckBookmarks: bookmarks
+    deckBookmarks: bookmarks,
+    customLog: Object.keys(customLogById).map(function(id){
+      return customLogById[id];
+    })
   });
 }
 function participantApplyData(data){
@@ -26537,6 +26935,7 @@ function participantApplyData(data){
   readState = data.readState;
   readStateDates = data.readStateDates;
   deviceState.wirdLatif = data.wirdLatif;
+  tasbihState.customLog = data.customLog || [];
   deckBookmarks = data.deckBookmarks;
   deviceState.deckBookmarks = data.deckBookmarks;
 }
@@ -26716,9 +27115,10 @@ function syncParticipantStats(force){
   var promise = ref.get().then(function(snap){
     var existing = snap.exists ? (snap.data() || {}) : {};
     var merged = participantMergeDaily(existing.daily, localDaily);
-    var existingDailySum = 0;
+    var existingDailySum = 0, existingDailyDhikrSum = 0;
     Object.keys(merged).forEach(function(key){
       existingDailySum += merged[key].total;
+      existingDailyDhikrSum += merged[key].dhikrAll || 0;
     });
     var legacyBase = participantCleanCount(
       existing.legacyBase, 10000000000);
@@ -26728,9 +27128,19 @@ function syncParticipantStats(force){
       legacyBase = participantCleanCount(
         legacyBase + existingTotal - existingDailySum - legacyBase,
         10000000000);
-    var pruned = participantPruneDaily(merged, legacyBase);
+    var legacyDhikrBase = participantCleanCount(
+      existing.legacyDhikrBase, 10000000000);
+    var existingTotalDhikr = participantCleanCount(
+      existing.totalDhikr, 10000000000);
+    if (existingTotalDhikr >
+        existingDailyDhikrSum + legacyDhikrBase)
+      legacyDhikrBase = participantCleanCount(
+        legacyDhikrBase + existingTotalDhikr -
+        existingDailyDhikrSum - legacyDhikrBase, 10000000000);
+    var pruned = participantPruneDaily(
+      merged, legacyBase, legacyDhikrBase);
     var summary = participantSummarizeDaily(
-      pruned.daily, pruned.legacyBase);
+      pruned.daily, pruned.legacyBase, pruned.legacyDhikrBase);
     /* ملفه الشخصي إن حدّثه: اسمه ودولته كما اختارهما،
        والمزامنة لا تستبدلهما باسم جوجل والدولة المكتشفة،
        وصورته تروح لسطر اللوحة إن كان سامحاً بظهوره */
@@ -26772,6 +27182,9 @@ function syncParticipantStats(force){
       totalIstighfar: summary.totalIstighfar,
       todayIstighfar: summary.todayIstighfar,
       weekIstighfar: summary.weekIstighfar,
+      totalDhikr: summary.totalDhikr,
+      todayDhikr: summary.todayDhikr,
+      weekDhikr: summary.weekDhikr,
       streakDays: summary.streakDays,
       statsDate: participantIsoDate(new Date()),
       lastActiveDate: summary.lastActiveDate,
@@ -26782,6 +27195,7 @@ function syncParticipantStats(force){
       },
       daily: pruned.daily,
       legacyBase: pruned.legacyBase,
+      legacyDhikrBase: pruned.legacyDhikrBase,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
     if (!snap.exists || !existing.createdAt)
@@ -26796,12 +27210,16 @@ function syncParticipantStats(force){
       totalIstighfar: data.totalIstighfar,
       todayIstighfar: data.todayIstighfar,
       weekIstighfar: data.weekIstighfar,
+      totalDhikr: data.totalDhikr,
+      todayDhikr: data.todayDhikr,
+      weekDhikr: data.weekDhikr,
       streakDays: data.streakDays,
       statsDate: data.statsDate,
       lastActiveDate: data.lastActiveDate,
       wirdToday: data.wirdToday,
       daily: data.daily,
-      legacyBase: data.legacyBase
+      legacyBase: data.legacyBase,
+      legacyDhikrBase: data.legacyDhikrBase
     });
     var existingComparable = JSON.stringify({
       schemaVersion: existing.schemaVersion,
@@ -26817,6 +27235,12 @@ function syncParticipantStats(force){
         existing.todayIstighfar, 100000000),
       weekIstighfar: participantCleanCount(
         existing.weekIstighfar, 100000000),
+      totalDhikr: participantCleanCount(
+        existing.totalDhikr, 10000000000),
+      todayDhikr: participantCleanCount(
+        existing.todayDhikr, 100000000),
+      weekDhikr: participantCleanCount(
+        existing.weekDhikr, 100000000),
       streakDays: participantCleanCount(existing.streakDays, 10000),
       statsDate: existing.statsDate || "",
       lastActiveDate: existing.lastActiveDate || "",
@@ -26829,7 +27253,9 @@ function syncParticipantStats(force){
       },
       daily: participantMergeDaily(existing.daily, {}),
       legacyBase: participantCleanCount(
-        existing.legacyBase, 10000000000)
+        existing.legacyBase, 10000000000),
+      legacyDhikrBase: participantCleanCount(
+        existing.legacyDhikrBase, 10000000000)
     });
     /* الحفظ السحابي: استرجاع إعداداته وأذكاره وسجلاته من
        حسابه إلى هذا الجهاز، وتجهيز ما يُكتب منها إلى
@@ -26855,7 +27281,7 @@ function syncParticipantStats(force){
   }).then(function(boardInfo){
     /* من سمح بظهوره يُحدَّث سطره في اللوحة مع المزامنة؛
        تعذّر اللوحة وحدها لا يُفشل المزامنة ولا يمسّ حسابه */
-    var boardStep = boardInfo && boardInfo.optIn
+    var boardStep = boardInfo && boardInfo.optIn && leaderboardEnabled
       ? upsertLeaderboardEntry(boardInfo)
       : Promise.resolve(true);
     return boardStep.then(function(boardOk){
@@ -26889,7 +27315,7 @@ function syncParticipantStats(force){
         if (participantUser && participantUser.uid === uid){
           setAccountStatus("إحصائياتك متزامنة ✓" +
             (boardOk ? "" :
-              " — ولوحة المنافسة لسا غير مفعّلة من الأدمن.") +
+              " — وتعذّر تحديث سطرك في لوحة المنافسة.") +
             (backupOk ? "" :
               " والحفظ السحابي للإعدادات والأذكار لسا غير " +
               "مفعّل من الأدمن."),
@@ -26974,7 +27400,7 @@ window.__scheduleParticipantSync = scheduleParticipantSync;
    يُكتب عند سماحه ويُحدَّث مع مزامنته، ولا يُعاد كتابته
    إن لم يتغير شيء فيه */
 function upsertLeaderboardEntry(info){
-  if (!participantDb || !info || !info.uid)
+  if (!leaderboardEnabled || !participantDb || !info || !info.uid)
     return Promise.resolve(false);
   var entry = {
     displayName: (info.displayName || "مشارك").slice(0, 120),
@@ -27013,6 +27439,10 @@ function deleteLeaderboardEntry(uid){
    فيظهر سطره بمجموعه الحالي، والإيقاف يمسح سطره من
    اللوحة فوراً قبل أي شيء آخر */
 function setLeaderboardOptIn(allow){
+  if (!leaderboardEnabled){
+    setAccountStatus("لوحة المنافسة موقوفة من الأدمن حالياً، واختيارك محفوظ كما هو.", "");
+    return Promise.resolve(false);
+  }
   if (!participantUser || participantLeaderboardBusy)
     return Promise.resolve(false);
   participantLeaderboardBusy = true;
@@ -27030,8 +27460,7 @@ function setLeaderboardOptIn(allow){
     }).then(function(){
       setAccountStatus(participantLeaderboardKey
         ? "صرت ظاهراً في لوحة المنافسة باسمك ودولتك ومجموعك."
-        : "حفظنا سماحك، ولوحة المنافسة لسا غير مفعّلة من " +
-          "الأدمن — سيظهر اسمك فيها فور تفعيلها.",
+        : "حفظنا سماحك، وتعذّر تحديث سطرك في اللوحة الآن.",
         participantLeaderboardKey ? "ok" : "");
       return true;
     });
@@ -27101,77 +27530,52 @@ function leaderboardNum(n){
   return Number(n || 0).toLocaleString("ar-EG-u-nu-latn");
 }
 function loadLeaderboard(){
-  /* غير الداخل لا صلاحية له على اللوحة: لا تحميل ولا
-     أسماء، بطاقة الدعوة وحدها */
+  if (!leaderboardEnabled){
+    leaderboardEntries = null;
+    leaderboardFailed = "admin-off";
+    renderLeaderboard();
+    return;
+  }
   if (!participantUser){
     leaderboardEntries = null;
     leaderboardFailed = "";
     renderLeaderboard();
     return;
   }
-  if (leaderboardLoading || !window.fetch) return;
+  if (leaderboardLoading) return;
   leaderboardLoading = true;
   leaderboardFailed = "";
   renderLeaderboard();
-  var ctrl = window.AbortController ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 10000) : null;
-  fetch("https://firestore.googleapis.com/v1/projects/" +
-        "istighfar-1412c/databases/(default)/documents/" +
-        "leaderboard?pageSize=1000",
-        {cache: "no-store", signal: ctrl ? ctrl.signal : undefined})
-    .then(function(res){
-      if (timer) clearTimeout(timer);
-      if (res.status === 403 || res.status === 401){
-        leaderboardFailed = "off";
-        leaderboardEntries = null;
-        return null;
-      }
-      if (!res.ok) throw new Error("leaderboard");
-      return res.json();
-    })
-    .then(function(data){
-      if (leaderboardFailed) return;
-      var entries = [];
-      ((data && data.documents) || []).forEach(function(doc){
-        var fields = doc.fields || {};
-        function text(name){
-          var f = fields[name];
-          return f && typeof f.stringValue === "string"
-            ? f.stringValue.replace(/\s+/g, " ").trim() : "";
-        }
-        var totalField = fields.totalIstighfar || {};
-        var total = participantCleanCount(
-          totalField.integerValue !== undefined
-            ? totalField.integerValue : totalField.doubleValue,
-          10000000000);
-        var uid = String(doc.name || "").split("/").pop();
-        if (!uid) return;
-        var photoField = fields.photo || {};
-        entries.push({
-          uid: uid,
-          displayName: text("displayName").slice(0, 120) || "مشارك",
-          country: text("country").slice(0, 60),
-          photo: cleanProfilePhotoSrc(
-            typeof photoField.stringValue === "string"
-              ? photoField.stringValue : ""),
-          totalIstighfar: total
-        });
+  ensureParticipantFirebase().then(function(){
+    return participantDb.collection("leaderboard").limit(1000).get();
+  }).then(function(snap){
+    var entries = [];
+    snap.forEach(function(doc){
+      var data = doc.data() || {};
+      entries.push({
+        uid: doc.id,
+        displayName: String(data.displayName || "")
+          .replace(/\s+/g, " ").trim().slice(0, 120) || "مشارك",
+        country: String(data.country || "")
+          .replace(/\s+/g, " ").trim().slice(0, 60),
+        photo: cleanProfilePhotoSrc(data.photo),
+        totalIstighfar: participantCleanCount(
+          data.totalIstighfar, 10000000000)
       });
-      entries.sort(function(a, b){
-        return b.totalIstighfar - a.totalIstighfar ||
-          a.displayName.localeCompare(b.displayName, "ar");
-      });
-      leaderboardEntries = entries;
-    })
-    .catch(function(){
-      if (timer) clearTimeout(timer);
-      if (!leaderboardFailed) leaderboardFailed = "net";
-      leaderboardEntries = null;
-    })
-    .then(function(){
-      leaderboardLoading = false;
-      renderLeaderboard();
     });
+    entries.sort(function(a, b){
+      return b.totalIstighfar - a.totalIstighfar ||
+        a.displayName.localeCompare(b.displayName, "ar");
+    });
+    leaderboardEntries = entries;
+  }).catch(function(e){
+    leaderboardFailed = e && e.code &&
+      e.code.indexOf("permission-denied") !== -1 ? "off" : "net";
+    leaderboardEntries = null;
+  }).then(function(){
+    leaderboardLoading = false;
+    renderLeaderboard();
+  });
 }
 function renderLeaderboardMine(){
   var box = accountEl("leaderboardMine");
@@ -27246,6 +27650,11 @@ function renderLeaderboardMine(){
     renderPrivacyConsent();
     return;
   }
+  if (!leaderboardEnabled){
+    head("لوحة المنافسة موقوفة");
+    para("أوقفها الأدمن حالياً، واختيار ظهورك محفوظ كما هو. إذا فعّلها من جديد يرجع مفتاح ظهورك يعمل من ملفك الشخصي.");
+    return;
+  }
   if (participantLeaderboardOptIn === null){
     head("ترتيبك أنت");
     para("جارٍ التحقق من اختيارك ومزامنة مجموعك…");
@@ -27265,8 +27674,7 @@ function renderLeaderboardMine(){
   head("ترتيبك");
   if (!leaderboardEntries){
     para(leaderboardFailed === "off"
-      ? "سماحك محفوظ، واللوحة لسا غير مفعّلة من الأدمن — " +
-        "سيظهر ترتيبك هنا فور تفعيلها."
+      ? "تعذّر تحميل اللوحة الآن، جرّب التحديث بعد قليل."
       : "جارٍ تحميل اللوحة لعرض ترتيبك…");
     return;
   }
@@ -27334,6 +27742,14 @@ function renderLeaderboard(){
   if (scopeWrap) scopeWrap.hidden = !participantUser;
   var refreshBtn = accountEl("leaderboardRefreshBtn");
   if (refreshBtn) refreshBtn.hidden = !participantUser;
+  if (!leaderboardEnabled){
+    if (scopeWrap) scopeWrap.hidden = true;
+    if (refreshBtn) refreshBtn.hidden = true;
+    state.hidden = false;
+    state.textContent = "لوحة المنافسة موقوفة من الأدمن حالياً.";
+    list.hidden = true;
+    return;
+  }
   if (!participantUser){
     state.hidden = true;
     list.hidden = true;
@@ -27347,8 +27763,7 @@ function renderLeaderboard(){
   }
   if (leaderboardFailed === "off"){
     state.hidden = false;
-    state.textContent = "لوحة المنافسة لسا غير مفعّلة من الأدمن. " +
-      "من سمح بظهوره محفوظ سماحه، وستظهر اللوحة فور تفعيلها.";
+    state.textContent = "تعذّر الوصول إلى لوحة المنافسة الآن. اختيار ظهورك محفوظ، وجرّب التحديث بعد قليل.";
     list.hidden = true;
     return;
   }
@@ -27465,15 +27880,16 @@ accountEl("leaderboardScopeCountry").addEventListener("click", function(){
   renderLeaderboard();
 });
 accountEl("leaderboardRefreshBtn").addEventListener("click", function(){
+  if (!leaderboardEnabled) return;
   if (participantUser && participantLeaderboardOptIn)
     syncParticipantStats(true).then(loadLeaderboard);
   else loadLeaderboard();
 });
 accountEl("statsLeaderboardBtn").addEventListener("click", function(){
-  pushView("leaderboard");
+  if (leaderboardEnabled) pushView("leaderboard");
 });
 accountEl("accountLeaderboardBtn").addEventListener("click", function(){
-  pushView("leaderboard");
+  if (leaderboardEnabled) pushView("leaderboard");
 });
 accountEl("accountBoardSwitch").addEventListener("click", function(){
   if (this.disabled) return;
@@ -27482,10 +27898,12 @@ accountEl("accountBoardSwitch").addEventListener("click", function(){
 if (typeof viewHooks !== "undefined")
   viewHooks.leaderboard = function(){
     renderLeaderboard();
+    if (!leaderboardEnabled) return;
     loadLeaderboard();
     /* داخل بحسابه ولسا ما عرفنا اختياره: المزامنة تجيبه
        وتحدّث سطره في اللوحة إن كان سامحاً */
-    if (participantUser && participantLeaderboardOptIn === null)
+    if (leaderboardEnabled && participantUser &&
+        participantLeaderboardOptIn === null)
       syncParticipantStats(true).then(loadLeaderboard);
   };
 
@@ -27621,10 +28039,23 @@ function saveParticipantProfile(){
     participantSyncedCountry = country;
     resetProfileDraft();
     renderAccount();
-    setProfileStatus("انحفظت بياناتك ✓ وتقدر تعدّلها أو " +
-      "تمسحها بأي وقت.", "ok");
+    var panel = accountEl("profilePanel");
+    var toggle = accountEl("accountProfileBtn");
+    if (panel) panel.hidden = true;
+    if (toggle){
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "عدّل";
+    }
+    setProfileStatus("", "");
+    var saveStatus = accountEl("profileSaveStatus");
+    if (saveStatus){
+      saveStatus.textContent = "انحفظت بياناتك ✓ وتقدر تعدّلها أو تمسحها بأي وقت.";
+      saveStatus.hidden = false;
+    }
+    if (typeof showToast === "function")
+      showToast("انحفظت بياناتك ✓");
     /* ظاهر في اللوحة؟ سطره يتحدّث باسمه وصورته الجديدين */
-    if (participantLeaderboardOptIn)
+    if (leaderboardEnabled && participantLeaderboardOptIn)
       syncParticipantStats(true);
   }).catch(function(e){
     var code = (e && e.code) || "";
@@ -28809,6 +29240,19 @@ accountEl("sheikhWordCard").addEventListener("keydown",
     e.preventDefault();
     pushView("sheikh");
   });
+accountEl("settingsProfileBtn").addEventListener("click", function(){
+  pushView("profile");
+});
+accountEl("profileStatsBtn").addEventListener("click", function(){
+  pushView("stats");
+});
+accountEl("contactAdminBtn").addEventListener("click", function(){
+  pushView("messages");
+});
+accountEl("profileLogoutBtn").addEventListener("click", function(){
+  var btn = accountEl("accountLogoutBtn");
+  if (btn && !btn.disabled) btn.click();
+});
 accountEl("accountMessagesBtn").addEventListener("click", function(){
   pushView("messages");
 });
@@ -28870,6 +29314,12 @@ if (typeof viewHooks !== "undefined"){
       loadSiteContent();
   };
   viewHooks.article = function(){ renderArticleReader(); };
+  viewHooks.profile = function(){
+    renderAccount();
+    if (participantUser) loadParticipantProfile();
+    if (typeof renderCustomSessions === "function")
+      renderCustomSessions();
+  };
   viewHooks.messages = function(){
     renderMessagesPage();
     if (participantUser) loadMessages(false);
