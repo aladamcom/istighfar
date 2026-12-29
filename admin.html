@@ -18,7 +18,7 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 110px;display:grid;gap:14px
 .icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--mint);border:1px solid var(--line)}
 .icon.gold{background:var(--gold-soft)}
 .card h2{font-size:16px;margin:0}.card p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.75}
-textarea,input[type=search],select{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:14px;line-height:1.8;background:#fbfefc;color:var(--ink)}
+textarea,input[type=search],input[type=text],select{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:14px;line-height:1.8;background:#fbfefc;color:var(--ink)}
 textarea{min-height:96px;resize:vertical}
 textarea:focus,input:focus,select:focus{outline:2px solid rgba(29,122,85,.35);border-color:var(--green)}
 .row{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
@@ -30,7 +30,17 @@ button:disabled{opacity:.55;cursor:default}
 .msg{font-size:13px;min-height:18px}.msg.ok{color:var(--green)}.msg.err{color:#b3261e}
 .badge{display:inline-block;background:var(--gold-soft);color:#8a6d25;border-radius:999px;padding:2px 11px;font-size:12px;font-weight:600;vertical-align:middle}
 #who{font-size:13px;color:var(--muted);word-break:break-all}
-.page{display:grid;gap:14px}.page[hidden]{display:none!important}
+.page{display:grid;gap:14px}.page.nav-card{position:relative}.unread-badge{position:absolute;top:10px;inset-inline-end:10px;background:#b3261e;color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;padding:0 7px;font-size:12px;font-weight:800}
+.bottom-nav button{position:relative}.bottom-nav .unread-badge{top:-7px;inset-inline-end:-4px;min-width:19px;height:19px;font-size:10px}
+.thread-list{display:grid;gap:9px}.thread-item{width:100%;text-align:right;background:#fbfefc;color:var(--ink);border:1px solid var(--line);box-shadow:none;display:grid;gap:3px}
+.thread-item.unread{border-color:rgba(201,162,75,.75);background:linear-gradient(160deg,#fffdf4,#fdf6e0)}
+.thread-meta{font-size:12px;color:var(--muted);font-weight:400}.thread-last{font-size:13px;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat{display:grid;gap:8px;max-height:52vh;overflow:auto;padding:4px}.bubble{max-width:86%;padding:10px 13px;border-radius:16px;line-height:1.75;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.bubble.participant{justify-self:start;background:var(--mint);border:1px solid var(--line)}.bubble.admin{justify-self:end;background:linear-gradient(145deg,var(--green),var(--deep));color:#fff}
+.bubble small{display:block;font-size:11px;opacity:.75;margin-top:4px}.danger-btn{background:#fdf0ef;color:#b3261e;box-shadow:none;border:1px solid #f3d2cf}
+.article-list{display:grid;gap:10px}.article-item{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fbfefc}
+.article-item h3{margin:0 0 5px;font-size:15px;color:var(--deep)}.article-body{white-space:pre-wrap;line-height:1.9;font-size:14px;word-break:break-word}
+[hidden]{display:none!important}
 .page-top{display:flex;align-items:center;gap:10px}
 .back-btn{padding:8px 16px;font-size:13px}
 .page-title{font-size:18px;font-weight:800;color:var(--deep)}
@@ -44,7 +54,7 @@ button:disabled{opacity:.55;cursor:default}
 .nav-card .icon{width:46px;height:46px;font-size:22px}
 .nav-card b{font-size:15px;color:var(--deep)}
 .nav-card span{font-size:12px;color:var(--muted);line-height:1.6;font-weight:400}
-.bottom-nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:2px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 14px 34px rgba(15,77,56,.18);max-width:calc(100vw - 16px)}
+.bottom-nav{overflow-x:auto;scrollbar-width:none}.bottom-nav::-webkit-scrollbar{display:none}.bottom-nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:2px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 14px 34px rgba(15,77,56,.18);max-width:calc(100vw - 16px)}
 .bottom-nav button{background:transparent;color:var(--muted);box-shadow:none;padding:7px 9px;font-size:11px;display:grid;place-items:center;gap:1px;border-radius:999px;line-height:1.2}
 .bottom-nav button i{font-style:normal;font-size:18px;line-height:1}
 .bottom-nav button.active{background:var(--mint);color:var(--deep)}
@@ -126,6 +136,8 @@ button:disabled{opacity:.55;cursor:default}
         <button class="nav-card" data-go="participants"><span class="icon">👥</span><b>المشاركون</b><span id="miniParticipants">كل المشاركين وتفاصيلهم</span></button>
         <button class="nav-card" data-go="announcements"><span class="icon gold">📣</span><b>الإعلانات</b><span id="miniAnn">الإعلان الحالي والسجل</span></button>
         <button class="nav-card" data-go="sheikh"><span class="icon">🕊️</span><b>كلمة الشيخ عون</b><span id="miniSheikh">نص الكلمة ومعاينتها</span></button>
+        <button class="nav-card" data-go="messages"><span class="unread-badge" id="homeUnread" hidden></span><span class="icon gold">✉️</span><b>رسائل المشاركين</b><span id="miniMessages">صندوق الوارد</span></button>
+        <button class="nav-card" data-go="articles"><span class="icon">📚</span><b>مقالات الشيخ عون</b><span id="miniArticles">نشر المقالات وتحريرها</span></button>
         <button class="nav-card" data-go="files"><span class="icon gold">📁</span><b>الملفات</b><span>مؤجّلة — تحتاج خطة مدفوعة</span></button>
       </div>
     </section>
@@ -211,6 +223,35 @@ button:disabled{opacity:.55;cursor:default}
       </section>
     </section>
 
+    <!-- الرسائل -->
+    <section class="page" data-page="messages" hidden>
+      <div class="page-top"><button class="ghost back-btn" data-go="home">› الرئيسية</button><span class="page-title">✉️ رسائل المشاركين</span></div>
+      <section class="card">
+        <div class="row" style="margin-top:0;justify-content:flex-end"><button class="ghost" id="messagesRefresh">↻ تحديث</button></div>
+        <p id="messagesCount"></p><span class="msg" id="messagesMsg"></span>
+        <div class="thread-list" id="threadList"></div>
+      </section>
+      <section class="card" id="threadCard" hidden>
+        <div class="card-head"><div class="icon gold">💬</div><h2 id="threadTitle">المحادثة</h2></div>
+        <p id="threadMeta"></p>
+        <div class="chat" id="chatBox"></div>
+        <p>هاي الرسائل للقراءة فقط من اللوحة؛ الرد من داخل اللوحة غير متاح حالياً لأن قواعد الحماية تسمح للمشارك وحده بالكتابة في مستنده، والأدمن يقرأ فقط.</p>
+      </section>
+    </section>
+
+    <!-- المقالات -->
+    <section class="page" data-page="articles" hidden>
+      <div class="page-top"><button class="ghost back-btn" data-go="home">› الرئيسية</button><span class="page-title">📚 مقالات الشيخ عون القدومي</span></div>
+      <section class="card">
+        <p>اكتب المقال وفعّل نشره ليظهر بالموقع، أو احفظه مسودة.</p>
+        <input type="text" id="articleTitle" placeholder="عنوان المقال…">
+        <textarea id="articleBody" placeholder="نص المقال…" style="margin-top:10px;min-height:180px"></textarea>
+        <div class="row"><label class="switch"><input type="checkbox" id="articlePublished"> منشور</label><button id="articleSave">حفظ المقال</button><button class="ghost" id="articleNew">مقال جديد</button><span class="msg" id="articleMsg"></span></div>
+        <div class="subhead">👁️ معاينة</div><div class="preview" id="articlePreview">لسا ما في مقال.</div>
+      </section>
+      <section class="card"><div class="subhead" style="margin-top:0">🗂️ كل المقالات</div><div class="article-list" id="articleList"></div></section>
+    </section>
+
     <!-- الملفات -->
     <section class="page" data-page="files" hidden>
       <div class="page-top"><button class="ghost back-btn" data-go="home">› الرئيسية</button><span class="page-title">📁 الملفات</span></div>
@@ -228,6 +269,8 @@ button:disabled{opacity:.55;cursor:default}
   <button data-go="participants"><i>👥</i>المشاركون</button>
   <button data-go="announcements"><i>📣</i>الإعلانات</button>
   <button data-go="sheikh"><i>🕊️</i>الشيخ عون</button>
+  <button data-go="messages"><span class="unread-badge" id="navUnread" hidden></span><i>✉️</i>الرسائل</button>
+  <button data-go="articles"><i>📚</i>المقالات</button>
   <button data-go="files"><i>📁</i>الملفات</button>
 </nav>
 
@@ -286,6 +329,10 @@ let currentAnnouncement = "";
 let currentAnnouncementOn = false;
 let savedSheikhWord = "";
 let participantRows = [];
+let articles = [];
+let editingArticleId = null;
+let messageRows = [];
+let openThreadUid = null;
 
 function normalizeHistory(value){
   if (!Array.isArray(value)) return [];
@@ -306,6 +353,14 @@ function updateMini(){
     : "لا إعلان مفعّل • بالسجل " + fmt(announcementHistory.length);
   $("miniSheikh").textContent = savedSheikhWord
     ? "محفوظة وتظهر بالموقع" : "لسا «قريباً» بالموقع";
+  const published = articles.filter(a => a.published).length;
+  $("miniArticles").textContent = articles.length
+    ? fmt(published) + " منشور من " + fmt(articles.length) + " مقال" : "لسا ما في مقالات";
+  const unread = messageRows.reduce((n, r) => n + (r.unreadCount || 0), 0);
+  $("miniMessages").textContent = unread ? fmt(unread) + " رسالة غير مقروءة" : "لا رسائل غير مقروءة";
+  for (const id of ["homeUnread","navUnread"]){
+    $(id).hidden = !unread; $(id).textContent = fmt(unread);
+  }
 }
 function renderAnnouncementHistory(){
   const list = $("annHistory");
@@ -380,6 +435,7 @@ async function loadContent(){
       currentAnnouncementOn = !!d.announcementOn;
       announcementHistory = normalizeHistory(d.announcementHistory);
       savedSheikhWord = d.sheikhWord || "";
+      articles = normalizeArticles(d.sheikhArticles !== undefined ? d.sheikhArticles : d.articles);
       $("annText").value = currentAnnouncement;
       $("annOn").checked = currentAnnouncementOn;
       $("sheikhText").value = savedSheikhWord;
@@ -387,6 +443,7 @@ async function loadContent(){
   } catch(e){ /* first run: saving will explain */ }
   renderAnnouncementHistory();
   renderSheikh();
+  renderArticles();
 }
 
 async function save(fields, msgEl, btn){
@@ -425,6 +482,188 @@ $("sheikhSave").onclick = async e => {
     savedSheikhWord = text; renderSheikh();
   }
 };
+
+
+function articleDate(v){
+  if (!v) return "";
+  const d = typeof v.toDate === "function" ? v.toDate() : new Date(v);
+  return Number.isNaN(d.getTime()) ? (typeof v === "string" ? v : "") : d.toISOString();
+}
+function normalizeArticles(value){
+  if (!Array.isArray(value)) return [];
+  return value.filter(a => a && typeof a === "object")
+    .map(a => ({ ...a,
+      id: String(a.id || Date.now() + Math.random()),
+      title: typeof a.title === "string" ? a.title : "",
+      body: typeof a.body === "string" ? a.body
+        : (typeof a.text === "string" ? a.text
+        : (typeof a.content === "string" ? a.content : "")),
+      createdAt: articleDate(a.createdAt || a.date || a.at),
+      published: a.published !== undefined ? !!a.published
+        : (a.isPublished !== undefined ? !!a.isPublished : true) }))
+    .filter(a => a.title || a.body);
+}
+function renderArticlePreview(){
+  const title = $("articleTitle").value.trim(), body = $("articleBody").value.trim();
+  $("articlePreview").textContent = title || body ? (title + "\n\n" + body).trim() : "لسا ما في مقال.";
+}
+$("articleTitle").addEventListener("input", renderArticlePreview);
+$("articleBody").addEventListener("input", renderArticlePreview);
+function resetArticleEditor(){
+  editingArticleId = null;
+  $("articleTitle").value = ""; $("articleBody").value = "";
+  $("articlePublished").checked = false; renderArticlePreview();
+}
+$("articleNew").onclick = resetArticleEditor;
+function renderArticles(){
+  const list = $("articleList"); list.replaceChildren();
+  if (!articles.length){
+    const empty = document.createElement("div"); empty.className = "hist-empty";
+    empty.textContent = "لسا ما في مقالات."; list.appendChild(empty);
+  }
+  [...articles].sort((a,b) => (b.createdAt||"").localeCompare(a.createdAt||"")).forEach(a => {
+    const item = document.createElement("div"); item.className = "article-item";
+    const h = document.createElement("h3"); h.textContent = a.title || "بدون عنوان"; item.appendChild(h);
+    const meta = document.createElement("div"); meta.className = "hist-date";
+    meta.textContent = (a.published ? "منشور" : "مسودة") + " • " + historyDate(a.createdAt);
+    item.appendChild(meta);
+    const body = document.createElement("div"); body.className = "article-body";
+    body.textContent = a.body.length > 280 ? a.body.slice(0,280) + "…" : a.body;
+    item.appendChild(body);
+    const actions = document.createElement("div"); actions.className = "hist-actions";
+    const edit = document.createElement("button"); edit.textContent = "تحرير";
+    edit.onclick = () => { editingArticleId = a.id; $("articleTitle").value = a.title;
+      $("articleBody").value = a.body; $("articlePublished").checked = a.published;
+      renderArticlePreview(); window.scrollTo({top:0,behavior:"smooth"}); };
+    const toggle = document.createElement("button"); toggle.className = "ghost";
+    toggle.textContent = a.published ? "إلغاء النشر" : "نشر";
+    toggle.onclick = async () => {
+      const next = articles.map(x => x.id === a.id ? {...x,published:!x.published} : x);
+      if (await save({sheikhArticles:next}, $("articleMsg"), toggle)){ articles = next; renderArticles(); updateMini(); }
+    };
+    const del = document.createElement("button"); del.className = "danger"; del.textContent = "حذف";
+    del.onclick = async () => {
+      if (!confirm("نحذف هالمقال؟")) return;
+      const next = articles.filter(x => x.id !== a.id);
+      if (await save({sheikhArticles:next}, $("articleMsg"), del)){
+        articles = next; if (editingArticleId === a.id) resetArticleEditor();
+        renderArticles(); updateMini();
+      }
+    };
+    actions.append(edit,toggle,del); item.appendChild(actions); list.appendChild(item);
+  });
+  updateMini();
+}
+$("articleSave").onclick = async e => {
+  const title = $("articleTitle").value.trim(), body = $("articleBody").value.trim();
+  if (!title || !body){
+    $("articleMsg").className = "msg err";
+    $("articleMsg").textContent = "اكتب العنوان ونص المقال أولاً."; return;
+  }
+  const existing = articles.find(a => a.id === editingArticleId);
+  const article = { ...(existing || {}), id: existing ? existing.id : String(Date.now()),
+    title, body, createdAt: existing ? existing.createdAt : new Date().toISOString(),
+    published: $("articlePublished").checked };
+  const next = existing ? articles.map(a => a.id === article.id ? article : a)
+    : articles.concat(article);
+  if (await save({sheikhArticles:next}, $("articleMsg"), e.target)){
+    articles = next; editingArticleId = article.id; renderArticles(); updateMini();
+  }
+};
+
+function messageTime(v){
+  if (!v) return "";
+  const d = typeof v.toDate === "function" ? v.toDate() : new Date(v);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleString("ar",
+    {day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+}
+function messageDateValue(v){
+  if (!v) return 0;
+  const d = typeof v.toDate === "function" ? v.toDate() : new Date(v);
+  return Number.isNaN(d.getTime()) ? 0 : d.getTime();
+}
+function normalizeParticipantMessages(r){
+  if (!Array.isArray(r.messages)) return [];
+  return r.messages.filter(m => m && typeof m === "object").map(m => {
+    const readFlag = m.read !== undefined ? m.read
+      : (m.isRead !== undefined ? m.isRead : m.seen);
+    return {
+      text: typeof m.text === "string" ? m.text
+        : (typeof m.body === "string" ? m.body
+        : (typeof m.message === "string" ? m.message : "")),
+      at: m.at || m.createdAt || m.time || m.date || "",
+      unread: readFlag === false,
+      fromAdmin: m.from === "admin" || m.sender === "admin" || m.fromAdmin === true
+    };
+  }).filter(m => m.text.trim())
+    .sort((a, b) => messageDateValue(a.at) - messageDateValue(b.at));
+}
+function deriveMessageRows(rows){
+  messageRows = rows.map(r => {
+    const messages = normalizeParticipantMessages(r);
+    const unreadCount = messages.filter(m => m.unread && !m.fromAdmin).length;
+    return { uid: r.uid || "", displayName: r.displayName || "", email: r.email || "",
+      country: r.country || "", messages, unreadCount,
+      unreadForAdmin: unreadCount > 0,
+      updatedAt: messages.length ? messages[messages.length - 1].at : "" };
+  }).filter(r => r.messages.length)
+    .sort((a, b) => messageDateValue(b.updatedAt) - messageDateValue(a.updatedAt));
+}
+function renderMessages(){
+  const list = $("threadList"); list.replaceChildren();
+  const unread = messageRows.reduce((n, r) => n + r.unreadCount, 0);
+  const total = messageRows.reduce((n, r) => n + r.messages.length, 0);
+  $("messagesCount").textContent = messageRows.length
+    ? fmt(messageRows.length) + " مشارك • " + fmt(total) + " رسالة • " + fmt(unread) + " غير مقروءة"
+    : "لسا ما وصلتك رسائل من المشاركين.";
+  for (const r of messageRows){
+    const btn = document.createElement("button");
+    btn.className = "thread-item" + (r.unreadForAdmin ? " unread" : "");
+    const name = document.createElement("span");
+    name.textContent = (r.unreadForAdmin ? "🔴 " : "") + (r.displayName || r.email || "مشارك")
+      + (r.unreadCount ? " (" + fmt(r.unreadCount) + " غير مقروءة)" : "");
+    const meta = document.createElement("span"); meta.className = "thread-meta";
+    meta.textContent = [r.country, messageTime(r.updatedAt)].filter(Boolean).join(" • ");
+    const last = document.createElement("span"); last.className = "thread-last";
+    last.textContent = r.messages.length ? r.messages[r.messages.length - 1].text : "";
+    btn.append(name,meta,last);
+    btn.onclick = () => openThread(r.uid);
+    list.appendChild(btn);
+  }
+  updateMini();
+}
+function openThread(uid){
+  openThreadUid = uid;
+  const r = messageRows.find(x => x.uid === uid);
+  if (!r){ $("threadCard").hidden = true; return; }
+  $("threadCard").hidden = false;
+  $("threadTitle").textContent = r.displayName || r.email || "مشارك";
+  $("threadMeta").textContent = [r.email, r.country].filter(Boolean).join(" • ");
+  const box = $("chatBox"); box.replaceChildren();
+  for (const m of r.messages){
+    const bubble = document.createElement("div");
+    bubble.className = "bubble " + (m.fromAdmin ? "admin" : "participant");
+    bubble.textContent = m.text || "";
+    const small = document.createElement("small");
+    small.textContent = [(m.fromAdmin ? "أنت" : "المشارك"), messageTime(m.at),
+      (m.unread && !m.fromAdmin ? "غير مقروءة" : "")].filter(Boolean).join(" • ");
+    bubble.appendChild(small); box.appendChild(bubble);
+  }
+  box.scrollTop = box.scrollHeight;
+  $("threadCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function loadMessages(){
+  const msg = $("messagesMsg");
+  msg.className = "msg"; msg.textContent = "عم نجيب الرسائل…";
+  try {
+    const snap = await getDocs(collection(db, "participants"));
+    deriveMessageRows(snap.docs.map(d => ({ uid: d.id, ...d.data() })));
+    renderMessages();
+    if (openThreadUid) openThread(openThreadUid);
+    msg.textContent = "";
+  } catch(e){ msg.className = "msg err"; msg.textContent = friendlyError(e); }
+}
+$("messagesRefresh").onclick = loadMessages;
 
 function localDateKey(date = new Date()){
   const pad = n => String(n).padStart(2, "0");
@@ -579,7 +818,7 @@ async function loadParticipants(){
   try {
     const snap = await getDocs(collection(db, "participants"));
     const todayKey = localDateKey();
-    participantRows = snap.docs.map(d => d.data())
+    participantRows = snap.docs.map(d => ({ uid: d.id, ...d.data() }))
       .sort((a, b) => (Number(b.totalIstighfar) || 0) - (Number(a.totalIstighfar) || 0));
     const rows = participantRows;
     const active = rows.filter(r =>
@@ -608,6 +847,9 @@ async function loadParticipants(){
     const top = $("topList"); top.replaceChildren();
     rows.slice(0, 5).forEach((r, i) => top.appendChild(participantRow(r, i, todayKey)));
     renderParticipants();
+    deriveMessageRows(participantRows);
+    renderMessages();
+    if (openThreadUid) openThread(openThreadUid);
     msg.className = "msg ok";
     msg.textContent = rows.length ? "" : "لسا ما في مشاركين دخلوا من الموقع.";
   } catch(e){
@@ -627,7 +869,7 @@ onAuthStateChanged(auth, user => {
     $("who").textContent = "داخل بحساب: " + (user.email || user.displayName || "");
     showPage("home");
     loadContent();
-    if (isAdmin) loadParticipants();
+    if (isAdmin){ loadParticipants(); }
     else $("statsMsg").textContent = "الإحصائيات للأدمن فقط.";
   }
 });

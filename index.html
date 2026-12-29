@@ -68,6 +68,13 @@ try {
     --sand:#f7e8c3; --sand-deep:#8a6414;
     --lavender:#e8e0f6; --lavender-deep:#6650a0;
     --rose:#f9dde3; --rose-deep:#a04a5e;
+    /* أسطح الثيم الافتراضي (أخضر وذهبي)؛ الأزرق الليلي
+       والرملي يعيدان تعريفها، فكل سطح يقرأها يتبع اختيار
+       المشارك في الإعدادات */
+    --page-bg:#fff; --sheet-bg:#fff; --card-bg:#fff;
+    --tint:#eef7f1; --tint-border:#bcd8c6;
+    --hero-1:#0f7355; --hero-glow:rgba(255,233,184,.28);
+    --bar-bg:rgba(255,255,255,.96);
     --body-size:1.16rem;
   }
   *{box-sizing:border-box}
@@ -13059,6 +13066,551 @@ try {
     #adhkarCountBtn:active{transform:none}
   }
 
+  /* ---------- الشيخ عون: كلمته ومقالاته، ورسائل المشاركين
+     للمشرف (2026-12-29، احمد: «اضف امكانية ارسال رسائل لي
+     من المشاركين… لوحة الشيخ عون بلوحة التحكم اقدر انشر
+     مقالات للشيخ عون»): المقالات تُقرأ من مستند محتوى
+     الموقع نفسه الذي تنشر منه لوحة التحكم، ونشرها من هنا
+     لحساب المشرف وحده. الرسائل للمشاركين الداخلين بحسابهم
+     وتُحفظ في مستند كل مشارك، فتصل المشرف وحده ولا تظهر
+     لأي مشارك آخر ---------- */
+  #view-home .sheikh-word{position:relative;cursor:pointer}
+  .sheikh-open-hint{
+    position:absolute;inset-inline-end:10px;top:50%;
+    transform:translateY(-50%);
+    width:26px;height:26px;border-radius:50%;
+    display:grid;place-items:center;
+    border:1.5px solid rgba(193,154,75,.75);
+    background:rgba(255,233,184,.45);color:#8a6414;
+    font-size:.95rem;font-weight:900;line-height:1;
+    pointer-events:none;
+  }
+  #view-home .home-slot[data-w="2"] .sheikh-open-hint,
+  #view-home .home-slot[data-w="3"] .sheikh-open-hint{
+    top:10px;transform:none;
+  }
+  #view-home.home-editing .sheikh-open-hint{display:none}
+  html[data-theme="dark"] .sheikh-open-hint{
+    background:rgba(232,201,122,.14);color:#e8c97a;
+  }
+  .account-extra-actions{
+    display:flex;flex-wrap:wrap;gap:7px;padding:0 0 10px;
+  }
+  .account-extra-actions .setting-action{
+    flex:1 1 140px;min-height:42px;font-size:.88rem;
+  }
+  .sheikh-wrap,.messages-wrap{
+    max-width:720px;margin:0 auto;display:grid;gap:14px;
+  }
+  .sheikh-word-box{
+    text-align:center;padding:18px 20px 16px;border-radius:22px;
+    border:1.5px solid #d9c48a;
+    background:linear-gradient(180deg,#fdf8ea 0%,#eef6f1 100%);
+  }
+  .sheikh-word-box h3{
+    margin:0;font-weight:900;font-size:1.05rem;line-height:1.6;
+    color:var(--green);
+  }
+  .sheikh-word-box p{
+    margin:6px auto 0;max-width:600px;font-weight:600;
+    font-size:1.08rem;line-height:1.95;white-space:pre-line;
+  }
+  .sheikh-section-head{
+    display:flex;align-items:center;gap:10px;margin-top:2px;
+  }
+  .sheikh-section-head h3{
+    margin:0;flex:1;font-weight:900;font-size:1.12rem;
+    line-height:1.6;color:var(--green-deep);
+  }
+  .sheikh-refresh{
+    flex:none;min-height:38px;padding:5px 16px;border-radius:999px;
+    border:1.5px solid #bcd8c6;background:#f2f9f4;color:var(--green);
+    font-size:.85rem;font-weight:800;
+  }
+  .articles-list{display:grid;gap:10px}
+  .article-card{
+    display:block;width:100%;text-align:start;padding:14px 16px;
+    border:1.5px solid var(--line);border-radius:20px;
+    background:#fbfdfc;color:var(--ink);
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:rgba(21,154,76,.18);
+  }
+  .article-card:hover,.article-card:active{
+    border-color:var(--green-bright);background:#f4faf6;
+  }
+  .article-card strong{
+    display:block;font-weight:900;font-size:1.06rem;line-height:1.7;
+    color:var(--green-deep);
+  }
+  .article-card small{
+    display:block;margin-top:2px;font-weight:700;font-size:.8rem;
+    line-height:1.6;color:var(--muted);
+  }
+  .article-card .article-excerpt{
+    display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden;
+    margin-top:5px;font-weight:600;font-size:.94rem;
+    line-height:1.85;color:var(--muted);
+  }
+  .articles-empty,.messages-empty{
+    margin:0;padding:20px 16px;text-align:center;border-radius:20px;
+    border:1.5px dashed #c9dcd0;background:#f7fbf8;
+    font-weight:700;font-size:.98rem;line-height:1.9;color:var(--muted);
+  }
+  .article-reader{
+    padding:20px 20px 24px;border-radius:22px;
+    border:1.5px solid var(--line);background:#fbfdfc;
+  }
+  .article-reader h3{
+    margin:0;text-align:center;font-weight:900;
+    font-size:1.35rem;line-height:1.7;color:var(--green-deep);
+  }
+  .article-reader .article-date{
+    margin:4px 0 0;text-align:center;font-weight:700;
+    font-size:.84rem;color:var(--muted);
+  }
+  .article-reader .article-rule{
+    display:flex;align-items:center;gap:12px;
+    max-width:220px;margin:14px auto 4px;
+  }
+  .article-reader .article-rule::before,
+  .article-reader .article-rule::after{
+    content:"";flex:1;height:2px;border-radius:99px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .article-reader .article-rule::after{
+    background:linear-gradient(90deg,var(--gold),transparent);
+  }
+  .article-reader .article-rule i{
+    width:9px;height:9px;flex:none;background:var(--gold);
+    transform:rotate(45deg);
+  }
+  .article-body p{
+    margin:14px 0 0;font-weight:500;font-size:1.1rem;
+    line-height:2.05;
+  }
+  .article-admin-row{
+    display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;
+  }
+  .article-admin-row .setting-action{flex:1 1 120px;min-height:42px}
+  .article-admin-row .is-delete{
+    border-color:#e3b7b0;background:#fff;color:#b03a2e;
+  }
+  .article-admin-row .is-delete.armed{
+    background:#b03a2e;border-color:#b03a2e;color:#fff;
+  }
+  .admin-box,.message-form-box,.messages-gate{
+    padding:16px;border-radius:22px;
+    border:1.5px solid #d9c48a;background:#fdfaf1;
+    display:grid;gap:10px;
+  }
+  .messages-gate{
+    border-color:#bcd8c6;background:#f4faf6;text-align:center;
+    justify-items:center;padding:22px 18px;
+  }
+  .admin-box h3,.message-form-box h3,.messages-gate h3{
+    margin:0;font-weight:900;font-size:1.05rem;line-height:1.6;
+    color:var(--green-deep);
+  }
+  .admin-box .admin-note,.messages-gate p{
+    margin:0;font-weight:600;font-size:.88rem;line-height:1.85;
+    color:var(--muted);
+  }
+  .message-form-box{
+    border-color:var(--line);background:#fbfdfc;
+  }
+  .field{display:grid;gap:5px}
+  .field label{
+    font-weight:800;font-size:.88rem;line-height:1.6;
+    color:var(--green-deep);
+  }
+  .field input,.field textarea{
+    width:100%;border:1.5px solid #cfddd3;border-radius:14px;
+    background:#fff;color:var(--ink);padding:10px 13px;
+    font-family:inherit;font-size:16px;font-weight:600;
+    line-height:1.8;resize:vertical;
+  }
+  .field textarea{min-height:120px}
+  .field input:focus,.field textarea:focus{
+    outline:2px solid rgba(21,154,76,.45);outline-offset:1px;
+    border-color:var(--green-bright);
+  }
+  .field-meta{
+    display:flex;justify-content:space-between;gap:10px;
+    font-weight:700;font-size:.78rem;color:var(--muted);
+  }
+  .primary-btn{
+    min-height:48px;padding:9px 20px;border:0;border-radius:999px;
+    background:var(--green);color:#fff;
+    font-size:1rem;font-weight:900;line-height:1.6;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:rgba(21,154,76,.25);
+  }
+  .primary-btn:hover,.primary-btn:active{background:var(--green-deep)}
+  .primary-btn:disabled{opacity:.6;cursor:default}
+  .form-status{
+    margin:0;font-weight:700;font-size:.88rem;line-height:1.8;
+    color:var(--muted);
+  }
+  .form-status.ok{color:var(--green)}
+  .form-status.err{color:#b3261e}
+  .form-status:empty{display:none}
+  .messages-list{display:grid;gap:10px}
+  .message-card{
+    padding:13px 15px;border-radius:18px;
+    border:1.5px solid var(--line);background:#fbfdfc;
+  }
+  .message-card.is-unread{
+    border-color:rgba(193,154,75,.8);background:#fdf8ea;
+  }
+  .message-head{
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;
+  }
+  .message-head strong{
+    font-weight:900;font-size:.98rem;line-height:1.6;
+    color:var(--green-deep);min-width:0;
+  }
+  .message-head small{
+    font-weight:700;font-size:.78rem;line-height:1.6;
+    color:var(--muted);
+  }
+  .message-new-chip{
+    flex:none;padding:1px 10px;border-radius:999px;
+    background:var(--gold-soft);color:#8a6414;
+    font-size:.74rem;font-weight:900;line-height:1.7;
+  }
+  .message-text{
+    margin:6px 0 0;font-weight:600;font-size:1rem;
+    line-height:1.95;white-space:pre-line;
+  }
+  .message-card .setting-action{
+    margin-top:10px;min-height:38px;padding-inline:16px;
+    flex:none;
+  }
+  html[data-theme="dark"] .sheikh-word-box{
+    background:linear-gradient(180deg,#1d2a1c 0%,#13241b 100%);
+    border-color:#8a6414;
+  }
+  html[data-theme="dark"] .sheikh-word-box h3,
+  html[data-theme="dark"] .sheikh-section-head h3,
+  html[data-theme="dark"] .article-card strong,
+  html[data-theme="dark"] .article-reader h3,
+  html[data-theme="dark"] .admin-box h3,
+  html[data-theme="dark"] .message-form-box h3,
+  html[data-theme="dark"] .messages-gate h3,
+  html[data-theme="dark"] .field label,
+  html[data-theme="dark"] .message-head strong{color:#a9e6c4}
+  html[data-theme="dark"] .article-card,
+  html[data-theme="dark"] .article-reader,
+  html[data-theme="dark"] .message-form-box,
+  html[data-theme="dark"] .message-card{
+    background:#12241a;border-color:#26382e;color:#e9f2ec;
+  }
+  html[data-theme="dark"] .article-card:hover,
+  html[data-theme="dark"] .article-card:active{background:#173327}
+  html[data-theme="dark"] .articles-empty,
+  html[data-theme="dark"] .messages-empty{
+    background:#12241a;border-color:#2c4636;color:#9db8a9;
+  }
+  html[data-theme="dark"] .admin-box{
+    background:#1d2a1c;border-color:#8a6414;
+  }
+  html[data-theme="dark"] .messages-gate{
+    background:#12241a;border-color:#2c4636;
+  }
+  html[data-theme="dark"] .field input,
+  html[data-theme="dark"] .field textarea{
+    background:#0e1a13;border-color:#2c4636;color:#e9f2ec;
+  }
+  html[data-theme="dark"] .sheikh-refresh{
+    background:#12241a;border-color:#26382e;color:#7fd6a8;
+  }
+  html[data-theme="dark"] .message-card.is-unread{
+    background:#2a2110;border-color:#8a6414;
+  }
+  html[data-theme="dark"] .form-status.ok{color:#7fd6a8}
+  html[data-theme="dark"] .form-status.err{color:#f2b8b5}
+  html[data-theme="dark"] .article-admin-row .is-delete{
+    background:#152219;border-color:#5c3530;color:#e89a90;
+  }
+  html[data-theme="dark"] .article-admin-row .is-delete.armed{
+    background:#8c2f24;border-color:#8c2f24;color:#fff;
+  }
+
+  /* ---------- الألوان حسب ثيم المشارك (2026-12-29) ----------
+     احمد: «خلي الالوان حسب اختيار المشاركين، الثيم حسب ما
+     هو اختار في الاعدادات». الورد اللطيف كان ببرونزي ثابت
+     مهما اختار المشارك، والشاشات الجديدة (المنافسة ومقالات
+     الشيخ عون والرسائل والإعلان) بخضرة ثابتة. فكلها الآن
+     تقرأ متغيرات الثيم نفسه: أخضر وذهبي، أو أزرق ليلي، أو
+     رملي دافئ، أو داكن — كما اختارها المشارك في الإعدادات.
+     الذهبي يبقى لمسة كل ثيم كما هو، وألوان الميداليات
+     الثلاث في المنافسة تبقى لمعناها */
+  .deck-bar{background:var(--card-bg);border-color:var(--tint-border)}
+  .deck-toggle button[aria-pressed="true"]{background:var(--mint)}
+  .deck-arrow:hover,.deck-arrow:active,
+  .deck-count:hover,.deck-count:active{background:var(--tint)}
+  .deck-track{background:var(--line)}
+  .card{background:var(--card-bg)}
+  .card.read,.adhkar-card.done{
+    background:linear-gradient(180deg,var(--tint),var(--card-bg) 60%);
+  }
+  .deck-repeat-chip{border-color:var(--tint-border);background:var(--tint)}
+  .site-announcement,.signin-strip,.leaderboard-mine,.sheikh-word-box{
+    border-color:var(--tint-border);
+    background:linear-gradient(180deg,var(--tint),var(--card-bg));
+  }
+  .signin-strip-icon{
+    background:var(--card-bg);border-color:var(--tint-border);
+  }
+  .google-btn{
+    border-color:var(--tint-border);background:var(--card-bg);
+    color:var(--ink);
+  }
+  .google-btn:hover,.google-btn:active{background:var(--tint)}
+  .account-benefit-icon{background:var(--tint)}
+  .leaderboard-entry{
+    border-color:var(--tint-border);
+    background:linear-gradient(180deg,var(--tint),var(--card-bg));
+  }
+  .leaderboard-entry:hover,.leaderboard-entry:active{
+    border-color:var(--gold);background:var(--tint);
+  }
+  .leaderboard-entry-icon{background:var(--mint);color:var(--green-deep)}
+  .leaderboard-entry-arrow{color:var(--green)}
+  .leaderboard-entry-chip{color:var(--green-deep)}
+  .leaderboard-rank-box,.leaderboard-list{background:var(--card-bg)}
+  .leaderboard-row{border-bottom-color:var(--line)}
+  .leaderboard-row.is-me{background:var(--tint)}
+  .leaderboard-rank{background:var(--tint)}
+  .leaderboard-rank.r1{background:var(--gold-soft);color:var(--green-deep)}
+  .leaderboard-gap{
+    background:var(--tint);border-bottom-color:var(--line);
+    color:var(--muted);
+  }
+  .sheikh-refresh{
+    border-color:var(--tint-border);background:var(--tint);
+  }
+  .article-card,.article-reader,.message-form-box,.message-card{
+    background:var(--card-bg);
+  }
+  .article-card:hover,.article-card:active{background:var(--tint)}
+  .articles-empty,.messages-empty{
+    border-color:var(--tint-border);background:var(--tint);
+  }
+  .admin-box{border-color:var(--tint-border);background:var(--tint)}
+  .messages-gate{border-color:var(--tint-border);background:var(--tint)}
+  .field input,.field textarea{
+    border-color:var(--tint-border);background:var(--card-bg);
+  }
+  .message-card.is-unread{
+    border-color:var(--gold);
+    background:color-mix(in srgb,var(--gold-soft) 45%,var(--card-bg));
+  }
+  .message-new-chip{color:var(--green-deep)}
+  .sheikh-open-hint{color:var(--green-deep)}
+
+  /* الورد اللطيف بثيم المشارك: الترويسة والبطاقة وشريط
+     الأدوات وزر العدّ كلها من متغيرات الثيم، بلا برونزي
+     ثابت. الترتيب كما هو، والاكتمال يبقى بمعناه */
+  #view-adhkar .adhkar-head{
+    color:#fff;border-color:rgba(193,154,75,.7);
+    background:
+      radial-gradient(320px 160px at 88% -50px,
+        rgba(255,233,184,.32),transparent 62%),
+      linear-gradient(155deg,var(--hero-1) 0%,var(--green) 55%,
+        var(--green-deep) 100%);
+    box-shadow:0 14px 30px rgba(0,0,0,.20),
+      inset 0 0 0 1.5px rgba(255,233,184,.22);
+  }
+  #view-adhkar .adhkar-head h2{color:#fff}
+  #view-adhkar .adhkar-head p{color:var(--green-deep)}
+  #view-adhkar.deck-cards .deck-home-btn{color:#fff}
+  #view-adhkar .adhkar-toggle{
+    background:rgba(0,0,0,.28);
+    border-color:rgba(255,233,184,.4);
+  }
+  #view-adhkar .adhkar-toggle button{color:rgba(255,255,255,.75)}
+  #view-adhkar .adhkar-toggle button[aria-pressed="true"]{
+    background:var(--gold-soft);color:var(--green-deep);
+    box-shadow:0 3px 10px rgba(0,0,0,.30);
+  }
+  #adhkarDeckBar{
+    border-color:var(--tint-border);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+  }
+  #adhkarDeckBar .wird-tools,#adhkarDeckBar .deck-nav{
+    border-inline-start-color:var(--line);
+  }
+  #adhkarDeckBar .deck-toggle button{color:var(--muted)}
+  #adhkarDeckBar .deck-toggle button[aria-pressed="true"]{
+    background:var(--mint);border-color:var(--gold);
+    color:var(--green-deep);
+  }
+  #adhkarDeckBar .wird-tools button{color:var(--green)}
+  #adhkarDeckBar .wird-tools button:hover,
+  #adhkarDeckBar .wird-tools button:active{background:var(--tint)}
+  #adhkarDeckBar .deck-arrow{color:var(--green)}
+  #adhkarDeckBar .deck-arrow:hover,
+  #adhkarDeckBar .deck-arrow:active{background:var(--tint)}
+  #adhkarDeckBar .deck-count{color:var(--green-deep)}
+  #adhkarDeckBar .deck-count:hover,
+  #adhkarDeckBar .deck-count:active{background:var(--tint)}
+  #adhkarDeckBar .deck-track{background:var(--line)}
+  #adhkarDeckBar .deck-track i{
+    background:linear-gradient(90deg,var(--gold),var(--green-bright));
+  }
+  #view-adhkar .adhkar-card{
+    border-color:var(--tint-border);
+    background:linear-gradient(180deg,var(--card-bg),
+      color-mix(in srgb,var(--tint) 55%,var(--card-bg)));
+  }
+  #view-adhkar .adhkar-card.done{
+    border-color:var(--green);
+    background:linear-gradient(180deg,var(--tint),var(--card-bg) 60%);
+  }
+  #view-adhkar .deck-repeat-chip{
+    border-color:var(--tint-border);background:var(--tint);
+    color:var(--green-deep);
+  }
+  #view-adhkar .adhkar-item-title,
+  #view-adhkar .deck-on .adhkar-item-title{color:var(--green-deep)}
+  #view-adhkar .adhkar-src{color:var(--green)}
+  #view-adhkar .adhkar-count{
+    border-color:var(--green);color:var(--green);
+    background:var(--card-bg);
+  }
+  #view-adhkar .adhkar-count:hover,
+  #view-adhkar .adhkar-count:active{background:var(--tint)}
+  #view-adhkar .adhkar-count .count-num{background:var(--green)}
+  #view-adhkar .adhkar-all{
+    border-color:var(--tint-border);background:var(--tint);
+    color:var(--green-deep);
+  }
+  #view-adhkar .adhkar-all:hover,
+  #view-adhkar .adhkar-all:active{
+    background:var(--mint);border-color:var(--gold);
+  }
+  #view-adhkar .adhkar-progress .reading-track{background:var(--line)}
+  #view-adhkar .adhkar-progress .reading-fill{
+    background:linear-gradient(90deg,var(--gold),var(--green-bright));
+  }
+  #adhkarCountBtn{
+    color:#fff;
+    background:linear-gradient(160deg,var(--hero-1) 0%,
+      var(--green) 55%,var(--green-deep) 100%);
+    border-color:rgba(193,154,75,.8);
+    box-shadow:0 12px 26px rgba(0,0,0,.24),
+      inset 0 0 0 1.5px rgba(255,233,184,.28);
+  }
+  #adhkarCountBtn .dcb-num{color:#fff}
+  #adhkarCountBtn.is-complete{
+    color:var(--green-deep);
+    background:linear-gradient(160deg,var(--card-bg),var(--gold-soft));
+    border-color:var(--gold);
+    box-shadow:0 12px 26px rgba(0,0,0,.16);
+  }
+  #view-adhkar.deck-cards .deck-side{
+    background:var(--tint);border-color:var(--tint-border);
+    color:var(--green);
+  }
+  #view-adhkar.deck-cards .deck-side:hover,
+  #view-adhkar.deck-cards .deck-side:active{background:var(--mint)}
+  #view-adhkar.deck-cards .deck-side:disabled{background:var(--tint)}
+
+  /* الداكن: اللطيف على ليل الصفحة نفسه لا على برونزي */
+  html[data-theme="dark"] #view-adhkar .adhkar-head{
+    background:
+      radial-gradient(320px 160px at 88% -50px,
+        rgba(255,233,184,.20),transparent 62%),
+      linear-gradient(155deg,#14532d 0%,#0e6b4f 55%,#0d3d2c 100%);
+    box-shadow:none,inset 0 0 0 1.5px rgba(255,233,184,.18);
+  }
+  html[data-theme="dark"] #adhkarDeckBar{
+    background:#101b15;border-color:#26382e;box-shadow:none;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .wird-tools,
+  html[data-theme="dark"] #adhkarDeckBar .deck-nav{
+    border-inline-start-color:#26382e;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .deck-toggle button{
+    color:#8fa89a;
+  }
+  html[data-theme="dark"]
+  #adhkarDeckBar .deck-toggle button[aria-pressed="true"]{
+    background:#1d3a2a;border-color:var(--gold);color:#a9e6c4;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .wird-tools button,
+  html[data-theme="dark"] #adhkarDeckBar .deck-arrow{color:#7fd6a8}
+  html[data-theme="dark"] #adhkarDeckBar .wird-tools button:active,
+  html[data-theme="dark"] #adhkarDeckBar .deck-arrow:active{
+    background:#173327;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .deck-count{color:#a9e6c4}
+  html[data-theme="dark"] #adhkarDeckBar .deck-count:active{
+    background:#173327;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .deck-track{background:#26382e}
+  html[data-theme="dark"] #view-adhkar .adhkar-card{
+    background:linear-gradient(180deg,#152219,#101b15);
+    border-color:#26382e;
+  }
+  html[data-theme="dark"] #view-adhkar .adhkar-card.done{
+    background:linear-gradient(180deg,#173327,#152219);
+    border-color:#2ea36f;
+  }
+  html[data-theme="dark"] #view-adhkar .deck-repeat-chip{
+    background:#173327;border-color:#2b4a38;color:#a9e6c4;
+  }
+  html[data-theme="dark"] #view-adhkar .adhkar-item-title{color:#a9e6c4}
+  html[data-theme="dark"] #view-adhkar .adhkar-src{color:#7fd6a8}
+  html[data-theme="dark"] #view-adhkar .adhkar-count{
+    background:#101b15;border-color:#2ea36f;color:#7fd6a8;
+  }
+  html[data-theme="dark"] #view-adhkar .adhkar-count .count-num{
+    background:#0e6b4f;
+  }
+  html[data-theme="dark"] #view-adhkar .adhkar-all{
+    background:#173327;border-color:#2b4a38;color:#a9e6c4;
+  }
+  html[data-theme="dark"]
+  #view-adhkar .adhkar-progress .reading-track{background:#26382e}
+  html[data-theme="dark"] #adhkarCountBtn{
+    background:linear-gradient(160deg,#14532d 0%,#0e6b4f 55%,
+      #0d3d2c 100%);
+    box-shadow:none;
+  }
+  html[data-theme="dark"] #adhkarCountBtn.is-complete{
+    color:#a9e6c4;background:#173327;border-color:var(--gold);
+  }
+  html[data-theme="dark"] #view-adhkar.deck-cards .deck-side{
+    background:#152219;border-color:#26382e;color:#7fd6a8;
+  }
+  html[data-theme="dark"]
+  #view-adhkar.deck-cards .deck-side:active{background:#173327}
+  html[data-theme="dark"] .deck-bar{
+    background:#101b15;border-color:#26382e;
+  }
+  html[data-theme="dark"] .deck-toggle button[aria-pressed="true"]{
+    background:#1d3a2a;
+  }
+  html[data-theme="dark"] .deck-arrow:hover,
+  html[data-theme="dark"] .deck-arrow:active,
+  html[data-theme="dark"] .deck-count:hover,
+  html[data-theme="dark"] .deck-count:active{background:#173327}
+  html[data-theme="dark"] .deck-track{background:#26382e}
+  html[data-theme="dark"] .card{background:#152219}
+  html[data-theme="dark"] .card.read{
+    background:linear-gradient(180deg,#173327,#152219 60%);
+  }
+  html[data-theme="dark"] .deck-repeat-chip{
+    background:#173327;border-color:#2b4a38;
+  }
+  html[data-theme="dark"] .google-btn{
+    background:#152219;border-color:#26382e;color:#e9f2ec;
+  }
+  html[data-theme="dark"] .google-btn:hover,
+  html[data-theme="dark"] .google-btn:active{background:#1a2f23}
 </style>
 </head>
 <body>
@@ -13384,10 +13936,13 @@ try {
         </button>
       </section>
 
-      <section class="sheikh-word" id="sheikhWordCard" data-home-card="sheikh" data-home-label="كلمة الشيخ عون" aria-labelledby="sheikhWordTitle">
+      <section class="sheikh-word" id="sheikhWordCard" data-home-card="sheikh" data-home-label="كلمة الشيخ عون" aria-labelledby="sheikhWordTitle"
+               role="button" tabindex="0"
+               aria-label="كلمة الشيخ عون القدومي ومقالاته — اضغط للفتح">
         <h2 id="sheikhWordTitle">كلمة الشيخ عون القدومي</h2>
         <p class="soon-word" id="sheikhWordText">قريباً</p>
         <span class="soon-rule" aria-hidden="true"><i></i></span>
+        <span class="sheikh-open-hint" aria-hidden="true">←</span>
       </section>
 
     </div>
@@ -13773,6 +14328,135 @@ try {
     </div>
   </section>
 
+  <!-- الشيخ عون القدومي: كلمته ومقالاته التي ينشرها المشرف
+       من لوحة التحكم، وتُقرأ من مستند محتوى الموقع. النشر
+       والتعديل والحذف من هنا لحساب المشرف وحده، والمقالات
+       للقراءة للجميع بدون حساب -->
+  <section class="view" id="view-sheikh" aria-label="الشيخ عون القدومي" hidden>
+    <div class="sheet">
+      <div class="page-head">
+        <h2>الشيخ عون القدومي</h2>
+        <p>كلمته ومقالاته</p>
+      </div>
+      <div class="sheikh-wrap">
+        <section class="sheikh-word-box" id="sheikhWordBox" hidden
+                 aria-label="كلمة الشيخ عون القدومي">
+          <h3>كلمة الشيخ عون القدومي</h3>
+          <p id="sheikhWordFull"></p>
+        </section>
+        <div class="sheikh-section-head">
+          <h3>مقالات الشيخ عون</h3>
+          <button type="button" class="sheikh-refresh"
+                  id="sheikhRefreshBtn">تحديث</button>
+        </div>
+        <p class="articles-empty" id="articlesEmpty" role="status"
+           aria-live="polite">جارٍ تحميل المقالات…</p>
+        <div class="articles-list" id="articlesList" hidden></div>
+        <section class="admin-box" id="articleAdminBox" hidden
+                 aria-label="نشر مقال للشيخ عون">
+          <h3 id="articleAdminTitle">انشر مقالاً للشيخ عون</h3>
+          <p class="admin-note">أنت داخل بحساب المشرف: المقال
+            يظهر للمشاركين هنا فور نشره، وهو نفسه ما تنشره من
+            لوحة التحكم.</p>
+          <div class="field">
+            <label for="articleTitleInput">عنوان المقال</label>
+            <input type="text" id="articleTitleInput" maxlength="160"
+                   autocomplete="off" placeholder="عنوان المقال">
+          </div>
+          <div class="field">
+            <label for="articleBodyInput">نص المقال</label>
+            <textarea id="articleBodyInput" maxlength="20000"
+                      placeholder="اكتب نص المقال هنا، واترك سطراً فارغاً بين كل فقرة وأخرى"></textarea>
+          </div>
+          <button type="button" class="primary-btn"
+                  id="articlePublishBtn">انشر المقال</button>
+          <button type="button" class="setting-action"
+                  id="articleCancelEditBtn" hidden>إلغاء التعديل</button>
+          <p class="form-status" id="articleAdminStatus" role="status"
+             aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-article" aria-label="مقال للشيخ عون" hidden>
+    <div class="sheet">
+      <div class="sheikh-wrap">
+        <article class="article-reader">
+          <h3 id="articleReaderTitle"></h3>
+          <p class="article-date" id="articleReaderDate"></p>
+          <span class="article-rule" aria-hidden="true"><i></i></span>
+          <div class="article-body" id="articleReaderBody"></div>
+          <div class="article-admin-row" id="articleReaderAdmin" hidden>
+            <button type="button" class="setting-action"
+                    id="articleEditBtn">عدّل المقال</button>
+            <button type="button" class="setting-action is-delete"
+                    id="articleDeleteBtn">احذف المقال</button>
+          </div>
+          <p class="form-status" id="articleReaderStatus" role="status"
+             aria-live="polite"></p>
+        </article>
+        <button type="button" class="setting-action leaderboard-refresh"
+                id="articleBackBtn">كل مقالات الشيخ عون</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- رسائل المشاركين للمشرف: للمشاركين الداخلين بحسابهم
+       وحدهم، وتُحفظ كل رسالة في مستند صاحبها فتصل المشرف
+       وحده مع اسمه، ولا يراها أي مشارك آخر. المشرف يقرأها
+       هنا أو من لوحة التحكم -->
+  <section class="view" id="view-messages" aria-label="رسالة للمشرف" hidden>
+    <div class="sheet">
+      <div class="page-head">
+        <h2 id="messagesTitle">رسالة للمشرف</h2>
+        <p id="messagesSub">اكتب للمشرف، ورسالتك تصله وحده</p>
+      </div>
+      <div class="messages-wrap">
+        <section class="messages-gate" id="messagesGate" hidden
+                 aria-label="الدخول لإرسال رسالة">
+          <h3>الرسائل للمشاركين الداخلين بحسابهم</h3>
+          <p>ادخل بجوجل بضغطة واحدة حتى يعرف المشرف من أرسل
+            الرسالة، وتصلك معها مزايا حسابك:
+            الحفظ السحابي وترتيبك في لوحة المنافسة. الورد
+            والمسبحة وأوقات الصلاة ومقالات الشيخ عون للجميع
+            بدون حساب.</p>
+          <button type="button" class="google-btn" id="messagesLoginBtn">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
+            <span>الدخول بجوجل</span>
+          </button>
+        </section>
+        <section class="message-form-box" id="messageFormBox" hidden
+                 aria-label="اكتب رسالتك للمشرف">
+          <h3>اكتب رسالتك</h3>
+          <div class="field">
+            <label for="messageInput">رسالتك للمشرف</label>
+            <textarea id="messageInput" maxlength="1000"
+                      placeholder="السلام عليكم، أكتب رسالتك هنا…"></textarea>
+            <span class="field-meta">
+              <span>تصل المشرف وحده مع اسمك</span>
+              <span id="messageCount">0 / 1000</span>
+            </span>
+          </div>
+          <button type="button" class="primary-btn"
+                  id="messageSendBtn">أرسل الرسالة</button>
+          <p class="form-status" id="messageStatus" role="status"
+             aria-live="polite"></p>
+        </section>
+        <div class="sheikh-section-head" id="messagesListHead" hidden>
+          <h3 id="messagesListTitle">رسائلك المرسلة</h3>
+          <button type="button" class="sheikh-refresh"
+                  id="messagesRefreshBtn">تحديث</button>
+        </div>
+        <p class="messages-empty" id="messagesEmpty" role="status"
+           aria-live="polite" hidden></p>
+        <div class="messages-list" id="messagesList" hidden></div>
+        <button type="button" class="setting-action leaderboard-refresh"
+                id="messagesMarkAllBtn" hidden>علّم كل الرسائل كمقروءة</button>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="view-tasbih" aria-label="المسبحة" data-shape="star" hidden>
     <!-- Adhkar settings: a green tab on the right screen edge, like
          the reference; tap opens it, drag slides it up/down that
@@ -14065,6 +14749,16 @@ try {
                   جهاز تدخل منه بحسابك.</small>
               </span>
             </li>
+            <li>
+              <span class="account-benefit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5a2 2 0 0 1-2 2H8l-4.5 4v-13A2 2 0 0 1 5.5 5.5h13.5a2 2 0 0 1 2 2Z"/></svg>
+              </span>
+              <span class="account-benefit-text">
+                <strong>راسل المشرف</strong>
+                <small>أرسل رسالة للمشرف من حسابك، تصله وحده
+                  مع اسمك ولا يراها مشارك آخر.</small>
+              </span>
+            </li>
           </ul>
           <p class="account-status" id="accountStatus" role="status"
              aria-live="polite" hidden></p>
@@ -14090,6 +14784,12 @@ try {
           </div>
           <button type="button" class="setting-action account-board-open"
                   id="accountLeaderboardBtn">افتح لوحة المنافسة</button>
+          <div class="account-extra-actions">
+            <button type="button" class="setting-action"
+                    id="accountMessagesBtn">راسل المشرف</button>
+            <button type="button" class="setting-action"
+                    id="accountSheikhBtn">مقالات الشيخ عون</button>
+          </div>
           <p class="account-note" id="accountNote">الورد والمسبحة
             وأوقات الصلاة للجميع بدون حساب. بدون دخول تبقى
             إحصائياتك وإعداداتك على جهازك وحده، ولا تدخل الحفظ
@@ -16710,6 +17410,9 @@ var SECTION_TITLES = {
   settings: "الإعدادات — استغفارات سيدي حسن البصري",
   stats: "إحصائيتي — استغفارات سيدي حسن البصري",
   leaderboard: "لوحة المنافسة — استغفارات سيدي حسن البصري",
+  sheikh: "الشيخ عون القدومي — استغفارات سيدي حسن البصري",
+  article: "مقالات الشيخ عون — استغفارات سيدي حسن البصري",
+  messages: "رسالة للمشرف — استغفارات سيدي حسن البصري",
   qibla: "القبلة — استغفارات سيدي حسن البصري",
   prayer: "أوقات الصلاة — استغفارات سيدي حسن البصري",
   adhkar: "الورد اللطيف للإمام الحداد — استغفارات سيدي حسن البصري"
@@ -16718,6 +17421,7 @@ var VIEW_SECTION = {
   home: "home", istighfar: "istighfar", day: "istighfar",
   tasbih: "tasbih", settings: "settings",
   stats: "home", leaderboard: "home", qibla: "home",
+  sheikh: "home", article: "home", messages: "settings",
   adhkar: "home", prayer: "home"
 };
 
@@ -16731,7 +17435,7 @@ function showView(view, opts){
      wird always stops it */
   if (typeof stopDeckAuto === "function") stopDeckAuto();
   currentView = view;
-  ["home", "istighfar", "day", "tasbih", "settings", "stats", "leaderboard", "qibla", "adhkar", "prayer"].forEach(function(v){
+  ["home", "istighfar", "day", "tasbih", "settings", "stats", "leaderboard", "sheikh", "article", "messages", "qibla", "adhkar", "prayer"].forEach(function(v){
     document.getElementById("view-" + v).hidden = v !== view;
   });
   if (view === "day"){
@@ -22262,7 +22966,8 @@ var HOME_ICON_GLYPHS = {
   sheikh: '<path d="M21 14.5a2 2 0 0 1-2 2H8l-4.5 4v-13A2 2 0 0 1 5.5 5.5h13.5a2 2 0 0 1 2 2Z"/><circle cx="8.6" cy="11" r="1.05" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r="1.05" fill="currentColor" stroke="none"/><circle cx="15.4" cy="11" r="1.05" fill="currentColor" stroke="none"/>'
 };
 var HOME_ICON_ACTIONS = {wird: "startToday", adhkar: "adhkarEntry",
-  daily: "dailyIstighfar", stats: "homeStats", prayer: "prayerNext"};
+  daily: "dailyIstighfar", stats: "homeStats", prayer: "prayerNext",
+  sheikh: "sheikhWordCard"};
 /* اسم قصير تحت الأيقونة مثل أيقونات الهاتف، فلا يُقصّ
    «شريط رمضان» ولا «إجمالي الاستغفار اليومي» في خانة واحدة */
 var HOME_ICON_LABELS = {date: "التاريخ", wird: "ورد اليوم",
@@ -23404,18 +24109,27 @@ renderExtrasSettings();
 try { history.replaceState({view: "home"}, ""); } catch(e){}
 showView("home");
 
+/* كلمة الشيخ ومقالاته كما وصلا من مستند محتوى الموقع:
+   null للمقالات يعني لسا عم تتحمّل، وقائمة فارغة يعني
+   ما في مقالات منشورة بعد */
+var sheikhWordData = "";
+var sheikhArticlesData = null;
+var sheikhArticlesFailed = false;
 /* محتوى لوحة تحكم احمد (2026-12-29): الإعلان داخل
    الموقع وكلمة الشيخ عون يُقرآن من مستند محتوى الموقع
    في قاعدة بياناته، قراءة عامة والكتابة لحسابه وحده من
    اللوحة. إن تعذّر الوصول تبقى الصفحة كما هي تماماً:
    لا إعلان، وبطاقة الشيخ على «قريباً» */
-(function loadSiteContent(){
+function loadSiteContent(){
   if (!window.fetch) return;
   var closeBtn = document.getElementById("siteAnnouncementClose");
-  if (closeBtn) closeBtn.addEventListener("click", function(){
-    var box = document.getElementById("siteAnnouncement");
-    if (box) box.hidden = true;
-  });
+  if (closeBtn && !closeBtn.dataset.bound){
+    closeBtn.dataset.bound = "1";
+    closeBtn.addEventListener("click", function(){
+      var box = document.getElementById("siteAnnouncement");
+      if (box){ box.hidden = true; box.dataset.dismissed = "1"; }
+    });
+  }
   var ctrl = window.AbortController ? new AbortController() : null;
   var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
   fetch("https://firestore.googleapis.com/v1/projects/" +
@@ -23427,7 +24141,13 @@ showView("home");
     })
     .then(function(docData){
       var fields = docData && docData.fields;
-      if (!fields) return;
+      if (!fields){
+        sheikhArticlesData = [];
+        sheikhArticlesFailed = false;
+        if (typeof renderSheikhPage === "function")
+          renderSheikhPage();
+        return;
+      }
       function textField(name){
         var f = fields[name];
         return f && typeof f.stringValue === "string"
@@ -23439,12 +24159,13 @@ showView("home");
       if (announcementOn && announcement){
         var box = document.getElementById("siteAnnouncement");
         var text = document.getElementById("siteAnnouncementText");
-        if (box && text){
+        if (box && text && !box.dataset.dismissed){
           text.textContent = announcement;
           box.hidden = false;
         }
       }
       var sheikhWord = textField("sheikhWord");
+      sheikhWordData = sheikhWord;
       if (sheikhWord){
         var card = document.getElementById("sheikhWordCard");
         var wordText = document.getElementById("sheikhWordText");
@@ -23456,9 +24177,55 @@ showView("home");
           if (typeof layoutHome === "function") layoutHome(false);
         }
       }
+      /* مقالات الشيخ عون من نفس المستند: قائمة خرائط
+         {id, title, body, at} كما تكتبها لوحة التحكم،
+         أو نص JSON إن كُتبت كذلك */
+      var articlesField = fields.sheikhArticles;
+      var rawArticles = [];
+      if (articlesField && articlesField.arrayValue &&
+          Array.isArray(articlesField.arrayValue.values)){
+        rawArticles = articlesField.arrayValue.values
+          .map(function(value){
+            var mf = (value && value.mapValue &&
+              value.mapValue.fields) || {};
+            function str(name){
+              var f = mf[name];
+              return f && typeof f.stringValue === "string"
+                ? f.stringValue : "";
+            }
+            var atField = mf.at || {};
+            return {id: str("id"), title: str("title"),
+              body: str("body"),
+              at: str("at") || atField.integerValue ||
+                atField.doubleValue || ""};
+          });
+      } else if (articlesField &&
+          typeof articlesField.stringValue === "string"){
+        try {
+          rawArticles = JSON.parse(articlesField.stringValue) || [];
+        } catch(e){ rawArticles = []; }
+      }
+      sheikhArticlesData =
+        typeof sanitizeSheikhArticles === "function"
+          ? sanitizeSheikhArticles(rawArticles) : rawArticles;
+      sheikhArticlesFailed = false;
+      if (typeof renderSheikhPage === "function")
+        renderSheikhPage();
+      if (typeof currentView !== "undefined" &&
+          currentView === "article" &&
+          typeof renderArticleReader === "function")
+        renderArticleReader();
     })
-    .catch(function(){ if (timer) clearTimeout(timer); });
-})();
+    .catch(function(){
+      if (timer) clearTimeout(timer);
+      if (!sheikhArticlesData){
+        sheikhArticlesFailed = true;
+        if (typeof renderSheikhPage === "function")
+          renderSheikhPage();
+      }
+    });
+}
+loadSiteContent();
 
 /* حساب المشارك والمزامنة (2026-12-29، بموافقة احمد «نكمل
    دخول المشاركين والإحصاء»): الدخول بجوجل اختياري من
@@ -23540,7 +24307,8 @@ function renderAccount(){
       "موقع الصلاة، بدون عنوان دقيق). وفي لوحة المنافسة لا " +
       "تظهر إلا بسماحك من المفتاح فوق، ويبقى ظهورك حتى " +
       "توقفه أو تحذف بياناتك. تسجيل الخروج يوقف المزامنة، " +
-      "و«حذف بياناتي» يمسح ما حُفظ في حسابك.";
+      "و«حذف بياناتي» يمسح ما حُفظ في حسابك ورسائلك " +
+      "للمشرف معه.";
   } else {
     title.textContent = "احفظ تقدمك";
     sub.textContent = "اختياري، بضغطة واحدة";
@@ -23723,6 +24491,28 @@ function ensureParticipantFirebase(){
             currentView === "leaderboard" &&
             typeof loadLeaderboard === "function")
           loadLeaderboard();
+        /* صفحتا الشيخ والرسائل تتحدثان مع حالة الحساب:
+           لوحة النشر للمشرف وحده، والرسائل للداخلين */
+        if (typeof renderSheikhPage === "function")
+          renderSheikhPage();
+        if (typeof currentView !== "undefined" &&
+            currentView === "article" &&
+            typeof renderArticleReader === "function")
+          renderArticleReader();
+        if (typeof messagesLoadedForUid !== "undefined" &&
+            messagesLoadedForUid !==
+              (participantUser ? participantUser.uid : "")){
+          myMessages = null;
+          adminInbox = null;
+          adminReadIds = null;
+          messagesLoadedForUid = "";
+        }
+        if (typeof currentView !== "undefined" &&
+            currentView === "messages" &&
+            typeof loadMessages === "function")
+          loadMessages(false);
+        else if (typeof renderMessagesPage === "function")
+          renderMessagesPage();
       });
       return participantAuth.getRedirectResult()
         .then(function(result){
@@ -25530,6 +26320,724 @@ setTimeout(function(){
       "err");
   });
 }, 900);
+/* ---------- الشيخ عون: مقالاته، ورسائل المشاركين للمشرف
+   (2026-12-29) ----------
+   المقالات في مستند محتوى الموقع site/content بحقل
+   sheikhArticles: قائمة {id, title, body, at} الأحدث أولاً،
+   قراءتها عامة وكتابتها لحساب المشرف وحده بقواعد القاعدة،
+   فما ينشره من لوحة التحكم يظهر هنا، وما ينشره من هنا
+   (وهو داخل بحساب المشرف) يظهر في اللوحة.
+   الرسائل: كل مشارك داخل بحسابه يكتب رسائله في مستنده
+   participants/{uid} بحقل messages: قائمة {id, text, at}،
+   فتصل المشرف وحده (يقرأ كل المشاركين بقواعد القاعدة)
+   ولا يراها مشارك آخر، و«حذف بياناتي» يمسحها مع بياناته.
+   علامات قراءة المشرف في مستنده هو adminReadMessageIds */
+var SITE_ADMIN_EMAIL = "aladamcom@gmail.com";
+var currentArticleId = "";
+var articleEditingId = "";
+var articleBusy = false;
+var articleDeleteArmTimer = null;
+var messagesBusy = false;
+var myMessages = null;
+var adminInbox = null;
+var adminReadIds = null;
+var messagesLoadedForUid = "";
+var lastMessageSentAt = 0;
+
+function isSiteAdmin(){
+  return typeof participantUser !== "undefined" &&
+    !!participantUser &&
+    String(participantUser.email || "").toLowerCase() ===
+      SITE_ADMIN_EMAIL;
+}
+function sanitizeSheikhArticles(raw){
+  var out = [];
+  (Array.isArray(raw) ? raw : []).forEach(function(item){
+    if (!item || typeof item !== "object") return;
+    var title = String(item.title || "").trim().slice(0, 160);
+    var body = String(item.body || "").trim().slice(0, 20000);
+    if (!title || !body) return;
+    out.push({
+      id: String(item.id || "").slice(0, 80) ||
+        ("a" + out.length + "-" + title.length),
+      title: title, body: body,
+      at: item.at === undefined || item.at === null
+        ? "" : item.at
+    });
+  });
+  return out.slice(0, 50);
+}
+function sanitizeParticipantMessages(raw){
+  var out = [];
+  (Array.isArray(raw) ? raw : []).forEach(function(item){
+    if (!item || typeof item !== "object") return;
+    var text = String(item.text || "").trim().slice(0, 1000);
+    if (!text) return;
+    out.push({
+      id: String(item.id || "").slice(0, 80) ||
+        ("m" + out.length + "-" + text.length),
+      text: text,
+      at: item.at === undefined || item.at === null
+        ? "" : item.at
+    });
+  });
+  return out.slice(-30);
+}
+function sheikhDateText(at){
+  var date = null;
+  if (typeof at === "number" && isFinite(at) && at > 0)
+    date = new Date(at);
+  else if (typeof at === "string" && at.trim()){
+    var num = Number(at);
+    date = isFinite(num) && num > 100000000000
+      ? new Date(num) : new Date(at);
+  }
+  if (!date || isNaN(date.getTime())) return "";
+  try {
+    return date.toLocaleDateString("ar-EG-u-nu-latn", {
+      day: "numeric", month: "long", year: "numeric"});
+  } catch(e){ return ""; }
+}
+function sheikhDateTimeText(at){
+  var date = null;
+  if (typeof at === "number" && isFinite(at) && at > 0)
+    date = new Date(at);
+  else if (typeof at === "string" && at.trim()){
+    var num = Number(at);
+    date = isFinite(num) && num > 100000000000
+      ? new Date(num) : new Date(at);
+  }
+  if (!date || isNaN(date.getTime())) return "";
+  try {
+    return date.toLocaleDateString("ar-EG-u-nu-latn", {
+        day: "numeric", month: "long", year: "numeric"}) +
+      "، " + date.toLocaleTimeString("ar-EG-u-nu-latn", {
+        hour: "numeric", minute: "2-digit"});
+  } catch(e){ return ""; }
+}
+function setFormStatus(id, text, kind){
+  var el = accountEl(id);
+  if (!el) return;
+  el.textContent = text || "";
+  el.className = "form-status" + (kind ? " " + kind : "");
+}
+
+/* صفحة الشيخ عون: كلمته إن وصلت، ومقالاته، ولوحة النشر
+   لحساب المشرف وحده */
+function renderSheikhPage(){
+  var wordBox = accountEl("sheikhWordBox");
+  var wordFull = accountEl("sheikhWordFull");
+  var empty = accountEl("articlesEmpty");
+  var list = accountEl("articlesList");
+  var adminBox = accountEl("articleAdminBox");
+  if (!wordBox || !empty || !list) return;
+  var word = typeof sheikhWordData !== "undefined"
+    ? sheikhWordData : "";
+  wordBox.hidden = !word;
+  if (word && wordFull) wordFull.textContent = word;
+  if (adminBox) adminBox.hidden = !isSiteAdmin();
+  var articles = typeof sheikhArticlesData !== "undefined"
+    ? sheikhArticlesData : null;
+  list.textContent = "";
+  if (!articles){
+    empty.hidden = false;
+    empty.textContent = typeof sheikhArticlesFailed !== "undefined" &&
+        sheikhArticlesFailed
+      ? "تعذّر تحميل المقالات الآن، اضغط «تحديث» بعد قليل."
+      : "جارٍ تحميل المقالات…";
+    list.hidden = true;
+    return;
+  }
+  if (!articles.length){
+    empty.hidden = false;
+    empty.textContent = isSiteAdmin()
+      ? "لسا ما في مقالات منشورة. انشر أول مقال للشيخ عون " +
+        "من اللوحة تحت، أو من لوحة التحكم."
+      : "لسا ما في مقالات منشورة للشيخ عون، قريباً بإذن الله.";
+    list.hidden = true;
+    return;
+  }
+  empty.hidden = true;
+  list.hidden = false;
+  articles.forEach(function(article){
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "article-card";
+    card.setAttribute("aria-label",
+      "مقال: " + article.title + " — اضغط للقراءة");
+    var title = document.createElement("strong");
+    title.textContent = article.title;
+    card.appendChild(title);
+    var dateText = sheikhDateText(article.at);
+    if (dateText){
+      var date = document.createElement("small");
+      date.textContent = dateText;
+      card.appendChild(date);
+    }
+    var excerpt = document.createElement("span");
+    excerpt.className = "article-excerpt";
+    excerpt.textContent = article.body.replace(/\s+/g, " ");
+    card.appendChild(excerpt);
+    card.addEventListener("click", function(){
+      openSheikhArticle(article.id);
+    });
+    list.appendChild(card);
+  });
+}
+function findSheikhArticle(id){
+  var articles = typeof sheikhArticlesData !== "undefined" &&
+    sheikhArticlesData ? sheikhArticlesData : [];
+  for (var i = 0; i < articles.length; i++)
+    if (articles[i].id === id) return articles[i];
+  return null;
+}
+function openSheikhArticle(id){
+  currentArticleId = id;
+  pushView("article");
+}
+function renderArticleReader(){
+  var article = findSheikhArticle(currentArticleId);
+  var title = accountEl("articleReaderTitle");
+  var date = accountEl("articleReaderDate");
+  var body = accountEl("articleReaderBody");
+  var adminRow = accountEl("articleReaderAdmin");
+  if (!title || !body) return;
+  body.textContent = "";
+  if (!article){
+    title.textContent = "المقال غير موجود";
+    if (date) date.textContent = "";
+    var p = document.createElement("p");
+    p.textContent = "يمكن انحذف المقال أو لسا عم يتحمّل. " +
+      "ارجع لقائمة المقالات وحدّثها.";
+    body.appendChild(p);
+    if (adminRow) adminRow.hidden = true;
+    return;
+  }
+  title.textContent = article.title;
+  if (date) date.textContent = sheikhDateText(article.at);
+  article.body.split(/\n\s*\n/).forEach(function(part){
+    var text = part.trim();
+    if (!text) return;
+    var para = document.createElement("p");
+    para.textContent = text;
+    body.appendChild(para);
+  });
+  if (adminRow) adminRow.hidden = !isSiteAdmin();
+  var deleteBtn = accountEl("articleDeleteBtn");
+  if (deleteBtn){
+    deleteBtn.classList.remove("armed");
+    deleteBtn.textContent = "احذف المقال";
+  }
+  setFormStatus("articleReaderStatus", "", "");
+}
+function articleAdminError(e){
+  var code = (e && e.code) || "";
+  if (code.indexOf("permission-denied") !== -1)
+    return "النشر للمشرف وحده: تأكد أنك داخل بحساب المشرف " +
+      "نفسه الذي في لوحة التحكم.";
+  if (code.indexOf("unavailable") !== -1 ||
+      code.indexOf("network") !== -1)
+    return "تعذّر الاتصال الآن، جرّب مرة أخرى بعد قليل.";
+  return "تعذّر إكمال العملية الآن، جرّب مرة أخرى.";
+}
+function writeSheikhArticles(next){
+  return ensureParticipantFirebase().then(function(){
+    var ref = participantDb.collection("site").doc("content");
+    return ref.get().then(function(snap){
+      var existing = snap.exists ? (snap.data() || {}) : {};
+      var current = sanitizeSheikhArticles(existing.sheikhArticles);
+      var merged = next(current);
+      return ref.set({sheikhArticles: merged}, {merge: true})
+        .then(function(){ return merged; });
+    });
+  });
+}
+function publishSheikhArticle(){
+  if (articleBusy || !isSiteAdmin()) return;
+  var titleInput = accountEl("articleTitleInput");
+  var bodyInput = accountEl("articleBodyInput");
+  var title = titleInput ? titleInput.value.trim() : "";
+  var body = bodyInput ? bodyInput.value.trim() : "";
+  if (!title || !body){
+    setFormStatus("articleAdminStatus",
+      "اكتب عنوان المقال ونصه قبل النشر.", "err");
+    return;
+  }
+  articleBusy = true;
+  var publishBtn = accountEl("articlePublishBtn");
+  if (publishBtn) publishBtn.disabled = true;
+  setFormStatus("articleAdminStatus", "جارٍ النشر…", "");
+  var editingId = articleEditingId;
+  writeSheikhArticles(function(current){
+    if (editingId){
+      var replaced = false;
+      var next = current.map(function(article){
+        if (article.id !== editingId) return article;
+        replaced = true;
+        return {id: article.id, title: title, body: body,
+          at: article.at || Date.now()};
+      });
+      if (replaced) return next;
+    }
+    return [{
+      id: "a" + Date.now().toString(36) +
+        Math.random().toString(36).slice(2, 7),
+      title: title, body: body, at: Date.now()
+    }].concat(current).slice(0, 50);
+  }).then(function(merged){
+    sheikhArticlesData = merged;
+    articleEditingId = "";
+    if (titleInput) titleInput.value = "";
+    if (bodyInput) bodyInput.value = "";
+    syncArticleAdminForm();
+    renderSheikhPage();
+    setFormStatus("articleAdminStatus",
+      editingId ? "انحفظ تعديل المقال ✓" : "اننشر المقال ✓",
+      "ok");
+    if (typeof showToast === "function")
+      showToast(editingId ? "انحفظ تعديل المقال ✓"
+        : "اننشر مقال الشيخ عون ✓");
+  }).catch(function(e){
+    setFormStatus("articleAdminStatus", articleAdminError(e),
+      "err");
+  }).then(function(){
+    articleBusy = false;
+    if (publishBtn) publishBtn.disabled = false;
+  });
+}
+function syncArticleAdminForm(){
+  var head = accountEl("articleAdminTitle");
+  var publishBtn = accountEl("articlePublishBtn");
+  var cancelBtn = accountEl("articleCancelEditBtn");
+  if (head) head.textContent = articleEditingId
+    ? "عدّل مقال الشيخ عون" : "انشر مقالاً للشيخ عون";
+  if (publishBtn) publishBtn.textContent = articleEditingId
+    ? "احفظ التعديل" : "انشر المقال";
+  if (cancelBtn) cancelBtn.hidden = !articleEditingId;
+}
+function deleteSheikhArticle(){
+  if (articleBusy || !isSiteAdmin() || !currentArticleId) return;
+  var btn = accountEl("articleDeleteBtn");
+  if (btn && !btn.classList.contains("armed")){
+    btn.classList.add("armed");
+    btn.textContent = "اضغط مرة أخرى للحذف";
+    setFormStatus("articleReaderStatus",
+      "هذا يحذف المقال من الموقع نهائياً.", "err");
+    if (articleDeleteArmTimer)
+      clearTimeout(articleDeleteArmTimer);
+    articleDeleteArmTimer = setTimeout(function(){
+      btn.classList.remove("armed");
+      btn.textContent = "احذف المقال";
+    }, 4500);
+    return;
+  }
+  if (articleDeleteArmTimer)
+    clearTimeout(articleDeleteArmTimer);
+  articleBusy = true;
+  if (btn) btn.disabled = true;
+  var deletingId = currentArticleId;
+  writeSheikhArticles(function(current){
+    return current.filter(function(article){
+      return article.id !== deletingId;
+    });
+  }).then(function(merged){
+    sheikhArticlesData = merged;
+    currentArticleId = "";
+    renderSheikhPage();
+    if (typeof showToast === "function")
+      showToast("انحذف المقال");
+    goBackOneStep();
+  }).catch(function(e){
+    setFormStatus("articleReaderStatus", articleAdminError(e),
+      "err");
+  }).then(function(){
+    articleBusy = false;
+    if (btn){
+      btn.disabled = false;
+      btn.classList.remove("armed");
+      btn.textContent = "احذف المقال";
+    }
+  });
+}
+
+/* الرسائل: المشارك يرسل ويرى رسائله، والمشرف يقرأ الكل */
+function renderMessagesPage(){
+  var gate = accountEl("messagesGate");
+  var form = accountEl("messageFormBox");
+  var head = accountEl("messagesListHead");
+  var listTitle = accountEl("messagesListTitle");
+  var empty = accountEl("messagesEmpty");
+  var list = accountEl("messagesList");
+  var markAll = accountEl("messagesMarkAllBtn");
+  var title = accountEl("messagesTitle");
+  var sub = accountEl("messagesSub");
+  if (!gate || !form || !empty || !list) return;
+  var admin = isSiteAdmin();
+  if (title) title.textContent = admin
+    ? "رسائل المشاركين" : "رسالة للمشرف";
+  if (sub) sub.textContent = admin
+    ? "رسائل المشاركين إليك، الأحدث أولاً"
+    : "اكتب للمشرف، ورسالتك تصله وحده";
+  if (listTitle) listTitle.textContent = admin
+    ? "كل الرسائل" : "رسائلك المرسلة";
+  if (!participantUser){
+    gate.hidden = false;
+    form.hidden = true;
+    if (head) head.hidden = true;
+    empty.hidden = true;
+    list.hidden = true;
+    if (markAll) markAll.hidden = true;
+    var loginBtn = accountEl("messagesLoginBtn");
+    if (loginBtn) loginBtn.disabled = participantBusy;
+    if (!participantAuthKnown){
+      gate.hidden = true;
+      empty.hidden = false;
+      empty.textContent = "جارٍ التحقق من حسابك…";
+    }
+    return;
+  }
+  gate.hidden = true;
+  form.hidden = admin;
+  if (head) head.hidden = false;
+  var items = admin ? adminInbox : myMessages;
+  list.textContent = "";
+  if (!items){
+    empty.hidden = false;
+    empty.textContent = admin
+      ? "جارٍ تحميل رسائل المشاركين…"
+      : "جارٍ تحميل رسائلك…";
+    list.hidden = true;
+    if (markAll) markAll.hidden = true;
+    return;
+  }
+  var unread = 0;
+  if (admin && adminReadIds)
+    items.forEach(function(item){
+      if (adminReadIds.indexOf(item.id) === -1) unread++;
+    });
+  if (admin && sub)
+    sub.textContent = items.length
+      ? "رسائل المشاركين إليك، الأحدث أولاً" +
+        (unread ? " — غير المقروء منها " + unread : "")
+      : "رسائل المشاركين إليك، الأحدث أولاً";
+  if (!items.length){
+    empty.hidden = false;
+    empty.textContent = admin
+      ? "لسا ما وصلتك رسائل من المشاركين."
+      : "لسا ما أرسلت رسائل للمشرف. اكتب أول رسالة فوق.";
+    list.hidden = true;
+    if (markAll) markAll.hidden = true;
+    return;
+  }
+  empty.hidden = true;
+  list.hidden = false;
+  if (markAll) markAll.hidden = !admin || !unread;
+  items.forEach(function(item){
+    var isUnread = admin && adminReadIds &&
+      adminReadIds.indexOf(item.id) === -1;
+    var card = document.createElement("div");
+    card.className = "message-card" + (isUnread ? " is-unread" : "");
+    var headRow = document.createElement("div");
+    headRow.className = "message-head";
+    var who = document.createElement("strong");
+    who.textContent = admin
+      ? (item.fromName || "مشارك") : "أنت";
+    headRow.appendChild(who);
+    if (isUnread){
+      var chip = document.createElement("span");
+      chip.className = "message-new-chip";
+      chip.textContent = "جديدة";
+      headRow.appendChild(chip);
+    }
+    var meta = document.createElement("small");
+    var metaParts = [];
+    if (admin && item.fromEmail) metaParts.push(item.fromEmail);
+    if (admin && item.fromCountry) metaParts.push(item.fromCountry);
+    var when = sheikhDateTimeText(item.at);
+    if (when) metaParts.push(when);
+    meta.textContent = metaParts.join(" • ");
+    if (meta.textContent) headRow.appendChild(meta);
+    card.appendChild(headRow);
+    var text = document.createElement("p");
+    text.className = "message-text";
+    text.textContent = item.text;
+    card.appendChild(text);
+    if (isUnread){
+      var readBtn = document.createElement("button");
+      readBtn.type = "button";
+      readBtn.className = "setting-action";
+      readBtn.textContent = "علّمها كمقروءة";
+      readBtn.addEventListener("click", function(){
+        markMessagesRead([item.id]);
+      });
+      card.appendChild(readBtn);
+    }
+    list.appendChild(card);
+  });
+}
+function messagesErrorText(e, admin){
+  var code = (e && e.code) || "";
+  if (code.indexOf("permission-denied") !== -1)
+    return admin
+      ? "تعذّرت قراءة الرسائل: تأكد أنك داخل بحساب المشرف " +
+        "وأن قواعد القاعدة منشورة."
+      : "الرسائل لسا غير مفعّلة من المشرف، جرّب بعد قليل.";
+  if (code.indexOf("unavailable") !== -1 ||
+      code.indexOf("network") !== -1)
+    return "تعذّر الاتصال الآن، جرّب مرة أخرى بعد قليل.";
+  return "تعذّر إكمال العملية الآن، جرّب مرة أخرى.";
+}
+function loadMessages(force){
+  if (!participantUser){
+    renderMessagesPage();
+    return;
+  }
+  var uid = participantUser.uid;
+  if (!force && messagesLoadedForUid === uid &&
+      (isSiteAdmin() ? adminInbox : myMessages)){
+    renderMessagesPage();
+    return;
+  }
+  renderMessagesPage();
+  ensureParticipantFirebase().then(function(){
+    if (isSiteAdmin()){
+      var ownRef = participantDb.collection("participants")
+        .doc(uid);
+      return Promise.all([
+        participantDb.collection("participants").get(),
+        ownRef.get()
+      ]).then(function(results){
+        var own = results[1].exists
+          ? (results[1].data() || {}) : {};
+        adminReadIds = Array.isArray(own.adminReadMessageIds)
+          ? own.adminReadMessageIds.map(function(id){
+              return String(id).slice(0, 80);
+            }).slice(-500)
+          : [];
+        var inbox = [];
+        results[0].forEach(function(doc){
+          var data = doc.data() || {};
+          sanitizeParticipantMessages(data.messages)
+            .forEach(function(message){
+              inbox.push({
+                id: message.id, text: message.text,
+                at: message.at,
+                fromName: String(data.displayName || "")
+                  .trim().slice(0, 120),
+                fromEmail: String(data.email || "")
+                  .trim().slice(0, 160),
+                fromCountry: String(data.country || "")
+                  .trim().slice(0, 60)
+              });
+            });
+        });
+        inbox.sort(function(a, b){
+          return (Number(b.at) || 0) - (Number(a.at) || 0);
+        });
+        adminInbox = inbox;
+      });
+    }
+    return participantDb.collection("participants").doc(uid)
+      .get().then(function(snap){
+        var data = snap.exists ? (snap.data() || {}) : {};
+        myMessages = sanitizeParticipantMessages(data.messages)
+          .slice().reverse();
+      });
+  }).then(function(){
+    if (participantUser && participantUser.uid === uid){
+      messagesLoadedForUid = uid;
+      renderMessagesPage();
+    }
+  }).catch(function(e){
+    if (participantUser && participantUser.uid === uid){
+      if (isSiteAdmin()) adminInbox = [];
+      else myMessages = [];
+      renderMessagesPage();
+      var empty = accountEl("messagesEmpty");
+      if (empty){
+        empty.hidden = false;
+        empty.textContent = messagesErrorText(e, isSiteAdmin());
+      }
+    }
+  });
+}
+function markMessagesRead(ids){
+  if (!isSiteAdmin() || messagesBusy) return;
+  var next = (adminReadIds || []).slice();
+  ids.forEach(function(id){
+    if (next.indexOf(id) === -1) next.push(id);
+  });
+  next = next.slice(-500);
+  messagesBusy = true;
+  ensureParticipantFirebase().then(function(){
+    return participantDb.collection("participants")
+      .doc(participantUser.uid)
+      .set({adminReadMessageIds: next}, {merge: true});
+  }).then(function(){
+    adminReadIds = next;
+    renderMessagesPage();
+  }).catch(function(e){
+    if (typeof showToast === "function")
+      showToast(messagesErrorText(e, true));
+  }).then(function(){ messagesBusy = false; });
+}
+function sendParticipantMessage(){
+  if (messagesBusy || !participantUser || isSiteAdmin()) return;
+  var input = accountEl("messageInput");
+  var text = input ? input.value.trim() : "";
+  if (!text){
+    setFormStatus("messageStatus", "اكتب رسالتك قبل الإرسال.",
+      "err");
+    return;
+  }
+  if (Date.now() - lastMessageSentAt < 15000){
+    setFormStatus("messageStatus",
+      "رسالتك السابقة وصلت، انتظر لحظات قبل رسالة جديدة.",
+      "err");
+    return;
+  }
+  messagesBusy = true;
+  var sendBtn = accountEl("messageSendBtn");
+  if (sendBtn) sendBtn.disabled = true;
+  setFormStatus("messageStatus", "جارٍ إرسال رسالتك…", "");
+  var uid = participantUser.uid;
+  var message = {
+    id: "m" + Date.now().toString(36) +
+      Math.random().toString(36).slice(2, 7),
+    text: text.slice(0, 1000), at: Date.now()
+  };
+  ensureParticipantFirebase().then(function(){
+    var ref = participantDb.collection("participants").doc(uid);
+    return ref.get().then(function(snap){
+      var data = snap.exists ? (snap.data() || {}) : {};
+      var next = sanitizeParticipantMessages(data.messages)
+        .concat([message]).slice(-30);
+      return ref.set({
+        messages: next,
+        displayName: String(participantUser.displayName || "")
+          .trim().slice(0, 120),
+        email: String(participantUser.email || "").trim(),
+        lastMessageAt: message.at
+      }, {merge: true}).then(function(){ return next; });
+    });
+  }).then(function(next){
+    lastMessageSentAt = Date.now();
+    myMessages = next.slice().reverse();
+    messagesLoadedForUid = uid;
+    if (input) input.value = "";
+    syncMessageCount();
+    renderMessagesPage();
+    setFormStatus("messageStatus",
+      "وصلت رسالتك للمشرف ✓ بارك الله فيك.", "ok");
+    if (typeof showToast === "function")
+      showToast("وصلت رسالتك للمشرف ✓");
+  }).catch(function(e){
+    setFormStatus("messageStatus", messagesErrorText(e, false),
+      "err");
+  }).then(function(){
+    messagesBusy = false;
+    if (sendBtn) sendBtn.disabled = false;
+  });
+}
+function syncMessageCount(){
+  var input = accountEl("messageInput");
+  var count = accountEl("messageCount");
+  if (input && count)
+    count.textContent = input.value.length + " / 1000";
+}
+
+/* مداخل الصفحتين وربط أزرارهما */
+accountEl("sheikhWordCard").addEventListener("click", function(){
+  if (typeof homeEditing !== "undefined" && homeEditing) return;
+  pushView("sheikh");
+});
+accountEl("sheikhWordCard").addEventListener("keydown",
+  function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (typeof homeEditing !== "undefined" && homeEditing) return;
+    e.preventDefault();
+    pushView("sheikh");
+  });
+accountEl("accountSheikhBtn").addEventListener("click", function(){
+  pushView("sheikh");
+});
+accountEl("accountMessagesBtn").addEventListener("click", function(){
+  pushView("messages");
+});
+accountEl("sheikhRefreshBtn").addEventListener("click", function(){
+  if (typeof loadSiteContent === "function") loadSiteContent();
+  renderSheikhPage();
+});
+accountEl("articlePublishBtn").addEventListener("click",
+  publishSheikhArticle);
+accountEl("articleCancelEditBtn").addEventListener("click",
+  function(){
+    articleEditingId = "";
+    var titleInput = accountEl("articleTitleInput");
+    var bodyInput = accountEl("articleBodyInput");
+    if (titleInput) titleInput.value = "";
+    if (bodyInput) bodyInput.value = "";
+    syncArticleAdminForm();
+    setFormStatus("articleAdminStatus", "", "");
+  });
+accountEl("articleEditBtn").addEventListener("click", function(){
+  var article = findSheikhArticle(currentArticleId);
+  if (!article || !isSiteAdmin()) return;
+  articleEditingId = article.id;
+  var titleInput = accountEl("articleTitleInput");
+  var bodyInput = accountEl("articleBodyInput");
+  if (titleInput) titleInput.value = article.title;
+  if (bodyInput) bodyInput.value = article.body;
+  syncArticleAdminForm();
+  renderSheikhPage();
+  pushView("sheikh");
+  setTimeout(function(){
+    var box = accountEl("articleAdminBox");
+    if (box) box.scrollIntoView({behavior: "smooth",
+      block: "start"});
+  }, 80);
+});
+accountEl("articleDeleteBtn").addEventListener("click",
+  deleteSheikhArticle);
+accountEl("articleBackBtn").addEventListener("click", function(){
+  goBackOneStep();
+});
+accountEl("messagesLoginBtn").addEventListener("click", function(){
+  startParticipantLogin("messages");
+});
+accountEl("messageSendBtn").addEventListener("click",
+  sendParticipantMessage);
+accountEl("messageInput").addEventListener("input",
+  syncMessageCount);
+accountEl("messagesRefreshBtn").addEventListener("click",
+  function(){ loadMessages(true); });
+accountEl("messagesMarkAllBtn").addEventListener("click",
+  function(){
+    if (!adminInbox) return;
+    markMessagesRead(adminInbox.map(function(item){
+      return item.id;
+    }));
+  });
+if (typeof viewHooks !== "undefined"){
+  viewHooks.sheikh = function(){
+    renderSheikhPage();
+    if (typeof loadSiteContent === "function")
+      loadSiteContent();
+  };
+  viewHooks.article = function(){ renderArticleReader(); };
+  viewHooks.messages = function(){
+    renderMessagesPage();
+    if (participantUser) loadMessages(false);
+    else if (!participantAuthKnown)
+      ensureParticipantFirebase().catch(function(){
+        participantAuthKnown = true;
+        renderMessagesPage();
+      });
+  };
+}
+syncMessageCount();
+renderSheikhPage();
+
 </script>
 </body>
 </html>
