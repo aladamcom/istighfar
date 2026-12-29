@@ -286,7 +286,7 @@ input[type=file]{width:100%;border:1px dashed var(--line);border-radius:14px;pad
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, getDocs }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -301,8 +301,11 @@ const firebaseConfig = {
   measurementId: "G-H2DP5YFC5L"
 };
 
-const app = initializeApp(firebaseConfig);
+// جلسة اللوحة منفصلة تماماً عن جلسة الموقع: تطبيق Firebase باسم مستقل
+// حتى لا يشارك دخول المشرف هنا دخول المشارك على صفحة الاستغفارات.
+const app = initializeApp(firebaseConfig, "admin-panel");
 const auth = getAuth(app);
+setPersistence(auth, browserLocalPersistence).catch(() => {});
 const db = getFirestore(app);
 const contentRef = doc(db, "site", "content");
 const ADMIN_EMAIL = "aladamcom@gmail.com";
