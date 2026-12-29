@@ -203,16 +203,26 @@ $("sheikhSave").onclick = e => save(
   { sheikhWord: $("sheikhText").value.trim() },
   $("sheikhMsg"), e.target);
 
+function localDateKey(date = new Date()){
+  const pad = n => String(n).padStart(2, "0");
+  return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+}
+function todayTotal(r, todayKey){
+  const day = r.daily && typeof r.daily === "object" ? r.daily[todayKey] : null;
+  return Number(day && day.total) || 0;
+}
+
 async function loadParticipants(){
   const msg = $("statsMsg"), list = $("plist");
   msg.className = "msg"; msg.textContent = "عم نجيب المشاركين…";
   try {
     const snap = await getDocs(collection(db, "participants"));
+    const todayKey = localDateKey();
     const rows = snap.docs.map(d => d.data())
       .sort((a, b) => (Number(b.totalIstighfar) || 0) - (Number(a.totalIstighfar) || 0));
     $("statCount").textContent = fmt(rows.length);
     $("statTotal").textContent = fmt(rows.reduce((s, r) => s + (Number(r.totalIstighfar) || 0), 0));
-    $("statToday").textContent = fmt(rows.reduce((s, r) => s + (Number(r.todayIstighfar) || 0), 0));
+    $("statToday").textContent = fmt(rows.reduce((s, r) => s + todayTotal(r, todayKey), 0));
     list.replaceChildren();
     if (!rows.length){
       msg.textContent = "لسا ما في مشاركين دخلوا من الموقع.";
@@ -221,24 +231,27 @@ async function loadParticipants(){
     for (const r of rows){
       const row = document.createElement("div"); row.className = "prow";
       const name = document.createElement("div"); name.className = "pname";
-      name.textContent = r.name || r.email || "مشارك";
+      name.textContent = r.displayName || r.email || "مشارك";
       row.appendChild(name);
-      if (r.email && r.name){
+      if (r.email && r.displayName){
         const email = document.createElement("div"); email.className = "pemail";
         email.textContent = r.email;
         row.appendChild(email);
       }
+      const wird = r.wirdToday && typeof r.wirdToday === "object" ? r.wirdToday : {};
       const nums = document.createElement("div"); nums.className = "pnums";
       const parts = [
-        ["المجموع", r.totalIstighfar],
-        ["اليوم", r.todayIstighfar],
-        ["المداومة", r.streak],
-        ["أيام الورد", r.wirdDays]
+        ["المجموع", fmt(r.totalIstighfar)],
+        ["اليوم", fmt(todayTotal(r, todayKey))],
+        ["الأسبوع", fmt(r.weekIstighfar)],
+        ["المداومة", fmt(r.streakDays) + " يوم"],
+        ["ورد اليوم", fmt(wird.read) + " / " + fmt(wird.total) + (wird.done ? " ✅" : "")],
+        ["آخر نشاط", r.lastActiveDate || "—"]
       ];
       for (const [label, value] of parts){
         const span = document.createElement("span");
         span.textContent = label + ": ";
-        const b = document.createElement("b"); b.textContent = fmt(value);
+        const b = document.createElement("b"); b.textContent = value;
         span.appendChild(b);
         nums.appendChild(span);
       }
@@ -258,16 +271,12 @@ onAuthStateChanged(auth, user => {
   $("whoCard").hidden = !loggedIn;
   $("annCard").hidden = !loggedIn;
   $("sheikhCard").hidden = !loggedIn;
-  $("statsCard").hidden = !loggedIn;
+  const isAdmin = loggedIn && (user.email || "").toLowerCase() === ADMIN_EMAIL;
+  $("statsCard").hidden = !isAdmin;
   if (loggedIn){
     $("who").textContent = "داخل بحساب: " + (user.email || user.displayName || "");
     loadContent();
-    if ((user.email || "").toLowerCase() === ADMIN_EMAIL){
-      loadParticipants();
-    } else {
-      $("statsMsg").className = "msg err";
-      $("statsMsg").textContent = "إحصائيات المشاركين تظهر لحساب الأدمن فقط.";
-    }
+    if (isAdmin) loadParticipants();
   }
 });
 </script>
