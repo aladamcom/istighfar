@@ -13903,6 +13903,154 @@ try {
     align-items:center;font-size:.86rem;font-weight:900;
   }
   .wird-tools #shareWirdImage svg{width:19px;height:19px}
+
+  /* حساب المشارك العملي المختصر (احمد: «اعدادات المشارك
+     والملف الشخصي غير مناسب وغير عملي» و«ارقامه متوفرة
+     في الاحصائية»): ترويسة بسطر واحد، أزرار عملية،
+     مفاتيح، وبلا شرح مزايا وبلا أرقام مكررة */
+  .account-meta{
+    display:block;font-weight:700;font-size:.8rem;
+    line-height:1.65;color:var(--muted);
+  }
+  .account-meta[hidden]{display:none!important}
+  .account-benefits{
+    grid-template-columns:1fr 1fr;gap:7px;padding:2px 0 10px;
+  }
+  .account-benefits li{
+    align-items:center;gap:8px;padding:8px 10px;
+    border:1.5px solid var(--line);border-radius:14px;
+    background:#f7fbf8;
+  }
+  .account-benefit-icon{width:30px;height:30px}
+  .account-benefit-text strong{font-size:.86rem;line-height:1.5}
+  html[data-theme="dark"] .account-benefits li{
+    background:#101b15;border-color:#26382e;
+  }
+  .account-actions{display:grid;grid-template-columns:1fr 1fr}
+  .account-actions .setting-action{flex:none;min-height:44px}
+  .account-actions #accountLogoutBtn{grid-column:1/-1}
+  .account-delete-row{
+    padding:10px 0 4px;border-top:1.5px solid var(--line);
+    margin-top:4px;
+  }
+  html[data-theme="dark"] .account-delete-row{border-top-color:#26382e}
+  .account-delete-row .account-delete{
+    width:100%;min-height:42px;border-color:#e3b7b0;
+    background:#fff;color:#b03a2e;
+  }
+  .account-delete-row .account-delete.armed{
+    background:#b03a2e;border-color:#b03a2e;color:#fff;
+  }
+  html[data-theme="dark"] .account-delete-row .account-delete{
+    background:#152219;border-color:#5c3530;color:#e89a90;
+  }
+  html[data-theme="dark"] .account-delete-row .account-delete.armed{
+    background:#8c2f24;border-color:#8c2f24;color:#fff;
+  }
+  .account-privacy{padding:2px 2px 8px}
+  .account-privacy summary{
+    cursor:pointer;font-weight:900;font-size:.88rem;
+    color:var(--green-deep);padding:6px 0;list-style:none;
+  }
+  .account-privacy summary::-webkit-details-marker{display:none}
+  .account-privacy summary::after{content:" ▾";color:var(--muted)}
+  .account-privacy[open] summary::after{content:" ▴"}
+  html[data-theme="dark"] .account-privacy summary{color:#a9e6c4}
+  /* موافقة الخصوصية قبل إنشاء الحساب (احمد: «فقرة
+     الخصوصية عند الاشتراك يوافق عليها عشان الشؤون
+     القانونية وتكون متوفرة لما بده اياها تفتحله»):
+     مربع موافقة عند كل مدخل دخول، وزر الدخول لا يعمل
+     بدونه، و«سياسة الخصوصية» تفتح النص الكامل */
+  .privacy-consent{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    padding:8px 2px 10px;font-weight:800;font-size:.9rem;
+    color:var(--ink);
+  }
+  .privacy-consent[hidden]{display:none!important}
+  .privacy-consent input[type="checkbox"]{
+    width:21px;height:21px;flex:none;margin:0;
+    accent-color:var(--green);cursor:pointer;
+  }
+  .privacy-consent label{cursor:pointer}
+  .privacy-link{
+    border:0;background:transparent;padding:2px 0;cursor:pointer;
+    font:inherit;font-weight:900;color:var(--green);
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  html[data-theme="dark"] .privacy-link{color:#7fd6a8}
+  .signin-strip .privacy-consent{flex:1 1 100%;padding:2px 2px 4px}
+  .messages-gate .privacy-consent{justify-content:center}
+  .leaderboard-consent{justify-content:center}
+  .account-privacy-btn{
+    display:flex;align-items:center;justify-content:space-between;
+    width:100%;border:0;background:transparent;cursor:pointer;
+    font:inherit;font-weight:900;font-size:.92rem;
+    color:var(--green-deep);padding:10px 2px;text-align:start;
+  }
+  .account-privacy-btn span{color:var(--muted);font-weight:900}
+  html[data-theme="dark"] .account-privacy-btn{color:#a9e6c4}
+  /* ورقة سياسة الخصوصية: النص الكامل، تُفتح من مربع
+     الموافقة ومن «الخصوصية» بالملف الشخصي متى أراد */
+  .privacy-sheet{
+    max-height:min(86vh,760px);overflow-y:auto;
+    text-align:start;
+  }
+  .privacy-sheet h3{text-align:center}
+  .privacy-sheet h4{
+    margin:14px 0 4px;font-weight:900;font-size:.95rem;
+    color:var(--green-deep);
+  }
+  .privacy-sheet p{
+    margin:0;font-weight:600;font-size:.92rem;
+    line-height:1.95;color:var(--ink);
+  }
+  html[data-theme="dark"] .privacy-sheet h4{color:#a9e6c4}
+  .account-extra-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 0 10px}
+  .account-extra-actions .setting-action{min-height:42px}
+
+  /* قائمة خيارات مشاركة الورد من زر المشاركة نفسه
+     (احمد: «بدي الغيه واضيفه لزر المشاركة»): ورقة سفلية
+     بهوية الصفحة — مشاركة الرابط، صورة الورد، نسخ الرابط */
+  .wird-share-menu{position:fixed;inset:0;z-index:120}
+  .wird-share-menu[hidden]{display:none!important}
+  .wird-share-backdrop{
+    position:absolute;inset:0;background:rgba(8,40,30,.45);
+  }
+  .wird-share-sheet{
+    position:absolute;inset-inline:0;bottom:0;margin:0 auto;
+    max-width:520px;background:#fdf8ec;color:var(--ink);
+    border-radius:26px 26px 0 0;padding:18px 18px 26px;
+    border-top:3px solid #c19a4b;
+    box-shadow:0 -18px 44px rgba(8,40,30,.3);
+    display:grid;gap:10px;
+  }
+  .wird-share-sheet h3{
+    margin:0;text-align:center;font-weight:900;
+    font-size:1.05rem;color:var(--green-deep);
+  }
+  .wird-share-option{
+    display:flex;align-items:center;gap:12px;width:100%;
+    border:1.5px solid #d8e6dc;border-radius:18px;background:#fff;
+    padding:13px 16px;min-height:56px;cursor:pointer;
+    font:inherit;font-weight:900;font-size:.96rem;
+    color:var(--green-deep);text-align:start;
+  }
+  .wird-share-option small{
+    display:block;font-weight:700;font-size:.8rem;
+    color:var(--muted);line-height:1.6;
+  }
+  .wird-share-option svg{width:23px;height:23px;flex:none;color:var(--green)}
+  .wird-share-option:active{background:#eef7f1}
+  .wird-share-cancel{
+    border:0;background:transparent;font:inherit;
+    font-weight:900;font-size:.92rem;color:var(--muted);
+    padding:8px;min-height:42px;cursor:pointer;
+  }
+  html[data-theme="dark"] .wird-share-sheet{background:#101b15}
+  html[data-theme="dark"] .wird-share-sheet h3{color:#a9e6c4}
+  html[data-theme="dark"] .wird-share-option{
+    background:#152219;border-color:#26382e;color:#a9e6c4;
+  }
 </style>
 </head>
 <body>
@@ -13991,6 +14139,13 @@ try {
           <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
           <span>الدخول بجوجل</span>
         </button>
+        <div class="privacy-consent" data-privacy-consent-row hidden>
+          <input type="checkbox" class="privacy-consent-check"
+                 id="privacyConsentCheckStrip">
+          <label for="privacyConsentCheckStrip">أوافق على</label>
+          <button type="button" class="privacy-link"
+                  data-privacy-open>سياسة الخصوصية</button>
+        </div>
         <button type="button" class="signin-strip-close"
                 id="signinStripClose" aria-label="إخفاء دعوة الدخول">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
@@ -14345,7 +14500,7 @@ try {
              والمشاركة في الشريط كما كانا -->
         <span class="wird-top-tools">
           <button type="button" class="wird-top-btn" id="copyWirdTop" aria-label="نسخ هذه الفقرة وحدها" title="نسخ هذه الفقرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span class="btn-copy-label">نسخ</span></button>
-          <button type="button" class="wird-top-btn" id="shareWirdTop" aria-label="مشاركة الورد" title="مشاركة الورد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button>
+          <button type="button" class="wird-top-btn" id="shareWirdTop" aria-label="مشاركة الورد" title="مشاركة الورد" aria-haspopup="true" aria-expanded="false" aria-controls="wirdShareMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button>
         </span>
       </div>
     </div>
@@ -14364,12 +14519,8 @@ try {
       <button type="button" id="fontUp" aria-label="تكبير الخط" title="تكبير الخط">أ+</button>
       <button type="button" id="fontDown" aria-label="تصغير الخط" title="تصغير الخط">أ−</button>
       <span class="sep" aria-hidden="true"></span>
-      <button type="button" id="shareWird" aria-label="مشاركة الورد" title="مشاركة الورد">
+      <button type="button" id="shareWird" aria-label="مشاركة الورد" title="مشاركة الورد" aria-haspopup="true" aria-expanded="false" aria-controls="wirdShareMenu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
-      </button>
-      <button type="button" id="shareWirdImage" aria-label="مشاركة الورد صورة" title="مشاركة الورد صورة">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="8.6" cy="10" r="1.7"/><path d="m4.5 18 5-5 3.2 3.2 3-3 3.8 3.8"/></svg>
-        <span>صورة</span>
       </button>
     </div>
     <div class="deck-nav">
@@ -14687,6 +14838,13 @@ try {
             الحفظ السحابي وترتيبك في لوحة المنافسة. الورد
             والمسبحة وأوقات الصلاة ومقالات الشيخ عون للجميع
             بدون حساب.</p>
+          <div class="privacy-consent" data-privacy-consent-row hidden>
+            <input type="checkbox" class="privacy-consent-check"
+                   id="privacyConsentCheckMessages">
+            <label for="privacyConsentCheckMessages">أوافق على</label>
+            <button type="button" class="privacy-link"
+                    data-privacy-open>سياسة الخصوصية</button>
+          </div>
           <button type="button" class="google-btn" id="messagesLoginBtn">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
             <span>الدخول بجوجل</span>
@@ -15022,17 +15180,25 @@ try {
             <span class="setting-text">
               <strong id="accountTitle">احفظ تقدمك</strong>
               <small class="account-sub" id="accountSub">اختياري، بضغطة واحدة</small>
+              <small class="account-meta" id="accountMeta" hidden></small>
             </span>
             <button type="button" class="google-btn" id="accountLoginBtn">
               <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
               <span>الدخول بجوجل</span>
             </button>
           </div>
+<div class="privacy-consent" data-privacy-consent-row hidden>
+            <input type="checkbox" class="privacy-consent-check"
+                   id="privacyConsentCheck">
+            <label for="privacyConsentCheck">أوافق على</label>
+            <button type="button" class="privacy-link"
+                    data-privacy-open>سياسة الخصوصية</button>
+          </div>
           <!-- مزايا الدخول العملية: ما يحصل عليه المشارك
                بحسابه فوق الورد والمسبحة والصلاة المفتوحة
                للجميع. عند الدخول تصير أيقوناتها خضراء
                وعنوانها «تعمل الآن» -->
-          <p class="account-benefits-head" id="accountBenefitsHead">ادخل بجوجل بضغطة واحدة، واحصل على:</p>
+          <p class="account-benefits-head" id="accountBenefitsHead">بدخولك بجوجل تحصل على:</p>
           <ul class="account-benefits" id="accountBenefits">
             <li>
               <span class="account-benefit-icon" aria-hidden="true">
@@ -15040,9 +15206,6 @@ try {
               </span>
               <span class="account-benefit-text">
                 <strong>حفظ سحابي واسترجاع</strong>
-                <small>إحصائياتك وإعداداتك وأذكارك الخاصة محفوظة
-                  بحسابك، وتسترجعها كما هي إذا غيّرت تلفونك
-                  أو انمسح متصفحك.</small>
               </span>
             </li>
             <li>
@@ -15051,8 +15214,6 @@ try {
               </span>
               <span class="account-benefit-text">
                 <strong>ترتيبك في لوحة المنافسة</strong>
-                <small>اعرف ترتيبك بمجموع الاستغفار عالمياً وفي
-                  دولتك، ولا يظهر اسمك فيها إلا بسماحك.</small>
               </span>
             </li>
             <li>
@@ -15061,8 +15222,6 @@ try {
               </span>
               <span class="account-benefit-text">
                 <strong>مزامنة بين أجهزتك</strong>
-                <small>مجموعك ومداومتك وتقدم وردك يتحدّث على كل
-                  جهاز تدخل منه بحسابك.</small>
               </span>
             </li>
             <li>
@@ -15071,8 +15230,6 @@ try {
               </span>
               <span class="account-benefit-text">
                 <strong>ملفك الشخصي</strong>
-                <small>حدّث اسمك ودولتك وصورتك — من جوجل أو من
-                  اختيارك — ورقم تلفونك، وكله اختياري.</small>
               </span>
             </li>
             <li>
@@ -15081,8 +15238,6 @@ try {
               </span>
               <span class="account-benefit-text">
                 <strong>راسل الأدمن</strong>
-                <small>أرسل رسالة أو صوراً للأدمن من حسابك،
-                  تصله وحده مع اسمك ولا يراها مشارك آخر.</small>
               </span>
             </li>
           </ul>
@@ -15092,22 +15247,21 @@ try {
             <button type="button" class="setting-action"
                     id="accountSyncBtn">زامن الآن</button>
             <button type="button" class="setting-action"
+                    id="accountMessagesBtn">رسائلي</button>
+            <button type="button" class="setting-action"
                     id="accountLogoutBtn">تسجيل الخروج</button>
-            <button type="button" class="setting-action account-delete"
-                    id="accountDeleteBtn">حذف بياناتي</button>
           </div>
           <!-- ملف المشارك الشخصي: تحديث اختياري كله —
                الاسم والدولة ورقم التلفون، والصورة من جوجل
                أو من جهازه أو بدون صورة -->
           <div class="account-profile-row" id="accountProfileRow" hidden>
             <span class="account-profile-text">
-              <strong>ملفي الشخصي</strong>
-              <small>الاسم والصورة والدولة ورقم التلفون —
-                كله اختياري، حدّثه إذا بتحب</small>
+              <strong>تعديل ملفي</strong>
+              <small>الاسم والصورة والدولة ورقم التلفون — كله اختياري</small>
             </span>
             <button type="button" class="setting-action account-profile-toggle"
                     id="accountProfileBtn" aria-expanded="false"
-                    aria-controls="profilePanel">حدّث بياناتي</button>
+                    aria-controls="profilePanel">عدّل</button>
           </div>
           <div class="profile-panel" id="profilePanel" hidden>
             <div class="profile-photo-row">
@@ -15153,11 +15307,9 @@ try {
                        placeholder="+962 7X XXX XXXX">
               </div>
             </div>
-            <p class="profile-note">كله اختياري، وتقدر تتركه فاضياً
-              أو تمسحه بأي وقت. رقم تلفونك يظهر للأدمن وحده ولا
-              يظهر في لوحة المنافسة أبداً. اسمك وصورتك ودولتك لا
-              تظهر في اللوحة إلا إذا سمحت بظهورك فيها من المفتاح
-              تحت.</p>
+            <p class="profile-note">رقم تلفونك للأدمن وحده، واسمك
+              وصورتك ودولتك لا تظهر في لوحة المنافسة إلا بسماحك
+              من المفتاح تحت.</p>
             <button type="button" class="setting-action profile-save"
                     id="profileSaveBtn">حفظ بياناتي</button>
             <p class="profile-status" id="profileStatus" role="status"
@@ -15166,10 +15318,8 @@ try {
           <div class="account-board-row" id="accountBoardRow" hidden>
             <span class="account-board-text">
               <strong>الظهور في لوحة المنافسة</strong>
-              <small id="accountBoardSub">بسماحك يظهر اسمك وصورتك
-                إن اخترتها ودولتك ومجموع استغفارك وترتيبك
-                عالمياً وفي دولتك، دون بريدك ورقم تلفونك.
-                بدون سماحك لا تظهر لأحد.</small>
+              <small id="accountBoardSub">بسماحك يظهر اسمك ودولتك
+                ومجموعك وترتيبك، دون بريدك ورقمك.</small>
             </span>
             <button type="button" class="auto-enable-switch"
                     id="accountBoardSwitch" role="switch"
@@ -15178,20 +15328,23 @@ try {
           </div>
           <button type="button" class="setting-action account-board-open"
                   id="accountLeaderboardBtn">افتح لوحة المنافسة</button>
-          <div class="account-extra-actions">
-            <button type="button" class="setting-action"
-                    id="accountMessagesBtn">رسائلي</button>
-            <button type="button" class="setting-action"
-                    id="accountSheikhBtn">مقالات الشيخ عون</button>
+          <div class="account-board-row" id="accountAutoSyncRow" hidden>
+            <span class="account-board-text">
+              <strong>المزامنة التلقائية</strong>
+              <small id="accountAutoSyncSub">تُحفظ تغييراتك بحسابك
+                أثناء استعمالك، دون ضغط «زامن الآن».</small>
+            </span>
+            <button type="button" class="auto-enable-switch"
+                    id="accountAutoSyncSwitch" role="switch"
+                    aria-checked="true"
+                    aria-label="المزامنة التلقائية"><i></i></button>
           </div>
-          <p class="account-note" id="accountNote">الورد والمسبحة
-            وأوقات الصلاة للجميع بدون حساب. بدون دخول تبقى
-            إحصائياتك وإعداداتك على جهازك وحده، ولا تدخل الحفظ
-            السحابي ولا لوحة المنافسة. عند الدخول يظهر اسمك
-            وبريدك ودولتك التقريبية للأدمن فقط — تُعرف الدولة
-            تلقائياً من منطقة جهازك الزمنية أو موقع الصلاة،
-            بدون عنوان دقيق ودون سؤالك — وفي اللوحة لا تظهر
-            إلا بسماحك.</p>
+          <button type="button" class="account-privacy-btn"
+                  data-privacy-open>الخصوصية<span aria-hidden="true">‹</span></button>
+          <div class="account-delete-row" id="accountDeleteRow" hidden>
+            <button type="button" class="setting-action account-delete"
+                    id="accountDeleteBtn">حذف بياناتي</button>
+          </div>
         </div>
 
         <h3 class="settings-head">المظهر</h3>
@@ -15826,6 +15979,76 @@ try {
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
+
+<!-- سياسة الخصوصية كاملة: يوافق عليها المشارك عند
+     الاشتراك، وتبقى متوفرة يفتحها متى أراد -->
+<div class="wird-share-menu" id="privacySheet" hidden>
+  <div class="wird-share-backdrop" id="privacySheetBackdrop"></div>
+  <div class="wird-share-sheet privacy-sheet" role="dialog"
+       aria-modal="true" aria-labelledby="privacySheetTitle">
+    <h3 id="privacySheetTitle">سياسة الخصوصية</h3>
+    <h4>بدون حساب</h4>
+    <p>الورد والمسبحة وأوقات الصلاة ومقالات الشيخ عون للجميع
+      بدون حساب. وبدون دخول تبقى إحصائياتك وإعداداتك وأذكارك
+      على جهازك وحده، ولا تدخل الحفظ السحابي ولا لوحة
+      المنافسة ولا الرسائل.</p>
+    <h4>عند إنشاء الحساب والدخول بجوجل</h4>
+    <p>الدخول بجوجل اختياري، وبموافقتك على هذه السياسة
+      وإتمام الدخول يُنشأ حسابك. الحفظ السحابي والمزامنة
+      يعملان تلقائياً ما لم توقف المزامنة التلقائية من
+      إعدادات حسابك: إحصائياتك وإعداداتك وأذكارك الخاصة
+      محفوظة بحسابك وتسترجعها على أي جهاز تدخل منه.</p>
+    <h4>ما يظهر للأدمن</h4>
+    <p>يظهر للأدمن اسمك وبريدك ودولتك التقريبية — تُعرف
+      الدولة تلقائياً من منطقة جهازك الزمنية أو موقع الصلاة،
+      بدون عنوان دقيق ودون سؤالك — مع إحصائيات استغفارك
+      ونشاطك، لمتابعة المشاركين وإحصائيات الموقع.</p>
+    <h4>لوحة المنافسة</h4>
+    <p>في لوحة المنافسة لا تظهر إلا بسماحك من مفتاح
+      «الظهور في لوحة المنافسة» في حسابك، ويبقى ظهورك حتى
+      توقفه أو تحذف بياناتك. وإن سمحت ظهر اسمك وصورتك إن
+      اخترتها ودولتك ومجموع استغفارك وترتيبك، دون بريدك
+      ورقم تلفونك، وإيقاف المفتاح يخفي اسمك فوراً.</p>
+    <h4>ملفك الشخصي ورقم تلفونك</h4>
+    <p>ملفك الشخصي اختياري كله: اسمك وصورتك من جوجل أو من
+      اختيارك ودولتك ورقم تلفونك. رقم تلفونك للأدمن وحده
+      ولا يظهر في لوحة المنافسة ولا لأي مشارك آخر.</p>
+    <h4>رسائلك للأدمن</h4>
+    <p>رسائلك وصورك المرفقة تصل الأدمن وحده مع اسمك، وقد
+      يقرأها ويرد عليها مشرف يفوّضه الأدمن للرد على
+      الرسائل، ولا يراها أي مشارك آخر. وردود الأدمن أو
+      المشرف تصلك في قسم «رسائلي» داخل الموقع.</p>
+    <h4>تسجيل الخروج وحذف بياناتك</h4>
+    <p>تسجيل الخروج يوقف المزامنة وتبقى بياناتك المحفوظة
+      بحسابك كما هي حتى تعود. و«حذف بياناتي» من إعدادات
+      حسابك يمسح ما حُفظ في حسابك ورسائلك معه، ولا يمكن
+      التراجع عنه.</p>
+    <button type="button" class="wird-share-cancel"
+            id="privacySheetClose">إغلاق</button>
+  </div>
+</div>
+<!-- خيارات مشاركة الورد من زر المشاركة: الرابط أو الصورة أو نسخ الرابط -->
+<div class="wird-share-menu" id="wirdShareMenu" hidden>
+  <div class="wird-share-backdrop" id="wirdShareBackdrop"></div>
+  <div class="wird-share-sheet" role="dialog" aria-modal="true"
+       aria-label="مشاركة الورد">
+    <h3 id="wirdShareMenuTitle">مشاركة الورد</h3>
+    <button type="button" class="wird-share-option" id="wirdShareLinkBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
+      <span>مشاركة الرابط<small>الورد كاملاً مع رابط الموقع</small></span>
+    </button>
+    <button type="button" class="wird-share-option" id="wirdShareImageBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="8.6" cy="10" r="1.7"/><path d="m4.5 18 5-5 3.2 3.2 3-3 3.8 3.8"/></svg>
+      <span>مشاركة صورة الورد<small>صورة بهوية الصفحة ورمز QR</small></span>
+    </button>
+    <button type="button" class="wird-share-option" id="wirdShareCopyBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>
+      <span>نسخ الرابط<small>رابط الموقع وحده</small></span>
+    </button>
+    <button type="button" class="wird-share-cancel" id="wirdShareCancelBtn">إلغاء</button>
+  </div>
+</div>
+
 
 <script>
 var WIRDS = {"sunday": ["اللَّهُمَّ إني أستغفرك لِكل ذنبٍ علِمتـُهُ من نفسي فأُنسيتـُهُ أو ذكرتـُهُ أو تعمَّدتُهُ أو أخطأتـُهُ وهو مما لا شكَّ أنك سائِلي عنه وأنَّ نفسي به مُرتَهنة لَديك وإن كنت قد نسيتـُهُ وغفَلتْ عنه نفسي فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين", "اللَّهُمَّ إني أستغفرك لِكل ذنبٍ واجهتـُك فيه وقد أيقـَنتُ أنـَّك تراني عليه فنوَيتُ أن أتوبَ إليك منهُ فأُنسيتُ أن أستغفرَك منهُ قد أنسانيه الشيطانُ فصلِّ ياربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين", "اللَّهُمَّ إني أستغفرك لِكل ذنبٍ دخلتُ فيه بحسنِ ظنـِّي فيك أنك لا تعذِّبـُني عليه، ورَجوَتك فأقدمتُ عليه وقد عوَّلتْ نفسي على معرفتي بكرمك أن لا تفضحني به بعد إذ سترتـَهُ عليَّ فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين", "اللَّهُمَّ إني أستغفرك لِكل ذنبٍ استوجبتُ به منك ردَّ الدُّعاء وحرمانَ الإجابةِ وخيبةَ الطَّمع وانقطاع الرجاء فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين", "اللَّهُمَّ إني أستغفرك لِكل ذنبٍ يُورثُ الأسقامِ والضَّنا ويُوجب النقَمَ والبلاء ويكون يوم القيامة حسرةً وندامةً فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين", "اللَّهُمَّ إني أستغفرك لِكل ذنبٍ يُعقبُ الحسرةَ ويُورثُ النـَّدامةَ ويحبسُ الرزقَ ويرُدُّ الدُّعاء فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين", "اللَّهُمَّ إني أستغفرك لِكل ذنبٍ مدحتـُهُ بلساني أو أضمرتـُهُ بجنَاني أو هشَّت إليه نفسي، أو أثبتـُّهُ بلساني أو أتيتـُهُ بفعالي أو كتبتـُهُ بيدي أو ارتكبتـُهُ بقوَّتي أو أغريتُ به أحداً من عبادك فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين", "اللَّهُمَّ إني أستغفرك لِكل ذنبٍ خلَوتُ به في ليلي ونهاري وأرخَيتَ عليَّ فيه الأستارَ حيثُ لا يراني فيه إلا أنت يا جبَّارُ فارتابت نفسي فيه وتحيَّرتُ بين تركي له لخوفِكَ وانتهاكي لهُ لِحُسن الظنِّ فيك، فسَوَّلت لي نفسي الإقدامَ عليه وأنا عارفٌ بمعصيتي فيه لك فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين", "اللهُمَّ إني أستغفرك لِكل ذنبٍ استـَقللتـُهُ فاستعظمتـَه واستصغَرتـُهُ فاستكبَرتـَهُ، أوردني فيه جهلي به فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين", "اللَّهُمَّ إني أستغفرك لِكل ذنبٍ أضللتُ به أحداً من خلقك أو أسأتُ به إلى أحدٍ من بريَّتك أو زيَّنتهُ لي نفسي أو أشرتُ به إلى غيري أو دللتُ عليه بسهوي أو أصررتُ عليه بعمدي أو أقمت عليه بجهلي فصلِّ يا ربِّ وسلـّم وبارك على سيِّدنا محمد وعلى آل سيـِّدنا محمد واغفِره لي يا خير الغافرين"], "monday": ["اللهُمَّ إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ خُنْتُ فيه أَمَانتي، أو حَسَّنَتْ نفسي لي فِعْلَهُ، أو قَدَّمْتُ فيه عليكَ شَهْوتي، أو آثَرْتُ فيه لذَّتي, أو سَعَيتُ فيه لِغَيرِي، أو اسْتَغْويتُ إليهِ مَنْ تَابَعَنِي, أو كَابَرْتُ فيه مَنْ مَانَعَنِي، أو قَهَرْت عليهِ مَنْ غَالَبَنِي, أو غُلِبتُ عَلَيهِ بِفِكْرَتِي أو اسْتَزَلَّني إليه مَيلِي, فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهُمَّ إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ اسْتَعَنْتُ عليه بِحِيلَةٍ تُدْنِي مِنْ غَضَبِكَ، أو اسْتَظْهَرْتُ بِنَيلِهِ على أهلِ طَاعَتِكَ، أو اسْتَمَلْتُ بهِ أحَدًا من خَلْقِكَ إلى مَعْصِيَتِكَ، أَو رُمْتُهُ أو رَاءَيْتُ بِهِ عِبَادَكَ، أو لَبَّسْتُ عليهم بِفِعَالِي، كأني بِحِيلَتِي أريدُكَ والمُرَادُ بِهِ مَعْصِيَتُكَ، والهوى مُنْصَرِفٌ عن طَاعَتِكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهُمَّ إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ كَتَبْتَهُ عَلَيَّ بسببِ عُجْبٍ كانَ مِنِّي أو رِيَاءٍ، أو سُمْعَةٍ أو حِقْدٍ أو شَحْنَاءَ، أو خِيَانَة أو خُيَلَاء، أو فَرَح أو مَرَح أو تَرَح، أو عِنْدٍ أو حَسَدٍ أو شُحٍّ أو سخاء، أو ظُلْمٍ أو حيلةٍ أو سَرِقَةٍ، أو كَذِبٍ أو غِيبَةٍ أو لَهْوٍ أو نَمِيمَةٍ أو لَعِبٍ أو أي نوع من الأنواع، مما تُكْتَسَبُ بِمِثْلِهِ الذُّنوبُ، ويكونُ في اتِّبَاعه العَطبُ والحُوبُ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهُمَّ إني أستغفرُكَ لكلِّ ذنبٍ رَهِبْتُ فيه سواكَ وعادَيتُ فيه أولياءكَ وَوَالَيتُ فِيهِ أَعْدَاءَكَ، وخَذَلْتُ فيه أَحِبَّاءَكَ، وتَعَرَّضْتُ فِيهِ لِشَيءٍ مِنْ غَضَبِكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهُمَّ إني أستغفرُكَ لكُلِّ ذَنبٍ سَبَقَ في عِلْمِكَ أَنِّي فاعلُه بِقُدْرَتِكَ التي قَدَرْتَ عَلَيَّ واقْتَدَرْتَ بها على كُلِّ شيء، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهُمَّ إني أستغفرُكَ لكل ذنب تُبْتُ إليكَ منهُ ثم عُدْتُ فيه ونَقَضْتُ العهدَ فيما بيني وبينكَ جُرْأَةً مِنِّي عَليكَ لمعرفتي بعفوكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهُمَّ إني أستغفرُكَ لكل ذنبٍ أَدْنَانِي مِنْ عَذَابِكَ أو أَنْآني عن ثوابك، أو حَجَبَ عَنِّي رَحْمَتَك أو كَدَّرَ عَليَّ نعمَتَكَ فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهُمَّ إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ حَلَلْتُ به عَقْدًا شَدَدْتَهُ أو شَدَدْتُ بِهِ عَقْدًا حَلَلْتَهُ أو حُرِمْتُ بِهِ خَيرًا وَعَدْتَهُ، أو حَرَمْتُ به نفسًا خَيرًا تَسْتَحِقُّه، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهُمَّ إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ ارتكبته بشمولِ عَافِيَتِكَ أو تَمَكَّنْتُ منهُ بِفَضْلِ نِعْمَتِكَ، أو تَقَوَّيتُ به على دَفْع سُوءٍ عَنِّي، أو مَدَدتُ إليه يدي بسبوغِ رِزْقِكَ عَلَيَّ، أو إلى خَيرٍ أَرَدْتُ بهِ وَجْهَكَ الكريم فَخَالَطَنِي فيه شُحُّ نفسي بما ليس فيه رِضَاكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيَّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهُمَّ إِنِّي أَسْتَغْفِرُكَ لِكُلِّ ذَنْبٍ, دَعَاني إليهِ الترخُّص والحِرصُ فَرغبتُ فيه وَحَلَّلْتُ لنفسي ما هو مَحَرَّمُ عندَكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ, وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين."], "tuesday": ["اللهم إني أستغفرك لكل ذنب، خفي على خلقك ولم يعزب عنك فاستقلْتُكَ منه فأَقَلْتَني ثم عدت فيه فسترته علي، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنب خَطوْتُ إليه بِرِجلي، أو مددت إليه يدي، أو تأمَّلْتُهُ بِبَصري، أو أصغيت إليه بأذني، أو أنْطَقْتُ به لساني، أو أتْلفتُ فيه ما رزقتني، ثم استرزقتك على عصياني فرزقتني، ثم استعنت برزقك على عصيانك فسترته عليَّ، وسألتك الزيادة فلم تحرمني، ثم جاهرتك بعد الزيادة فلم تفضحني، فلا أزال مصراً على عصيانك، ولا تزال عائداً عليَّ بحلمك وإحسانك يا أكرم الأكرمين، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنب يُوجِبُ عليَّ صغيرُهُ أَليمَ عذابِك، وَيُحِلُّ بي كبيرُهُ شديدَ عِقابكِ، وفي اتِّباعِهِ تعجيلُ نِقْمَتِكَ، وفي الإصرار عليه زوال نعمتِكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنبٍ لم يطَّلِعْ عليهِ أحدٌ سواك ولم يعلم به أحدٌ غَيْرُك، مما لا يُنْجيني منه إلا عفوك، ولا يسعه إلا مغفرتك وحِلْمُك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنبٍ يُزيلُ النِّعَم، ويُحِلُّ النِّقَم ويَهْتِكُ الحُرَمَ، ويُورِث النَّدَم، ويُطيلُ السَّقَم، ويُعَدِّلُ الأَلَم، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ, وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنب يَمحقُ الحسنات وُيضاعِفُ السَّيِّئات ويُحِلُّ النَّقَمات ويُغْضِبُك يا ربَّ السَّماوات، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنب أنت أحقُّ بِمَغفِرتِه إِذْ كنتَ أولى بسترِهِ، فإنّك أهل التقوى وأهل المغفرة.. فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إنّي أستغفرك لكل ذنبٍ ظَلَمْتُ بِِسَبِبهِ ولياً من أوليائك مساعدةً لأعدائك وميلاً مع أهل معصيتك على أهل طاعتك فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنب ألبسني كثرة انهماكي فيه ذِلة وآيَسَني من جودِ رحمتك أو قَصُرَ بِيَ البَأْسُ عن الرُّجوع ليُعَرِّفَني بعظيم جُرمي، وسوءِ ظَنِّي بنفسي، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنب أوْرَثَني الهَلَكة لولا حلمُكَ ورحمتك، وأدخلني دار البَوَارِ لولا نعمتُك، وسَلَك بي سبيل الغَيِّ لولا إرشادُكَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ، وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين."], "wednesday": ["اللهم إني أستغفرك لكل ذنب يكون من اجْترائه قطع الرجاء، وَردُّ الدعاء، وتَوارُد البلاء، وتَرادُف الهموم وتَضاعُف الغموم فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي ياخَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنب يَرُدُّ عنك دُعائي ويَقطع منك رجائي ويُطيل في سَخَطِك عنائي، ويُقَصِّر بي عنك أملي، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنب يُميتُ القلب، ويُشعِلُ الكَرْبَ ويُشغِلُ الفِكر، ويُرضي الشيطان، ويُسخِطُ الرحمن، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنب يُعقِبُ اليَأْسَ من رحمتك، والقُنوطَ من مغفرتك، والحِرمان من سَعَةِ ما عندك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنب مَقَتُّ عليه نفسي إجلالاً لك وأظْهَرْتُ لك التوبة فقَبِلْتَ، وسألتُكَ العفو فَعَفَوْتَ، ثم عاد بيَ الهوىٰ إلى مُعاوَدَتِهِ طَمَعاً في رحمتك وكرم عفوك، ناسِياً لِوَعيدِك راجيا لِجميلِ وَعْدِك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لِكُلِّ ذنب يُوجِبُ سواد الوجه يوم تَبْيَضُّ وُجوهُ أوليائِك، وتَسْوَدُّ وُجوه أعدائك إذا أقبل بعضهم على بعض يتلاوَمُون فتقول: \"لا تَختَصِموا لَديَّ وقد قدَّمْتُ إليكم بالوعيد (ق:28) فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنب فَهِمْتُه وصَمَتُّ عنه حياءً منك عند ذِكرِه، وكَتمْتُه في صدري، وعَلِمْتَهُ مِنِّي، فإنك تعلم السِرَّ وأَخْفىٰ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ واغفره لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنب يُبَغِّضُني إلى عبادك، ويُنَفِّرُ عَنِّي أولياءك، ويُوحِشُنِي من أهل طاعتك بوَحشةِ المعاصي، ورُكوبِ الحُوب، وارتكابِ الذنوب، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ, وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أستغفرك لكل ذنبٍ يَدْعو إلى الكُفر ويُطيلُ الفِكرَ، ويُورِثُ الفقر، ويَجْلِبُ العُسْرَ، ويَصُدَّ الخير، ويَهتِك السِّترَ، ويَمنَع اليُسر، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين.", "اللهم إني أَسْتَغْفِرُك لكل ذنب يدني الآجال، ويقطع الآمال، ويَشينُ الأعمالَ، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين"], "thursday": ["اللهم إني أستغفرك لكل ذنب يُدَنِّسُ مني ما طَهَّرتَه، ويَكشفُ عنّي ما سَترته، أو يُقَبِّحُ مني ما زَيَّنتَه، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنب لا يُنالُ به عَهدُك ولا يُؤْمَنُ معه من غضَبِك، ولا تنزل به رحمَتُك، ولا تدوم معه نِعمتُك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنبٍ استَخفيْتُ به في ضوء النهار عن عبادك، وبادرتك به في ظلمة الليل جُرأْةً مِنِّي عَليْك، على أَنِّي أعلم السٍرَّ عٍنْدَكَ علانية، وأن الخَفِيَّةَ عِندك بارزة، وأنه لا يَمنَعُ مِنك مانعٌ، ولا يَنفعُ عندك مال ولا بنون، إلا من أتاك بقلب سليم، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنب يُورِث النِّسيان لِذِكركَ أو يُعقِبُ الغفلة عن تحذيرك أو يتمادى به الأمن من مَكرِك، أو يُؤَيِّسُني من خير ما عِندك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنب لَحِقَني بسبب عَتبي عليك في احتباس الرزق علي، وشِكايَتي منك، وإعراضي عنك، وميلي إلى عبادك بالاسْتِكانة لهم والتَّضرِّع إليهم، وقد أَسْمعتَني قولك في محكم كتابك: \" فما استكانوا لربهم وما يَتَضرَّعون\" (المؤمنون:76) فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنب لَزِمَني بِسبب كُربةٍ استعنتُ عِندها بِغيركَ، واستَغثتُ فيها بِسواك، واشتددت فيها بعبدٍ من عبادك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنب حَملني عليه الخوف من غيرِكَ، أو دعاني إلى التَّضرُّعِ بأحد من خلقك، أو اِستمالني إلى الطَّمع فيما عند غيرِك، فآثرتُ طاعتَهُ في مَعصيتكَ اِستِجلاباً لما في يده وأنا أعلم بحاجتي إليك كما لا غنى لي عنك، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنب مَثَّلَتْ لي نفسي استِقلالهُ، وصوَّرت لي استِصغاره، وقلَّلته حتى ورَّطَتْنِي فيه، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنب جرى به قلمك وأحاط به علمك فيَّ وعليَّ إلى آخرِ عُمري ولِجميعِ ذنوبي كلّها أوَّلها وآخرها عَمْدِها وخَطئها، وقليلها وكثيرها، صغيرها وكبيرها، دقيقها وجليلها، قديمها وحديثها، خفيِّها وعلانِيَتها، ولِما أنا به مُذنبٌ في جميع عمري، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك لكل ذنب لي، وأسألك أن تغفر لي ما أَحصيتَ عليَّ من مظالم العباد قبلي، فإنَّ لعبادك عليَّ حقوقاً ومظالم وأنا بها مُرْتَهِن. اللهم وإن كانت كثيرة فإنها في جنب عفوك يسيرة. اللهم أَيـُّما عبدٍ من عبادك أو أَمةٍ من إِمائِكَ كانت له مَظْلَمةٌ عِندي قد غَصبتُهُ عليها في أرضه أو ماله أو عرضه أو بدنه مات أو غاب أو حضر هو أو خصمُهُ يُطالِبني بها ولم أستطع أن أَرُدَّها إليه ولم أستحلِلْها منه فأسألك بكرمك وجودك وسعة ما عندك أن تُرضِهم عني ولا تجعل لهم عليَّ شيئاً يُنقِصُ حسناتي، فإن عندك ما يرضيهم عني، وليس عندي ما يرضيهم عني، ولا تجعل يوم القيامة لِسيِّئاتهم على حسناتي سبيلاً، فَصَلِّ يَا رَبِّ وسلَّمْ وَبَارِكْ عَلَى سَيِّدِنَا محمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحمَّدٍ وَاغْفِرْهُ لي يا خَيْرَ الغَافِرين", "اللهم إني أستغفرك بهذا الاستغفار في وقتي هذا لي ولوالديَّ ولجميع المؤمنين والمؤمنات الأحياء منهم والأموات فأنت لنا أبد الآبدين واغفر لنا به ما كان وما هو كائنٌ إلى يوم الدين وآخر دعوانا أن الحمد لله رب العالمين.", "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه استغفاراً يزيد في كل طَرْفَةِ عينٍ وتَحْريكِ نفسٍ مائة ألف ضعف يدوم مع دوام الله، ويبقى مع بقاء الله الذي لا فناء ولا زوال ولا انتقال لملكه أبدَ الآبدين، ودَهر الدَّاهرين، سرمداً في سرمد، استجب يا هو يا من لا هو إلا هو.", "اللهم اجعله دعاء وافق إجابة ومسألة وافقت منك عطية إنك على كل شيء قدير."], "friday": ["اللهم إني أستغفرك لكل ذنبٍ قَويَ عليه بدني بِعافيتك، ونالتْهُ قُدْرَتي بِفضل نعمتك، وانْبَسطَتْ إليه يدي بِسعةِ رِزقكَ، واحْتَجبْتُ فيه عن الناس بِسِتْرِك، واتَّكلتُ فيه عند خَوفي منك على أمانك، ووثِقتُ من سَطْوَتك عليَّ فيه بِحلْمكَ، وَعَوَّلتُ فيهِ على كرم وجهك وعَفوِكَ فصلِّ يا ربِّ وسلِّم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لكل ذنبٍ يدعو إلى غضبك أو يُدني إلى سَخطك، أو يَميلُ بي إلى ما نَهيْتَني عنه، أو يُباعِدني عمّا دعوتني إليه، فصلِّ يا رب وسلم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لكل ذنبٍ اِستَمَلْتُ إليه أحداً من خلقك بِغوايتي، أو خدعته بِحيلتي، فعلَّمْتُهُ منه ما جَهِل، وزَيَّنتُ له منه ما قد عَمِل ولَقيتُكَ غداً بِأوْزاري، وأوزارٍ مع أوزاري، فصل يا رب وسلم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لكل ذنب يدعو إلى الغَيّ، ويُضِلُّ عن الرُّشْدِ، ويُقِلُّ الوَفْرَ ويَمحقُ التّالِدَ ويُخْمِلُ الذِّكْرَ، ويُقِلُّ المدد، فصلّ يا ربّ وسلم على سيِّدنا محمدٍ وعلى آل سيّدنا محمدٍ واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لكل ذنبٍ أَتعبْتُ فيه جَوارحي في ليلي ونهاري وقد اِسْتَتَرْتُ حياءً من عبادك بِستْركَ فلا سِتْرَ إلا ما سَترْتَني به، فصلّ يا ربّ وسلم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفرهُ لي يا خير الغافرين.", "اللهم إني أستغفركَ لكلِّ ذنبٍ رَصَدني فيهِ أَعدائي لِهَتْكي، فَصَرفْتَ كَيْدَهُم عنِّي، ولم تُعِنهم على فَضيحَتي، حتّى كأنِّي لك مُطيع، ونَصَرْتَني عليهم كأنِّي لكَ وليٌّ، فإلى متى يا رب أعصي فَتُمْهِلْني، وطالما عَصَيْتُكَ  فلم تُؤاخِذني، وسألتك على سوء فعلي فأَعْطَيتَني، فأيُّ شكرٍ عندي يقوم عِندكَ بِنعمةٍ من نعمك عليّ، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لكل ذنبٍ قدَّمتُ إليكَ تَوْبتي مِنه، وواجهتكَ بِقَسَمي وآليتُ بك وأَشهدتُ على نفسي بذلك أولياءكَ من عبادكَ أنِّي غيرُ عائدٍ إلى معصيتِك، فلما قَصَدني إليهِ بِكيْدهِ الشَّيْطانُ، ومالَ بي إليه الخُذلانُ، ودَعَتْني نفسي إلى العصيانِ، اِسْتَتَرتُ حياءً من عبادِك جرأةً مِنِّي عليكَ، وأنا أعلم أنه لا يُكْنِفني مِنكَ سَتْرٌ ولا باب، ولا يَحجُب نَظرك حجابٌ، فخالفْتُكَ إلى ما نَهَيْتَني عنه، ثم ما كشفتَ السِّترَ عنِّي، وساويْتَني بِأوْليائكَ حتى كأنِّي لا أزال لك مطيعاً ، وإلى أمرك مسرعاً، ومِن وعيدِكَ فازعاً، فلبَّسْتُ على عِبادك، ولا يعلم سريرتي غَيْرُكَ، فلم تَسِمْنِي بِغَيْرِ سمَتِهِم، بل أسْبغتَ عليَّ مثلَ نِعمتهم ثمَّ فَضَّلتني بِذٰلك عَليهِم حتى كأَنّي عِندَكَ في دَرجتِهِم وما ذاكَ إلّا لِحِلمك وفضلِ نعمتكَ عليّ، فلك الحمد يا مولاي، فأسألك يا الله كما سَترْتهُ في الدُّنيا أن لا تَفضَحني به يوم القيامة يا أرحم الراحمين، فصل يا رب وسلم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لكل ذنبٍ أسهرتُ فيه ليْلتي في لذِّتي والتَّأنِّي لإِتيانهِ، والتَّخَلُّصِ إلى وُجودِهِ، حتى إذا أصبحتُ حضرتُ إليكَ بِحليةِ الصالحين وأنا مُضمِرٌ خلافَ رضاك يا رب العالمين، فصلّ يا ربّ وسلِّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لكل ذنبٍ ظلمتُ بِسببهِ ولياً من أوليائك، ونصرتُ به عدواً من أعدائِك، أو تَكلَّمتُ فيه لغيرِ محبَّتكَ، أو نَهضْتُ فيه إلى غير طاعتك، أو ذهبتُ فيه إلى غير أمركَ، فصلّ يا ربّ وسلِّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين", "اللهم إني أستغفرك لكل ذنبٍ يُورثُ الضَّنا، وَيُحلًُ البلاء، ويُشمتُ الأعداء، وَيَكشِفُ الغِطاء، وَيَحبسُ القَطٰرَ من السماء، فصلّ يا ربّ وسلِّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين."], "saturday": ["اللهمّ إني أستغفركَ لكلِّ ذنبٍ أَلهاني عمَّا هديتني إليهِ أو أمرتني بهِ أو دلَلْتني عليه ممّا فيه الحظُّ لي والبلوغُ إلى رضاك واتِّباعِ محبّتك وإيثار القُربِ مِنك، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفرهُ لي يا خير الغافرين.", "اللهم إني أستغفرك لكل ذنبٍ نَسيتُهُ فأَحْصيتَهُ، وتَهاونْتُ بهِ فَأثبتَّهُ، وجاهرْتُ به فَسترْتَهُ عليَّ، ولو تُبْتُ إليكَ منهُ لَغَفرْتَهُ، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لكل ذنبٍ تَوقَّعْتُ منكَ قبل انقِضائِهِ تَعجيلَ العقوبةِ، فأَمهَلتني وأسْبَلتَ عليَّ سِتراً فلم أرَ في هَتْكِهِ عنِّي جُهْداً، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لِكلِّ ذَنبٍ نَهَيْتني عنه فخالفْتك إليه وحذّرتني إياهُ فَأقمْتُ عليهِ، وقَبَّحْتَه لي فَزيَّنَتْهُ لي نفسي، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لكل ذنبٍ يَصرفُ عنّي رَحمتكَ أو يُحلُّ بي نِقمتكَ، أو يَحرمَني كرامتكَ أو يُزيلُ عنِّي نِعمتَكَ ، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين.", "اللهمَّ إني أستغفرك لكل ذنبٍ عيَّرتُ بهِ أحداً من خلقك، أو قبَّحْتهُ مِن فِعلِ أحدٍ من بَرِيَّتِكَ ، ثم تَقَحَّمتُ عليه وانْتهَكْتهُ جُرأةً منٌِي عليك، فصلّ يا ربّ وسلّم على سيدنا محمد وعلى آل سيدنا محمد واغفره لي يا خير الغافرين.", "اللهمّ إني أستغفرك لكل ذنبٍ تُبتُ إليكَ مِنهُ، وأقدمْتُ على فعله فاستحييْتُ منكَ وأنا عليهِ ، ورَهِبتُكَ وأنا فيه، ثم استَقَلْتكَ مِنهُ وعُدتُ إٍليه، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين.", "اللهم إني أَستغفركَ لكلِّ ذنبٍ أغضبكَ عليَّ، ولكلِّ شيءٍ كان يجبُ عليَّ فِعلهُ بِسببِ عهدٍ عاهدْتُكَ عليهِ، أو عَقدتُهُ لكَ، أو ذمَّةٍ آليتُ بها لأجلك لا لأحدٌ من خلقكَ ، ثم نَقضْتُ ذلك من غيرِ ضرورةٍ لَزِمَتني فيهِ ، بل استزَّلَّني عن الوفاء بهِ البَطرُ ، واستحطَّنِّي عن رعايتها الأشَرُ، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين.", "اللهمّ إني أستغفرك لكلِّ ذنبٍ لَحقَني بِسبب نعمةٍ أنعمتَ بها عليَّ فتَقوَّيْتُ بها على معاصيكَ ، وخالفْتُ فيها أمرك وتقدَّمتُ بها على وعيدِكَ، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين.", "اللهم إني أستغفرك لكلِّ ذنبٍ قدَّمتُ فيهِ شَهوَتي على طاعتكَ ، وآثَرتُ فيه محَبَّتي على أمرك، فأَرضَيْتُ نَفسي بغَضَبك، وعرَّضْتُها لِسخطِكَ، إذ نَهيْتني بِنَهيكَ ، وتَقدَّمْتَ إليَّ فيه بإِنذاركَ ، وأَقَمْتَ الحُجَّةَ عليَّ فيه بوَعيدكَ ، فأستغفركَ اللهمّ وأتوب إليك، فصلّ يا ربّ وسلّم على سيدنا محمدٍ وعلى آل سيدنا محمدٍ واغفره لي يا خير الغافرين."]};
@@ -17827,21 +18050,67 @@ function wirdText(dayKey){
 /* Share the wird's text itself (no page link), through shareText:
    the phone's sheet where it works, our app sheet where the device
    refuses it. A single paragraph travels by the card's «نسخ» */
-document.getElementById("shareWird").addEventListener("click", function(){
-  shareText(
-    "ورد يوم " + DAY_NAMES[currentDay] +
-      " — استغفارات سيدي حسن البصري",
-    wirdText());
+/* زر المشاركة يفتح خياراته: الرابط أو الصورة أو نسخ
+   الرابط (احمد: «بدي الغيه واضيفه لزر المشاركة») */
+var wirdShareReturnFocus = null;
+function openWirdShareMenu(btn){
+  wirdShareReturnFocus = btn || null;
+  document.getElementById("wirdShareMenuTitle").textContent =
+    "مشاركة ورد يوم " + DAY_NAMES[currentDay];
+  document.getElementById("wirdShareMenu").hidden = false;
+  ["shareWird", "shareWirdTop"].forEach(function(id){
+    var b = document.getElementById(id);
+    if (b) b.setAttribute("aria-expanded", "true");
+  });
+  var first = document.getElementById("wirdShareLinkBtn");
+  if (first) try { first.focus({preventScroll: true}); } catch(e){}
+}
+function closeWirdShareMenu(){
+  document.getElementById("wirdShareMenu").hidden = true;
+  ["shareWird", "shareWirdTop"].forEach(function(id){
+    var b = document.getElementById(id);
+    if (b) b.setAttribute("aria-expanded", "false");
+  });
+  if (wirdShareReturnFocus)
+    try { wirdShareReturnFocus.focus({preventScroll: true}); }
+    catch(e){}
+  wirdShareReturnFocus = null;
+}
+document.getElementById("shareWird")
+  .addEventListener("click", function(){ openWirdShareMenu(this); });
+document.getElementById("wirdShareBackdrop")
+  .addEventListener("click", closeWirdShareMenu);
+document.getElementById("wirdShareCancelBtn")
+  .addEventListener("click", closeWirdShareMenu);
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" &&
+      !document.getElementById("wirdShareMenu").hidden)
+    closeWirdShareMenu();
 });
+document.getElementById("wirdShareLinkBtn")
+  .addEventListener("click", function(){
+    closeWirdShareMenu();
+    shareText(
+      "ورد يوم " + DAY_NAMES[currentDay] +
+        " — استغفارات سيدي حسن البصري",
+      wirdText(), SITE_URL);
+  });
+document.getElementById("wirdShareCopyBtn")
+  .addEventListener("click", function(){
+    closeWirdShareMenu();
+    var done = function(){
+      if (typeof showToast === "function")
+        showToast("نُسخ الرابط — الصقه أين تشاء");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(SITE_URL).then(done, done);
+    else done();
+  });
 /* بكامل الشاشة: المشاركة فوق بجانب العنوان تشارك الورد
    كله مثل زر الشريط، والنسخ فوق ينسخ الفقرة الظاهرة
    وحدها مثل نسخ بطاقتها بوضع القائمة */
-document.getElementById("shareWirdTop").addEventListener("click", function(){
-  shareText(
-    "ورد يوم " + DAY_NAMES[currentDay] +
-      " — استغفارات سيدي حسن البصري",
-    wirdText());
-});
+document.getElementById("shareWirdTop")
+  .addEventListener("click", function(){ openWirdShareMenu(this); });
 
 /* مشاركة الورد صورة (أعيد تصميمها بطلب احمد: «الصورة مش
    مناسبة بدها اعادة تصميم وبنفس الخط ويكون الرابط برضو
@@ -18003,8 +18272,12 @@ function shareWirdImageFile(btn){
     if (btn) btn.disabled = false;
   });
 }
-document.getElementById("shareWirdImage")
-  .addEventListener("click", function(){ shareWirdImageFile(this); });
+document.getElementById("wirdShareImageBtn")
+  .addEventListener("click", function(){
+    var btn = this;
+    closeWirdShareMenu();
+    shareWirdImageFile(btn);
+  });
 /* معاينة صورة الورد ببطاقة المشاركة بالإعدادات: أول ضغطة
    تعرضها، والثانية تشاركها من قائمة الهاتف */
 (function(){
@@ -25135,7 +25408,7 @@ function renderProfile(){
     var toggle = accountEl("accountProfileBtn");
     if (toggle){
       toggle.setAttribute("aria-expanded", "false");
-      toggle.textContent = "حدّث بياناتي";
+      toggle.textContent = "عدّل";
     }
     return;
   }
@@ -25198,6 +25471,84 @@ function renderProfile(){
 }
 
 function accountEl(id){ return document.getElementById(id); }
+/* موافقة سياسة الخصوصية عند الاشتراك (احمد: «فقرة
+   الخصوصية عند الاشتراك يوافق عليها عشان الشؤون
+   القانونية وتكون متوفرة لما بده اياها تفتحله»):
+   مربع موافقة عند كل مدخل دخول، وزر الدخول لا يعمل
+   بدونه. الموافقة محفوظة على الجهاز فلا تُطلب من
+   المسجّل من جديد كل دخول، ومن دخل أصلاً قبلها
+   تُحفظ موافقته عند معرفة حسابه */
+var PRIVACY_CONSENT_KEY = "istighfar-privacy-consent-v1";
+var privacyConsentSession = false;
+function privacyConsentGiven(){
+  try {
+    return !!window.localStorage.getItem(PRIVACY_CONSENT_KEY);
+  } catch(e){ return privacyConsentSession; }
+}
+function setPrivacyConsent(given){
+  privacyConsentSession = !!given;
+  try {
+    if (given)
+      window.localStorage.setItem(PRIVACY_CONSENT_KEY,
+        String(Date.now()));
+    else window.localStorage.removeItem(PRIVACY_CONSENT_KEY);
+  } catch(e){}
+}
+function renderPrivacyConsent(){
+  var given = privacyConsentGiven();
+  var show = !participantUser &&
+    (!given || privacyConsentSession);
+  document.querySelectorAll("[data-privacy-consent-row]")
+    .forEach(function(row){ row.hidden = !show; });
+  document.querySelectorAll(".privacy-consent-check")
+    .forEach(function(box){ box.checked = given; });
+  return given;
+}
+var privacyReturnFocus = null;
+function openPrivacySheet(btn){
+  privacyReturnFocus = btn || null;
+  var sheet = accountEl("privacySheet");
+  if (!sheet) return;
+  sheet.hidden = false;
+  var close = accountEl("privacySheetClose");
+  if (close) try { close.focus({preventScroll: true}); }
+    catch(e){}
+}
+function closePrivacySheet(){
+  var sheet = accountEl("privacySheet");
+  if (sheet) sheet.hidden = true;
+  if (privacyReturnFocus)
+    try { privacyReturnFocus.focus({preventScroll: true}); }
+    catch(e){}
+  privacyReturnFocus = null;
+}
+document.addEventListener("click", function(e){
+  var opener = e.target.closest
+    ? e.target.closest("[data-privacy-open]") : null;
+  if (opener) openPrivacySheet(opener);
+});
+document.addEventListener("change", function(e){
+  if (!e.target.classList ||
+      !e.target.classList.contains("privacy-consent-check"))
+    return;
+  setPrivacyConsent(e.target.checked);
+  renderAccount();
+  if (typeof renderMessagesPage === "function")
+    renderMessagesPage();
+  if (typeof currentView !== "undefined" &&
+      currentView === "leaderboard" &&
+      typeof renderLeaderboard === "function")
+    renderLeaderboard();
+});
+accountEl("privacySheetClose")
+  .addEventListener("click", closePrivacySheet);
+accountEl("privacySheetBackdrop")
+  .addEventListener("click", closePrivacySheet);
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" &&
+      !accountEl("privacySheet").hidden)
+    closePrivacySheet();
+});
 function setAccountStatus(text, kind){
   var el = accountEl("accountStatus");
   if (!el) return;
@@ -25210,51 +25561,67 @@ function renderAccount(){
   var sub = accountEl("accountSub");
   var loginBtn = accountEl("accountLoginBtn");
   var actions = accountEl("accountActions");
-  var note = accountEl("accountNote");
-  if (!title || !sub || !loginBtn || !actions || !note) return;
+  if (!title || !sub || !loginBtn || !actions) return;
+  var consentGiven = renderPrivacyConsent();
   if (participantUser){
     title.textContent = participantProfileName() || "حسابك متصل";
     sub.textContent = participantUser.email || "متصل بحساب جوجل";
     sub.classList.toggle("is-email", !!participantUser.email);
     loginBtn.hidden = true;
     actions.hidden = false;
-    note.textContent = "الحفظ السحابي والمزامنة يعملان تلقائياً: " +
-      "إحصائياتك وإعداداتك وأذكارك الخاصة محفوظة بحسابك " +
-      "وتسترجعها على أي جهاز تدخل منه. يظهر للأدمن اسمك " +
-      "وبريدك ودولتك التقريبية (من منطقة جهازك الزمنية أو " +
-      "موقع الصلاة، بدون عنوان دقيق). وفي لوحة المنافسة لا " +
-      "تظهر إلا بسماحك من المفتاح فوق، ويبقى ظهورك حتى " +
-      "توقفه أو تحذف بياناتك. ملفك الشخصي اختياري كله: " +
-      "اسمك وصورتك من جوجل أو من اختيارك ودولتك ورقم " +
-      "تلفونك — الرقم للأدمن وحده ولا يظهر في اللوحة. " +
-      "تسجيل الخروج يوقف المزامنة، و«حذف بياناتي» يمسح " +
-      "ما حُفظ في حسابك ورسائلك للأدمن معه.";
+    /* مسجّل أصلاً: موافقته محفوظة فلا تُطلب كل دخول */
+    if (!consentGiven) setPrivacyConsent(true);
   } else {
     title.textContent = "احفظ تقدمك";
     sub.textContent = "اختياري، بضغطة واحدة";
     sub.classList.remove("is-email");
     loginBtn.hidden = false;
     actions.hidden = true;
-    note.textContent = "الورد والمسبحة وأوقات الصلاة للجميع " +
-      "بدون حساب. بدون دخول تبقى إحصائياتك وإعداداتك على " +
-      "جهازك وحده، ولا تدخل الحفظ السحابي ولا لوحة " +
-      "المنافسة. عند الدخول يظهر اسمك وبريدك ودولتك " +
-      "التقريبية للأدمن فقط — تُعرف الدولة تلقائياً من " +
-      "منطقة جهازك الزمنية أو موقع الصلاة، بدون عنوان " +
-      "دقيق ودون سؤالك — وفي اللوحة لا تظهر إلا بسماحك. " +
-      "وبعد الدخول تقدر تحدّث ملفك الشخصي إذا بتحب: " +
-      "صورتك من جوجل أو من اختيارك ورقم تلفونك، وكله " +
-      "اختياري.";
   }
+  /* ترويسة مختصرة: الدولة وآخر مزامنة بسطر هادئ واحد،
+     وبلا أرقام — أرقامه في الإحصائية */
+  var meta = accountEl("accountMeta");
+  if (meta){
+    if (participantUser){
+      var country = (participantProfile &&
+        participantProfile.country) || participantSyncedCountry ||
+        (typeof participantCountry === "function"
+          ? participantCountry() : "");
+      var syncPart = participantLastSyncAt
+        ? "آخر مزامنة " + new Date(participantLastSyncAt)
+            .toLocaleTimeString("ar-EG-u-nu-latn",
+              {hour: "numeric", minute: "2-digit"})
+        : (participantAutoSyncOn()
+            ? "المزامنة التلقائية تعمل" : "المزامنة التلقائية متوقفة");
+      meta.textContent = (country ? country + " • " : "") + syncPart;
+      meta.hidden = false;
+    } else meta.hidden = true;
+  }
+  var deleteRow = accountEl("accountDeleteRow");
+  if (deleteRow) deleteRow.hidden = !participantUser;
+  var autoRow = accountEl("accountAutoSyncRow");
+  var autoSwitch = accountEl("accountAutoSyncSwitch");
+  var autoSub = accountEl("accountAutoSyncSub");
+  if (autoRow) autoRow.hidden = !participantUser;
+  if (autoSwitch){
+    autoSwitch.setAttribute("aria-checked",
+      participantAutoSyncOn() ? "true" : "false");
+    autoSwitch.disabled = !participantUser;
+  }
+  if (autoSub)
+    autoSub.textContent = participantAutoSyncOn()
+      ? "تُحفظ تغييراتك بحسابك أثناء استعمالك."
+      : "متوقفة — زامن يدوياً بزر «زامن الآن» متى شئت.";
   /* المزايا العملية: دعوة لغير الداخلين، ومفعّلة للداخلين */
   var benefits = accountEl("accountBenefits");
   var benefitsHead = accountEl("accountBenefitsHead");
-  if (benefits)
-    benefits.classList.toggle("is-on", !!participantUser);
-  if (benefitsHead)
-    benefitsHead.textContent = participantUser
-      ? "مزايا حسابك تعمل الآن:"
-      : "ادخل بجوجل بضغطة واحدة، واحصل على:";
+  /* شرح المزايا لغير المسجّل فقط وباختصار؛ المسجّل
+     يرى أدواته العملية لا شرحاً لما عنده */
+  if (benefits) benefits.hidden = !!participantUser;
+  if (benefitsHead){
+    benefitsHead.hidden = !!participantUser;
+    benefitsHead.textContent = "بدخولك بجوجل تحصل على:";
+  }
   /* شريط الرئيسية: لغير الداخلين فقط، وبعد معرفة حالتهم،
      وما أخفاه المشارك يبقى مخفياً أسبوعين */
   var strip = accountEl("signinStrip");
@@ -25268,7 +25635,8 @@ function renderAccount(){
       Date.now() - dismissedAt < 14 * 24 * 60 * 60 * 1000;
   }
   var stripBtn = accountEl("signinStripBtn");
-  if (stripBtn) stripBtn.disabled = participantBusy;
+  if (stripBtn)
+    stripBtn.disabled = participantBusy || !consentGiven;
   /* مدخل اللوحة في إحصائيتي يوضح أنها للمشاركين الداخلين */
   var entrySub = accountEl("statsLeaderboardSub");
   var entryChip = accountEl("statsLeaderboardChip");
@@ -25293,17 +25661,14 @@ function renderAccount(){
     boardSub.textContent = participantLeaderboardOptIn === null
       ? "جارٍ التحقق من اختيارك…"
       : participantLeaderboardOptIn
-        ? "أنت ظاهر في اللوحة باسمك وصورتك إن اخترتها ودولتك " +
-          "ومجموعك، دون بريدك ورقم تلفونك. أوقف المفتاح " +
-          "فيختفي اسمك فوراً."
-        : "بسماحك يظهر اسمك وصورتك إن اخترتها ودولتك ومجموع " +
-          "استغفارك وترتيبك عالمياً وفي دولتك، دون بريدك " +
-          "ورقم تلفونك. بدون سماحك لا تظهر لأحد.";
-  ["accountLoginBtn", "accountSyncBtn", "accountLogoutBtn",
+        ? "أنت ظاهر باسمك ودولتك ومجموعك، دون بريدك ورقمك."
+        : "بسماحك يظهر اسمك ودولتك ومجموعك وترتيبك، دون بريدك ورقمك.";
+  ["accountSyncBtn", "accountLogoutBtn",
    "accountDeleteBtn"].forEach(function(id){
     var btn = accountEl(id);
     if (btn) btn.disabled = participantBusy;
   });
+  loginBtn.disabled = participantBusy || !consentGiven;
   renderProfile();
 }
 function setAccountBusy(busy){
@@ -25332,13 +25697,10 @@ function participantError(e){
 function showParticipantError(e){
   var info = participantError(e);
   setAccountStatus(info.text, info.quiet ? "" : "err");
-  if (info.link){
-    var note = accountEl("accountNote");
-    if (note) note.innerHTML = "الدخول بجوجل يعمل من " +
-      "<a href=\"https://aladamcom.github.io/istighfar/\" " +
-      "rel=\"noopener\">رابط الموقع الرسمي</a>. بدون دخول تبقى " +
-      "إحصائياتك على جهازك.";
-  }
+  if (info.link)
+    setAccountStatus("الدخول بجوجل يعمل من رابط الموقع " +
+      "الرسمي: aladamcom.github.io/istighfar — بدون دخول " +
+      "تبقى إحصائياتك على جهازك.", "err");
   return info;
 }
 function loadParticipantScript(src){
@@ -26525,11 +26887,7 @@ function syncParticipantStats(force){
         var restored = plan &&
           (plan.appliedSettings || plan.appliedData);
         if (participantUser && participantUser.uid === uid){
-          var time = new Date().toLocaleTimeString(
-            "ar-EG-u-nu-latn",
-            {hour: "numeric", minute: "2-digit"});
-          setAccountStatus("إحصائياتك متزامنة ✓ آخر مزامنة " +
-            time +
+          setAccountStatus("إحصائياتك متزامنة ✓" +
             (boardOk ? "" :
               " — ولوحة المنافسة لسا غير مفعّلة من الأدمن.") +
             (backupOk ? "" :
@@ -26588,7 +26946,15 @@ function syncParticipantStats(force){
   participantSyncPromise = promise;
   return promise;
 }
+/* المزامنة التلقائية مفتاح حقيقي على هذا الجهاز: إيقافه
+   يوقف الجدولة والدورية وعند إخفاء الصفحة، و«زامن الآن»
+   اليدوي يبقى يعمل دائماً */
+function participantAutoSyncOn(){
+  try { return deviceState.participantAutoSync !== false; }
+  catch(e){ return true; }
+}
 function scheduleParticipantSync(){
+  if (!participantAutoSyncOn()) return;
   if (!participantUser || !participantDb || participantSuppressSync)
     return;
   var localKey = participantLocalKey(participantLocalDaily());
@@ -26842,10 +27208,21 @@ function renderLeaderboardMine(){
       "تلفونك، وتعرف ترتيبك هنا بمجموع استغفارك عالمياً " +
       "وفي دولتك. الورد والمسبحة وأوقات الصلاة للجميع " +
       "بدون حساب.");
+    var consentRow = document.createElement("div");
+    consentRow.className = "privacy-consent leaderboard-consent";
+    consentRow.setAttribute("data-privacy-consent-row", "");
+    consentRow.innerHTML =
+      '<input type="checkbox" class="privacy-consent-check" ' +
+      'id="privacyConsentCheckBoard">' +
+      '<label for="privacyConsentCheckBoard">أوافق على</label>' +
+      '<button type="button" class="privacy-link" ' +
+      'data-privacy-open>سياسة الخصوصية</button>';
+    box.appendChild(consentRow);
     var loginBtn = document.createElement("button");
     loginBtn.type = "button";
     loginBtn.className = "leaderboard-allow-btn";
-    loginBtn.disabled = participantBusy;
+    loginBtn.disabled = participantBusy ||
+      !privacyConsentGiven();
     loginBtn.innerHTML =
       '<svg class="google-g" viewBox="0 0 48 48" ' +
       'aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1' +
@@ -26866,6 +27243,7 @@ function renderLeaderboardMine(){
       startParticipantLogin("leaderboard");
     });
     box.appendChild(loginBtn);
+    renderPrivacyConsent();
     return;
   }
   if (participantLeaderboardOptIn === null){
@@ -27334,6 +27712,15 @@ accountEl("profileSaveBtn").addEventListener("click",
    ضغط: سطر الحالة بالإعدادات، ورسالة عابرة بغيرها */
 function startParticipantLogin(source){
   if (participantBusy || participantUser) return;
+  if (!privacyConsentGiven()){
+    setAccountStatus("وافق على سياسة الخصوصية أولاً حتى " +
+      "تقدر تنشئ حسابك وتدخل.", "err");
+    if (source !== "settings" &&
+        typeof showToast === "function")
+      showToast("وافق على سياسة الخصوصية أولاً");
+    renderPrivacyConsent();
+    return;
+  }
   participantLeaving = false;
   setAccountBusy(true);
   function tell(text, kind){
@@ -27474,20 +27861,32 @@ accountEl("accountDeleteBtn").addEventListener("click", function(){
     .then(function(){ setAccountBusy(false); });
 });
 document.addEventListener("visibilitychange", function(){
-  if (document.hidden && participantSyncTimer){
+  if (document.hidden && participantSyncTimer &&
+      participantAutoSyncOn()){
     clearTimeout(participantSyncTimer);
     participantSyncTimer = null;
     syncParticipantStats(false);
   }
 });
 window.addEventListener("pagehide", function(){
-  if (participantSyncTimer){
+  if (participantSyncTimer && participantAutoSyncOn()){
     clearTimeout(participantSyncTimer);
     participantSyncTimer = null;
     syncParticipantStats(false);
   }
 });
 setInterval(scheduleParticipantSync, 60000);
+accountEl("accountAutoSyncSwitch")
+  .addEventListener("click", function(){
+    deviceState.participantAutoSync = !participantAutoSyncOn();
+    saveDeviceState();
+    if (!participantAutoSyncOn() && participantSyncTimer){
+      clearTimeout(participantSyncTimer);
+      participantSyncTimer = null;
+    }
+    renderAccount();
+    if (participantAutoSyncOn()) scheduleParticipantSync();
+  });
 renderAccount();
 /* بعد استرجاع من الحساب وإعادة الفتح: رسالة تؤكد ما
    رجع، ورجوع لصفحته التي كان عليها قبل الاسترجاع */
@@ -27941,7 +28340,9 @@ function renderMessagesPage(){
     empty.hidden = true;
     list.hidden = true;
     var loginBtn = accountEl("messagesLoginBtn");
-    if (loginBtn) loginBtn.disabled = participantBusy;
+    if (loginBtn)
+      loginBtn.disabled = participantBusy ||
+        !renderPrivacyConsent();
     if (!participantAuthKnown){
       gate.hidden = true;
       empty.hidden = false;
@@ -28408,9 +28809,6 @@ accountEl("sheikhWordCard").addEventListener("keydown",
     e.preventDefault();
     pushView("sheikh");
   });
-accountEl("accountSheikhBtn").addEventListener("click", function(){
-  pushView("sheikh");
-});
 accountEl("accountMessagesBtn").addEventListener("click", function(){
   pushView("messages");
 });
