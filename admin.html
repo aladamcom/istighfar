@@ -329,7 +329,9 @@ function friendlyError(e){
 
 $("loginBtn").onclick = async () => {
   $("loginMsg").textContent = "";
-  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  try { await signInWithPopup(auth, provider); }
   catch(e){ $("loginMsg").className = "msg err"; $("loginMsg").textContent = friendlyError(e); }
 };
 $("logoutBtn").onclick = () => signOut(auth);
@@ -1014,17 +1016,18 @@ async function loadParticipants(){
 }
 $("statsRefresh").onclick = loadParticipants;
 
-let accessDeniedMsg = "";
-onAuthStateChanged(auth, async user => {
+onAuthStateChanged(auth, user => {
   const isAdmin = !!user && (user.email || "").toLowerCase() === ADMIN_EMAIL;
   if (user && !isAdmin){
-    accessDeniedMsg = "الدخول مرفوض: هذه اللوحة للمشرف فقط. سجّل الدخول بحساب المشرف.";
+    // Do NOT sign out: Firebase Auth is shared with the public site on this
+    // origin, so signing out here would log the participant out of the site.
+    // Just deny access, keep the dashboard hidden, and load no data.
     $("loginCard").hidden = false;
     $("app").hidden = true;
     $("bottomNav").hidden = true;
+    $("homeSummary").hidden = true;
     $("loginMsg").className = "msg err";
-    $("loginMsg").textContent = accessDeniedMsg;
-    try { await signOut(auth); } catch(e) {}
+    $("loginMsg").textContent = "الدخول مرفوض: هذه اللوحة للمشرف فقط. سجّل الدخول بحساب المشرف.";
     return;
   }
   $("loginCard").hidden = isAdmin;
@@ -1032,13 +1035,9 @@ onAuthStateChanged(auth, async user => {
   $("bottomNav").hidden = !isAdmin;
   $("homeSummary").hidden = !isAdmin;
   if (!isAdmin){
-    if (accessDeniedMsg){
-      $("loginMsg").className = "msg err";
-      $("loginMsg").textContent = accessDeniedMsg;
-    }
+    $("loginMsg").textContent = "";
     return;
   }
-  accessDeniedMsg = "";
   $("who").textContent = "داخل بحساب: " + (user.email || user.displayName || "");
   showPage("home");
   loadContent();
