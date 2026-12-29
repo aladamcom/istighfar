@@ -12704,6 +12704,361 @@ try {
   /* احمد 2026-12-29: «ما يحتاج الارقام شيلها» ثم «ولا نقط» —
      لا أرقام ولا نقاط فوق البطاقة؛ الشريط أُزيل كله */
 
+  /* ---------- الورد اللطيف أرتب، 2026-12-29 ----------
+     احمد، بعد لقطة سورة الإخلاص: «وهاي تعبانة» ثم «حلو
+     الثيم يكون مختلف لكن تكون ارتب» — ولوحة ورد اليوم
+     عنده «ممتازة». فاللطيف أخذ ترتيبها نفسه وبقي بثيمه
+     المختلف: ترويسة شريط واحد برونزي/ذهبي كصفحة مخطوطة
+     (الرئيسية بطرف، العنوان بالوسط، صباحاً/مساءً بالطرف
+     الثاني) بدل عنوان عائم وبيت وحيد، وشريط أدوات بثلاث
+     مجموعات مثل اليوم بعد ما صعدت الشمس/القمر للترويسة،
+     وبطاقة عاجية نظيفة بلا معيّن وحيد ولا صف فارغ تحتها
+     وحبّة «باقي» بذهبيها لا بأخضر اليوم، و«اضغط للعدّ»
+     حبة عريضة مثل «قرأته» اليوم بعد ما كانت دائرة
+     كلمتها مقصوصة بأسفلها. الأخضر يبقى لمعنى واحد:
+     اكتملت */
+  /* الترويسة: شريط برونزي بإطار ذهبي داخلي رفيع */
+  #view-adhkar .adhkar-head{
+    position:relative;overflow:hidden;
+    max-width:720px;margin:0 auto;
+    display:grid;align-items:center;
+    grid-template-columns:36px minmax(0,1fr) 79px;gap:6px;
+    padding:8px;border-radius:20px;text-align:center;
+    color:#fff8e8;
+    border:1.5px solid rgba(193,154,75,.7);
+    background:
+      radial-gradient(320px 160px at 88% -50px,
+        rgba(255,233,184,.32),transparent 62%),
+      linear-gradient(155deg,#9a6a1e 0%,#7d5514 55%,#5c3d0d 100%);
+    box-shadow:0 14px 30px rgba(92,61,13,.28),
+      inset 0 0 0 1.5px rgba(255,233,184,.22);
+  }
+  #view-adhkar .adhkar-head::after{
+    content:"";position:absolute;inset:5px;border-radius:15px;
+    border:1px solid rgba(255,233,184,.30);pointer-events:none;
+  }
+  #view-adhkar .adhkar-head>*{position:relative;z-index:1}
+  #view-adhkar.deck-cards .adhkar-head{
+    grid-template-columns:36px minmax(0,1fr) 79px;
+  }
+  /* أعمدة ثابتة: بوضع القائمة زر الرئيسية يرتاح فلا ينزاح
+     العنوان لعموده ولا تتمدد الشمس/القمر على عرضه */
+  #view-adhkar .adhkar-head .deck-home-btn{grid-column:1}
+  #view-adhkar .adhkar-head-main{
+    grid-column:2;min-width:0;
+    display:flex;flex-direction:column;
+    align-items:center;gap:2px;
+  }
+  #view-adhkar .adhkar-head .adhkar-toggle{grid-column:3}
+  #view-adhkar .adhkar-head h2{
+    margin:0;color:#fff8e8;font-weight:900;
+    font-size:clamp(1rem,4.35vw,1.28rem);line-height:1.5;
+    text-wrap:balance;
+  }
+  #view-adhkar.deck-cards .adhkar-head h2{
+    font-size:clamp(1rem,4.35vw,1.28rem);
+  }
+  /* «من كتاب الخلاصة» حبّة ذهبية صغيرة تحت العنوان بوضع
+     القائمة، وترتاح بكامل الشاشة فالبطاقة تأخذ الطول */
+  #view-adhkar .adhkar-head p{
+    margin:0;border-radius:999px;padding:0 12px;
+    background:var(--gold-soft);color:#5c3d0d;
+    font-size:.74rem;font-weight:900;line-height:1.75;
+    white-space:nowrap;
+  }
+  #view-adhkar.deck-cards .adhkar-head p{display:none}
+  /* الرئيسية داخل الشريط مثل ورد اليوم، بذهبي اللطيف */
+  #view-adhkar.deck-cards .deck-home-btn{
+    justify-self:start;color:#fff8e8;
+    width:36px;height:36px;min-height:36px;
+    background:rgba(255,255,255,.14);
+    border:1.5px solid rgba(255,233,184,.65);
+  }
+  #view-adhkar.deck-cards .deck-home-btn:active{
+    background:rgba(255,255,255,.28);
+  }
+  /* صباحاً/مساءً: حبة داكنة بطرف الترويسة، المختار ذهبي */
+  #view-adhkar .adhkar-toggle{
+    display:inline-flex;width:auto;max-width:none;margin:0;
+    padding:3px;gap:3px;border-radius:999px;flex:none;
+    background:rgba(43,28,4,.38);
+    border:1px solid rgba(255,233,184,.4);
+  }
+  #view-adhkar .adhkar-toggle button{
+    flex:none;width:34px;height:34px;min-height:34px;padding:0;
+    border:0;border-radius:50%;background:transparent;
+    color:rgba(255,248,232,.72);
+    display:grid;place-items:center;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:rgba(255,233,184,.3);
+    transition:background .2s,color .2s;
+  }
+  #view-adhkar .adhkar-toggle button svg{
+    width:19px;height:19px;display:block;
+  }
+  #view-adhkar .adhkar-toggle .period-word{display:none}
+  #view-adhkar .adhkar-toggle button[aria-pressed="true"]{
+    background:var(--gold-soft);color:#6b4d0e;
+    box-shadow:0 3px 10px rgba(43,28,4,.35);
+  }
+  #view-adhkar .adhkar-toggle button:focus-visible{
+    outline:2px solid var(--gold-soft);outline-offset:2px;
+  }
+  /* شريط الأدوات: ثلاث مجموعات مثل اليوم، بحدود دافئة */
+  #adhkarDeckBar{
+    border-color:#eadfc2;
+    box-shadow:0 8px 20px rgba(138,100,20,.12);
+  }
+  #adhkarDeckBar .deck-toggle{
+    border-inline-start:0;padding-inline-start:0;
+  }
+  #adhkarDeckBar .wird-tools,#adhkarDeckBar .deck-nav{
+    border-inline-start-color:#eee3c8;
+  }
+  #adhkarDeckBar .deck-toggle button{color:#a08c5f}
+  #adhkarDeckBar .deck-toggle button[aria-pressed="true"]{
+    background:#f7efdb;border-color:var(--gold);color:#7d5514;
+  }
+  #adhkarDeckBar .wird-tools button{color:#7d5514}
+  #adhkarDeckBar .wird-tools button:hover,
+  #adhkarDeckBar .wird-tools button:active{background:#f7efdb}
+  #adhkarDeckBar .deck-arrow{color:#9a6a1e}
+  #adhkarDeckBar .deck-arrow:hover,
+  #adhkarDeckBar .deck-arrow:active{background:#f7efdb}
+  #adhkarDeckBar .deck-count{color:#6b4d0e}
+  #adhkarDeckBar .deck-count:hover,
+  #adhkarDeckBar .deck-count:active{background:#f7efdb}
+  #adhkarDeckBar .deck-track{background:#f0e4c8}
+  #adhkarDeckBar .deck-track i{
+    background:linear-gradient(90deg,var(--gold),#9a6a1e);
+  }
+  @media (max-width:559px){
+    /* بلا مجموعة رابعة: الشريط يرجع مرناً مثل ورد اليوم،
+       المجموعات الثلاث متوزعة على العرض بلا عجقة */
+    #adhkarDeckBar{
+      display:flex;position:relative;
+      align-items:center;justify-content:space-between;
+      gap:2px 5px;padding:5px 6px 11px;
+    }
+    #adhkarDeckBar.list-mode{
+      width:fit-content;padding-bottom:5px;gap:2px 10px;
+    }
+    #adhkarDeckBar .deck-toggle,
+    #adhkarDeckBar .wird-tools,
+    #adhkarDeckBar .deck-nav{width:auto;padding-inline-start:5px}
+    #adhkarDeckBar .deck-toggle{padding-inline-start:0}
+    #adhkarDeckBar .deck-toggle button,
+    #adhkarDeckBar .wird-tools button{
+      flex:none;width:38px;min-width:0;
+    }
+    #adhkarDeckBar .wird-tools button{width:34px}
+    #adhkarDeckBar .deck-arrow{flex:none;width:32px;min-width:0}
+    #adhkarDeckBar .deck-count{flex:none;min-width:48px}
+    #adhkarDeckBar .deck-track{
+      position:absolute;inset-inline:14px;bottom:5px;margin:0;
+    }
+  }
+  /* البطاقة: عاجية بإطار ذهبي، عنوانها تحته خط ذهبي قصير
+     بدل المعيّن الوحيد، وحبّة «باقي» بذهبيها */
+  #view-adhkar .adhkar-card{
+    border-color:#e7d9b4;
+    background:linear-gradient(180deg,#fffdf6,#fdf6e3);
+  }
+  #view-adhkar .adhkar-card.done{
+    border-color:var(--green);
+    background:linear-gradient(180deg,#eef7f1,#fff 60%);
+  }
+  #view-adhkar .deck-repeat-chip{
+    border-color:#e3d0a0;background:#fdf6e3;color:#7d5514;
+  }
+  #view-adhkar .deck-repeat-chip.is-complete{
+    background:var(--green);border-color:var(--green);color:#fff;
+  }
+  #view-adhkar .deck-on .adhkar-item-title{
+    color:#7d5514;margin-bottom:12px;
+  }
+  #view-adhkar .deck-on .adhkar-item-title::before{content:none}
+  #view-adhkar .deck-on .adhkar-item-title::after{
+    content:"";display:block;width:38px;height:2.5px;
+    margin:7px auto 0;border-radius:99px;
+    background:linear-gradient(90deg,transparent,var(--gold),
+      transparent);
+  }
+  /* صف فارغ تحت النص لا يبقى: «أتممته كله» وحده يظهره */
+  #view-adhkar .deck-on .adhkar-foot:not(:has(.adhkar-all)){
+    display:none;
+  }
+  /* بالقائمة: أزرار العدّ برونزية، والتام أخضر كمعناه */
+  #view-adhkar .adhkar-count{
+    border-color:#c9a75a;color:#7d5514;
+  }
+  #view-adhkar .adhkar-count:hover,
+  #view-adhkar .adhkar-count:active{background:#f7efdb}
+  #view-adhkar .adhkar-count .count-num{background:#9a6a1e}
+  #view-adhkar .adhkar-card.done .adhkar-count{
+    background:var(--green);border-color:var(--green);color:#fff;
+  }
+  #view-adhkar .adhkar-card.done .adhkar-count .count-num{
+    background:rgba(255,255,255,.22);
+  }
+  #view-adhkar .adhkar-progress .reading-track{background:#f0e4c8}
+  #view-adhkar .adhkar-progress .reading-fill{
+    background:linear-gradient(90deg,var(--gold),#9a6a1e);
+  }
+  /* «اضغط للعدّ» حبة عريضة برونزية مثل «قرأته» اليوم:
+     العدد الباقي بحلقة ذهبية، والتقدّم يمتلئ خلفها */
+  #view-adhkar.deck-cards .deck-count-row{
+    gap:12px;margin-top:10px;align-items:center;
+  }
+  #adhkarCountBtn{
+    flex:1 1 auto;width:auto;height:58px;min-height:58px;
+    border-radius:999px;flex-direction:row;gap:10px;
+    overflow:hidden;color:#fff8e8;
+    background:linear-gradient(160deg,#a4741f 0%,#8a6414 55%,
+      #6b4d0e 100%);
+    border:1.5px solid rgba(193,154,75,.8);
+    box-shadow:0 12px 26px rgba(107,77,14,.32),
+      inset 0 0 0 1.5px rgba(255,233,184,.28);
+  }
+  #adhkarCountBtn::before{
+    content:"";position:absolute;inset-block:0;
+    inset-inline-start:0;width:calc(var(--pct,0)*1%);
+    border-radius:0;background:rgba(255,233,184,.30);
+    transition:width .35s;
+  }
+  #adhkarCountBtn:active{transform:scale(.985)}
+  #adhkarCountBtn .dcb-num{
+    position:relative;z-index:1;
+    width:32px;height:32px;flex:none;border-radius:50%;
+    display:grid;place-items:center;
+    font-size:1.02rem;line-height:1;color:#fff8e8;
+    border:2px solid rgba(255,233,184,.9);
+    background:rgba(255,255,255,.14);
+  }
+  #adhkarCountBtn .dcb-label{
+    position:relative;z-index:1;
+    font-size:1.12rem;font-weight:900;line-height:1.5;
+  }
+  #adhkarCountBtn.is-complete{
+    color:#6b4d0e;
+    background:linear-gradient(160deg,#fffdf6,#ffefc4);
+    border-color:var(--gold);
+    box-shadow:0 12px 26px rgba(138,100,20,.22);
+  }
+  #adhkarCountBtn.is-complete::before{background:transparent}
+  #adhkarCountBtn.is-complete .dcb-num{
+    color:#fff;background:var(--green);border-color:var(--green);
+  }
+  #view-adhkar.deck-cards .deck-side{
+    width:52px;height:52px;min-height:52px;
+    background:#fdf6e3;border-color:#d9c48a;color:#8a6414;
+  }
+  #view-adhkar.deck-cards .deck-side:hover,
+  #view-adhkar.deck-cards .deck-side:active{background:#f7efdb}
+  #view-adhkar.deck-cards .deck-side:disabled{
+    opacity:.35;background:#fdf6e3;
+  }
+  /* الليلي: البرونزي يبقى، والبطاقة والشريط على ليلهما */
+  html[data-theme="dark"] #adhkarDeckBar{
+    background:#171208;border-color:#3a2f16;box-shadow:none;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .wird-tools,
+  html[data-theme="dark"] #adhkarDeckBar .deck-nav{
+    border-inline-start-color:#3a2f16;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .deck-toggle button{
+    color:#a08c5f;
+  }
+  html[data-theme="dark"]
+  #adhkarDeckBar .deck-toggle button[aria-pressed="true"]{
+    background:#2a2110;border-color:var(--gold);color:#e8c97a;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .wird-tools button,
+  html[data-theme="dark"] #adhkarDeckBar .deck-arrow{
+    color:#e8c97a;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .wird-tools button:active,
+  html[data-theme="dark"] #adhkarDeckBar .deck-arrow:active{
+    background:#2a2110;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .deck-count{color:#ffe9b8}
+  html[data-theme="dark"] #adhkarDeckBar .deck-count:active{
+    background:#2a2110;
+  }
+  html[data-theme="dark"] #adhkarDeckBar .deck-track{
+    background:#3a2f16;
+  }
+  html[data-theme="dark"] #view-adhkar .adhkar-card{
+    background:linear-gradient(180deg,#1d180c,#171208);
+    border-color:#3a2f16;
+  }
+  html[data-theme="dark"] #view-adhkar .adhkar-card.done{
+    background:linear-gradient(180deg,#173327,#152219);
+    border-color:#2ea36f;
+  }
+  html[data-theme="dark"] #view-adhkar .deck-repeat-chip{
+    background:#2a2110;border-color:#5c4a1e;color:#e8c97a;
+  }
+  html[data-theme="dark"]
+  #view-adhkar .deck-repeat-chip.is-complete{
+    background:#0e6b4f;border-color:#2ea36f;color:#fff;
+  }
+  html[data-theme="dark"] #view-adhkar .adhkar-item-title{
+    color:#e8c97a;
+  }
+  html[data-theme="dark"] #view-adhkar .adhkar-count{
+    background:#171208;border-color:#8a6414;color:#e8c97a;
+  }
+  html[data-theme="dark"] #view-adhkar .adhkar-count .count-num{
+    background:#8a6414;
+  }
+  html[data-theme="dark"]
+  #view-adhkar .adhkar-card.done .adhkar-count{
+    background:#0e6b4f;border-color:#2ea36f;color:#fff;
+  }
+  html[data-theme="dark"]
+  #view-adhkar .adhkar-progress .reading-track{background:#3a2f16}
+  html[data-theme="dark"] #adhkarCountBtn{box-shadow:none}
+  html[data-theme="dark"] #adhkarCountBtn.is-complete{
+    color:#ffe9b8;background:#2a2110;border-color:var(--gold);
+  }
+  html[data-theme="dark"] #view-adhkar.deck-cards .deck-side{
+    background:#1d180c;border-color:#5c4a1e;color:#e8c97a;
+  }
+  html[data-theme="dark"]
+  #view-adhkar.deck-cards .deck-side:active{background:#2a2110}
+  @media (max-width:380px){
+    #view-adhkar .adhkar-head{
+      grid-template-columns:36px minmax(0,1fr) 79px;
+      gap:6px;padding-inline:8px;
+    }
+    #view-adhkar.deck-cards .deck-home-btn{
+      width:36px;height:36px;min-height:36px;
+    }
+    #view-adhkar .adhkar-toggle button{
+      width:34px;height:34px;min-height:34px;
+    }
+    #adhkarCountBtn{height:54px;min-height:54px}
+    #view-adhkar.deck-cards .deck-side{
+      width:48px;height:48px;min-height:48px;
+    }
+  }
+  @media (max-width:375px){
+    #adhkarDeckBar .deck-toggle button{width:34px}
+    #adhkarDeckBar .wird-tools button{width:30px}
+    #adhkarDeckBar .deck-arrow{width:28px}
+    #adhkarDeckBar .deck-count{min-width:44px}
+  }
+  @media (max-height:680px){
+    #view-adhkar .adhkar-head{padding-block:6px}
+    #adhkarCountBtn{height:54px;min-height:54px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #adhkarCountBtn,#adhkarCountBtn::before,
+    #view-adhkar .adhkar-toggle button{transition:none}
+    #adhkarCountBtn:active{transform:none}
+  }
+
 </style>
 </head>
 <body>
@@ -13575,23 +13930,28 @@ try {
        الفجر)، والتبديل بينهما بيده، وعدّ كل ذكر محفوظ على جهازه -->
   <section class="view" id="view-adhkar" aria-label="الورد اللطيف للإمام الحداد" hidden>
     <div class="sheet">
+      <!-- ترويسة الورد اللطيف شريط واحد مثل ورد اليوم الممتاز
+           عند احمد، لكن بثيمه المختلف: برونزي وذهبي كصفحة
+           مخطوطة لا أخضر اليوم — الرئيسية بطرف، والعنوان
+           بالوسط، وصباحاً/مساءً بالطرف الثاني، فلا تزحم
+           شريط الأدوات تحته -->
       <div class="adhkar-head">
         <button type="button" class="deck-home-btn" aria-label="رجوع إلى الرئيسية" title="رجوع إلى الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/></svg></button>
-        <h2 id="adhkarTitle">الوِرْدُ اللَّطِيفُ لِلإِمَامِ الحَدَّادِ</h2>
-        <div class="adhkar-ornament" aria-hidden="true"><i></i><span>◆</span><i></i></div>
-        <p id="adhkarSub">من كتاب الخلاصة</p>
+        <div class="adhkar-head-main">
+          <h2 id="adhkarTitle">الوِرْدُ اللَّطِيفُ لِلإِمَامِ الحَدَّادِ</h2>
+          <p id="adhkarSub">من كتاب الخلاصة</p>
+        </div>
+        <div class="adhkar-toggle" role="group" aria-label="اختر الورد اللطيف صباحاً أو مساءً">
+          <button type="button" id="adhkarMorningBtn" aria-pressed="true" aria-label="صباحاً" title="صباحاً"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.2 12h2.4M19.4 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><span class="period-word">صباحاً</span></button>
+          <button type="button" id="adhkarEveningBtn" aria-pressed="false" aria-label="مساءً" title="مساءً"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span class="period-word">مساءً</span></button>
+        </div>
       </div>
-      <!-- شريط واحد مدمج مثل الورد اليومي: صباحاً/مساءً، وطريقة
-           القراءة أيقونتين، وأدوات الخط أ+ أ− بنفس حجم خط الورد
-           اليومي المحفوظ، والسابق/التالي والعدد، وشريط التقدّم
-           بأسفله — بلا شريط ثانٍ يأخذ طولاً لتحت، وعلى الهاتف
-           يبقى سطراً واحداً: صباحاً/مساءً أيقونة شمس/قمر فقط،
-           والكلمة تظهر بجانب الوقت المختار على الشاشات الأوسع -->
+      <!-- شريط الأدوات مثل ورد اليوم تماماً بثلاث مجموعات:
+           طريقة القراءة أيقونتين، وأدوات الخط أ+ أ− بنفس حجم
+           خط الورد اليومي المحفوظ، والسابق/التالي والعدد،
+           وشريط التقدّم الرفيع بأسفله — صباحاً/مساءً صعدت
+           للترويسة فوق فلا تزحم السطر -->
       <div class="deck-bar" id="adhkarDeckBar">
-          <div class="segmented adhkar-toggle" role="group" aria-label="اختر الورد اللطيف صباحاً أو مساءً">
-            <button type="button" id="adhkarMorningBtn" aria-pressed="true" aria-label="صباحاً" title="صباحاً"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.2 12h2.4M19.4 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg><span class="period-word">صباحاً</span></button>
-            <button type="button" id="adhkarEveningBtn" aria-pressed="false" aria-label="مساءً" title="مساءً"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span class="period-word">مساءً</span></button>
-          </div>
           <div class="deck-toggle" role="group" aria-label="طريقة القراءة: بطاقة بطاقة أو قائمة كاملة">
             <button type="button" id="adhkarModeCards" aria-pressed="true" aria-label="بطاقة بطاقة" title="بطاقة بطاقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
             <button type="button" id="adhkarModeList" aria-pressed="false" aria-label="قائمة كاملة" title="قائمة كاملة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4.6 6h.01M4.6 12h.01M4.6 18h.01" stroke-width="3.2"/></svg></button>
@@ -13616,7 +13976,9 @@ try {
         <span class="reading-track" aria-hidden="true"><i class="reading-fill" id="adhkarProgressFill"></i></span>
       </div>
       <div class="adhkar-list" id="adhkarList"></div>
-      <!-- زر عدّ دائري كبير تحت البطاقة، والسابق/التالي على جوانبه -->
+      <!-- «اضغط للعدّ» حبة عريضة تحت البطاقة مثل «قرأته» ورد
+           اليوم، العدد الباقي بحلقة بجانبها، والسابق/التالي
+           دائرتان على جوانبها -->
       <div class="deck-count-row" id="adhkarCountRow">
         <button type="button" class="deck-side" id="adhkarCountPrev" aria-label="الذكر السابق" title="الذكر السابق">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
