@@ -8,6 +8,12 @@
 <meta name="application-name" content="استغفارات سيدي حسن البصري" />
 <meta name="apple-mobile-web-app-title" content="استغفارات سيدي حسن البصري" />
 <meta name="theme-color" content="#ffffff" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <script>
 /* Saved theme and wird font size, applied before first paint so a
    returning visitor never sees a flash of the defaults */
@@ -11735,7 +11741,7 @@ try {
   .share-option{min-height:60px;padding-block:10px}
   .share-option.copy .share-option-icon{background:#8a6414}
   .wird-top-btn{width:42px;height:42px;min-height:42px}
-  #shareWird,#shareAdhkar{min-width:44px;min-height:44px}
+  #shareWird,#shareWirdImage,#shareAdhkar{min-width:44px;min-height:44px}
   /* بطاقة بطاقة: كل شيء داخل إطار الشاشة بالضبط —
      العنوان والأرقام والأدوات مرفوعة لفوق، البطاقة
      تأخذ الباقي، و«قرأته» والسابق/التالي فوق الحافة
@@ -12415,7 +12421,7 @@ try {
      من جوجل الخاص به او حسب اختياره واذا رقم تلفونه كله
      اختياري»): سطر خفيف يفتح لوحة صغيرة — الاسم والدولة
      ورقم التلفون اختيارية، والصورة من جوجل أو من جهازه
-     مضغوطة صغيرة أو بدون صورة. الرقم للمشرف وحده،
+     مضغوطة صغيرة أو بدون صورة. الرقم للأدمن وحده،
      والصورة لا تظهر في اللوحة إلا بسماح الظهور */
   #view-settings .account-icon{overflow:hidden;position:relative}
   #view-settings .account-icon.has-photo{border-radius:50%}
@@ -12515,7 +12521,7 @@ try {
   .profile-status.err{color:#b3261e}
   html[data-theme="dark"] .profile-status.ok{color:#7fd6a8}
   html[data-theme="dark"] .profile-status.err{color:#f2b8b5}
-  /* صورة المشارك في لوحة المنافسة ورسائله للمشرف: دائرة
+  /* صورة المشارك في لوحة المنافسة ورسائله للأدمن: دائرة
      صغيرة، وبدون صورة أول حرف من اسمه */
   .leaderboard-avatar,.message-avatar{
     flex:none;border-radius:50%;overflow:hidden;
@@ -13190,12 +13196,12 @@ try {
   }
 
   /* ---------- الشيخ عون: كلمته ومقالاته، ورسائل المشاركين
-     للمشرف (2026-12-29، احمد: «اضف امكانية ارسال رسائل لي
+     للأدمن (2026-12-29، احمد: «اضف امكانية ارسال رسائل لي
      من المشاركين… لوحة الشيخ عون بلوحة التحكم اقدر انشر
      مقالات للشيخ عون»): المقالات تُقرأ من مستند محتوى
      الموقع نفسه الذي تنشر منه لوحة التحكم، والنشر
      والتعديل والحذف من اللوحة وحدها (احمد: «خليها
-     باللوحة») فالموقع للقراءة فقط حتى للمشرف، وصور
+     باللوحة») فالموقع للقراءة فقط حتى للأدمن، وصور
      المقال تظهر داخله بين فقراته وغلافاً على بطاقته.
      الرسائل للمشاركين الداخلين بحسابهم
      وتُحفظ في مستند كل مشارك، فتصل الأدمن وحده ولا تظهر
@@ -14299,6 +14305,9 @@ try {
       <button type="button" id="shareWird" aria-label="مشاركة الورد" title="مشاركة الورد">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
       </button>
+      <button type="button" id="shareWirdImage" aria-label="مشاركة الورد صورة" title="مشاركة الورد صورة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="8.6" cy="10" r="1.7"/><path d="m4.5 18 5-5 3.2 3.2 3-3 3.8 3.8"/></svg>
+      </button>
     </div>
     <div class="deck-nav">
       <button type="button" class="deck-arrow" id="wirdDeckPrev" aria-label="الفقرة السابقة" title="الفقرة السابقة">
@@ -14595,16 +14604,16 @@ try {
     </div>
   </section>
 
-  <!-- رسائل المشاركين للمشرف: للمشاركين الداخلين بحسابهم
+  <!-- رسائل المشاركين للأدمن: للمشاركين الداخلين بحسابهم
        وحدهم، وتُحفظ كل رسالة في مستند صاحبها فتصل الأدمن
        وحده مع اسمه، ولا يراها أي مشارك آخر. الأدمن يقرأها
        من لوحة التحكم وحدها. مع الرسالة حتى ثلاث صور
        مضغوطة على جهاز المرسل (2026-12-29) -->
-  <section class="view" id="view-messages" aria-label="رسالة للمشرف" hidden>
+  <section class="view" id="view-messages" aria-label="رسالة للأدمن" hidden>
     <div class="sheet">
       <div class="page-head">
-        <h2 id="messagesTitle">رسالة للمشرف</h2>
-        <p id="messagesSub">اكتب للمشرف أو أرفق صورة، ورسالتك تصله وحده</p>
+        <h2 id="messagesTitle">رسالة للأدمن</h2>
+        <p id="messagesSub">اكتب للأدمن أو أرفق صورة، ورسالتك تصله وحده</p>
       </div>
       <div class="messages-wrap">
         <section class="messages-gate" id="messagesGate" hidden
@@ -14621,10 +14630,10 @@ try {
           </button>
         </section>
         <section class="message-form-box" id="messageFormBox" hidden
-                 aria-label="اكتب رسالتك للمشرف">
+                 aria-label="اكتب رسالتك للأدمن">
           <h3>اكتب رسالتك</h3>
           <div class="field">
-            <label for="messageInput">رسالتك للمشرف</label>
+            <label for="messageInput">رسالتك للأدمن</label>
             <textarea id="messageInput" maxlength="1000"
                       placeholder="السلام عليكم، أكتب رسالتك هنا أو أرفق صورة…"></textarea>
             <span class="field-meta">
@@ -14669,7 +14678,7 @@ try {
     </div>
   </section>
 
-  <!-- عارض صورة الرسالة مكبّرة: للمشرف والمشارك، بضغطة
+  <!-- عارض صورة الرسالة مكبّرة: للأدمن والمشارك، بضغطة
        تكبر أكثر وبضغطة ترجع، مع تنزيلها -->
   <div class="message-image-viewer" id="messageImageViewer"
        role="dialog" aria-modal="true"
@@ -15009,7 +15018,7 @@ try {
               </span>
               <span class="account-benefit-text">
                 <strong>راسل الأدمن</strong>
-                <small>أرسل رسالة أو صوراً للمشرف من حسابك،
+                <small>أرسل رسالة أو صوراً للأدمن من حسابك،
                   تصله وحده مع اسمك ولا يراها مشارك آخر.</small>
               </span>
             </li>
@@ -15082,7 +15091,7 @@ try {
               </div>
             </div>
             <p class="profile-note">كله اختياري، وتقدر تتركه فاضياً
-              أو تمسحه بأي وقت. رقم تلفونك يظهر للمشرف وحده ولا
+              أو تمسحه بأي وقت. رقم تلفونك يظهر للأدمن وحده ولا
               يظهر في لوحة المنافسة أبداً. اسمك وصورتك ودولتك لا
               تظهر في اللوحة إلا إذا سمحت بظهورك فيها من المفتاح
               تحت.</p>
@@ -15116,7 +15125,7 @@ try {
             وأوقات الصلاة للجميع بدون حساب. بدون دخول تبقى
             إحصائياتك وإعداداتك على جهازك وحده، ولا تدخل الحفظ
             السحابي ولا لوحة المنافسة. عند الدخول يظهر اسمك
-            وبريدك ودولتك التقريبية للمشرف فقط — تُعرف الدولة
+            وبريدك ودولتك التقريبية للأدمن فقط — تُعرف الدولة
             تلقائياً من منطقة جهازك الزمنية أو موقع الصلاة،
             بدون عنوان دقيق ودون سؤالك — وفي اللوحة لا تظهر
             إلا بسماحك.</p>
@@ -15181,8 +15190,8 @@ try {
             <span class="setting-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/></svg>
             </span>
-            <span class="setting-text"><strong>أضفها للشاشة الرئيسية</strong><small id="installNote">كتطبيق بضغطة واحدة</small></span>
-            <button type="button" class="setting-action install-btn" id="installBtn" aria-expanded="false" aria-controls="installHelp">أضف</button>
+            <span class="setting-text"><strong>ثبّت على الشاشة الرئيسية</strong><small id="installNote">كتطبيق بضغطة واحدة</small></span>
+            <button type="button" class="setting-action install-btn" id="installBtn" aria-expanded="false" aria-controls="installHelp">ثبّت</button>
           </div>
           <div class="install-help" id="installHelp" hidden>
             <p><strong>أندرويد (كروم):</strong> اضغط ⋮ أعلى المتصفح، ثم «إضافة إلى الشاشة الرئيسية».</p>
@@ -17687,6 +17696,116 @@ document.getElementById("shareWirdTop").addEventListener("click", function(){
       " — استغفارات سيدي حسن البصري",
     wirdText());
 });
+
+/* مشاركة الورد صورة: صورة مولّدة على الجهاز فيها عنوان
+   الورد وأول فقراته حرفياً ورابط الموقع، تُشارك بقائمة
+   الهاتف الأصلية إن توفرت وإلا تُنزَّل */
+function wrapCanvasText(ctx, text, maxWidth){
+  var words = String(text).split(/\s+/).filter(Boolean);
+  var lines = [], line = "";
+  words.forEach(function(word){
+    var test = line ? line + " " + word : word;
+    if (ctx.measureText(test).width > maxWidth && line){
+      lines.push(line); line = word;
+    } else line = test;
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+function buildWirdImageBlob(){
+  return new Promise(function(resolve, reject){
+    try {
+      var day = currentDay;
+      var paras = (WIRDS[day] || []).slice(0, 3);
+      var W = 1080, pad = 72, inner = W - pad * 2;
+      var measure = document.createElement("canvas").getContext("2d");
+      measure.font = "600 42px system-ui, Tahoma, Arial, sans-serif";
+      var paraLines = paras.map(function(t){
+        return wrapCanvasText(measure, t, inner - 40);
+      });
+      var lineH = 68, paraGap = 44;
+      var bodyH = paraLines.reduce(function(sum, lines){
+        return sum + lines.length * lineH + paraGap;
+      }, 0);
+      var H = 340 + bodyH + 210;
+      var canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fdf8ec"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#0b5a43"; ctx.fillRect(0, 0, W, 250);
+      ctx.fillStyle = "#c9a24b"; ctx.fillRect(0, 250, W, 8);
+      ctx.direction = "rtl"; ctx.textAlign = "center";
+      ctx.fillStyle = "#f3e5c3";
+      ctx.font = "600 40px system-ui, Tahoma, Arial, sans-serif";
+      ctx.fillText("استغفارات سيدي حسن البصري", W / 2, 92);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 64px system-ui, Tahoma, Arial, sans-serif";
+      ctx.fillText("ورد يوم " + DAY_NAMES[day], W / 2, 178);
+      ctx.fillStyle = "#f3e5c3";
+      ctx.font = "600 34px system-ui, Tahoma, Arial, sans-serif";
+      ctx.fillText("بوصية سيدي الشيخ عون القدومي", W / 2, 228);
+      var y = 340;
+      ctx.textAlign = "right";
+      paraLines.forEach(function(lines, idx){
+        ctx.fillStyle = "#8a6d25";
+        ctx.font = "800 40px system-ui, Tahoma, Arial, sans-serif";
+        ctx.fillText("🌿 " + (idx + 1), W - pad, y + 44);
+        ctx.fillStyle = "#17352a";
+        ctx.font = "600 42px system-ui, Tahoma, Arial, sans-serif";
+        lines.forEach(function(line){
+          y += lineH;
+          ctx.fillText(line, W - pad - 20, y);
+        });
+        y += paraGap;
+      });
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#6b8578";
+      ctx.font = "600 36px system-ui, Tahoma, Arial, sans-serif";
+      ctx.fillText("الورد كاملاً على الموقع", W / 2, H - 130);
+      ctx.direction = "ltr";
+      ctx.fillStyle = "#0b5a43";
+      ctx.font = "700 40px system-ui, Tahoma, Arial, sans-serif";
+      ctx.fillText("aladamcom.github.io/istighfar", W / 2, H - 68);
+      canvas.toBlob(function(blob){
+        if (blob) resolve(blob); else reject(new Error("no blob"));
+      }, "image/png");
+    } catch(e){ reject(e); }
+  });
+}
+document.getElementById("shareWirdImage")
+  .addEventListener("click", function(){
+    var btn = this;
+    btn.disabled = true;
+    buildWirdImageBlob().then(function(blob){
+      var file = new File([blob],
+        "wird-" + currentDay + ".png", { type: "image/png" });
+      var title = "ورد يوم " + DAY_NAMES[currentDay] +
+        " — استغفارات سيدي حسن البصري";
+      if (navigator.share && navigator.canShare &&
+          navigator.canShare({ files: [file] })){
+        return navigator.share({ files: [file], title: title,
+          text: title + "\nhttps://aladamcom.github.io/istighfar/" });
+      }
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      return null;
+    }).catch(function(){}).then(function(){
+      btn.disabled = false;
+    });
+  });
+
+/* تثبيت الموقع كتطبيق: service worker خفيف، الشبكة أولاً
+   للصفحة حتى لا تصل نسخة قديمة، والحفظ على الجهاز كما هو */
+if ("serviceWorker" in navigator &&
+    /^https?:$/.test(window.location.protocol)){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+
 document.getElementById("copyWirdTop").addEventListener("click", function(){
   var dua = (WIRDS[currentDay] || [])[wirdDeckIndex];
   if (dua) copyDuaText(dua, this);
@@ -17734,7 +17853,7 @@ var SECTION_TITLES = {
   leaderboard: "لوحة المنافسة — استغفارات سيدي حسن البصري",
   sheikh: "الشيخ عون القدومي — استغفارات سيدي حسن البصري",
   article: "مقالات الشيخ عون — استغفارات سيدي حسن البصري",
-  messages: "رسالة للمشرف — استغفارات سيدي حسن البصري",
+  messages: "رسالة للأدمن — استغفارات سيدي حسن البصري",
   qibla: "القبلة — استغفارات سيدي حسن البصري",
   prayer: "أوقات الصلاة — استغفارات سيدي حسن البصري",
   adhkar: "الورد اللطيف للإمام الحداد — استغفارات سيدي حسن البصري"
@@ -24435,6 +24554,17 @@ showView("home");
    null للمقالات يعني لسا عم تتحمّل، وقائمة فارغة يعني
    ما في مقالات منشورة بعد */
 var sheikhWordData = "";
+/* رسالة الترحيب بالمشارك الجديد: نصها وتفعيلها من لوحة
+   التحكم (site/content)، وتظهر مرة واحدة بقسم «رسائلي»
+   لمن سجّل بعد تاريخ التفعيل */
+var DEFAULT_WELCOME_TEXT =
+  "أهلاً وسهلاً بك في استغفارات سيدي حسن البصري 🌿\n" +
+  "سعداء بانضمامك إلينا. وردك اليومي بانتظارك في الصفحة " +
+  "الرئيسية، وإذا احتجت أي مساعدة راسلنا من قسم «رسائلي» " +
+  "وسنرد عليك بإذن الله.\nتقبّل الله منك ومنا صالح الأعمال.";
+var DEFAULT_WELCOME_SINCE = "2026-12-29T18:30:00+03:00";
+var welcomeConfig = { text: DEFAULT_WELCOME_TEXT, on: true,
+  since: DEFAULT_WELCOME_SINCE };
 var sheikhArticlesData = null;
 var sheikhArticlesFailed = false;
 /* محتوى لوحة تحكم احمد (2026-12-29): الإعلان داخل
@@ -24525,6 +24655,12 @@ function loadSiteContent(){
             renderHomeWird();
         }
       }
+      welcomeConfig = {
+        text: textField("welcomeText") || DEFAULT_WELCOME_TEXT,
+        on: !(fields.welcomeOn &&
+          fields.welcomeOn.booleanValue === false),
+        since: textField("welcomeSince") || DEFAULT_WELCOME_SINCE
+      };
       var sheikhWord = textField("sheikhWord");
       sheikhWordData = sheikhWord;
       if (sheikhWord){
@@ -24620,7 +24756,7 @@ loadSiteContent();
    عندما تُقصّ سجلات الجهاز القديمة). الاسم والبريد والدولة
    التقريبية (من منطقة الجهاز الزمنية أو موقع الصلاة، دولة
    فقط بدون مدينة أو عنوان دقيق ودون سؤال المشارك — احمد:
-   «ما في داعي نطلب بصير غلبة اكثر عليهم») تظهر للمشرف فقط
+   «ما في داعي نطلب بصير غلبة اكثر عليهم») تظهر للأدمن فقط
    ليفلتر بها الإحصائيات، وتسجيل الخروج يوقف المزامنة، و«حذف بياناتي»
    يمسح المستند. بدون دخول لا يغادر شيء الجهاز.
    مزايا عملية للداخلين وحدهم (2026-12-29، احمد: «نعطيه
@@ -24668,7 +24804,7 @@ var participantSyncedCountry = "";
    مضمّنة في مستنده، بلا رفع ملفات مدفوع) أو بدون صورة.
    يُحفظ في participants/{uid} بحقل profile، والمزامنة
    تحترمه فلا تستبدل اسمه ودولته باسم جوجل والدولة
-   المكتشفة. الرقم للمشرف وحده ولا يدخل لوحة المنافسة
+   المكتشفة. الرقم للأدمن وحده ولا يدخل لوحة المنافسة
    أبداً، والصورة لا تدخلها إلا بسماح الظهور */
 var participantProfile = null; /* null: لسا ما عرفنا ملفه */
 var participantProfileUid = "";
@@ -24854,15 +24990,15 @@ function renderAccount(){
     actions.hidden = false;
     note.textContent = "الحفظ السحابي والمزامنة يعملان تلقائياً: " +
       "إحصائياتك وإعداداتك وأذكارك الخاصة محفوظة بحسابك " +
-      "وتسترجعها على أي جهاز تدخل منه. يظهر للمشرف اسمك " +
+      "وتسترجعها على أي جهاز تدخل منه. يظهر للأدمن اسمك " +
       "وبريدك ودولتك التقريبية (من منطقة جهازك الزمنية أو " +
       "موقع الصلاة، بدون عنوان دقيق). وفي لوحة المنافسة لا " +
       "تظهر إلا بسماحك من المفتاح فوق، ويبقى ظهورك حتى " +
       "توقفه أو تحذف بياناتك. ملفك الشخصي اختياري كله: " +
       "اسمك وصورتك من جوجل أو من اختيارك ودولتك ورقم " +
-      "تلفونك — الرقم للمشرف وحده ولا يظهر في اللوحة. " +
+      "تلفونك — الرقم للأدمن وحده ولا يظهر في اللوحة. " +
       "تسجيل الخروج يوقف المزامنة، و«حذف بياناتي» يمسح " +
-      "ما حُفظ في حسابك ورسائلك للمشرف معه.";
+      "ما حُفظ في حسابك ورسائلك للأدمن معه.";
   } else {
     title.textContent = "احفظ تقدمك";
     sub.textContent = "اختياري، بضغطة واحدة";
@@ -24873,7 +25009,7 @@ function renderAccount(){
       "بدون حساب. بدون دخول تبقى إحصائياتك وإعداداتك على " +
       "جهازك وحده، ولا تدخل الحفظ السحابي ولا لوحة " +
       "المنافسة. عند الدخول يظهر اسمك وبريدك ودولتك " +
-      "التقريبية للمشرف فقط — تُعرف الدولة تلقائياً من " +
+      "التقريبية للأدمن فقط — تُعرف الدولة تلقائياً من " +
       "منطقة جهازك الزمنية أو موقع الصلاة، بدون عنوان " +
       "دقيق ودون سؤالك — وفي اللوحة لا تظهر إلا بسماحك. " +
       "وبعد الدخول تقدر تحدّث ملفك الشخصي إذا بتحب: " +
@@ -25057,7 +25193,7 @@ function ensureParticipantFirebase(){
             typeof loadLeaderboard === "function")
           loadLeaderboard();
         /* صفحتا الشيخ والرسائل تتحدثان مع حالة الحساب:
-           لوحة النشر للمشرف وحده، والرسائل للداخلين */
+           لوحة النشر للأدمن وحده، والرسائل للداخلين */
         if (typeof renderSheikhPage === "function")
           renderSheikhPage();
         if (typeof currentView !== "undefined" &&
@@ -26750,7 +26886,7 @@ if (typeof viewHooks !== "undefined")
    يتركها فاضية أو يمسحها، والصورة من جوجل أو من جهازه
    أو بدون صورة. صورة جهازه تُقصّ دائرة صغيرة وتُضغط
    على جهازه وتُحفظ مضمّنة في مستنده، فلا رفع ملفات
-   ولا كلفة. الرقم للمشرف وحده، والصورة والاسم والدولة
+   ولا كلفة. الرقم للأدمن وحده، والصورة والاسم والدولة
    لا تدخل لوحة المنافسة إلا بسماح الظهور */
 function compressProfilePhoto(file){
   return new Promise(function(resolve, reject){
@@ -27157,7 +27293,7 @@ setTimeout(function(){
       "err");
   });
 }, 900);
-/* ---------- الشيخ عون: مقالاته، ورسائل المشاركين للمشرف
+/* ---------- الشيخ عون: مقالاته، ورسائل المشاركين للأدمن
    (2026-12-29) ----------
    المقالات في مستند محتوى الموقع site/content بحقل
    sheikhArticles: قائمة {id, title, body, at, images}
@@ -27184,7 +27320,7 @@ setTimeout(function(){
    مستند المشارك تحت حدّ القاعدة (1 ميغا مع إحصائياته
    وحفظه السحابي): عند تجاوزه تُحذف صور أقدم الرسائل
    وحدها ويبقى نصها مع علامة droppedImages. روابط صور
-   خارجية لا تُقبل أبداً حتى لا يصل رابط غريب للمشرف */
+   خارجية لا تُقبل أبداً حتى لا يصل رابط غريب للأدمن */
 /* لا وضع إداري داخل الموقع إطلاقاً (احمد 2026-12-29):
    كل شغل الأدمن بلوحة التحكم وحدها، وهنا حتى حساب
    الأدمن نفسه مشارك عادي بقسم «رسائلي» مثل الجميع */
@@ -27538,7 +27674,10 @@ function mergeMyConversation(){
         droppedImages: m.droppedImages || 0, fromAdmin: false};
     }).concat(myReplies.map(function(m){
       return {id: m.id, text: m.text, at: m.at,
-        images: [], droppedImages: 0, fromAdmin: true};
+        images: [], droppedImages: 0, fromAdmin: true,
+        from: m.from === "supervisor" ? "supervisor" : "admin",
+        senderName: m.senderName || "",
+        broadcast: !!m.broadcast, welcome: !!m.welcome};
     })).sort(function(a, b){
       return (Number(a.at) || 0) - (Number(b.at) || 0);
     });
@@ -27594,7 +27733,7 @@ function renderMessagesPage(){
   if (!items.length){
     empty.hidden = false;
     empty.textContent =
-      "لسا ما أرسلت رسائل للمشرف. اكتب أول رسالة أو أرفق صورة فوق.";
+      "لسا ما أرسلت رسائل للأدمن. اكتب أول رسالة أو أرفق صورة فوق.";
     list.hidden = true;
     return;
   }
@@ -27614,13 +27753,24 @@ function renderMessagesPage(){
     var headRow = document.createElement("div");
     headRow.className = "message-head";
     var who = document.createElement("strong");
-    who.textContent = item.fromAdmin ? "الأدمن" : "أنت";
+    who.textContent = item.fromAdmin
+      ? (item.from === "supervisor"
+        ? "المشرف" + (item.senderName
+          ? " (" + item.senderName + ")" : "")
+        : "الأدمن")
+      : "أنت";
     headRow.appendChild(who);
     if (isNewReply){
       var chip = document.createElement("span");
       chip.className = "message-new-chip";
       chip.textContent = "رد جديد";
       headRow.appendChild(chip);
+    }
+    if (item.broadcast || item.welcome){
+      var kindChip = document.createElement("span");
+      kindChip.className = "message-new-chip";
+      kindChip.textContent = item.welcome ? "ترحيب" : "رسالة جماعية";
+      headRow.appendChild(kindChip);
     }
     var meta = document.createElement("small");
     meta.textContent = sheikhDateTimeText(item.at);
@@ -27699,6 +27849,8 @@ function loadMessages(force){
     return Promise.all([
       participantDb.collection("participants").doc(uid).get(),
       participantDb.collection("replies").doc(uid).get()
+        .catch(function(){ return null; }),
+      participantDb.collection("site").doc("content").get()
         .catch(function(){ return null; })
     ]);
   }).then(function(results){
@@ -27715,8 +27867,50 @@ function loadMessages(force){
       }).map(function(item){
         return {id: String(item.id || "").slice(0, 80),
           text: item.text.trim().slice(0, 2000),
-          at: item.at || ""};
+          at: item.at || "",
+          from: item.from === "supervisor" ? "supervisor" : "admin",
+          senderName: typeof item.senderName === "string"
+            ? item.senderName.slice(0, 80) : "",
+          broadcast: !!item.broadcast};
       }).slice(-100);
+    /* رسالة الترحيب: مرة واحدة للمشارك الجديد وحده. النص
+       والتفعيل من لوحة التحكم، والعلامة على مستنده حتى لا
+       تتكرر على أي جهاز، وبلا كتابة في replies */
+    var contentData = results[2] && results[2].exists
+      ? (results[2].data() || {}) : {};
+    var welcomeText = typeof contentData.welcomeText === "string" &&
+        contentData.welcomeText.trim()
+      ? contentData.welcomeText.trim().slice(0, 2000)
+      : DEFAULT_WELCOME_TEXT;
+    var welcomeOn = contentData.welcomeOn !== false;
+    var welcomeSinceMs = Date.parse(
+      typeof contentData.welcomeSince === "string" &&
+        contentData.welcomeSince
+        ? contentData.welcomeSince : DEFAULT_WELCOME_SINCE);
+    var createdMs = data.createdAt &&
+        typeof data.createdAt.toMillis === "function"
+      ? data.createdAt.toMillis()
+      : (Date.parse(data.createdAt) || 0);
+    var welcomeLocalKey = "istighfar-welcome-seen-" + uid;
+    var welcomeSeenLocal = false;
+    try {
+      welcomeSeenLocal =
+        window.localStorage.getItem(welcomeLocalKey) === "1";
+    } catch(e){}
+    if (welcomeOn && welcomeText && !data.welcomeSeen &&
+        !welcomeSeenLocal && createdMs &&
+        !isNaN(welcomeSinceMs) && createdMs >= welcomeSinceMs){
+      myReplies = [{
+        id: "welcome", text: welcomeText, at: createdMs,
+        from: "admin", senderName: "الأدمن", welcome: true
+      }].concat(myReplies);
+      try {
+        window.localStorage.setItem(welcomeLocalKey, "1");
+      } catch(e){}
+      participantDb.collection("participants").doc(uid).set(
+        { welcomeSeen: true, welcomeSeenAt: Date.now() },
+        { merge: true }).catch(function(){});
+    }
     myMessages = mergeMyConversation();
   }).then(function(){
     if (participantUser && participantUser.uid === uid){
@@ -27952,8 +28146,8 @@ function sendParticipantMessage(){
     syncMessageCount();
     renderMessagesPage();
     var arrived = sentImages.length
-      ? "وصلت رسالتك وصورك للمشرف ✓ بارك الله فيك."
-      : "وصلت رسالتك للمشرف ✓ بارك الله فيك.";
+      ? "وصلت رسالتك وصورك للأدمن ✓ بارك الله فيك."
+      : "وصلت رسالتك للأدمن ✓ بارك الله فيك.";
     setFormStatus("messageStatus", arrived, "ok");
     if (typeof showToast === "function") showToast(arrived);
   }).catch(function(e){
