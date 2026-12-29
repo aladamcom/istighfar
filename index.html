@@ -13070,8 +13070,11 @@ try {
      للمشرف (2026-12-29، احمد: «اضف امكانية ارسال رسائل لي
      من المشاركين… لوحة الشيخ عون بلوحة التحكم اقدر انشر
      مقالات للشيخ عون»): المقالات تُقرأ من مستند محتوى
-     الموقع نفسه الذي تنشر منه لوحة التحكم، ونشرها من هنا
-     لحساب المشرف وحده. الرسائل للمشاركين الداخلين بحسابهم
+     الموقع نفسه الذي تنشر منه لوحة التحكم، والنشر
+     والتعديل والحذف من اللوحة وحدها (احمد: «خليها
+     باللوحة») فالموقع للقراءة فقط حتى للمشرف، وصور
+     المقال تظهر داخله بين فقراته وغلافاً على بطاقته.
+     الرسائل للمشاركين الداخلين بحسابهم
      وتُحفظ في مستند كل مشارك، فتصل المشرف وحده ولا تظهر
      لأي مشارك آخر ---------- */
   #view-home .sheikh-word{position:relative;cursor:pointer}
@@ -13187,19 +13190,26 @@ try {
   }
   .article-body p{
     margin:14px 0 0;font-weight:500;font-size:1.1rem;
-    line-height:2.05;
+    line-height:2.05;white-space:pre-line;
   }
-  .article-admin-row{
-    display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;
+  /* صور المقال: غلاف على البطاقة، وداخل المقال بين
+     الفقرات بوصفها تحتها إن كتبه المشرف في اللوحة */
+  .article-card .article-cover{display:block;margin-bottom:11px}
+  .article-card .article-cover img{
+    display:block;width:100%;aspect-ratio:16/9;
+    object-fit:cover;border-radius:14px;
+    border:1.5px solid var(--line);
   }
-  .article-admin-row .setting-action{flex:1 1 120px;min-height:42px}
-  .article-admin-row .is-delete{
-    border-color:#e3b7b0;background:#fff;color:#b03a2e;
+  .article-figure{margin:16px 0 0}
+  .article-figure img{
+    display:block;width:100%;height:auto;border-radius:18px;
+    border:1.5px solid var(--line);
   }
-  .article-admin-row .is-delete.armed{
-    background:#b03a2e;border-color:#b03a2e;color:#fff;
+  .article-figure figcaption{
+    margin-top:7px;text-align:center;font-weight:700;
+    font-size:.85rem;line-height:1.8;color:var(--muted);
   }
-  .admin-box,.message-form-box,.messages-gate{
+  .message-form-box,.message-form-box,.messages-gate{
     padding:16px;border-radius:22px;
     border:1.5px solid #d9c48a;background:#fdfaf1;
     display:grid;gap:10px;
@@ -13208,11 +13218,11 @@ try {
     border-color:#bcd8c6;background:#f4faf6;text-align:center;
     justify-items:center;padding:22px 18px;
   }
-  .admin-box h3,.message-form-box h3,.messages-gate h3{
+  .message-form-box h3,.messages-gate h3{
     margin:0;font-weight:900;font-size:1.05rem;line-height:1.6;
     color:var(--green-deep);
   }
-  .admin-box .admin-note,.messages-gate p{
+  .messages-gate p{
     margin:0;font-weight:600;font-size:.88rem;line-height:1.85;
     color:var(--muted);
   }
@@ -13295,7 +13305,6 @@ try {
   html[data-theme="dark"] .sheikh-section-head h3,
   html[data-theme="dark"] .article-card strong,
   html[data-theme="dark"] .article-reader h3,
-  html[data-theme="dark"] .admin-box h3,
   html[data-theme="dark"] .message-form-box h3,
   html[data-theme="dark"] .messages-gate h3,
   html[data-theme="dark"] .field label,
@@ -13312,9 +13321,6 @@ try {
   html[data-theme="dark"] .messages-empty{
     background:#12241a;border-color:#2c4636;color:#9db8a9;
   }
-  html[data-theme="dark"] .admin-box{
-    background:#1d2a1c;border-color:#8a6414;
-  }
   html[data-theme="dark"] .messages-gate{
     background:#12241a;border-color:#2c4636;
   }
@@ -13330,12 +13336,6 @@ try {
   }
   html[data-theme="dark"] .form-status.ok{color:#7fd6a8}
   html[data-theme="dark"] .form-status.err{color:#f2b8b5}
-  html[data-theme="dark"] .article-admin-row .is-delete{
-    background:#152219;border-color:#5c3530;color:#e89a90;
-  }
-  html[data-theme="dark"] .article-admin-row .is-delete.armed{
-    background:#8c2f24;border-color:#8c2f24;color:#fff;
-  }
 
   /* ---------- الألوان حسب ثيم المشارك (2026-12-29) ----------
      احمد: «خلي الالوان حسب اختيار المشاركين، الثيم حسب ما
@@ -13398,7 +13398,6 @@ try {
   .articles-empty,.messages-empty{
     border-color:var(--tint-border);background:var(--tint);
   }
-  .admin-box{border-color:var(--tint-border);background:var(--tint)}
   .messages-gate{border-color:var(--tint-border);background:var(--tint)}
   .field input,.field textarea{
     border-color:var(--tint-border);background:var(--card-bg);
@@ -14329,9 +14328,9 @@ try {
   </section>
 
   <!-- الشيخ عون القدومي: كلمته ومقالاته التي ينشرها المشرف
-       من لوحة التحكم، وتُقرأ من مستند محتوى الموقع. النشر
-       والتعديل والحذف من هنا لحساب المشرف وحده، والمقالات
-       للقراءة للجميع بدون حساب -->
+       من لوحة التحكم وحدها، بصورها داخل المقال، وتُقرأ من
+       مستند محتوى الموقع. لا نشر ولا تعديل ولا حذف من
+       الموقع نفسه، والمقالات للقراءة للجميع بدون حساب -->
   <section class="view" id="view-sheikh" aria-label="الشيخ عون القدومي" hidden>
     <div class="sheet">
       <div class="page-head">
@@ -14352,29 +14351,6 @@ try {
         <p class="articles-empty" id="articlesEmpty" role="status"
            aria-live="polite">جارٍ تحميل المقالات…</p>
         <div class="articles-list" id="articlesList" hidden></div>
-        <section class="admin-box" id="articleAdminBox" hidden
-                 aria-label="نشر مقال للشيخ عون">
-          <h3 id="articleAdminTitle">انشر مقالاً للشيخ عون</h3>
-          <p class="admin-note">أنت داخل بحساب المشرف: المقال
-            يظهر للمشاركين هنا فور نشره، وهو نفسه ما تنشره من
-            لوحة التحكم.</p>
-          <div class="field">
-            <label for="articleTitleInput">عنوان المقال</label>
-            <input type="text" id="articleTitleInput" maxlength="160"
-                   autocomplete="off" placeholder="عنوان المقال">
-          </div>
-          <div class="field">
-            <label for="articleBodyInput">نص المقال</label>
-            <textarea id="articleBodyInput" maxlength="20000"
-                      placeholder="اكتب نص المقال هنا، واترك سطراً فارغاً بين كل فقرة وأخرى"></textarea>
-          </div>
-          <button type="button" class="primary-btn"
-                  id="articlePublishBtn">انشر المقال</button>
-          <button type="button" class="setting-action"
-                  id="articleCancelEditBtn" hidden>إلغاء التعديل</button>
-          <p class="form-status" id="articleAdminStatus" role="status"
-             aria-live="polite"></p>
-        </section>
       </div>
     </div>
   </section>
@@ -14387,14 +14363,6 @@ try {
           <p class="article-date" id="articleReaderDate"></p>
           <span class="article-rule" aria-hidden="true"><i></i></span>
           <div class="article-body" id="articleReaderBody"></div>
-          <div class="article-admin-row" id="articleReaderAdmin" hidden>
-            <button type="button" class="setting-action"
-                    id="articleEditBtn">عدّل المقال</button>
-            <button type="button" class="setting-action is-delete"
-                    id="articleDeleteBtn">احذف المقال</button>
-          </div>
-          <p class="form-status" id="articleReaderStatus" role="status"
-             aria-live="polite"></p>
         </article>
         <button type="button" class="setting-action leaderboard-refresh"
                 id="articleBackBtn">كل مقالات الشيخ عون</button>
@@ -24178,8 +24146,10 @@ function loadSiteContent(){
         }
       }
       /* مقالات الشيخ عون من نفس المستند: قائمة خرائط
-         {id, title, body, at} كما تكتبها لوحة التحكم،
-         أو نص JSON إن كُتبت كذلك */
+         {id, title, body, at, images} كما تكتبها لوحة
+         التحكم، أو نص JSON إن كُتبت كذلك. صور المقال إما
+         داخل نصه بسطر ![وصف](رابط) في موضعها، أو قائمة
+         images [{url, caption}] فتظهر أعلى المقال */
       var articlesField = fields.sheikhArticles;
       var rawArticles = [];
       if (articlesField && articlesField.arrayValue &&
@@ -24194,8 +24164,29 @@ function loadSiteContent(){
                 ? f.stringValue : "";
             }
             var atField = mf.at || {};
+            var images = [];
+            var imagesField = mf.images;
+            if (imagesField && imagesField.arrayValue &&
+                Array.isArray(imagesField.arrayValue.values)){
+              images = imagesField.arrayValue.values
+                .map(function(imageValue){
+                  if (imageValue &&
+                      typeof imageValue.stringValue === "string")
+                    return imageValue.stringValue;
+                  var imf = (imageValue && imageValue.mapValue &&
+                    imageValue.mapValue.fields) || {};
+                  function istr(name){
+                    var f = imf[name];
+                    return f && typeof f.stringValue === "string"
+                      ? f.stringValue : "";
+                  }
+                  return {url: istr("url") || istr("src") ||
+                      istr("image"),
+                    caption: istr("caption") || istr("alt")};
+                });
+            }
             return {id: str("id"), title: str("title"),
-              body: str("body"),
+              body: str("body"), images: images,
               at: str("at") || atField.integerValue ||
                 atField.doubleValue || ""};
           });
@@ -26323,10 +26314,16 @@ setTimeout(function(){
 /* ---------- الشيخ عون: مقالاته، ورسائل المشاركين للمشرف
    (2026-12-29) ----------
    المقالات في مستند محتوى الموقع site/content بحقل
-   sheikhArticles: قائمة {id, title, body, at} الأحدث أولاً،
-   قراءتها عامة وكتابتها لحساب المشرف وحده بقواعد القاعدة،
-   فما ينشره من لوحة التحكم يظهر هنا، وما ينشره من هنا
-   (وهو داخل بحساب المشرف) يظهر في اللوحة.
+   sheikhArticles: قائمة {id, title, body, at, images}
+   الأحدث أولاً، قراءتها عامة وكتابتها لحساب المشرف وحده
+   بقواعد القاعدة. النشر والتعديل والحذف من لوحة التحكم
+   وحدها (احمد: «خليها باللوحة ويكون عندي صلاحية لنشر
+   صور داخل المقال»)، فالموقع للقراءة فقط حتى وهو داخل
+   بحساب المشرف. الصورة داخل المقال بسطر
+   ![وصف الصورة](رابطها) في موضعها بين الفقرات — رابط
+   https أو صورة مضمّنة data:image/…;base64,… مضغوطة من
+   اللوحة — أو قائمة images [{url, caption}] بجانب النص
+   فتظهر أعلى المقال، وأول صورة غلافٌ على بطاقته.
    الرسائل: كل مشارك داخل بحسابه يكتب رسائله في مستنده
    participants/{uid} بحقل messages: قائمة {id, text, at}،
    فتصل المشرف وحده (يقرأ كل المشاركين بقواعد القاعدة)
@@ -26334,9 +26331,6 @@ setTimeout(function(){
    علامات قراءة المشرف في مستنده هو adminReadMessageIds */
 var SITE_ADMIN_EMAIL = "aladamcom@gmail.com";
 var currentArticleId = "";
-var articleEditingId = "";
-var articleBusy = false;
-var articleDeleteArmTimer = null;
 var messagesBusy = false;
 var myMessages = null;
 var adminInbox = null;
@@ -26350,17 +26344,71 @@ function isSiteAdmin(){
     String(participantUser.email || "").toLowerCase() ===
       SITE_ADMIN_EMAIL;
 }
+/* صورة مقال مقبولة: رابط https (أو http) أو صورة مضمّنة
+   data:image بعد ضغطها في اللوحة، وغير ذلك يُتجاهل فلا
+   يصل أي رابط غريب إلى صفحة المشاركين */
+function articleImageSrc(raw){
+  var src = String(raw || "").trim();
+  if (/^https?:\/\/[^\s"'<>]{1,2048}$/i.test(src)) return src;
+  var compact = src.replace(/\s+/g, "");
+  if (compact.length <= 1500000 &&
+      /^data:image\/(?:png|jpe?g|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/i
+        .test(compact))
+    return compact;
+  return "";
+}
+function sanitizeArticleImages(raw){
+  var out = [];
+  (Array.isArray(raw) ? raw : []).forEach(function(item){
+    if (out.length >= 12) return;
+    var url = typeof item === "string" ? item
+      : item && (item.url || item.src || item.image);
+    var src = articleImageSrc(url);
+    if (!src) return;
+    out.push({src: src,
+      caption: item && typeof item === "object"
+        ? String(item.caption || item.alt || "").trim()
+            .slice(0, 200)
+        : ""});
+  });
+  return out;
+}
+function articleInlineImages(body){
+  var out = [];
+  var pattern = /!\[([^\]]*)\]\(([^)\s]+)\)/g;
+  var match;
+  while ((match = pattern.exec(String(body || ""))) !== null){
+    var src = articleImageSrc(match[2]);
+    if (src) out.push({src: src,
+      caption: String(match[1] || "").trim().slice(0, 200)});
+  }
+  return out;
+}
+function articleFirstImage(article){
+  if (article.images && article.images.length)
+    return article.images[0];
+  var inline = articleInlineImages(article.body);
+  return inline.length ? inline[0] : null;
+}
+function articleExcerptText(body){
+  return String(body || "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
 function sanitizeSheikhArticles(raw){
   var out = [];
   (Array.isArray(raw) ? raw : []).forEach(function(item){
     if (!item || typeof item !== "object") return;
     var title = String(item.title || "").trim().slice(0, 160);
-    var body = String(item.body || "").trim().slice(0, 20000);
-    if (!title || !body) return;
+    /* النص أطول من قبل لأن الصورة المضمّنة داخله تأخذ
+       حروفاً كثيرة، ومستند المحتوى نفسه حدّه عند القاعدة */
+    var body = String(item.body || "").trim().slice(0, 200000);
+    var images = sanitizeArticleImages(item.images);
+    if (!title || (!body && !images.length)) return;
     out.push({
       id: String(item.id || "").slice(0, 80) ||
         ("a" + out.length + "-" + title.length),
-      title: title, body: body,
+      title: title, body: body, images: images,
       at: item.at === undefined || item.at === null
         ? "" : item.at
     });
@@ -26422,20 +26470,18 @@ function setFormStatus(id, text, kind){
   el.className = "form-status" + (kind ? " " + kind : "");
 }
 
-/* صفحة الشيخ عون: كلمته إن وصلت، ومقالاته، ولوحة النشر
-   لحساب المشرف وحده */
+/* صفحة الشيخ عون: كلمته إن وصلت ومقالاته للقراءة فقط،
+   والنشر من لوحة التحكم وحدها */
 function renderSheikhPage(){
   var wordBox = accountEl("sheikhWordBox");
   var wordFull = accountEl("sheikhWordFull");
   var empty = accountEl("articlesEmpty");
   var list = accountEl("articlesList");
-  var adminBox = accountEl("articleAdminBox");
   if (!wordBox || !empty || !list) return;
   var word = typeof sheikhWordData !== "undefined"
     ? sheikhWordData : "";
   wordBox.hidden = !word;
   if (word && wordFull) wordFull.textContent = word;
-  if (adminBox) adminBox.hidden = !isSiteAdmin();
   var articles = typeof sheikhArticlesData !== "undefined"
     ? sheikhArticlesData : null;
   list.textContent = "";
@@ -26450,10 +26496,10 @@ function renderSheikhPage(){
   }
   if (!articles.length){
     empty.hidden = false;
-    empty.textContent = isSiteAdmin()
-      ? "لسا ما في مقالات منشورة. انشر أول مقال للشيخ عون " +
-        "من اللوحة تحت، أو من لوحة التحكم."
-      : "لسا ما في مقالات منشورة للشيخ عون، قريباً بإذن الله.";
+    empty.textContent =
+      "أهلاً بكم يا محبّي شيخنا عون القدومي. قريباً بإذن الله " +
+      "تُنشر هنا مقالاته وكلماته المباركة، فنسأل الله أن " +
+      "ينفعنا وإيّاكم بعلمه، وأن يحفظه ويبارك فيه.";
     list.hidden = true;
     return;
   }
@@ -26465,6 +26511,22 @@ function renderSheikhPage(){
     card.className = "article-card";
     card.setAttribute("aria-label",
       "مقال: " + article.title + " — اضغط للقراءة");
+    var cover = articleFirstImage(article);
+    if (cover){
+      var coverWrap = document.createElement("span");
+      coverWrap.className = "article-cover";
+      var coverImg = document.createElement("img");
+      coverImg.src = cover.src;
+      coverImg.alt = "";
+      coverImg.loading = "lazy";
+      coverImg.decoding = "async";
+      coverImg.referrerPolicy = "no-referrer";
+      coverImg.addEventListener("error", function(){
+        coverWrap.remove();
+      });
+      coverWrap.appendChild(coverImg);
+      card.appendChild(coverWrap);
+    }
     var title = document.createElement("strong");
     title.textContent = article.title;
     card.appendChild(title);
@@ -26474,10 +26536,13 @@ function renderSheikhPage(){
       date.textContent = dateText;
       card.appendChild(date);
     }
-    var excerpt = document.createElement("span");
-    excerpt.className = "article-excerpt";
-    excerpt.textContent = article.body.replace(/\s+/g, " ");
-    card.appendChild(excerpt);
+    var excerptText = articleExcerptText(article.body);
+    if (excerptText){
+      var excerpt = document.createElement("span");
+      excerpt.className = "article-excerpt";
+      excerpt.textContent = excerptText;
+      card.appendChild(excerpt);
+    }
     card.addEventListener("click", function(){
       openSheikhArticle(article.id);
     });
@@ -26495,12 +26560,54 @@ function openSheikhArticle(id){
   currentArticleId = id;
   pushView("article");
 }
+function appendArticleFigure(container, image){
+  var figure = document.createElement("figure");
+  figure.className = "article-figure";
+  var img = document.createElement("img");
+  img.src = image.src;
+  img.alt = image.caption || "";
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  img.addEventListener("error", function(){ figure.remove(); });
+  figure.appendChild(img);
+  if (image.caption){
+    var caption = document.createElement("figcaption");
+    caption.textContent = image.caption;
+    figure.appendChild(caption);
+  }
+  container.appendChild(figure);
+}
+/* نص المقال فقراتٍ، وسطر الصورة ![وصف](رابط) صورةً في
+   موضعه بينها؛ سطر صورة برابط غير مقبول يبقى نصاً كما هو */
+function appendArticleBody(container, text){
+  function addText(chunk){
+    chunk.split(/\n\s*\n/).forEach(function(part){
+      var trimmed = part.trim();
+      if (!trimmed) return;
+      var para = document.createElement("p");
+      para.textContent = trimmed;
+      container.appendChild(para);
+    });
+  }
+  var pattern = /!\[([^\]]*)\]\(([^)\s]+)\)/g;
+  var last = 0;
+  var match;
+  while ((match = pattern.exec(text)) !== null){
+    var src = articleImageSrc(match[2]);
+    if (!src) continue;
+    addText(text.slice(last, match.index));
+    appendArticleFigure(container, {src: src,
+      caption: String(match[1] || "").trim().slice(0, 200)});
+    last = match.index + match[0].length;
+  }
+  addText(text.slice(last));
+}
 function renderArticleReader(){
   var article = findSheikhArticle(currentArticleId);
   var title = accountEl("articleReaderTitle");
   var date = accountEl("articleReaderDate");
   var body = accountEl("articleReaderBody");
-  var adminRow = accountEl("articleReaderAdmin");
   if (!title || !body) return;
   body.textContent = "";
   if (!article){
@@ -26510,156 +26617,15 @@ function renderArticleReader(){
     p.textContent = "يمكن انحذف المقال أو لسا عم يتحمّل. " +
       "ارجع لقائمة المقالات وحدّثها.";
     body.appendChild(p);
-    if (adminRow) adminRow.hidden = true;
     return;
   }
   title.textContent = article.title;
   if (date) date.textContent = sheikhDateText(article.at);
-  article.body.split(/\n\s*\n/).forEach(function(part){
-    var text = part.trim();
-    if (!text) return;
-    var para = document.createElement("p");
-    para.textContent = text;
-    body.appendChild(para);
+  (article.images || []).forEach(function(image){
+    appendArticleFigure(body, image);
   });
-  if (adminRow) adminRow.hidden = !isSiteAdmin();
-  var deleteBtn = accountEl("articleDeleteBtn");
-  if (deleteBtn){
-    deleteBtn.classList.remove("armed");
-    deleteBtn.textContent = "احذف المقال";
-  }
-  setFormStatus("articleReaderStatus", "", "");
+  appendArticleBody(body, article.body);
 }
-function articleAdminError(e){
-  var code = (e && e.code) || "";
-  if (code.indexOf("permission-denied") !== -1)
-    return "النشر للمشرف وحده: تأكد أنك داخل بحساب المشرف " +
-      "نفسه الذي في لوحة التحكم.";
-  if (code.indexOf("unavailable") !== -1 ||
-      code.indexOf("network") !== -1)
-    return "تعذّر الاتصال الآن، جرّب مرة أخرى بعد قليل.";
-  return "تعذّر إكمال العملية الآن، جرّب مرة أخرى.";
-}
-function writeSheikhArticles(next){
-  return ensureParticipantFirebase().then(function(){
-    var ref = participantDb.collection("site").doc("content");
-    return ref.get().then(function(snap){
-      var existing = snap.exists ? (snap.data() || {}) : {};
-      var current = sanitizeSheikhArticles(existing.sheikhArticles);
-      var merged = next(current);
-      return ref.set({sheikhArticles: merged}, {merge: true})
-        .then(function(){ return merged; });
-    });
-  });
-}
-function publishSheikhArticle(){
-  if (articleBusy || !isSiteAdmin()) return;
-  var titleInput = accountEl("articleTitleInput");
-  var bodyInput = accountEl("articleBodyInput");
-  var title = titleInput ? titleInput.value.trim() : "";
-  var body = bodyInput ? bodyInput.value.trim() : "";
-  if (!title || !body){
-    setFormStatus("articleAdminStatus",
-      "اكتب عنوان المقال ونصه قبل النشر.", "err");
-    return;
-  }
-  articleBusy = true;
-  var publishBtn = accountEl("articlePublishBtn");
-  if (publishBtn) publishBtn.disabled = true;
-  setFormStatus("articleAdminStatus", "جارٍ النشر…", "");
-  var editingId = articleEditingId;
-  writeSheikhArticles(function(current){
-    if (editingId){
-      var replaced = false;
-      var next = current.map(function(article){
-        if (article.id !== editingId) return article;
-        replaced = true;
-        return {id: article.id, title: title, body: body,
-          at: article.at || Date.now()};
-      });
-      if (replaced) return next;
-    }
-    return [{
-      id: "a" + Date.now().toString(36) +
-        Math.random().toString(36).slice(2, 7),
-      title: title, body: body, at: Date.now()
-    }].concat(current).slice(0, 50);
-  }).then(function(merged){
-    sheikhArticlesData = merged;
-    articleEditingId = "";
-    if (titleInput) titleInput.value = "";
-    if (bodyInput) bodyInput.value = "";
-    syncArticleAdminForm();
-    renderSheikhPage();
-    setFormStatus("articleAdminStatus",
-      editingId ? "انحفظ تعديل المقال ✓" : "اننشر المقال ✓",
-      "ok");
-    if (typeof showToast === "function")
-      showToast(editingId ? "انحفظ تعديل المقال ✓"
-        : "اننشر مقال الشيخ عون ✓");
-  }).catch(function(e){
-    setFormStatus("articleAdminStatus", articleAdminError(e),
-      "err");
-  }).then(function(){
-    articleBusy = false;
-    if (publishBtn) publishBtn.disabled = false;
-  });
-}
-function syncArticleAdminForm(){
-  var head = accountEl("articleAdminTitle");
-  var publishBtn = accountEl("articlePublishBtn");
-  var cancelBtn = accountEl("articleCancelEditBtn");
-  if (head) head.textContent = articleEditingId
-    ? "عدّل مقال الشيخ عون" : "انشر مقالاً للشيخ عون";
-  if (publishBtn) publishBtn.textContent = articleEditingId
-    ? "احفظ التعديل" : "انشر المقال";
-  if (cancelBtn) cancelBtn.hidden = !articleEditingId;
-}
-function deleteSheikhArticle(){
-  if (articleBusy || !isSiteAdmin() || !currentArticleId) return;
-  var btn = accountEl("articleDeleteBtn");
-  if (btn && !btn.classList.contains("armed")){
-    btn.classList.add("armed");
-    btn.textContent = "اضغط مرة أخرى للحذف";
-    setFormStatus("articleReaderStatus",
-      "هذا يحذف المقال من الموقع نهائياً.", "err");
-    if (articleDeleteArmTimer)
-      clearTimeout(articleDeleteArmTimer);
-    articleDeleteArmTimer = setTimeout(function(){
-      btn.classList.remove("armed");
-      btn.textContent = "احذف المقال";
-    }, 4500);
-    return;
-  }
-  if (articleDeleteArmTimer)
-    clearTimeout(articleDeleteArmTimer);
-  articleBusy = true;
-  if (btn) btn.disabled = true;
-  var deletingId = currentArticleId;
-  writeSheikhArticles(function(current){
-    return current.filter(function(article){
-      return article.id !== deletingId;
-    });
-  }).then(function(merged){
-    sheikhArticlesData = merged;
-    currentArticleId = "";
-    renderSheikhPage();
-    if (typeof showToast === "function")
-      showToast("انحذف المقال");
-    goBackOneStep();
-  }).catch(function(e){
-    setFormStatus("articleReaderStatus", articleAdminError(e),
-      "err");
-  }).then(function(){
-    articleBusy = false;
-    if (btn){
-      btn.disabled = false;
-      btn.classList.remove("armed");
-      btn.textContent = "احذف المقال";
-    }
-  });
-}
-
 /* الرسائل: المشارك يرسل ويرى رسائله، والمشرف يقرأ الكل */
 function renderMessagesPage(){
   var gate = accountEl("messagesGate");
@@ -26968,37 +26934,6 @@ accountEl("sheikhRefreshBtn").addEventListener("click", function(){
   if (typeof loadSiteContent === "function") loadSiteContent();
   renderSheikhPage();
 });
-accountEl("articlePublishBtn").addEventListener("click",
-  publishSheikhArticle);
-accountEl("articleCancelEditBtn").addEventListener("click",
-  function(){
-    articleEditingId = "";
-    var titleInput = accountEl("articleTitleInput");
-    var bodyInput = accountEl("articleBodyInput");
-    if (titleInput) titleInput.value = "";
-    if (bodyInput) bodyInput.value = "";
-    syncArticleAdminForm();
-    setFormStatus("articleAdminStatus", "", "");
-  });
-accountEl("articleEditBtn").addEventListener("click", function(){
-  var article = findSheikhArticle(currentArticleId);
-  if (!article || !isSiteAdmin()) return;
-  articleEditingId = article.id;
-  var titleInput = accountEl("articleTitleInput");
-  var bodyInput = accountEl("articleBodyInput");
-  if (titleInput) titleInput.value = article.title;
-  if (bodyInput) bodyInput.value = article.body;
-  syncArticleAdminForm();
-  renderSheikhPage();
-  pushView("sheikh");
-  setTimeout(function(){
-    var box = accountEl("articleAdminBox");
-    if (box) box.scrollIntoView({behavior: "smooth",
-      block: "start"});
-  }, 80);
-});
-accountEl("articleDeleteBtn").addEventListener("click",
-  deleteSheikhArticle);
 accountEl("articleBackBtn").addEventListener("click", function(){
   goBackOneStep();
 });

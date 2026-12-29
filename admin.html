@@ -40,6 +40,8 @@ button:disabled{opacity:.55;cursor:default}
 .bubble small{display:block;font-size:11px;opacity:.75;margin-top:4px}.danger-btn{background:#fdf0ef;color:#b3261e;box-shadow:none;border:1px solid #f3d2cf}
 .article-list{display:grid;gap:10px}.article-item{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fbfefc}
 .article-item h3{margin:0 0 5px;font-size:15px;color:var(--deep)}.article-body{white-space:pre-wrap;line-height:1.9;font-size:14px;word-break:break-word}
+.article-image,.article-image-preview{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:14px;margin:10px 0;border:1px solid var(--line)}
+input[type=file]{width:100%;border:1px dashed var(--line);border-radius:14px;padding:11px;font:inherit;font-size:13px;background:#fbfefc;color:var(--ink)}
 [hidden]{display:none!important}
 .page-top{display:flex;align-items:center;gap:10px}
 .back-btn{padding:8px 16px;font-size:13px}
@@ -246,6 +248,10 @@ button:disabled{opacity:.55;cursor:default}
         <p>اكتب المقال وفعّل نشره ليظهر بالموقع، أو احفظه مسودة.</p>
         <input type="text" id="articleTitle" placeholder="عنوان المقال…">
         <textarea id="articleBody" placeholder="نص المقال…" style="margin-top:10px;min-height:180px"></textarea>
+        <div class="subhead">🖼️ صورة المقال (اختيارية)</div>
+        <input type="file" id="articleImageFile" accept="image/*">
+        <img id="articleImagePreview" class="article-image-preview" alt="صورة المقال" hidden>
+        <div class="row"><button type="button" class="ghost" id="articleImageRemove" hidden>إزالة الصورة</button><span class="msg" id="articleImageMsg"></span></div>
         <div class="row"><label class="switch"><input type="checkbox" id="articlePublished"> منشور</label><button id="articleSave">حفظ المقال</button><button class="ghost" id="articleNew">مقال جديد</button><span class="msg" id="articleMsg"></span></div>
         <div class="subhead">👁️ معاينة</div><div class="preview" id="articlePreview">لسا ما في مقال.</div>
       </section>
@@ -331,6 +337,7 @@ let savedSheikhWord = "";
 let participantRows = [];
 let articles = [];
 let editingArticleId = null;
+let articleImageData = "";
 let messageRows = [];
 let openThreadUid = null;
 
@@ -492,27 +499,101 @@ function articleDate(v){
 function normalizeArticles(value){
   if (!Array.isArray(value)) return [];
   return value.filter(a => a && typeof a === "object")
-    .map(a => ({ ...a,
-      id: String(a.id || Date.now() + Math.random()),
-      title: typeof a.title === "string" ? a.title : "",
-      body: typeof a.body === "string" ? a.body
-        : (typeof a.text === "string" ? a.text
-        : (typeof a.content === "string" ? a.content : "")),
-      createdAt: articleDate(a.createdAt || a.date || a.at),
-      published: a.published !== undefined ? !!a.published
-        : (a.isPublished !== undefined ? !!a.isPublished : true) }))
+    .map(a => {
+      const { image: legacyImage, images: rawImages, ...rest } = a;
+      const images = [];
+      if (Array.isArray(rawImages)){
+        rawImages.forEach(src => {
+          if (typeof src === "string" && src.startsWith("data:image/") && !images.includes(src)) images.push(src);
+        });
+      }
+      if (typeof legacyImage === "string" && legacyImage.startsWith("data:image/") && !images.includes(legacyImage)){
+        images.push(legacyImage);
+      }
+      return { ...rest,
+        id: String(a.id || Date.now() + Math.random()),
+        title: typeof a.title === "string" ? a.title : "",
+        body: typeof a.body === "string" ? a.body
+          : (typeof a.text === "string" ? a.text
+          : (typeof a.content === "string" ? a.content : "")),
+        images,
+        createdAt: articleDate(a.createdAt || a.date || a.at),
+        published: a.published !== undefined ? !!a.published
+          : (a.isPublished !== undefined ? !!a.isPublished : true) };
+    })
     .filter(a => a.title || a.body);
+}
+function articleImageSizeKb(dataUrl){
+  return Math.round((dataUrl.length * 3 / 4) / 1024);
+}
+function renderArticleImage(){
+  const img = $("articleImagePreview"), remove = $("articleImageRemove"), msg = $("articleImageMsg");
+  if (articleImageData){
+    img.src = articleImageData; img.hidden = false; remove.hidden = false;
+    const kb = articleImageSizeKb(articleImageData);
+    msg.className = "msg" + (kb > 700 ? " err" : " ok");
+    msg.textContent = kb > 700
+      ? "⚠️ الصورة كبيرة (" + kb + " كيلوبايت) وقد تتجاوز حد Firestore مع بقية المقالات؛ جرّب صورة أخف."
+      : "الصورة جاهزة (" + kb + " كيلوبايت).";
+  } else {
+    img.removeAttribute("src"); img.hidden = true; remove.hidden = true;
+    msg.className = "msg"; msg.textContent = "";
+  }
 }
 function renderArticlePreview(){
   const title = $("articleTitle").value.trim(), body = $("articleBody").value.trim();
-  $("articlePreview").textContent = title || body ? (title + "\n\n" + body).trim() : "لسا ما في مقال.";
+  const preview = $("articlePreview"); preview.replaceChildren();
+  if (!title && !body && !articleImageData){ preview.textContent = "لسا ما في مقال."; return; }
+  if (title){ const h = document.createElement("strong"); h.textContent = title; preview.appendChild(h); }
+  if (articleImageData){
+    const img = document.createElement("img"); img.className = "article-image";
+    img.src = articleImageData; img.alt = "صورة المقال"; preview.appendChild(img);
+  }
+  if (body){ const div = document.createElement("div"); div.textContent = body; preview.appendChild(div); }
 }
+$("articleImageFile").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")){
+    $("articleImageMsg").className = "msg err";
+    $("articleImageMsg").textContent = "اختر ملف صورة."; e.target.value = ""; return;
+  }
+  const url = URL.createObjectURL(file);
+  const source = new Image();
+  source.onload = () => {
+    try {
+      const scale = Math.min(1, 1200 / source.naturalWidth);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(source.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(source.naturalHeight * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(source,0,0,canvas.width,canvas.height);
+      articleImageData = canvas.toDataURL("image/jpeg", 0.8);
+      renderArticleImage(); renderArticlePreview();
+    } catch (err) {
+      $("articleImageMsg").className = "msg err";
+      $("articleImageMsg").textContent = "ما قدرنا نقرأ الصورة، جرّب صورة ثانية.";
+    } finally { URL.revokeObjectURL(url); }
+  };
+  source.onerror = () => {
+    URL.revokeObjectURL(url);
+    $("articleImageMsg").className = "msg err";
+    $("articleImageMsg").textContent = "ما قدرنا نقرأ الصورة، جرّب صورة ثانية.";
+  };
+  source.src = url;
+});
+$("articleImageRemove").onclick = () => {
+  articleImageData = ""; $("articleImageFile").value = "";
+  renderArticleImage(); renderArticlePreview();
+};
 $("articleTitle").addEventListener("input", renderArticlePreview);
 $("articleBody").addEventListener("input", renderArticlePreview);
 function resetArticleEditor(){
   editingArticleId = null;
   $("articleTitle").value = ""; $("articleBody").value = "";
-  $("articlePublished").checked = false; renderArticlePreview();
+  articleImageData = ""; $("articleImageFile").value = "";
+  $("articlePublished").checked = false; renderArticleImage(); renderArticlePreview();
 }
 $("articleNew").onclick = resetArticleEditor;
 function renderArticles(){
@@ -527,6 +608,10 @@ function renderArticles(){
     const meta = document.createElement("div"); meta.className = "hist-date";
     meta.textContent = (a.published ? "منشور" : "مسودة") + " • " + historyDate(a.createdAt);
     item.appendChild(meta);
+    if (a.images && a.images[0]){
+      const img = document.createElement("img"); img.className = "article-image";
+      img.src = a.images[0]; img.alt = "صورة المقال"; img.loading = "lazy"; item.appendChild(img);
+    }
     const body = document.createElement("div"); body.className = "article-body";
     body.textContent = a.body.length > 280 ? a.body.slice(0,280) + "…" : a.body;
     item.appendChild(body);
@@ -534,7 +619,8 @@ function renderArticles(){
     const edit = document.createElement("button"); edit.textContent = "تحرير";
     edit.onclick = () => { editingArticleId = a.id; $("articleTitle").value = a.title;
       $("articleBody").value = a.body; $("articlePublished").checked = a.published;
-      renderArticlePreview(); window.scrollTo({top:0,behavior:"smooth"}); };
+      articleImageData = (a.images && a.images[0]) || ""; $("articleImageFile").value = "";
+      renderArticleImage(); renderArticlePreview(); window.scrollTo({top:0,behavior:"smooth"}); };
     const toggle = document.createElement("button"); toggle.className = "ghost";
     toggle.textContent = a.published ? "إلغاء النشر" : "نشر";
     toggle.onclick = async () => {
@@ -560,10 +646,16 @@ $("articleSave").onclick = async e => {
     $("articleMsg").className = "msg err";
     $("articleMsg").textContent = "اكتب العنوان ونص المقال أولاً."; return;
   }
+  if (articleImageData && articleImageSizeKb(articleImageData) > 900){
+    $("articleMsg").className = "msg err";
+    $("articleMsg").textContent = "الصورة كبيرة جداً على Firestore، اختر صورة أخف."; return;
+  }
   const existing = articles.find(a => a.id === editingArticleId);
   const article = { ...(existing || {}), id: existing ? existing.id : String(Date.now()),
-    title, body, createdAt: existing ? existing.createdAt : new Date().toISOString(),
+    title, body, images: articleImageData ? [articleImageData] : [],
+    createdAt: existing ? existing.createdAt : new Date().toISOString(),
     published: $("articlePublished").checked };
+  delete article.image;
   const next = existing ? articles.map(a => a.id === article.id ? article : a)
     : articles.concat(article);
   if (await save({sheikhArticles:next}, $("articleMsg"), e.target)){
