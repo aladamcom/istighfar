@@ -13297,6 +13297,108 @@ try {
     margin-top:10px;min-height:38px;padding-inline:16px;
     flex:none;
   }
+  /* صور الرسائل (2026-12-29، احمد: «اضف خاصية ارسال
+     صور»): زر إرفاق ومعاينة قبل الإرسال، وصور الرسالة في
+     بطاقتها عند المشارك والمشرف، وتكبيرها بضغطة مع
+     تنزيلها. الصورة تُضغط على جهاز المرسل قبل إرسالها */
+  .message-attach-row{
+    display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;
+  }
+  .message-attach-btn{
+    display:inline-flex;align-items:center;gap:7px;
+    min-height:44px;padding:7px 17px;border-radius:999px;
+    border:1.5px solid var(--tint-border);background:var(--tint);
+    color:var(--green-deep);font-size:.92rem;font-weight:900;
+    line-height:1.6;touch-action:manipulation;
+    -webkit-tap-highlight-color:rgba(21,154,76,.18);
+  }
+  .message-attach-btn svg{width:19px;height:19px;flex:none}
+  .message-attach-btn:hover,.message-attach-btn:active{
+    border-color:var(--gold);
+  }
+  .message-attach-btn:disabled{opacity:.55;cursor:default}
+  .message-attach-hint{
+    font-weight:700;font-size:.8rem;line-height:1.7;
+    color:var(--muted);
+  }
+  .message-attach-preview{display:flex;flex-wrap:wrap;gap:8px}
+  .message-attach-preview:empty{display:none}
+  .message-attach-thumb{
+    position:relative;width:84px;height:84px;border-radius:14px;
+    overflow:hidden;border:1.5px solid var(--line);flex:none;
+  }
+  .message-attach-thumb img{
+    display:block;width:100%;height:100%;object-fit:cover;
+  }
+  .message-attach-remove{
+    position:absolute;top:4px;inset-inline-end:4px;
+    width:27px;height:27px;min-height:27px;padding:0;border:0;
+    border-radius:50%;display:grid;place-items:center;
+    background:rgba(8,24,16,.74);color:#fff;
+    touch-action:manipulation;
+  }
+  .message-attach-remove svg{width:14px;height:14px}
+  .message-attach-remove:disabled{opacity:.5;cursor:default}
+  .message-images{display:grid;gap:8px;margin-top:9px}
+  .message-images.multi{
+    grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+  }
+  .message-image-btn{
+    display:block;width:100%;padding:0;border-radius:14px;
+    overflow:hidden;border:1.5px solid var(--line);
+    background:var(--tint);touch-action:manipulation;
+    -webkit-tap-highlight-color:rgba(21,154,76,.18);
+  }
+  .message-image-btn img{
+    display:block;width:100%;height:auto;max-height:430px;
+    object-fit:contain;
+  }
+  .message-images.multi .message-image-btn img{
+    height:152px;max-height:none;object-fit:cover;
+  }
+  .message-image-note{
+    margin:7px 0 0;font-weight:700;font-size:.8rem;
+    line-height:1.8;color:var(--muted);
+  }
+  .message-image-viewer{
+    position:fixed;inset:0;z-index:97;display:flex;
+    flex-direction:column;background:rgba(5,15,10,.96);
+    color:#fff;
+  }
+  .message-image-viewer[hidden]{display:none!important}
+  .message-image-viewer-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;padding:calc(10px + env(safe-area-inset-top,0px))
+      14px 10px;
+  }
+  .message-image-viewer-btn{
+    display:inline-flex;align-items:center;gap:7px;
+    min-height:42px;padding:6px 16px;border-radius:999px;
+    border:1.5px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.1);color:#fff;
+    font-size:.9rem;font-weight:900;line-height:1.6;
+    text-decoration:none;touch-action:manipulation;
+  }
+  .message-image-viewer-btn svg{width:18px;height:18px;flex:none}
+  .message-image-viewer-body{
+    flex:1;min-height:0;overflow:auto;display:grid;
+    place-items:center;padding:4px 12px;
+  }
+  .message-image-viewer-body img{
+    display:block;max-width:100%;max-height:100%;
+    object-fit:contain;border-radius:10px;cursor:zoom-in;
+  }
+  .message-image-viewer-body.zoomed{place-items:start center}
+  .message-image-viewer-body.zoomed img{
+    max-width:none;max-height:none;width:190%;cursor:zoom-out;
+  }
+  .message-image-viewer-hint{
+    margin:0;text-align:center;font-weight:700;font-size:.8rem;
+    line-height:1.8;color:rgba(255,255,255,.78);
+    padding:8px 14px
+      max(env(safe-area-inset-bottom,0px),
+        var(--bottom-padding,0px));
+  }
   html[data-theme="dark"] .sheikh-word-box{
     background:linear-gradient(180deg,#1d2a1c 0%,#13241b 100%);
     border-color:#8a6414;
@@ -14373,12 +14475,13 @@ try {
   <!-- رسائل المشاركين للمشرف: للمشاركين الداخلين بحسابهم
        وحدهم، وتُحفظ كل رسالة في مستند صاحبها فتصل المشرف
        وحده مع اسمه، ولا يراها أي مشارك آخر. المشرف يقرأها
-       هنا أو من لوحة التحكم -->
+       هنا أو من لوحة التحكم. مع الرسالة حتى ثلاث صور
+       مضغوطة على جهاز المرسل (2026-12-29) -->
   <section class="view" id="view-messages" aria-label="رسالة للمشرف" hidden>
     <div class="sheet">
       <div class="page-head">
         <h2 id="messagesTitle">رسالة للمشرف</h2>
-        <p id="messagesSub">اكتب للمشرف، ورسالتك تصله وحده</p>
+        <p id="messagesSub">اكتب للمشرف أو أرفق صورة، ورسالتك تصله وحده</p>
       </div>
       <div class="messages-wrap">
         <section class="messages-gate" id="messagesGate" hidden
@@ -14400,12 +14503,30 @@ try {
           <div class="field">
             <label for="messageInput">رسالتك للمشرف</label>
             <textarea id="messageInput" maxlength="1000"
-                      placeholder="السلام عليكم، أكتب رسالتك هنا…"></textarea>
+                      placeholder="السلام عليكم، أكتب رسالتك هنا أو أرفق صورة…"></textarea>
             <span class="field-meta">
               <span>تصل المشرف وحده مع اسمك</span>
               <span id="messageCount">0 / 1000</span>
             </span>
           </div>
+          <div class="message-attach-row">
+            <button type="button" class="message-attach-btn"
+                    id="messageAttachBtn">
+              <svg viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true"><rect x="3" y="5" width="18"
+                height="15" rx="2.5"/><circle cx="8.6" cy="10"
+                r="1.7"/><path d="m4.5 18 5-5 3.2 3.2 3-3 3.8 3.8"/></svg>
+              <span>أرفق صورة</span>
+            </button>
+            <span class="message-attach-hint">حتى 3 صور في
+              الرسالة، وتُضغط تلقائياً قبل الإرسال</span>
+            <input type="file" id="messageImageInput"
+                   accept="image/*" multiple hidden>
+          </div>
+          <div class="message-attach-preview"
+               id="messageAttachPreview" aria-live="polite"></div>
           <button type="button" class="primary-btn"
                   id="messageSendBtn">أرسل الرسالة</button>
           <p class="form-status" id="messageStatus" role="status"
@@ -14424,6 +14545,37 @@ try {
       </div>
     </div>
   </section>
+
+  <!-- عارض صورة الرسالة مكبّرة: للمشرف والمشارك، بضغطة
+       تكبر أكثر وبضغطة ترجع، مع تنزيلها -->
+  <div class="message-image-viewer" id="messageImageViewer"
+       role="dialog" aria-modal="true"
+       aria-label="الصورة المرفقة مكبّرة" hidden>
+    <div class="message-image-viewer-bar">
+      <button type="button" class="message-image-viewer-btn"
+              id="messageImageViewerClose" aria-label="إغلاق الصورة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round"
+             aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <span>إغلاق</span>
+      </button>
+      <a class="message-image-viewer-btn"
+         id="messageImageViewerDownload" download="message-image.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round"
+             stroke-linejoin="round" aria-hidden="true"><path
+          d="M12 4v11m0 0 4.2-4.2M12 15 7.8 10.8"/><path
+          d="M4.5 19.5h15"/></svg>
+        <span>تنزيل الصورة</span>
+      </a>
+    </div>
+    <div class="message-image-viewer-body" id="messageImageViewerBody">
+      <img id="messageImageViewerImg"
+           alt="الصورة المرفقة بالرسالة مكبّرة">
+    </div>
+    <p class="message-image-viewer-hint">اضغط الصورة لتكبيرها
+      أكثر، واضغطها مرة أخرى لتصغيرها</p>
+  </div>
 
   <section class="view" id="view-tasbih" aria-label="المسبحة" data-shape="star" hidden>
     <!-- Adhkar settings: a green tab on the right screen edge, like
@@ -14723,8 +14875,8 @@ try {
               </span>
               <span class="account-benefit-text">
                 <strong>راسل المشرف</strong>
-                <small>أرسل رسالة للمشرف من حسابك، تصله وحده
-                  مع اسمك ولا يراها مشارك آخر.</small>
+                <small>أرسل رسالة أو صوراً للمشرف من حسابك،
+                  تصله وحده مع اسمك ولا يراها مشارك آخر.</small>
               </span>
             </li>
           </ul>
@@ -24497,6 +24649,13 @@ function ensureParticipantFirebase(){
           adminInbox = null;
           adminReadIds = null;
           messagesLoadedForUid = "";
+          /* صور مرفقة لم تُرسل بعد لا تنتقل لحساب آخر */
+          if (typeof pendingMessageImages !== "undefined"){
+            pendingMessageImages = [];
+            if (typeof renderPendingMessageImages ===
+                "function")
+              renderPendingMessageImages();
+          }
         }
         if (typeof currentView !== "undefined" &&
             currentView === "messages" &&
@@ -26325,10 +26484,20 @@ setTimeout(function(){
    اللوحة — أو قائمة images [{url, caption}] بجانب النص
    فتظهر أعلى المقال، وأول صورة غلافٌ على بطاقته.
    الرسائل: كل مشارك داخل بحسابه يكتب رسائله في مستنده
-   participants/{uid} بحقل messages: قائمة {id, text, at}،
-   فتصل المشرف وحده (يقرأ كل المشاركين بقواعد القاعدة)
-   ولا يراها مشارك آخر، و«حذف بياناتي» يمسحها مع بياناته.
-   علامات قراءة المشرف في مستنده هو adminReadMessageIds */
+   participants/{uid} بحقل messages: قائمة
+   {id, text, at, images}، فتصل المشرف وحده (يقرأ كل
+   المشاركين بقواعد القاعدة) ولا يراها مشارك آخر، و«حذف
+   بياناتي» يمسحها مع بياناته. علامات قراءة المشرف في
+   مستنده هو adminReadMessageIds.
+   الصور (2026-12-29، احمد: «اضف خاصية ارسال صور»): رفع
+   الملفات على Firebase بده خطة مدفوعة، فالصورة تُضغط على
+   جهاز المرسل (أطول ضلع 1600، JPEG) وتُحفظ مضمّنة
+   data:image داخل الرسالة نفسها بلا أي كلفة. حتى ثلاث
+   صور في الرسالة، ومجموع صور الرسائل كلها بسقف يحفظ
+   مستند المشارك تحت حدّ القاعدة (1 ميغا مع إحصائياته
+   وحفظه السحابي): عند تجاوزه تُحذف صور أقدم الرسائل
+   وحدها ويبقى نصها مع علامة droppedImages. روابط صور
+   خارجية لا تُقبل أبداً حتى لا يصل رابط غريب للمشرف */
 var SITE_ADMIN_EMAIL = "aladamcom@gmail.com";
 var currentArticleId = "";
 var messagesBusy = false;
@@ -26337,6 +26506,12 @@ var adminInbox = null;
 var adminReadIds = null;
 var messagesLoadedForUid = "";
 var lastMessageSentAt = 0;
+var pendingMessageImages = [];
+var messageImagesBusy = false;
+var messageImageViewerReturnFocus = null;
+var MESSAGE_IMAGE_MAX = 3;
+var MESSAGE_IMAGE_CHARS = 210000;
+var MESSAGE_IMAGES_TOTAL_CHARS = 660000;
 
 function isSiteAdmin(){
   return typeof participantUser !== "undefined" &&
@@ -26415,21 +26590,66 @@ function sanitizeSheikhArticles(raw){
   });
   return out.slice(0, 50);
 }
+/* صورة رسالة مقبولة: مضمّنة data:image فقط بعد ضغطها على
+   جهاز المرسل، لا رابط خارجي أبداً */
+function sanitizeMessageImages(raw){
+  var out = [];
+  (Array.isArray(raw) ? raw : []).forEach(function(item){
+    if (out.length >= MESSAGE_IMAGE_MAX) return;
+    var src = String(item || "").replace(/\s+/g, "");
+    if (src.length <= 300000 &&
+        /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i
+          .test(src))
+      out.push(src);
+  });
+  return out;
+}
 function sanitizeParticipantMessages(raw){
   var out = [];
   (Array.isArray(raw) ? raw : []).forEach(function(item){
     if (!item || typeof item !== "object") return;
     var text = String(item.text || "").trim().slice(0, 1000);
-    if (!text) return;
-    out.push({
+    var images = sanitizeMessageImages(item.images);
+    var dropped = Math.floor(Number(item.droppedImages)) || 0;
+    dropped = Math.max(0, Math.min(30, dropped));
+    if (!text && !images.length && !dropped) return;
+    var entry = {
       id: String(item.id || "").slice(0, 80) ||
         ("m" + out.length + "-" + text.length),
       text: text,
       at: item.at === undefined || item.at === null
         ? "" : item.at
-    });
+    };
+    if (images.length) entry.images = images;
+    if (dropped) entry.droppedImages = dropped;
+    out.push(entry);
   });
   return out.slice(-30);
+}
+/* سقف مجموع الصور: الأقدم تُحذف صورتها أولاً ويبقى نصها،
+   حتى لا يتجاوز مستند المشارك حدّ القاعدة فتتعطل رسائله
+   ومزامنته معاً. الرسائل هنا من الأقدم إلى الأحدث */
+function pruneMessageImages(messages){
+  var total = 0;
+  messages.forEach(function(message){
+    (message.images || []).forEach(function(src){
+      total += src.length;
+    });
+  });
+  for (var i = 0;
+       i < messages.length && total > MESSAGE_IMAGES_TOTAL_CHARS;
+       i++){
+    var message = messages[i];
+    while (message.images && message.images.length &&
+           total > MESSAGE_IMAGES_TOTAL_CHARS){
+      total -= message.images[0].length;
+      message.images.shift();
+      message.droppedImages = (message.droppedImages || 0) + 1;
+    }
+    if (message.images && !message.images.length)
+      delete message.images;
+  }
+  return messages;
 }
 function sheikhDateText(at){
   var date = null;
@@ -26643,7 +26863,7 @@ function renderMessagesPage(){
     ? "رسائل المشاركين" : "رسالة للمشرف";
   if (sub) sub.textContent = admin
     ? "رسائل المشاركين إليك، الأحدث أولاً"
-    : "اكتب للمشرف، ورسالتك تصله وحده";
+    : "اكتب للمشرف أو أرفق صورة، ورسالتك تصله وحده";
   if (listTitle) listTitle.textContent = admin
     ? "كل الرسائل" : "رسائلك المرسلة";
   if (!participantUser){
@@ -26690,7 +26910,7 @@ function renderMessagesPage(){
     empty.hidden = false;
     empty.textContent = admin
       ? "لسا ما وصلتك رسائل من المشاركين."
-      : "لسا ما أرسلت رسائل للمشرف. اكتب أول رسالة فوق.";
+      : "لسا ما أرسلت رسائل للمشرف. اكتب أول رسالة أو أرفق صورة فوق.";
     list.hidden = true;
     if (markAll) markAll.hidden = true;
     return;
@@ -26724,10 +26944,44 @@ function renderMessagesPage(){
     meta.textContent = metaParts.join(" • ");
     if (meta.textContent) headRow.appendChild(meta);
     card.appendChild(headRow);
-    var text = document.createElement("p");
-    text.className = "message-text";
-    text.textContent = item.text;
-    card.appendChild(text);
+    if (item.text){
+      var text = document.createElement("p");
+      text.className = "message-text";
+      text.textContent = item.text;
+      card.appendChild(text);
+    }
+    if (item.images && item.images.length){
+      var imagesWrap = document.createElement("div");
+      imagesWrap.className = "message-images" +
+        (item.images.length > 1 ? " multi" : "");
+      item.images.forEach(function(src, index){
+        var imageBtn = document.createElement("button");
+        imageBtn.type = "button";
+        imageBtn.className = "message-image-btn";
+        imageBtn.setAttribute("aria-label",
+          "تكبير الصورة المرفقة " + (index + 1) +
+          " من " + item.images.length);
+        var image = document.createElement("img");
+        image.src = src;
+        image.alt = "صورة مرفقة بالرسالة";
+        image.loading = "lazy";
+        image.decoding = "async";
+        imageBtn.appendChild(image);
+        imageBtn.addEventListener("click", function(){
+          openMessageImageViewer(src);
+        });
+        imagesWrap.appendChild(imageBtn);
+      });
+      card.appendChild(imagesWrap);
+    }
+    if (item.droppedImages){
+      var droppedNote = document.createElement("p");
+      droppedNote.className = "message-image-note";
+      droppedNote.textContent = item.droppedImages > 1
+        ? "حُذفت صور هذه الرسالة القديمة لتوفير مساحة لصور أحدث."
+        : "حُذفت صورة هذه الرسالة القديمة لتوفير مساحة لصور أحدث.";
+      card.appendChild(droppedNote);
+    }
     if (isUnread){
       var readBtn = document.createElement("button");
       readBtn.type = "button";
@@ -26748,6 +27002,9 @@ function messagesErrorText(e, admin){
       ? "تعذّرت قراءة الرسائل: تأكد أنك داخل بحساب المشرف " +
         "وأن قواعد القاعدة منشورة."
       : "الرسائل لسا غير مفعّلة من المشرف، جرّب بعد قليل.";
+  if (code.indexOf("invalid-argument") !== -1)
+    return "الصورة كبيرة على الإرسال، جرّب صورة أصغر " +
+      "أو أرسلها وحدها.";
   if (code.indexOf("unavailable") !== -1 ||
       code.indexOf("network") !== -1)
     return "تعذّر الاتصال الآن، جرّب مرة أخرى بعد قليل.";
@@ -26788,6 +27045,8 @@ function loadMessages(force){
               inbox.push({
                 id: message.id, text: message.text,
                 at: message.at,
+                images: message.images || [],
+                droppedImages: message.droppedImages || 0,
                 fromName: String(data.displayName || "")
                   .trim().slice(0, 120),
                 fromEmail: String(data.email || "")
@@ -26847,13 +27106,177 @@ function markMessagesRead(ids){
       showToast(messagesErrorText(e, true));
   }).then(function(){ messagesBusy = false; });
 }
+/* ضغط الصورة على جهاز المرسل: أطول ضلع 1600 وJPEG بجودة
+   تنزل حتى تدخل سقف الحروف، ثم تصغير الأبعاد إن لزم.
+   لقطة الشاشة تبقى مقروءة وهي أصغر بكثير من السقف */
+function compressMessageImage(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var width = img.naturalWidth;
+        var height = img.naturalHeight;
+        if (!width || !height) throw new Error("bad image");
+        var maxDim = 1600;
+        var dataUrl = "";
+        while (true){
+          var scale = Math.min(1, maxDim / Math.max(width, height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(width * scale));
+          canvas.height = Math.max(1, Math.round(height * scale));
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          var quality = 0.8;
+          dataUrl = canvas.toDataURL("image/jpeg", quality);
+          while (dataUrl.length > MESSAGE_IMAGE_CHARS &&
+                 quality > 0.45){
+            quality -= 0.07;
+            dataUrl = canvas.toDataURL("image/jpeg", quality);
+          }
+          if (dataUrl.length <= MESSAGE_IMAGE_CHARS ||
+              maxDim <= 640) break;
+          maxDim = Math.round(maxDim * 0.78);
+        }
+        URL.revokeObjectURL(url);
+        if (dataUrl.length > 300000)
+          reject(new Error("too large"));
+        else resolve(dataUrl);
+      } catch(e){
+        URL.revokeObjectURL(url);
+        reject(e);
+      }
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      reject(new Error("bad image"));
+    };
+    img.src = url;
+  });
+}
+function renderPendingMessageImages(){
+  var wrap = accountEl("messageAttachPreview");
+  var btn = accountEl("messageAttachBtn");
+  if (btn)
+    btn.disabled = messageImagesBusy || messagesBusy ||
+      pendingMessageImages.length >= MESSAGE_IMAGE_MAX;
+  if (!wrap) return;
+  wrap.textContent = "";
+  pendingMessageImages.forEach(function(src, index){
+    var thumb = document.createElement("span");
+    thumb.className = "message-attach-thumb";
+    var img = document.createElement("img");
+    img.src = src;
+    img.alt = "صورة مرفقة جاهزة للإرسال";
+    thumb.appendChild(img);
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "message-attach-remove";
+    remove.disabled = messagesBusy;
+    remove.setAttribute("aria-label",
+      "إزالة الصورة المرفقة " + (index + 1));
+    remove.innerHTML = '<svg viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="2.6" ' +
+      'stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M6 6l12 12M18 6L6 18"/></svg>';
+    remove.addEventListener("click", function(){
+      pendingMessageImages.splice(index, 1);
+      renderPendingMessageImages();
+    });
+    thumb.appendChild(remove);
+    wrap.appendChild(thumb);
+  });
+}
+function addMessageImageFiles(files){
+  if (messagesBusy || messageImagesBusy) return;
+  var list = Array.prototype.slice.call(files || [])
+    .filter(function(file){
+      return file && /^image\//.test(file.type || "");
+    });
+  if (!list.length) return;
+  var room = MESSAGE_IMAGE_MAX - pendingMessageImages.length;
+  if (room <= 0){
+    setFormStatus("messageStatus",
+      "أقصى حد 3 صور في الرسالة الواحدة.", "err");
+    return;
+  }
+  var extra = list.length > room;
+  list = list.slice(0, room);
+  messageImagesBusy = true;
+  renderPendingMessageImages();
+  setFormStatus("messageStatus", "جارٍ تجهيز الصورة…", "");
+  var failed = 0;
+  var chain = Promise.resolve();
+  list.forEach(function(file){
+    chain = chain.then(function(){
+      if (file.size > 30 * 1024 * 1024){
+        failed++;
+        return null;
+      }
+      return compressMessageImage(file).then(function(src){
+        pendingMessageImages.push(src);
+        renderPendingMessageImages();
+      }).catch(function(){ failed++; });
+    });
+  });
+  chain.then(function(){
+    messageImagesBusy = false;
+    renderPendingMessageImages();
+    if (failed)
+      setFormStatus("messageStatus",
+        "تعذّرت قراءة صورة، جرّب صورة أخرى بصيغة JPG أو PNG.",
+        "err");
+    else if (extra)
+      setFormStatus("messageStatus",
+        "أرفقنا أول 3 صور، وهو أقصى حد في الرسالة الواحدة.", "");
+    else setFormStatus("messageStatus", "", "");
+  });
+}
+function openMessageImageViewer(src){
+  var viewer = accountEl("messageImageViewer");
+  if (!viewer) return;
+  var img = accountEl("messageImageViewerImg");
+  var download = accountEl("messageImageViewerDownload");
+  var body = accountEl("messageImageViewerBody");
+  if (img) img.src = src;
+  if (download) download.href = src;
+  if (body){
+    body.classList.remove("zoomed");
+    body.scrollTop = 0;
+    body.scrollLeft = 0;
+  }
+  messageImageViewerReturnFocus = document.activeElement;
+  viewer.hidden = false;
+  document.body.style.overflow = "hidden";
+  var close = accountEl("messageImageViewerClose");
+  if (close) close.focus();
+}
+function closeMessageImageViewer(){
+  var viewer = accountEl("messageImageViewer");
+  if (!viewer || viewer.hidden) return;
+  viewer.hidden = true;
+  document.body.style.overflow = "";
+  var img = accountEl("messageImageViewerImg");
+  if (img) img.removeAttribute("src");
+  if (messageImageViewerReturnFocus &&
+      messageImageViewerReturnFocus.focus)
+    messageImageViewerReturnFocus.focus();
+  messageImageViewerReturnFocus = null;
+}
 function sendParticipantMessage(){
   if (messagesBusy || !participantUser || isSiteAdmin()) return;
   var input = accountEl("messageInput");
   var text = input ? input.value.trim() : "";
-  if (!text){
-    setFormStatus("messageStatus", "اكتب رسالتك قبل الإرسال.",
-      "err");
+  if (messageImagesBusy){
+    setFormStatus("messageStatus",
+      "انتظر تجهيز الصورة لحظة ثم أرسل.", "err");
+    return;
+  }
+  if (!text && !pendingMessageImages.length){
+    setFormStatus("messageStatus",
+      "اكتب رسالتك أو أرفق صورة قبل الإرسال.", "err");
     return;
   }
   if (Date.now() - lastMessageSentAt < 15000){
@@ -26865,19 +27288,24 @@ function sendParticipantMessage(){
   messagesBusy = true;
   var sendBtn = accountEl("messageSendBtn");
   if (sendBtn) sendBtn.disabled = true;
-  setFormStatus("messageStatus", "جارٍ إرسال رسالتك…", "");
+  renderPendingMessageImages();
+  var sentImages = pendingMessageImages.slice();
+  setFormStatus("messageStatus", sentImages.length
+    ? "جارٍ إرسال رسالتك وصورك…" : "جارٍ إرسال رسالتك…", "");
   var uid = participantUser.uid;
   var message = {
     id: "m" + Date.now().toString(36) +
       Math.random().toString(36).slice(2, 7),
     text: text.slice(0, 1000), at: Date.now()
   };
+  if (sentImages.length) message.images = sentImages;
   ensureParticipantFirebase().then(function(){
     var ref = participantDb.collection("participants").doc(uid);
     return ref.get().then(function(snap){
       var data = snap.exists ? (snap.data() || {}) : {};
-      var next = sanitizeParticipantMessages(data.messages)
-        .concat([message]).slice(-30);
+      var next = pruneMessageImages(
+        sanitizeParticipantMessages(data.messages)
+          .concat([message]).slice(-30));
       return ref.set({
         messages: next,
         displayName: String(participantUser.displayName || "")
@@ -26891,18 +27319,21 @@ function sendParticipantMessage(){
     myMessages = next.slice().reverse();
     messagesLoadedForUid = uid;
     if (input) input.value = "";
+    pendingMessageImages = [];
     syncMessageCount();
     renderMessagesPage();
-    setFormStatus("messageStatus",
-      "وصلت رسالتك للمشرف ✓ بارك الله فيك.", "ok");
-    if (typeof showToast === "function")
-      showToast("وصلت رسالتك للمشرف ✓");
+    var arrived = sentImages.length
+      ? "وصلت رسالتك وصورك للمشرف ✓ بارك الله فيك."
+      : "وصلت رسالتك للمشرف ✓ بارك الله فيك.";
+    setFormStatus("messageStatus", arrived, "ok");
+    if (typeof showToast === "function") showToast(arrived);
   }).catch(function(e){
     setFormStatus("messageStatus", messagesErrorText(e, false),
       "err");
   }).then(function(){
     messagesBusy = false;
     if (sendBtn) sendBtn.disabled = false;
+    renderPendingMessageImages();
   });
 }
 function syncMessageCount(){
@@ -26944,6 +27375,41 @@ accountEl("messageSendBtn").addEventListener("click",
   sendParticipantMessage);
 accountEl("messageInput").addEventListener("input",
   syncMessageCount);
+accountEl("messageAttachBtn").addEventListener("click",
+  function(){
+    var fileInput = accountEl("messageImageInput");
+    if (fileInput) fileInput.click();
+  });
+accountEl("messageImageInput").addEventListener("change",
+  function(event){
+    addMessageImageFiles(event.target.files);
+    event.target.value = "";
+  });
+accountEl("messageInput").addEventListener("paste",
+  function(event){
+    var files = event.clipboardData &&
+      event.clipboardData.files;
+    var hasImage = files && Array.prototype.some.call(files,
+      function(file){
+        return file && /^image\//.test(file.type || "");
+      });
+    if (!hasImage) return;
+    event.preventDefault();
+    addMessageImageFiles(files);
+  });
+accountEl("messageImageViewerClose").addEventListener("click",
+  closeMessageImageViewer);
+accountEl("messageImageViewerBody").addEventListener("click",
+  function(event){
+    if (event.target === this){
+      closeMessageImageViewer();
+      return;
+    }
+    this.classList.toggle("zoomed");
+  });
+document.addEventListener("keydown", function(event){
+  if (event.key === "Escape") closeMessageImageViewer();
+});
 accountEl("messagesRefreshBtn").addEventListener("click",
   function(){ loadMessages(true); });
 accountEl("messagesMarkAllBtn").addEventListener("click",
