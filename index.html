@@ -16246,6 +16246,7 @@ var ACCOUNT_STATE_KEYS = ["readState", "readStateDates",
   "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
   "latifEveningDates", "tasbihState", "wirdLatif",
   "deckBookmarks", "cloudSettings", "cloudRestoreNotice",
+  "countersResetAppliedAt",
   "participantAutoSync", "theme", "color", "readMode",
   "daysLayout", "prayerCardMode", "prayerTimeStrip",
   "prayerMethod", "asrFactor", "prayerOffsets", "timeFormat",
@@ -25530,8 +25531,88 @@ var sheikhArticlesFailed = false;
    في قاعدة بياناته، قراءة عامة والكتابة لحسابه وحده من
    اللوحة. إن تعذّر الوصول تبقى الصفحة كما هي تماماً:
    لا إعلان، وبطاقة الشيخ على «قريباً» */
+/* تصفير جميع العدادات (احمد 2026-12-30 «صفّر كل العدادات
+   ونبدأ صفحة جديدة» + «خليها لكل عضو برضو»): الأدمن يكتب
+   علامة تصفير بتاريخ/وقت في site/content للجميع، أو في
+   مستند ردود العضو replies/{uid} لعضو وحده. الموقع عند
+   فتحه يرى علامة أحدث مما طبّقه هذا المالك (حساب أو زائر)
+   فيصفّر محلياً مرة واحدة ويزامن الصفر لحسابه، فلا تعود
+   الأرقام القديمة من أي جهاز ولا تُدمج من السحابة.
+   يتصفّر: العدّ، إنجاز الورد اليومي واللطيف، قراءة الورد،
+   الإحصائيات والسجلات وجلسات الورد الخاص والإشارات.
+   يبقى: الحساب والملف والرسائل، الأذكار الخاصة وأهدافها
+   والهدف العام، الإعدادات والشكل وموقع الصلاة */
+var countersResetAtKnown = "";
+var countersResetCheckDone = false;
+var countersResetReadyResolve = null;
+var countersResetReady = new Promise(function(resolve){
+  countersResetReadyResolve = resolve;
+  /* لا نعلّق المزامنة أكثر من 3 ثوانٍ بانتظار العلامة:
+     إن وصلت بعدها طُبّقت وزُومِن الصفر فوراً */
+  setTimeout(function(){
+    if (!countersResetCheckDone){
+      countersResetCheckDone = true;
+      resolve();
+    }
+  }, 3000);
+});
+function countersResetMs(value){
+  var ms = Date.parse(String(value || ""));
+  return isNaN(ms) ? 0 : ms;
+}
+function countersResetAppliedMs(){
+  return countersResetMs(deviceState.countersResetAppliedAt);
+}
+function zeroLocalCounters(){
+  readState = {};
+  readStateDates = {};
+  wirdHistory = {};
+  dailyWirdDoneDates = [];
+  latifMorningDates = [];
+  latifEveningDates = [];
+  deviceState.wirdLatif = {};
+  tasbihState.counts = {};
+  tasbihState.history = {};
+  tasbihState.dhikrHistory = {};
+  tasbihState.splitHistory = {};
+  tasbihState.externalLog = [];
+  tasbihState.customLog = [];
+  tasbihState.daily = {date: "", counts: {}};
+  deckBookmarks = {wird: [], adhkar: []};
+  deviceState.deckBookmarks = deckBookmarks;
+  delete deviceState.cloudRestoreNotice;
+}
+function renderAfterCountersReset(){
+  if (typeof renderDay === "function" &&
+      typeof currentDay !== "undefined") renderDay(currentDay);
+  if (typeof renderHomeWird === "function") renderHomeWird();
+  if (typeof renderHomeStats === "function") renderHomeStats();
+  if (typeof renderTasbih === "function") renderTasbih();
+  if (typeof renderStats === "function") renderStats();
+  if (typeof renderAdhkarEntry === "function") renderAdhkarEntry();
+  if (typeof renderCustomSessions === "function")
+    renderCustomSessions();
+  if (typeof renderAccount === "function") renderAccount();
+}
+/* يرجع true إن طُبّق تصفير جديد على هذا المالك */
+function applyCountersResetIfNew(markerIso){
+  var markerMs = countersResetMs(markerIso);
+  if (!markerMs || markerMs <= countersResetAppliedMs())
+    return false;
+  zeroLocalCounters();
+  deviceState.countersResetAppliedAt =
+    new Date(markerMs).toISOString();
+  saveDeviceState();
+  renderAfterCountersReset();
+  return true;
+}
+function finishCountersResetCheck(){
+  if (countersResetCheckDone) return;
+  countersResetCheckDone = true;
+  if (countersResetReadyResolve) countersResetReadyResolve();
+}
 function loadSiteContent(){
-  if (!window.fetch) return;
+  if (!window.fetch){ finishCountersResetCheck(); return; }
   var closeBtn = document.getElementById("siteAnnouncementClose");
   if (closeBtn && !closeBtn.dataset.bound){
     closeBtn.dataset.bound = "1";
@@ -25552,6 +25633,7 @@ function loadSiteContent(){
     .then(function(docData){
       var fields = docData && docData.fields;
       if (!fields){
+        finishCountersResetCheck();
         leaderboardEnabled = false;
         if (typeof renderAccount === "function") renderAccount();
         sheikhArticlesData = [];
@@ -25615,6 +25697,11 @@ function loadSiteContent(){
             renderHomeWird();
         }
       }
+      countersResetAtKnown = textField("countersResetAt");
+      if (applyCountersResetIfNew(countersResetAtKnown) &&
+          typeof participantUser !== "undefined" && participantUser)
+        syncParticipantStats(true);
+      finishCountersResetCheck();
       leaderboardEnabled = !!(fields.leaderboardEnabled &&
         fields.leaderboardEnabled.booleanValue === true);
       if (typeof renderAccount === "function") renderAccount();
@@ -25702,6 +25789,7 @@ function loadSiteContent(){
     })
     .catch(function(){
       if (timer) clearTimeout(timer);
+      finishCountersResetCheck();
       if (!sheikhArticlesData){
         sheikhArticlesFailed = true;
         if (typeof renderSheikhPage === "function")
@@ -27306,6 +27394,24 @@ function participantMergeData(cloudRaw, local){
     })
   });
 }
+function participantZeroData(data){
+  var zeroed = participantCleanData(data);
+  zeroed.counts = {};
+  zeroed.history = {};
+  zeroed.dhikrHistory = {};
+  zeroed.daily = {date: "", counts: {}};
+  zeroed.wirdHistory = {};
+  zeroed.readState = {};
+  zeroed.readStateDates = {};
+  zeroed.wirdLatif = {};
+  zeroed.dailyWirdDoneDates = [];
+  zeroed.latifMorningDates = [];
+  zeroed.latifEveningDates = [];
+  zeroed.splitHistory = {};
+  zeroed.deckBookmarks = {wird: [], adhkar: []};
+  zeroed.customLog = [];
+  return zeroed;
+}
 function participantApplyData(data){
   tasbihState.custom = data.custom;
   tasbihState.customTargets = data.customTargets;
@@ -27421,7 +27527,7 @@ function participantApplySettings(values){
    الجهاز، وما يُكتب من هذا الجهاز إلى الحساب. الاسترجاع
    يُطبَّق فوراً ويُحفظ على الجهاز، والكتابة خطوة لاحقة
    لا تُفشل مزامنة الأعداد إن رُفضت */
-function participantBackupPlan(existing, uid){
+function participantBackupPlan(existing, uid, countersReset){
   var plan = {settingsToWrite: null, dataToWrite: null,
     appliedSettings: false, appliedData: false};
   var localSettings = participantSettingsPayload();
@@ -27451,10 +27557,14 @@ function participantBackupPlan(existing, uid){
   var localData = participantDataPayload();
   var mergedData = participantMergeData(
     existing.dataBackup, localData);
+  /* تصفير الأدمن: الأذكار الخاصة وأهدافها من السحابة تبقى،
+     وعدّها وسجلاتها لا ترجع أبداً */
+  if (countersReset) mergedData = participantZeroData(mergedData);
   plan.appliedData = participantStableJson(mergedData) !==
     participantStableJson(localData);
   if (plan.appliedData) participantApplyData(mergedData);
-  if (!participantIsPlainObject(existing.dataBackup) ||
+  if (countersReset ||
+      !participantIsPlainObject(existing.dataBackup) ||
       participantStableJson(
         participantCleanData(existing.dataBackup)) !==
         participantStableJson(mergedData))
@@ -27484,6 +27594,12 @@ function syncParticipantStats(force){
       accountOwnerSwitching ||
       activeAccountOwner !== accountOwnerKey(participantUser.uid))
     return Promise.resolve(false);
+  /* لا مزامنة قبل معرفة علامة تصفير الجميع، حتى لا تُدمج
+     أرقام ما قبل التصفير ثم تعود */
+  if (!countersResetCheckDone)
+    return countersResetReady.then(function(){
+      return syncParticipantStats(force);
+    });
   if (participantSyncPromise){
     /* أي تغيير وصل أثناء مزامنة جارية يُزامَن بعدها مباشرة،
        فلا يبقى عدّ جديد بلا مزامنة حتى الدورية */
@@ -27504,36 +27620,59 @@ function syncParticipantStats(force){
   var wp = wirdProgressToday();
   var ref = participantDb.collection("participants").doc(uid);
   setAccountStatus("جارٍ مزامنة إحصائياتك…", "");
-  var promise = ref.get().then(function(snap){
+  var promise = Promise.all([
+    ref.get(),
+    participantDb.collection("replies").doc(uid).get()
+      .catch(function(){ return null; })
+  ]).then(function(results){
+    var snap = results[0];
+    var resetSnap = results[1];
     if (accountOwnerSwitching ||
         activeAccountOwner !== accountOwnerKey(uid) ||
         !participantUser || participantUser.uid !== uid)
       return {abortedAccountSwitch: true, backupPlan: null};
     var existing = snap.exists ? (snap.data() || {}) : {};
+    /* علامة تصفير هذا العضو وحده من مستند ردوده، وعلامة
+       الجميع من محتوى الموقع: الأحدث منهما إن لم تُطبَّق
+       على هذا المالك بعد تعني تصفيراً الآن وكتابة صفر
+       صريح، بلا دمج أي رقم قديم من الجهاز أو السحابة */
+    var memberResetAt = resetSnap && resetSnap.exists
+      ? String((resetSnap.data() || {}).countersResetAt || "") : "";
+    var resetMarkerMs = Math.max(
+      countersResetMs(countersResetAtKnown),
+      countersResetMs(memberResetAt));
+    var countersReset = resetMarkerMs > countersResetAppliedMs();
+    if (countersReset)
+      applyCountersResetIfNew(
+        new Date(resetMarkerMs).toISOString());
     /* الاسترجاع من الحساب أولاً: كان يُطبَّق بعد حساب حقول
        الإحصائيات، فتُكتب أهداف/عدّات ما قبل الاسترجاع وتبقى
        اللوحة على رقم قديم حتى المزامنة التالية */
-    var backupPlan = participantBackupPlan(existing, uid);
+    var backupPlan = participantBackupPlan(
+      existing, uid, countersReset);
     localDaily = participantLocalDaily();
     wp = wirdProgressToday();
-    var merged = participantMergeDaily(existing.daily, localDaily);
+    var merged = countersReset
+      ? participantMergeDaily({}, localDaily)
+      : participantMergeDaily(existing.daily, localDaily);
     var existingDailySum = 0, existingDailyDhikrSum = 0;
     Object.keys(merged).forEach(function(key){
       existingDailySum += merged[key].total;
       existingDailyDhikrSum += merged[key].dhikrAll || 0;
     });
-    var legacyBase = participantCleanCount(
+    var legacyBase = countersReset ? 0 : participantCleanCount(
       existing.legacyBase, 10000000000);
-    var existingTotal = participantCleanCount(
+    var existingTotal = countersReset ? 0 : participantCleanCount(
       existing.totalIstighfar, 10000000000);
     if (existingTotal > existingDailySum + legacyBase)
       legacyBase = participantCleanCount(
         legacyBase + existingTotal - existingDailySum - legacyBase,
         10000000000);
-    var legacyDhikrBase = participantCleanCount(
+    var legacyDhikrBase = countersReset ? 0 : participantCleanCount(
       existing.legacyDhikrBase, 10000000000);
-    var existingTotalDhikr = participantCleanCount(
-      existing.totalDhikr, 10000000000);
+    var existingTotalDhikr = countersReset ? 0
+      : participantCleanCount(
+        existing.totalDhikr, 10000000000);
     if (existingTotalDhikr >
         existingDailyDhikrSum + legacyDhikrBase)
       legacyDhikrBase = participantCleanCount(
@@ -27572,7 +27711,8 @@ function syncParticipantStats(force){
     var leaderboardOptIn = existing.leaderboardOptIn === true;
     participantLeaderboardOptIn = leaderboardOptIn;
     participantSyncedCountry = country;
-    var statsFields = participantStatsFields(existing, true);
+    var statsFields = participantStatsFields(
+      countersReset ? {} : existing, true);
     var data = {
       schemaVersion: 1,
       displayName: displayName,
@@ -27599,6 +27739,8 @@ function syncParticipantStats(force){
       daily: pruned.daily,
       legacyBase: pruned.legacyBase,
       legacyDhikrBase: pruned.legacyDhikrBase,
+      countersResetAppliedAt:
+        deviceState.countersResetAppliedAt || "",
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
     Object.keys(statsFields).forEach(function(key){
@@ -27626,6 +27768,7 @@ function syncParticipantStats(force){
       daily: data.daily,
       legacyBase: data.legacyBase,
       legacyDhikrBase: data.legacyDhikrBase,
+      countersResetAppliedAt: data.countersResetAppliedAt,
       stats: statsFields
     });
     var existingComparable = JSON.stringify({
@@ -27663,6 +27806,8 @@ function syncParticipantStats(force){
         existing.legacyBase, 10000000000),
       legacyDhikrBase: participantCleanCount(
         existing.legacyDhikrBase, 10000000000),
+      countersResetAppliedAt:
+        existing.countersResetAppliedAt || "",
       stats: participantStatsFields(existing, false)
     });
     /* الحفظ السحابي: استرجاع إعداداته وأذكاره وسجلاته من
@@ -27675,7 +27820,7 @@ function syncParticipantStats(force){
       totalIstighfar: summary.totalIstighfar,
       backupPlan: backupPlan
     };
-    if (snap.exists && existing.createdAt &&
+    if (!countersReset && snap.exists && existing.createdAt &&
         comparable === existingComparable)
       return boardInfo;
     var writing = !snap.exists ? ref.set(data)

@@ -435,6 +435,12 @@ textarea,input,select{max-width:100%}
         <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-trophy"/></svg>أفضل المشاركين</div>
         <div class="plist" id="topList"></div>
       </section>
+    <section class="card" id="countersResetCard">
+        <div class="card-head"><div class="icon gold"><svg class="svg-icon" aria-hidden="true"><use href="#i-refresh"/></svg></div><h2>تصفير العدادات</h2></div>
+        <p>«تصفير جميع العدادات» يصفّر عدّ وإنجاز وإحصائيات كل المشاركين، وعدّ الزوار على أجهزتهم عند فتحهم الموقع، ونبدأ صفحة جديدة. اللوحة تعرض صفراً فوراً، وكل جهاز يصفّر مرة واحدة عند فتحه ويزامن الصفر لحسابه فلا تعود الأرقام القديمة. لا يمسّ الحسابات ولا الرسائل ولا الإعلانات ولا نصوص الأوراد ولا الأهداف والأذكار الخاصة. لا يمكن التراجع عنه.</p>
+        <p id="countersResetStatus" style="margin-top:8px"></p>
+        <div class="row"><button type="button" class="danger-btn" id="countersResetAllBtn">تصفير جميع العدادات</button><span class="msg" id="countersResetMsg"></span></div>
+      </section>
     </section>
 
     <!-- المشاركون -->
@@ -471,6 +477,8 @@ textarea,input,select{max-width:100%}
         </div>
         <div id="profileCategories"></div>
         <button type="button" class="profile-chat-btn" id="profileThreadBtn"><svg class="svg-icon" aria-hidden="true"><use href="#i-message"/></svg>المحادثة معه</button>
+        <div class="row"><button type="button" class="danger-btn" id="profileResetBtn">تصفير عدّادات هذا المشارك</button><span class="msg" id="profileResetMsg"></span></div>
+        <p style="margin-top:6px">يصفّر عدّه وإنجازه وإحصائياته وحده، ولا يمسّ غيره ولا حسابه ورسائله وأهدافه وأذكاره الخاصة. اللوحة تعرض صفراً فوراً، وجهازه يصفّر عند فتحه الموقع ويزامن الصفر فلا تعود أرقامه القديمة.</p>
         <div class="row"><button type="button" class="ghost" id="profileCloseBtn">إغلاق الملف</button></div>
       </section>
     </section>
@@ -742,6 +750,9 @@ let currentUser = null;
 let supervisors = [];
 let announcementTemplates = [];
 let leaderboardEnabled = false; /* غياب الحقل = موقوفة، مطابقة للموقع */
+let countersResetAt = ""; /* علامة تصفير الجميع من site/content */
+let countersResetByUid = {}; /* علامة تصفير عضو وحده من replies/{uid} */
+let rawParticipantRows = []; /* كما وصلت، قبل عرض الصفر لمن لم يفتح بعد */
 const DEFAULT_WELCOME_TEXT = "أهلاً وسهلاً بك في استغفارات سيدي حسن البصري 🌿\nسعداء بانضمامك إلينا. وردك اليومي بانتظارك في الصفحة الرئيسية، وإذا احتجت أي مساعدة راسلنا من قسم «رسائلي» وسنرد عليك بإذن الله.\nتقبّل الله منك ومنا صالح الأعمال.";
 const DEFAULT_WELCOME_SINCE = "2026-12-29T18:30:00+03:00";
 let welcomeSince = DEFAULT_WELCOME_SINCE;
@@ -946,10 +957,15 @@ async function loadContent(){
       welcomeSince = typeof d.welcomeSince === "string" && d.welcomeSince
         ? d.welcomeSince : DEFAULT_WELCOME_SINCE;
       leaderboardEnabled = d.leaderboardEnabled === true;
+      countersResetAt = typeof d.countersResetAt === "string"
+        ? d.countersResetAt : "";
     }
   } catch(e){ /* first run: saving will explain */ }
   if (!$("welcomeText").value) $("welcomeText").value = DEFAULT_WELCOME_TEXT;
   renderLeaderboard();
+  renderCountersResetStatus();
+  refreshEffectiveRows();
+  if (rawParticipantRows.length) renderParticipantData();
   renderAnnouncementHistory();
   renderSheikh();
   renderArticles();
@@ -1399,7 +1415,13 @@ async function loadMessages(){
     if (repliesSnap) repliesSnap.forEach(d => {
       const items = d.data() && Array.isArray(d.data().items) ? d.data().items : [];
       repliesByUid[d.id] = items.filter(i => i && typeof i.text === "string");
+      if (d.data() && d.data().countersResetAt)
+        countersResetByUid[d.id] = d.data().countersResetAt;
     });
+    if (currentRole === "admin" && rawParticipantRows.length){
+      refreshEffectiveRows();
+      renderParticipantData();
+    }
     deriveMessageRows(snap.docs.map(d => ({ uid: d.id, ...d.data() })));
     renderMessages();
     if (openThreadUid) openThread(openThreadUid);
@@ -2249,6 +2271,48 @@ $("awradRestore").onclick = async e => {
 /* رسم أرقام المشاركين والإحصائيات من صفوف جاهزة،
    يُستعمل عند الجلب وعند كل تحديث حي */
 let lastGrowthRenderAt = 0;
+/* تصفير العدادات: من لم يفتح جهازه الموقع بعد علامة
+   التصفير (للجميع أو له وحده) تعرض اللوحة أرقامه صفراً
+   ولا تحسب ما قبل العلامة، حتى يفتح فيصفّر ويزامن الصفر.
+   الحساب والرسائل والأهداف والأذكار الخاصة لا تُمسّ */
+function countersResetMs(v){
+  const ms = Date.parse(String(v || ""));
+  return Number.isNaN(ms) ? 0 : ms;
+}
+function resetPendingFor(r){
+  const marker = Math.max(countersResetMs(countersResetAt),
+    countersResetMs(countersResetByUid[r.uid]));
+  return marker > 0 &&
+    marker > countersResetMs(r.countersResetAppliedAt);
+}
+function effectiveParticipantRow(r){
+  if (!resetPendingFor(r)) return r;
+  return { ...r,
+    totalIstighfar: 0, todayIstighfar: 0, weekIstighfar: 0,
+    totalDhikr: 0, todayDhikr: 0, weekDhikr: 0,
+    streakDays: 0, lastActiveDate: "",
+    wirdToday: { read: 0, total: 0, done: false },
+    daily: {}, dailyWirdDoneDates: [],
+    latifMorningDates: [], latifEveningDates: [],
+    tasbihCountsByDate: {}, customCountsByDate: {},
+    tasbihToday: 0, tasbihWeek: 0, tasbihMonth: 0,
+    customToday: 0, customWeek: 0, customMonth: 0,
+    participantTotalToday: 0, participantTotalWeek: 0,
+    participantTotalMonth: 0,
+    customGoalToday: 0, customNoGoalToday: 0,
+    customSessions: [], legacyBase: 0, legacyDhikrBase: 0 };
+}
+function refreshEffectiveRows(){
+  participantRows = rawParticipantRows.map(effectiveParticipantRow)
+    .sort((a, b) => (Number(b.totalIstighfar) || 0)
+      - (Number(a.totalIstighfar) || 0));
+}
+function renderCountersResetStatus(){
+  const el = $("countersResetStatus");
+  if (el) el.textContent = countersResetAt
+    ? "آخر تصفير للجميع: " + historyDate(countersResetAt)
+    : "لسا ما صار تصفير للجميع.";
+}
 function renderParticipantData(){
     const todayKey = localDateKey();
     const rows = participantRows;
@@ -2307,8 +2371,8 @@ function startParticipantsLive(){
   participantsLiveUnsub = onSnapshot(collection(db, "participants"),
     snap => {
       if (currentRole !== "admin") return;
-      participantRows = snap.docs.map(d => ({ uid: d.id, ...d.data() }))
-        .sort((a, b) => (Number(b.totalIstighfar) || 0) - (Number(a.totalIstighfar) || 0));
+      rawParticipantRows = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+      refreshEffectiveRows();
       renderParticipantData();
       deriveMessageRows(participantRows);
       updateMini();
@@ -2324,8 +2388,8 @@ async function loadParticipants(){
   msg.className = "msg"; msg.textContent = "عم نجيب المشاركين…";
   try {
     const snap = await getDocs(collection(db, "participants"));
-    participantRows = snap.docs.map(d => ({ uid: d.id, ...d.data() }))
-      .sort((a, b) => (Number(b.totalIstighfar) || 0) - (Number(a.totalIstighfar) || 0));
+    rawParticipantRows = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+    refreshEffectiveRows();
     renderParticipantData();
     startParticipantsLive();
     await loadAdminReadIds();
@@ -2335,8 +2399,12 @@ async function loadParticipants(){
       repliesSnap.forEach(d => {
         const items = d.data() && Array.isArray(d.data().items) ? d.data().items : [];
         repliesByUid[d.id] = items.filter(i => i && typeof i.text === "string");
+        if (d.data() && d.data().countersResetAt)
+          countersResetByUid[d.id] = d.data().countersResetAt;
       });
     } catch(e){ /* الردود تظهر بعد نشر القواعد الجديدة */ }
+    refreshEffectiveRows();
+    renderParticipantData();
     deriveMessageRows(participantRows);
     renderMessages();
     if (openThreadUid) openThread(openThreadUid);
@@ -2347,6 +2415,57 @@ async function loadParticipants(){
   }
 }
 $("statsRefresh").onclick = loadParticipants;
+
+/* تصفير جميع العدادات: علامة بتاريخ/وقت في site/content،
+   والموقع يصفّر كل مالك (حساب/زائر) مرة واحدة عند فتحه */
+$("countersResetAllBtn").onclick = async e => {
+  if (currentRole !== "admin") return;
+  if (!confirm("نصفّر عدّادات كل المشاركين والزوار ونبدأ صفحة جديدة؟\n\n"
+    + "يتصفّر: العدّ وإنجاز الورد اليومي واللطيف والإحصائيات والسجلات عند الجميع.\n"
+    + "يبقى: الحسابات والرسائل والإعلانات ونصوص الأوراد والأهداف والأذكار الخاصة.\n"
+    + "اللوحة تعرض صفراً فوراً، وكل جهاز يصفّر عند فتحه الموقع ويزامن الصفر فلا تعود الأرقام القديمة.\n"
+    + "لا يمكن التراجع عنه.")) return;
+  const marker = new Date().toISOString();
+  const saved = await save({ countersResetAt: marker },
+    $("countersResetMsg"), e.target);
+  if (saved){
+    countersResetAt = marker;
+    renderCountersResetStatus();
+    refreshEffectiveRows();
+    renderParticipantData();
+    $("countersResetMsg").textContent =
+      "انصفّرت العدادات ✅ اللوحة صفر هلق، وكل جهاز يصفّر عند فتحه الموقع.";
+    logActivity("صفّر جميع عدادات المشاركين والزوار");
+  }
+};
+/* تصفير عضو وحده: علامة في مستند ردوده replies/{uid} يقرأها
+   هو وحده عند فتح الموقع، فلا تعود أرقامه من جهازه */
+$("profileResetBtn").onclick = async e => {
+  if (currentRole !== "admin" || !profileUid) return;
+  const r = rawParticipantRows.find(x => x.uid === profileUid);
+  const name = (r && (r.displayName || r.email)) || "هذا المشارك";
+  if (!confirm("نصفّر عدّادات «" + name + "» وحده؟\n\n"
+    + "يتصفّر عدّه وإنجاز الورد اليومي واللطيف وإحصائياته وسجلاته فقط، ولا يمسّ غيره.\n"
+    + "يبقى حسابه ورسائله وأهدافه وأذكاره الخاصة.\n"
+    + "اللوحة تعرض صفراً فوراً، وجهازه يصفّر عند فتحه الموقع ويزامن الصفر فلا تعود أرقامه القديمة.\n"
+    + "لا يمكن التراجع عنه.")) return;
+  const btn = e.target, msg = $("profileResetMsg");
+  btn.disabled = true; msg.className = "msg"; msg.textContent = "عم نصفّر…";
+  try {
+    const marker = new Date().toISOString();
+    await setDoc(doc(db, "replies", profileUid),
+      { countersResetAt: marker, updatedAt: serverTimestamp() },
+      { merge: true });
+    countersResetByUid[profileUid] = marker;
+    refreshEffectiveRows();
+    renderParticipantData();
+    msg.className = "msg ok";
+    msg.textContent = "انصفّرت عدّاداته ✅ وجهازه يصفّر عند فتحه الموقع.";
+    logActivity("صفّر عدّادات مشارك واحد: " + name);
+  } catch(err){
+    msg.className = "msg err"; msg.textContent = friendlyError(err);
+  } finally { btn.disabled = false; }
+};
 
 
 /* ===== المشرفون: رتبة أدنى من الأدمن، رسائل فقط ===== */
@@ -2360,6 +2479,7 @@ function applyRoleUI(){
   });
   $("homeSummary").hidden = sup;
   $("broadcastCard").hidden = sup;
+  $("countersResetCard").hidden = sup;
 }
 function renderSupervisors(){
   const list = $("supervisorList"); list.replaceChildren();
@@ -2779,7 +2899,7 @@ async function renderGrowth(rows){
     weeks.forEach((w, i) => {
       if (i === weeks.length - 1) return;
       const hit = saved.find(x => x && x.week === w.key);
-      if (hit){
+      if (hit && countersResetMs(hit.at) >= countersResetMs(countersResetAt)){
         if (Number.isFinite(Number(hit.participants)))
           participantsByWeek[i] = Number(hit.participants);
         if (Number.isFinite(Number(hit.weekIstighfar)))
