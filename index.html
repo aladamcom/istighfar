@@ -26959,6 +26959,24 @@ function participantStatsFields(existing, includeLocal){
   Object.keys(customGoals).forEach(function(name){
     customGoalTotal += customGoals[name] || 0;
   });
+  /* عدّ اليوم على الأذكار الخاصة ذات الهدف وحده، كما تحسبه
+     إحصائيات الموقع للنسبة؛ بلا هذا كانت اللوحة تقسم كل
+     عدّ الخاص على الهدف فتختلف النسبة عن الموقع */
+  var customGoalToday = null, customNoGoalToday = null;
+  if (includeLocal){
+    customGoalToday = 0; customNoGoalToday = 0;
+    (tasbihState.custom || []).forEach(function(name){
+      var n = participantCleanCount(
+        tasbihState.daily.counts[name]);
+      if ((customGoals[name] || 0) > 0) customGoalToday += n;
+      else customNoGoalToday += n;
+    });
+  } else {
+    customGoalToday = existing.customGoalToday === undefined
+      ? null : participantCleanCount(existing.customGoalToday);
+    customNoGoalToday = existing.customNoGoalToday === undefined
+      ? null : participantCleanCount(existing.customNoGoalToday);
+  }
   return {
     dailyWirdDoneDates: dailyDates,
     latifMorningDates: morningDates,
@@ -26977,6 +26995,8 @@ function participantStatsFields(existing, includeLocal){
     tasbihGoal: tasbihGoal,
     customGoals: customGoals,
     customGoalTotal: customGoalTotal,
+    customGoalToday: customGoalToday,
+    customNoGoalToday: customNoGoalToday,
     customSessions: participantCleanCustomLog(
       Object.keys(sessionsById).map(function(id){
         return sessionsById[id];
@@ -27392,6 +27412,12 @@ function syncParticipantStats(force){
   setAccountStatus("جارٍ مزامنة إحصائياتك…", "");
   var promise = ref.get().then(function(snap){
     var existing = snap.exists ? (snap.data() || {}) : {};
+    /* الاسترجاع من الحساب أولاً: كان يُطبَّق بعد حساب حقول
+       الإحصائيات، فتُكتب أهداف/عدّات ما قبل الاسترجاع وتبقى
+       اللوحة على رقم قديم حتى المزامنة التالية */
+    var backupPlan = participantBackupPlan(existing, uid);
+    localDaily = participantLocalDaily();
+    wp = wirdProgressToday();
     var merged = participantMergeDaily(existing.daily, localDaily);
     var existingDailySum = 0, existingDailyDhikrSum = 0;
     Object.keys(merged).forEach(function(key){
@@ -27545,7 +27571,6 @@ function syncParticipantStats(force){
        حسابه إلى هذا الجهاز، وتجهيز ما يُكتب منها إلى
        الحساب. يُطبَّق الاسترجاع هنا فوراً، وكتابته خطوة
        منفصلة بعد مزامنة الأعداد */
-    var backupPlan = participantBackupPlan(existing, uid);
     var boardInfo = {
       uid: uid, optIn: leaderboardOptIn,
       displayName: displayName, country: country, photo: photo,
@@ -27590,7 +27615,8 @@ function syncParticipantStats(force){
           });
       }
       return backupStep.then(function(backupOk){
-        participantLastSyncedKey = localKey;
+        participantLastSyncedKey =
+          participantLocalKey(participantLocalDaily());
         participantLastSyncAt = Date.now();
         participantSyncRetryAfter = 0;
         renderAccount();

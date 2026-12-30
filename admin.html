@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لوحة التحكم — استغفارات سيدي حسن البصري</title>
 <style>
 :root{--ink:#143328;--green:#177a52;--deep:#0b3d2c;--deep2:#0f5138;--gold:#c9a24b;--gold-dark:#9a7a2e;--gold-soft:#f6ead0;--mint:#e3f2e9;--card:#fff;--line:#d8e8dc;--muted:#61796c;--bg:#f2f8f3;--shadow:0 10px 30px rgba(11,61,44,.09);--radius:20px}
@@ -13,7 +13,11 @@ header .dot{width:52px;height:52px;border-radius:16px;display:grid;place-items:c
 header h1{font-size:21px;margin:0}header small{color:var(--muted);font-size:13px}
 .gold-line{height:3px;width:54px;border-radius:99px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:6px}
 html{scroll-padding-bottom:calc(170px + env(safe-area-inset-bottom))}
-main{max-width:640px;margin:0 auto;padding:14px 14px calc(160px + env(safe-area-inset-bottom));display:grid;gap:14px}
+main{max-width:640px;margin:0 auto;padding:14px 14px calc(170px + env(safe-area-inset-bottom));display:grid;gap:14px}
+/* فراغ صريح آخر المحتوى فوق الشريط الثابت: الحشوة وحدها
+   لم تكفِ على هاتف احمد فبقي آخر المحتوى تحت الشريط */
+.nav-spacer{height:calc(110px + env(safe-area-inset-bottom))}
+.page{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
 .card-head{display:flex;align-items:center;gap:11px;margin-bottom:6px}
 .icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--mint);border:1px solid var(--line)}
@@ -610,6 +614,7 @@ button .svg-icon{width:17px;height:17px}
       </section>
     </section>
   </div>
+  <div class="nav-spacer" aria-hidden="true"></div>
 </main>
 
 <nav class="bottom-nav" id="bottomNav" hidden>
@@ -1514,7 +1519,8 @@ function countMapValue(map, key){
 /* ملخصات الموقع tasbihToday/Week/Month وcustomToday/Week/Month:
    تُقرأ إن كانت حديثة (statsDate اليوم أو غائب) */
 function summaryValue(r, kind, span, todayKey){
-  if (r.statsDate && r.statsDate !== todayKey) return null;
+  /* ملخص بلا تاريخ اليوم قديم، لا يُعرض كأنه اليوم */
+  if (r.statsDate !== todayKey) return null;
   const field = (kind === "tasbih" ? "tasbih" : "custom")
     + span; /* Today | Week | Month */
   return finiteCount(r[field]);
@@ -1525,9 +1531,7 @@ function tasbihCountOn(r, key, todayKey){
     /* الخريطة موجودة: المسبحة منها وحدها، ولا رجوع لdhikrAll
        القديم حتى لا يدخل الورد الخاص داخل المسبحة */
     const v = countMapValue(map, key);
-    if (v !== null) return v;
-    return key === todayKey
-      ? (summaryValue(r, "tasbih", "Today", todayKey) || 0) : 0;
+    return v !== null ? v : 0;
   }
   if (key === todayKey){
     const today = summaryValue(r, "tasbih", "Today", todayKey);
@@ -1553,9 +1557,7 @@ function specialCountOn(r, key, todayKey){
   const map = countMapOf(r, "special");
   if (map){
     const v = countMapValue(map, key);
-    if (v !== null) return v;
-    return key === todayKey
-      ? (summaryValue(r, "special", "Today", todayKey) || 0) : 0;
+    return v !== null ? v : 0;
   }
   if (key === todayKey){
     const today = summaryValue(r, "special", "Today", todayKey);
@@ -1645,18 +1647,20 @@ function streakFromDates(dates, todayKey){
 function periodBuckets(period, todayKey){
   const today = new Date(todayKey + "T00:00:00");
   if (period === "weekly"){
+    /* نفس أسبوع الموقع: الأحد إلى اليوم، لا آخر 7 أيام؛
+       اختلاف التعريف كان يجعل رقم اللوحة غير رقم الموقع */
     const buckets = [];
-    for (let i = 6; i >= 0; i--){
-      const key = shiftDateKey(todayKey, -i);
+    for (let i = 0; i <= today.getDay(); i++){
+      const key = shiftDateKey(todayKey, i - today.getDay());
       const d = new Date(key + "T00:00:00");
-      buckets.push({ keys: [key], current: i === 0,
-        label: i === 0 ? "اليوم"
+      buckets.push({ keys: [key], current: key === todayKey,
+        label: key === todayKey ? "اليوم"
           : d.toLocaleDateString("ar", { weekday: "short" }),
         sub: d.getDate() + "/" + (d.getMonth() + 1),
         title: d.toLocaleDateString("ar",
           { weekday: "long", day: "numeric", month: "long" }) });
     }
-    return { caption: "آخر 7 أيام حتى اليوم — عمود لكل يوم", buckets };
+    return { caption: "هذا الأسبوع (الأحد إلى اليوم) — عمود لكل يوم", buckets };
   }
   if (period === "monthly"){
     const buckets = [];
@@ -2174,7 +2178,12 @@ function renderParticipantData(){
     const todayKey = localDateKey();
     const rows = participantRows;
     const active = rows.filter(r =>
-      todayTotal(r, todayKey) > 0 || r.lastActiveDate === todayKey).length;
+      todayTotal(r, todayKey) > 0
+      || tasbihCountOn(r, todayKey, todayKey) > 0
+      || specialCountOn(r, todayKey, todayKey) > 0
+      || doneInfo(r, "dailyWird", todayKey).dates.has(todayKey)
+      || doneInfo(r, "latifMorning", todayKey).dates.has(todayKey)
+      || doneInfo(r, "latifEvening", todayKey).dates.has(todayKey)).length;
     /* «أكملوا ورد اليوم» عدد من أكملوا، لا فقرات */
     const wirdDone = rows.filter(r =>
       doneInfo(r, "dailyWird", todayKey).dates.has(todayKey)).length;
@@ -2198,6 +2207,12 @@ function renderParticipantData(){
       renderGrowth(rows);
     }
     renderCountries(rows);
+    /* ملف مفتوح يتحدث حياً مع كل مزامنة، وإلا بقي عدّه
+       وهدفاه على لحظة فتحه بينما الموقع تقدم */
+    if (profileUid && !$("profileCard").hidden
+        && !document.querySelector('[data-page="participants"]').hidden
+        && rows.some(r => r.uid === profileUid))
+      openParticipantProfile(profileUid, true);
     const top = $("topList"); top.replaceChildren();
     rows.slice(0, 5).forEach((r, i) => top.appendChild(participantRow(r, i, todayKey)));
     renderParticipants();
@@ -2490,12 +2505,12 @@ $("broadcastSend").onclick = async e => {
 
 /* ===== ملف المشارك الكامل (الأدمن فقط) ===== */
 let profileUid = null;
-function openParticipantProfile(uid){
+function openParticipantProfile(uid, keepScroll){
   if (currentRole !== "admin") return;
   const r = participantRows.find(x => x.uid === uid);
   if (!r) return;
   profileUid = uid;
-  showPage("participants");
+  if (!keepScroll) showPage("participants");
   const todayKey = localDateKey();
   const thread = messageRows.find(x => x.uid === uid);
   const ownCount = thread
@@ -2572,6 +2587,12 @@ function openParticipantProfile(uid){
       ? tasbihCountOn(r, todayKey, todayKey)
       : specialCountOn(r, todayKey, todayKey);
     const { goal, present } = goalInfo(r, kind);
+    /* نسبة الخاص كما بالموقع: عدّ ذي الهدف وحده على الهدف،
+       لا كل عدّ الخاص؛ الحقل يصله من الموقع مع المزامنة */
+    const pctCount = kind === "special"
+      && finiteCount(r.customGoalToday) !== null
+      && r.statsDate === todayKey
+      ? Number(r.customGoalToday) : count;
     const tiles = [
       ["عدّ اليوم", hasSource ? fmt(count) : "غير مسجل"],
       ["الهدف اليومي", goal > 0 ? fmt(goal)
@@ -2579,13 +2600,13 @@ function openParticipantProfile(uid){
     ];
     if (goal > 0)
       tiles.push(["نسبة الهدف اليوم",
-        fmt(Math.round(count / goal * 100)) + "٪"]);
+        fmt(Math.round(pctCount / goal * 100)) + "٪"]);
     sec.appendChild(tileRow(tiles));
     if (goal > 0){
       const bar = document.createElement("div");
       bar.className = "progress";
       const fill = document.createElement("i");
-      fill.style.width = Math.min(100, count / goal * 100) + "%";
+      fill.style.width = Math.min(100, pctCount / goal * 100) + "%";
       bar.appendChild(fill); sec.appendChild(bar);
     }
     if (!hasSource){
@@ -2607,7 +2628,8 @@ function openParticipantProfile(uid){
     : "لسا ما بعت أي رسالة — اضغط لفتح محادثته";
   btn.appendChild(small);
   $("profileCard").hidden = false;
-  $("profileCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!keepScroll)
+    $("profileCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 $("profileThreadBtn").onclick = () => {
   if (!profileUid) return;
