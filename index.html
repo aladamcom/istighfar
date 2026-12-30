@@ -16232,7 +16232,10 @@ delete deviceState.hijriOffset;
    التبديل يحفظ نسخة الحالي ويفتح نسخة الهدف أو نسخة
    فارغة لحساب جديد، فلا تُنسب بيانات الزائر ولا حساب
    سابق لأي حساب. البيانات القديمة غير موسومة المالك
-   تبقى عند الزائر ولا تُنسب لأول حساب يدخل */
+   لا تُنسب لأحد ولا تظهر إحصائيةً للزائر: عند أول
+   فتح بهذا البناء تُصفَّر إحصائيات نسخة الزائر غير
+   الموسومة مرة واحدة وتُوسم، فما يعمله الزائر بعدها
+   وهو زائر يبقى له وحده ولا ينتقل لأي حساب */
 var ACCOUNT_GUEST_OWNER = "guest";
 var ACCOUNT_STATE_KEYS = ["readState", "readStateDates",
   "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
@@ -16282,14 +16285,41 @@ var accountStates = (function(){
 var activeAccountOwner =
   validAccountOwner(deviceState.activeAccountOwner)
     ? deviceState.activeAccountOwner : ACCOUNT_GUEST_OWNER;
+/* إحصائيات وتقدّم نسخة الزائر؛ إعدادات الشكل والصلاة
+   ليست إحصائية فلا تُمسّ بالتصفير */
+var GUEST_STAT_KEYS = ["readState", "readStateDates",
+  "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
+  "latifEveningDates", "tasbihState", "wirdLatif",
+  "deckBookmarks", "cloudSettings", "cloudRestoreNotice",
+  "participantAutoSync"];
+function clearGuestStats(){
+  if (!accountStates[ACCOUNT_GUEST_OWNER])
+    accountStates[ACCOUNT_GUEST_OWNER] = {};
+  GUEST_STAT_KEYS.forEach(function(key){
+    delete accountStates[ACCOUNT_GUEST_OWNER][key];
+  });
+}
 if (!Object.keys(accountStates).length){
+  /* مخزن قديم بلا مالك: إعداداته فقط، وإحصائياته
+     المدمجة لا تظهر للزائر ولا لأي حساب */
   accountStates[ACCOUNT_GUEST_OWNER] =
     captureAccountSnapshot(deviceState);
+  clearGuestStats();
   activeAccountOwner = ACCOUNT_GUEST_OWNER;
 }
+/* نسخة زائر بلا وسم: قد تكون البيانات المدمجة القديمة
+   التي نُسبت للزائر عند فصل الحسابات، فتُصفَّر مرة
+   واحدة؛ الوسم يحفظ ما يعمله الزائر بعدها كما هو */
+if (deviceState.guestStatsVersion !== 2){
+  clearGuestStats();
+  deviceState.guestStatsVersion = 2;
+}
+if (!accountStates[ACCOUNT_GUEST_OWNER])
+  accountStates[ACCOUNT_GUEST_OWNER] = {};
+/* نسخة مالك مفقودة تبدأ فارغة، لا من بيانات قديمة
+   غير موسومة المالك على الجهاز */
 if (!accountStates[activeAccountOwner])
-  accountStates[activeAccountOwner] =
-    captureAccountSnapshot(deviceState);
+  accountStates[activeAccountOwner] = {};
 ACCOUNT_STATE_KEYS.forEach(function(key){
   delete deviceState[key];
   if (accountStates[activeAccountOwner][key] !== undefined)
