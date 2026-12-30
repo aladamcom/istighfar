@@ -255,7 +255,7 @@ button .svg-icon{width:17px;height:17px}
 #statsCard .cat-num{width:21px;height:21px;font-size:11px}
 .cat-main{display:flex;align-items:center;gap:9px;margin-top:8px}
 .cat-square{flex:none;width:74px;aspect-ratio:1;border-radius:16px;display:grid;place-content:center;text-align:center;padding:5px;background:linear-gradient(155deg,var(--deep2),var(--deep));color:#fff;border:2px solid rgba(201,162,75,.75);box-shadow:0 8px 18px rgba(11,61,44,.18)}
-.cat-square b{display:block;font-size:clamp(19px,6vw,27px);line-height:1.1;overflow-wrap:anywhere}
+.cat-square b{display:block;font-size:clamp(19px,6vw,27px);line-height:1.1;overflow-wrap:anywhere;color:#fff}
 .cat-square span{display:block;font-size:10px;line-height:1.45;color:var(--gold-soft);margin-top:2px}
 .cat-side{min-width:0;flex:1}
 .cat-ring{--pct:0;--ring:var(--green);width:58px;aspect-ratio:1;margin-inline:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ring) calc(var(--pct)*1%),#dcebe1 0);position:relative}
@@ -295,6 +295,7 @@ button .svg-icon{width:17px;height:17px}
 #statsCard[data-stats-view="numbers"] .stats-visual{display:none!important}
 #statsCard[data-stats-view="numbers"] .cat-main{justify-content:center}
 #statsCard[data-stats-view="numbers"] .cat-square{width:88px;background:linear-gradient(155deg,#fff,var(--mint));color:var(--deep);border-color:var(--line);box-shadow:none}
+#statsCard[data-stats-view="numbers"] .cat-square b{color:var(--deep)}
 #statsCard[data-stats-view="numbers"] .cat-square span{color:var(--muted)}
 #statsCard[data-stats-view="numbers"] .cat-branch{grid-template-columns:72px 1fr}
 #statsCard[data-stats-view="numbers"] .cat-branch .cat-square{width:72px}
@@ -1835,7 +1836,6 @@ document.querySelectorAll("[data-stats-period]").forEach(b =>
       String(b.dataset.statsMetric === statsMetric)));
   applyStatsView();
   const participantCount = rows.length;
-  const countShareBase = metrics.tasbih.total + metrics.special.total;
   $("statsPeriodLabel").textContent = "الفترة: " + caption + ".";
   const grid = $("categoryStats"); grid.replaceChildren();
   const doneUnit = statsPeriod === "daily"
@@ -1896,21 +1896,50 @@ document.querySelectorAll("[data-stats-period]").forEach(b =>
     catSub(c2, "فرع " + absentBranches.join(" و") + ": " + ABSENT_NOTE);
   }
   grid.appendChild(c2);
-  /* 3 المسبحة و4 الورد الخاص: مجموع العدّ */
-  for (const [num, kind, unit] of [
-      [3, "tasbih", "عدّة مسبحة بالفترة (دون الورد الخاص)"],
-      [4, "special", "عدّة ورد خاص بالفترة"]]){
+  /* 3 المسبحة و4 الورد الخاص: مجموع العدّ، والنسبة على الهدف
+     نفسه كما بالموقع (لا حصة من مجموع المسبحة + الخاص، كانت
+     تعرض 41 و100% وهدف احمد العام 500 فلا يظهر هدفه أصلاً).
+     الهدف اليومي مجموع أهداف المشاركين: tasbihGoal للمسبحة
+     وcustomGoalTotal للخاص، بلا انعكاس بين الحقلين. عدّ النسبة
+     اليوم من أصحاب الهدف وحدهم، وللخاص customGoalToday كما
+     بالموقع؛ وبالأسبوع/الشهر هدف الفترة = اليومي × أيامها */
+  const periodDays = buckets.reduce((n, b) => n + b.keys.length, 0);
+  for (const [num, kind, goalName] of [
+      [3, "tasbih", "هدف المسبحة العام"],
+      [4, "special", "هدف الورد الخاص"]]){
     const card = catCard(num, METRIC_LABELS[kind], kind);
+    let dailyGoal = 0, goalPresent = false, goalTodayCount = 0;
+    for (const r of rows){
+      const info = goalInfo(r, kind);
+      if (info.present) goalPresent = true;
+      if (!(info.goal > 0)) continue;
+      dailyGoal += info.goal;
+      goalTodayCount += kind === "tasbih"
+        ? tasbihCountOn(r, todayKey, todayKey)
+        : (finiteCount(r.customGoalToday) !== null
+            && r.statsDate === todayKey
+          ? Number(r.customGoalToday)
+          : specialCountOn(r, todayKey, todayKey));
+    }
+    const periodGoal = dailyGoal * periodDays;
+    const pctCount = statsPeriod === "daily"
+      ? goalTodayCount : metrics[kind].total;
     const main = document.createElement("div"); main.className = "cat-main";
     main.append(
       catSquare(metrics[kind].total, "عدّة بالفترة"),
-      catVisual(countShareBase
-        ? metrics[kind].total / countShareBase * 100 : 0,
-        "من المسبحة + الخاص",
+      catVisual(periodGoal ? pctCount / periodGoal * 100 : 0,
+        dailyGoal > 0
+          ? (statsPeriod === "daily"
+              ? "من الهدف اليومي" : "من هدف الفترة")
+          : (goalPresent ? "بدون هدف" : "الهدف غير مسجل"),
         kind === "tasbih" ? "var(--gold)" : "var(--deep2)"));
     card.appendChild(main);
     const u = document.createElement("div"); u.className = "cat-unit";
-    u.textContent = unit;
+    u.textContent = dailyGoal > 0
+      ? goalName + " اليومي " + fmt(dailyGoal) + " — "
+        + fmt(pctCount) + " من " + fmt(periodGoal)
+        + (statsPeriod === "daily" ? "" : " هدف الفترة")
+      : goalName + (goalPresent ? ": بدون هدف" : ": غير مسجل بعد");
     card.appendChild(u);
     if (metrics[kind].summaryOnly)
       catSub(card, "المجموع من ملخص الموقع "
