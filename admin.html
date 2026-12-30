@@ -1836,7 +1836,17 @@ document.querySelectorAll("[data-stats-period]").forEach(b =>
       String(b.dataset.statsMetric === statsMetric)));
   applyStatsView();
   const participantCount = rows.length;
-  $("statsPeriodLabel").textContent = "الفترة: " + caption + ".";
+  const lastSync = rows.reduce((m, r) => {
+    const t = r.updatedAt && typeof r.updatedAt.toDate === "function"
+      ? r.updatedAt.toDate().getTime()
+      : (r.updatedAt && r.updatedAt.seconds ? r.updatedAt.seconds * 1000 : 0);
+    return Math.max(m, t || 0);
+  }, 0);
+  $("statsPeriodLabel").textContent = "الفترة: " + caption
+    + " • الأرقام مجموع " + fmt(rows.length) + " مشارك"
+    + (lastSync ? " • آخر مزامنة "
+      + new Date(lastSync).toLocaleTimeString("ar-EG-u-nu-latn",
+          { hour: "numeric", minute: "2-digit" }) : "") + ".";
   const grid = $("categoryStats"); grid.replaceChildren();
   const doneUnit = statsPeriod === "daily"
     ? "مشارك أكمله اليوم" : "إنجاز (مشارك × يوم) بالفترة";
@@ -1936,7 +1946,7 @@ document.querySelectorAll("[data-stats-period]").forEach(b =>
     card.appendChild(main);
     const u = document.createElement("div"); u.className = "cat-unit";
     u.textContent = dailyGoal > 0
-      ? goalName + " اليومي " + fmt(dailyGoal) + " — "
+      ? goalName + " اليومي (مجموع أهداف المشاركين) " + fmt(dailyGoal) + " — "
         + fmt(pctCount) + " من " + fmt(periodGoal)
         + (statsPeriod === "daily" ? "" : " هدف الفترة")
       : goalName + (goalPresent ? ": بدون هدف" : ": غير مسجل بعد");

@@ -20474,6 +20474,9 @@ function currentTarget(){ return targetForDhikr(tasbihState.dhikr); }
 function setGeneralGoal(value){
   tasbihState.target = Math.max(0, Math.min(999999,
     Math.floor(Number(value)) || 0));
+  /* تغيير الهدف يُزامَن فوراً لا بجدولة العدّ، فلا تبقى
+     اللوحة على الهدف القديم (ظهرت 1000/500 معكوسة) */
+  if (window.__syncParticipantNow) window.__syncParticipantNow();
 }
 function setPrivateGoal(name, value){
   if (!isCustomDhikr(name)) return false;
@@ -20484,6 +20487,7 @@ function setPrivateGoal(name, value){
       typeof tasbihState.customTargetUpdatedAt !== "object")
     tasbihState.customTargetUpdatedAt = {};
   tasbihState.customTargetUpdatedAt[name] = Date.now();
+  if (window.__syncParticipantNow) window.__syncParticipantNow();
   return true;
 }
 function targetForDhikr(name){
@@ -20581,10 +20585,13 @@ function buildTasbihBeads(){
   }
 }
 function renderTasbih(){
-  var total = tasbihTotal();
   var target = currentTarget();
-  var cycle = target ? total % target : total;
-  var rounds = target ? Math.floor(total / target) : 0;
+  /* الدورة والمكتملة من عدّ اليوم وحده: كانتا من العدّ
+     التراكمي، ففتح الورد الخاص صباحاً على 151 من أمس
+     وهدف عام 500 بدل هدفه الخاص. اليوم يبدأ من صفر */
+  var dailyCount = dailyTotal();
+  var cycle = target ? dailyCount % target : dailyCount;
+  var rounds = target ? Math.floor(dailyCount / target) : 0;
   var dhikrEl = document.getElementById("tasbihDhikr");
   dhikrEl.textContent = tasbihState.dhikr;
   dhikrEl.classList.toggle("long", tasbihState.dhikr.length > 30);
@@ -20603,7 +20610,7 @@ function renderTasbih(){
      always «بقى» — what remains of the target — because that is
      the shape Ahmad approved; the other shapes keep his choice */
   var dotsShape = tasbihState.shape === "dots";
-  var remaining = target ? (cycle === 0 && total > 0 ? 0 : target - cycle) : 0;
+  var remaining = target ? (cycle === 0 && dailyCount > 0 ? 0 : target - cycle) : 0;
   var showDaily = tasbihState.bigNumber === "daily";
   document.getElementById("tasbihCount").textContent =
     dotsShape ? (target ? remaining : cycle)
@@ -20838,7 +20845,7 @@ function incrementTasbih(fromAuto){
   void countEl.offsetWidth;
   countEl.classList.add("pop");
   var target = currentTarget();
-  var cycleReached = target && tasbihTotal() % target === 0;
+  var cycleReached = target && dailyTotal() % target === 0;
   if (cycleReached){
     var tapEl = document.getElementById("tasbihTap");
     tapEl.classList.remove("celebrate");
@@ -22108,7 +22115,11 @@ function statsSplitByDate(){
       todayCustom += tasbihState.daily.counts[name] || 0;
     else todayTasbih += tasbihState.daily.counts[name] || 0;
   });
-  put(isoDateKey(new Date()), todayTasbih, todayCustom);
+  /* عدّ اليوم هو المصدر، لا الأكبر بينه وبين سجل اليوم:
+     الأكبر كان يحمل عدّاً قديماً بعد تصفير اليوم/تعديله */
+  var todayIso = isoDateKey(new Date());
+  byDate[todayIso] = {tasbih: todayTasbih, custom: todayCustom};
+  if (!todayTasbih && !todayCustom) delete byDate[todayIso];
   return byDate;
 }
 function statsCalendarSums(byDate){
