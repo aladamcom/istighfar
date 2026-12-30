@@ -14126,6 +14126,11 @@ try {
 
   /* Collected fixes 2026-12-29 evening */
   .account-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:9px}
+  /* أزرار الحساب لا تظهر وهو برا الحساب: قاعدة العرض
+     أعلاه كانت تلغي hidden فيظهر «زامن الآن» و«تسجيل
+     الخروج» مع زر الدخول */
+  .account-actions[hidden],.account-profile-open[hidden]{
+    display:none!important}
   .account-actions .setting-action,.account-profile-open{min-height:52px!important;font-size:.98rem;width:100%}
   .account-actions #accountLogoutBtn{grid-column:auto!important}
   .profile-actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
@@ -15343,7 +15348,7 @@ try {
                     id="accountLogoutBtn">تسجيل الخروج</button>
           </div>
           <button type="button" class="setting-action account-profile-open"
-                  id="settingsProfileBtn">ملفي الشخصي وإحصائياتي</button>
+                  id="settingsProfileBtn" hidden>ملفي الشخصي وإحصائياتي</button>
         </div>
 
         <h3 class="settings-head">المظهر</h3>
@@ -26025,6 +26030,8 @@ function renderAccount(){
     sub.classList.toggle("is-email", !!participantUser.email);
     loginBtn.hidden = true;
     actions.hidden = false;
+    var profileBtnIn = accountEl("settingsProfileBtn");
+    if (profileBtnIn) profileBtnIn.hidden = false;
     /* مسجّل أصلاً: موافقته محفوظة فلا تُطلب كل دخول */
     if (!consentGiven) setPrivacyConsent(true);
   } else {
@@ -26033,6 +26040,8 @@ function renderAccount(){
     sub.classList.remove("is-email");
     loginBtn.hidden = false;
     actions.hidden = true;
+    var profileBtnOut = accountEl("settingsProfileBtn");
+    if (profileBtnOut) profileBtnOut.hidden = true;
   }
   /* ترويسة مختصرة: الدولة وآخر مزامنة بسطر هادئ واحد،
      وبلا أرقام — أرقامه في الإحصائية */
