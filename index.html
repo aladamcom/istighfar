@@ -27371,7 +27371,9 @@ function syncParticipantStats(force){
   if (!participantUser || !participantDb || participantSuppressSync)
     return Promise.resolve(false);
   if (participantSyncPromise){
-    participantSyncQueued = participantSyncQueued || !!force;
+    /* أي تغيير وصل أثناء مزامنة جارية يُزامَن بعدها مباشرة،
+       فلا يبقى عدّ جديد بلا مزامنة حتى الدورية */
+    participantSyncQueued = true;
     return participantSyncPromise;
   }
   if (!force && Date.now() < participantSyncRetryAfter)
@@ -27667,13 +27669,16 @@ function scheduleParticipantSync(){
     return;
   var localKey = participantLocalKey(participantLocalDaily());
   if (localKey === participantLastSyncedKey) return;
-  if (participantSyncTimer) clearTimeout(participantSyncTimer);
-  var delay = Date.now() - participantLastSyncAt > 120000
-    ? 3000 : 12000;
+  /* لا نؤجّل المؤقّت مع كل عدّة: كان التأجيل 12 ثانية
+     يتجدد بكل ضغطة فلا تصل المزامنة ما دام يعدّ، وبقي
+     رقم اللوحة خلف رقم الموقع (33 مقابل 39). الآن أول
+     تغيير يجدول بعد ثانية، والعدّات التالية لا تؤجّله،
+     فتُكتب أحدث قيمة، وما يصل أثناء الكتابة يُعاد بعدها */
+  if (participantSyncTimer) return;
   participantSyncTimer = setTimeout(function(){
     participantSyncTimer = null;
     syncParticipantStats(false);
-  }, delay);
+  }, 1000);
 }
 window.__scheduleParticipantSync = scheduleParticipantSync;
 /* إنجاز الورد اليومي أو اللطيف يُزامَن فوراً بلا انتظار
@@ -28579,16 +28584,15 @@ accountEl("accountDeleteBtn").addEventListener("click", function(){
     .then(function(){ setAccountBusy(false); });
 });
 document.addEventListener("visibilitychange", function(){
-  if (document.hidden && participantSyncTimer &&
-      participantAutoSyncOn()){
-    clearTimeout(participantSyncTimer);
+  if (document.hidden && participantAutoSyncOn()){
+    if (participantSyncTimer) clearTimeout(participantSyncTimer);
     participantSyncTimer = null;
     syncParticipantStats(false);
   }
 });
 window.addEventListener("pagehide", function(){
-  if (participantSyncTimer && participantAutoSyncOn()){
-    clearTimeout(participantSyncTimer);
+  if (participantAutoSyncOn()){
+    if (participantSyncTimer) clearTimeout(participantSyncTimer);
     participantSyncTimer = null;
     syncParticipantStats(false);
   }
