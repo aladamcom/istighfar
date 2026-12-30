@@ -1443,9 +1443,37 @@ function localDateKey(date = new Date()){
   const pad = n => String(n).padStart(2, "0");
   return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
 }
+/* استغفار اليوم من المسبحة بس: سجلات قديمة total فيها
+   استغفار المسبحة + فقرات الورد، فلا تُقرأ؛ tasbih وحده،
+   وإن غاب يُستنتج total ناقص فقرات الورد (احمد 2026-12-30) */
+function istighfarOn(r, key){
+  const day = dailyEntry(r, key);
+  if (!day) return 0;
+  const tasbih = finiteCount(day.tasbih);
+  if (tasbih !== null) return tasbih;
+  const total = finiteCount(day.total);
+  if (total === null) return 0;
+  return Math.max(0, total - (finiteCount(day.wird) || 0));
+}
 function todayTotal(r, todayKey){
-  const day = r.daily && typeof r.daily === "object" ? r.daily[todayKey] : null;
-  return Number(day && day.total) || 0;
+  return istighfarOn(r, todayKey);
+}
+/* مجموع استغفار المسبحة منذ البدء وأسبوعه، للنسخة الاحتياطية:
+   من سجلات الأيام tasbih وحده، وlegacyBase لا يُحسب إلا
+   بنسخة النطاق 2 لأنه قبلها كان يضم فقرات الورد */
+function istighfarCumulative(r){
+  const daily = r.daily && typeof r.daily === "object" ? r.daily : {};
+  let sum = Number(r.istighfarScopeV) >= 2
+    ? (finiteCount(r.legacyBase) || 0) : 0;
+  for (const key of Object.keys(daily))
+    if (isDateKey(key)) sum += istighfarOn(r, key);
+  return sum;
+}
+function istighfarWeek(r, todayKey){
+  let sum = 0;
+  for (let i = 0; i < 7; i++)
+    sum += istighfarOn(r, shiftDateKey(todayKey, -i));
+  return sum;
 }
 function todayDhikrTotal(r, todayKey){
   /* المسبحة وحدها بالحقول النهائية، دون الورد الخاص */
@@ -2279,9 +2307,12 @@ $("backupBtn").onclick = () => {
     exportedAt: new Date().toISOString(),
     participants: participantRows.map(r => ({
       uid: r.uid || "", displayName: r.displayName || "", email: r.email || "",
-      country: countryOf(r), totalIstighfar: Number(r.totalIstighfar) || 0,
+      country: countryOf(r),
+      /* مجموع الاستغفار من المسبحة بس، يُعاد حسابه ولا يُقرأ
+         totalIstighfar/weekIstighfar القديمين الضامّين الورد */
+      totalIstighfar: istighfarCumulative(r),
       todayIstighfar: todayTotal(r, todayKey),
-      weekIstighfar: Number(r.weekIstighfar) || 0,
+      weekIstighfar: istighfarWeek(r, todayKey),
       totalDhikr: Number(r.totalDhikr) || 0,
       todayDhikr: todayDhikrTotal(r, todayKey),
       weekDhikr: Number(r.weekDhikr) || 0,
@@ -2798,7 +2829,11 @@ function broadcastAudienceRows(){
   const absentBefore = localDateKey(new Date(Date.now() - 7 * 86400000));
   return participantRows.filter(r => r.uid && (kind === "all"
     || (kind === "today"
-      ? (todayTotal(r, todayKey) > 0 || r.lastActiveDate === todayKey)
+      ? (generalCountOn(r, todayKey, todayKey) > 0
+        || doneInfo(r, "dailyWird", todayKey).dates.has(todayKey)
+        || doneInfo(r, "latifMorning", todayKey).dates.has(todayKey)
+        || doneInfo(r, "latifEvening", todayKey).dates.has(todayKey)
+        || r.lastActiveDate === todayKey)
       : (!r.lastActiveDate || r.lastActiveDate <= absentBefore))));
 }
 function updateBroadcastCount(){

@@ -14510,9 +14510,10 @@ try {
       </button>
 
 
-      <!-- بطاقة إجمالي الاستغفار اليومي: مجموع ما عدّه الزائر
-           من الاستغفار في المسبحة اليوم وما قرأه من ورد اليوم،
-           ومصدرا الرقم مكتوبان تحتها -->
+      <!-- بطاقة إجمالي الاستغفار اليومي: ما عدّه الزائر من
+           الاستغفار في المسبحة اليوم وحده. الورد اليومي واللطيف
+           حسابهما لحالهما بالإنجاز، ولا يدخلان هذا المجموع
+           (قاعدة احمد 2026-12-30) -->
       <button type="button" class="daily-istighfar" id="dailyIstighfar"
               data-home-card="daily" data-home-label="إجمالي استغفار اليوم"
               aria-label="إجمالي استغفار اليوم — اضغط لفتح المسبحة">
@@ -14520,7 +14521,7 @@ try {
         <span class="daily-istighfar-text">
           <small>إجمالي استغفار اليوم</small>
           <span class="daily-istighfar-num" id="dailyIstighfarNum">0</span>
-          <span class="daily-istighfar-sub" id="dailyIstighfarSub">من المسبحة 0 • من ورد اليوم 0</span>
+          <span class="daily-istighfar-sub" id="dailyIstighfarSub">من المسبحة فقط</span>
         </span>
         <span class="daily-istighfar-arrow" aria-hidden="true">←</span>
       </button>
@@ -14895,7 +14896,7 @@ try {
     <div class="sheet">
       <div class="page-head">
         <h2>لوحة المنافسة</h2>
-        <p>الترتيب بمجموع الاستغفار، ومن سمح بظهوره فقط</p>
+        <p>الترتيب بمجموع استغفار المسبحة، ومن سمح بظهوره فقط</p>
       </div>
       <div class="leaderboard-wrap">
         <div class="segmented leaderboard-scope" role="group"
@@ -23053,8 +23054,11 @@ renderAdhkarEntry();
    5) «قرأته كله» بآخر الورد اللطيف مثل ورد الاستغفار */
 
 /* 4) إجمالي استغفار اليوم: ما عدّه الزائر من الاستغفار في
-   المسبحة اليوم، زائد ما قرأه من استغفارات ورد اليوم،
-   والمصدران مكتوبان تحت الرقم فلا يختلط شيء بشيء */
+   المسبحة اليوم وحده. فقرات الورد اليومي واللطيف لا تدخل
+   مجموع الاستغفار؛ إنجازهما لحالهما (احمد 2026-12-30:
+   «ورد الاستغفار اليومي والورد اللطيف ليس من مجموع
+   الاستغفار حسابهم لحال»). wird يُرجَع منفصلاً لبيانات
+   النشاط/الإنجاز وحدها، ولا يُجمع في total أبداً */
 function dailyIstighfarTotals(){
   var tasbih = 0;
   var todayCounts = (tasbihState.dhikrHistory &&
@@ -23071,7 +23075,7 @@ function dailyIstighfarTotals(){
   var wird = 0;
   if (readStateDates[todayDay] === readingDateKey(new Date()))
     wird = (readState[todayDay] || []).filter(Boolean).length;
-  return {tasbih: tasbih, wird: wird, total: tasbih + wird};
+  return {tasbih: tasbih, wird: wird, total: tasbih};
 }
 function renderDailyIstighfar(){
   var num = document.getElementById("dailyIstighfarNum");
@@ -23079,14 +23083,11 @@ function renderDailyIstighfar(){
   var totals = dailyIstighfarTotals();
   num.textContent = homeStatNumber(totals.total);
   document.getElementById("dailyIstighfarSub").textContent =
-    "من المسبحة " + homeStatNumber(totals.tasbih) +
-    " • من ورد اليوم " + homeStatNumber(totals.wird);
+    "من المسبحة فقط";
   document.getElementById("dailyIstighfar")
     .setAttribute("aria-label",
       "إجمالي استغفار اليوم " + totals.total +
-      "، من المسبحة " + totals.tasbih +
-      " ومن ورد اليوم " + totals.wird +
-      " — اضغط لفتح المسبحة");
+      "، من المسبحة فقط — اضغط لفتح المسبحة");
 }
 document.getElementById("dailyIstighfar")
   .addEventListener("click", function(){ pushView("tasbih"); });
@@ -26235,7 +26236,7 @@ function renderAccount(){
   var entryChip = accountEl("statsLeaderboardChip");
   if (entrySub && participantAuthKnown)
     entrySub.textContent = participantUser
-      ? "عالمياً وفي دولتك بمجموع الاستغفار"
+      ? "عالمياً وفي دولتك بمجموع استغفار المسبحة"
       : "للمشاركين الداخلين بحسابهم — ادخل واعرف ترتيبك";
   if (entryChip)
     entryChip.hidden = !participantAuthKnown || !!participantUser;
@@ -26472,8 +26473,8 @@ function participantLocalDaily(){
       daily[key].tasbih + participantCleanCount(tasbih));
     daily[key].wird = participantCleanCount(
       daily[key].wird + participantCleanCount(wird));
-    daily[key].total = participantCleanCount(
-      daily[key].tasbih + daily[key].wird);
+    /* total = استغفار المسبحة وحده؛ wird منفصل للإنجاز */
+    daily[key].total = participantCleanCount(daily[key].tasbih);
     daily[key].dhikrAll = participantCleanCount(
       daily[key].dhikrAll + participantCleanCount(dhikrAll));
   }
@@ -26509,12 +26510,13 @@ function participantLocalDaily(){
     daily[today] = {
       tasbih: participantCleanCount(totals.tasbih),
       wird: participantCleanCount(todayWird),
-      total: participantCleanCount(totals.tasbih + todayWird),
+      total: participantCleanCount(totals.tasbih),
       dhikrAll: participantCleanCount(todayAll)
     };
   }
   Object.keys(daily).forEach(function(key){
-    if (!daily[key].total && !daily[key].dhikrAll) delete daily[key];
+    if (!daily[key].total && !daily[key].dhikrAll &&
+        !daily[key].wird) delete daily[key];
   });
   return daily;
 }
@@ -26532,15 +26534,15 @@ function participantMergeDaily(existingDaily, localDaily){
     if (!dateKey || !entry || typeof entry !== "object") return;
     var tasbih = participantCleanCount(entry.tasbih);
     var wird = participantCleanCount(entry.wird);
-    var total = participantCleanCount(entry.total);
-    if (!total) total = participantCleanCount(tasbih + wird);
-    if (tasbih + wird !== total){
-      tasbih = Math.min(tasbih, total);
-      wird = Math.max(0, total - tasbih);
-    }
+    /* سجلات قديمة: total كان استغفار المسبحة + فقرات الورد.
+       مجموع الاستغفار من المسبحة بس، فلا يُقرأ total القديم
+       إلا لاستنتاج tasbih إن غاب وحده (total ناقص فقرات الورد) */
+    if (!tasbih && entry.total !== undefined)
+      tasbih = Math.max(0, participantCleanCount(entry.total) - wird);
+    var total = tasbih;
     var dhikrAll = participantCleanCount(entry.dhikrAll);
     if (!dhikrAll) dhikrAll = tasbih;
-    if (!total && !dhikrAll) return;
+    if (!total && !dhikrAll && !wird) return;
     var old = merged[dateKey] || {tasbih: 0, wird: 0, total: 0, dhikrAll: 0};
     merged[dateKey] = {
       tasbih: Math.max(old.tasbih, tasbih),
@@ -26549,7 +26551,7 @@ function participantMergeDaily(existingDaily, localDaily){
       dhikrAll: Math.max(old.dhikrAll, dhikrAll)
     };
     merged[dateKey].total = participantCleanCount(
-      merged[dateKey].tasbih + merged[dateKey].wird);
+      merged[dateKey].tasbih);
   }
   Object.keys(existingDaily || {}).forEach(function(key){
     put(key, existingDaily[key]);
@@ -26585,7 +26587,8 @@ function participantSummarizeDaily(daily, legacyBase, legacyDhikrBase){
       total + daily[key].total, 10000000000);
     totalDhikr = participantCleanCount(
       totalDhikr + (daily[key].dhikrAll || 0), 10000000000);
-    if (daily[key].total > 0 || daily[key].dhikrAll > 0)
+    if (daily[key].total > 0 || daily[key].dhikrAll > 0 ||
+        daily[key].wird > 0)
       lastActiveDate = key;
   });
   var todayKey = participantIsoDate(new Date());
@@ -26599,10 +26602,11 @@ function participantSummarizeDaily(daily, legacyBase, legacyDhikrBase){
   }
   var streak = 0;
   var start = daily[todayKey] &&
-    (daily[todayKey].total > 0 || daily[todayKey].dhikrAll > 0) ? 0 : 1;
+    (daily[todayKey].total > 0 || daily[todayKey].dhikrAll > 0 ||
+     daily[todayKey].wird > 0) ? 0 : 1;
   while (streak < 10000){
     var day = daily[participantDateOffsetKey(start + streak)];
-    if (!day || (!day.total && !day.dhikrAll)) break;
+    if (!day || (!day.total && !day.dhikrAll && !day.wird)) break;
     streak++;
   }
   return {
@@ -27706,19 +27710,19 @@ function syncParticipantStats(force){
     var merged = cloudResetPending
       ? participantMergeDaily({}, localDaily)
       : participantMergeDaily(existing.daily, localDaily);
-    var existingDailySum = 0, existingDailyDhikrSum = 0;
+    var existingDailyDhikrSum = 0;
     Object.keys(merged).forEach(function(key){
-      existingDailySum += merged[key].total;
       existingDailyDhikrSum += merged[key].dhikrAll || 0;
     });
-    var legacyBase = cloudResetPending ? 0 : participantCleanCount(
-      existing.legacyBase, 10000000000);
-    var existingTotal = cloudResetPending ? 0 : participantCleanCount(
-      existing.totalIstighfar, 10000000000);
-    if (existingTotal > existingDailySum + legacyBase)
-      legacyBase = participantCleanCount(
-        legacyBase + existingTotal - existingDailySum - legacyBase,
-        10000000000);
+    /* نطاق مجموع الاستغفار نسخة 2: المسبحة بس. قبلها كان
+       totalIstighfar وlegacyBase يضمان فقرات الورد، ولا يمكن
+       فصل نصيب الورد من legacyBase القديم، فلا يُرحَّل منه شيء
+       ولا يُستنتج من totalIstighfar القديم أبداً؛ يُعاد حساب
+       المجموع من سجلات الأيام (tasbih وحده) */
+    var legacyBase = cloudResetPending ||
+        Number(existing.istighfarScopeV) < 2
+      ? 0 : participantCleanCount(
+        existing.legacyBase, 10000000000);
     var legacyDhikrBase = cloudResetPending ? 0 : participantCleanCount(
       existing.legacyDhikrBase, 10000000000);
     var existingTotalDhikr = cloudResetPending ? 0
@@ -27773,6 +27777,7 @@ function syncParticipantStats(force){
          يُكتبان من حفظ الملف وحده، فرفض القواعد لهما لا
          يعطّل مزامنة إحصائيات أحد */
       leaderboardOptIn: leaderboardOptIn,
+      istighfarScopeV: 2,
       totalIstighfar: summary.totalIstighfar,
       todayIstighfar: summary.todayIstighfar,
       weekIstighfar: summary.weekIstighfar,
@@ -27808,6 +27813,7 @@ function syncParticipantStats(force){
       email: data.email,
       country: data.country,
       leaderboardOptIn: data.leaderboardOptIn,
+      istighfarScopeV: data.istighfarScopeV,
       totalIstighfar: data.totalIstighfar,
       todayIstighfar: data.todayIstighfar,
       weekIstighfar: data.weekIstighfar,
@@ -27833,6 +27839,7 @@ function syncParticipantStats(force){
         ? existing.country.replace(/\s+/g, " ").trim().slice(0, 60)
         : "",
       leaderboardOptIn: existing.leaderboardOptIn === true,
+      istighfarScopeV: Number(existing.istighfarScopeV) || 0,
       totalIstighfar: participantCleanCount(
         existing.totalIstighfar, 10000000000),
       todayIstighfar: participantCleanCount(
@@ -28334,7 +28341,7 @@ function renderLeaderboardMine(){
   box.appendChild(ranks);
   var total = document.createElement("p");
   total.className = "leaderboard-mine-total";
-  total.textContent = "مجموع استغفارك: " +
+  total.textContent = "مجموع استغفارك من المسبحة: " +
     leaderboardNum(world.entry.totalIstighfar);
   box.appendChild(total);
 }
@@ -28450,7 +28457,7 @@ function renderLeaderboard(){
     total.className = "leaderboard-total";
     total.textContent = leaderboardNum(entry.totalIstighfar);
     var unit = document.createElement("small");
-    unit.textContent = "استغفار";
+    unit.textContent = "استغفار من المسبحة";
     total.appendChild(unit);
     /* صورته إن اختارها في ملفه وسمح بظهوره، وإلا أول
        حرف من اسمه */
