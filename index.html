@@ -16184,8 +16184,10 @@ try {
       المشرف تصلك في قسم «رسائلي» داخل الموقع.</p>
     <h4>تسجيل الخروج وحذف بياناتك</h4>
     <p>تسجيل الخروج يوقف المزامنة وتبقى بياناتك المحفوظة
-      بحسابك كما هي حتى تعود. و«حذف بياناتي» من إعدادات
-      حسابك يمسح ما حُفظ في حسابك ورسائلك معه، ولا يمكن
+      بحسابك كما هي حتى تعود، ولا تنتقل لزائر أو حساب آخر
+      على نفس الجهاز، وبيانات الزائر لا تُنسب لحسابك.
+      و«حذف بياناتي» من إعدادات حسابك يمسح ما حُفظ في
+      حسابك ورسائلك ونسخة حسابك على الجهاز، ولا يمكن
       التراجع عنه.</p>
     <button type="button" class="wird-share-cancel"
             id="privacySheetClose">إغلاق</button>
@@ -16222,37 +16224,150 @@ delete deviceState.listenPositions;
    تُحذفان حتى لا يبقى أثر خفي بلا خيار يرجّعه */
 delete deviceState.datePrimary;
 delete deviceState.hijriOffset;
+/* فصل بيانات الحسابات على نفس الجهاز: قبل هذا كان مخزن
+   الجهاز واحداً مشتركاً، فالدخول بحساب ثانٍ يدمج عدّ
+   الحساب الأول وهدفيه وإنجازه في حساب الثاني ويزامنه
+   له، والخروج يبقيه للزائر ولمن يدخل بعده. الآن لكل
+   حساب (uid) نسخته المستقلة، وللزائر نسخته وحدها؛
+   التبديل يحفظ نسخة الحالي ويفتح نسخة الهدف أو نسخة
+   فارغة لحساب جديد، فلا تُنسب بيانات الزائر ولا حساب
+   سابق لأي حساب. البيانات القديمة غير موسومة المالك
+   تبقى عند الزائر ولا تُنسب لأول حساب يدخل */
+var ACCOUNT_GUEST_OWNER = "guest";
+var ACCOUNT_STATE_KEYS = ["readState", "readStateDates",
+  "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
+  "latifEveningDates", "tasbihState", "wirdLatif",
+  "deckBookmarks", "cloudSettings", "cloudRestoreNotice",
+  "participantAutoSync", "theme", "color", "readMode",
+  "daysLayout", "prayerCardMode", "prayerTimeStrip",
+  "prayerMethod", "asrFactor", "prayerOffsets", "timeFormat",
+  "countdownSeconds", "prayerQibla", "prayerCountdownSize",
+  "homeLayout", "homeLayoutVersion", "homeIconsUnified",
+  "bodySize"];
+function accountOwnerKey(uid){
+  return uid ? "uid:" + String(uid) : ACCOUNT_GUEST_OWNER;
+}
+function validAccountOwner(owner){
+  return owner === ACCOUNT_GUEST_OWNER ||
+    (typeof owner === "string" && owner.indexOf("uid:") === 0 &&
+     owner.length > 4 && owner.length < 200);
+}
+function cloneAccountValue(value){
+  if (value === undefined) return undefined;
+  try { return JSON.parse(JSON.stringify(value)); }
+  catch(e){ return undefined; }
+}
+function captureAccountSnapshot(source){
+  var snapshot = {};
+  ACCOUNT_STATE_KEYS.forEach(function(key){
+    if (source && source[key] !== undefined){
+      var value = cloneAccountValue(source[key]);
+      if (value !== undefined) snapshot[key] = value;
+    }
+  });
+  return snapshot;
+}
+var accountStates = (function(){
+  var raw = deviceState.accountStates;
+  var clean = {};
+  if (raw && typeof raw === "object" && !Array.isArray(raw))
+    Object.keys(raw).forEach(function(owner){
+      if (validAccountOwner(owner) && raw[owner] &&
+          typeof raw[owner] === "object" &&
+          !Array.isArray(raw[owner]))
+        clean[owner] = captureAccountSnapshot(raw[owner]);
+    });
+  return clean;
+})();
+var activeAccountOwner =
+  validAccountOwner(deviceState.activeAccountOwner)
+    ? deviceState.activeAccountOwner : ACCOUNT_GUEST_OWNER;
+if (!Object.keys(accountStates).length){
+  accountStates[ACCOUNT_GUEST_OWNER] =
+    captureAccountSnapshot(deviceState);
+  activeAccountOwner = ACCOUNT_GUEST_OWNER;
+}
+if (!accountStates[activeAccountOwner])
+  accountStates[activeAccountOwner] =
+    captureAccountSnapshot(deviceState);
+ACCOUNT_STATE_KEYS.forEach(function(key){
+  delete deviceState[key];
+  if (accountStates[activeAccountOwner][key] !== undefined)
+    deviceState[key] =
+      cloneAccountValue(accountStates[activeAccountOwner][key]);
+});
+deviceState.accountStates = accountStates;
+deviceState.activeAccountOwner = activeAccountOwner;
+var accountOwnerSwitching = false;
+var accountOwnerSyncSuppressed = false;
+var accountOwnerDiscardUid = "";
+function switchAccountOwner(uid){
+  var target = accountOwnerKey(uid);
+  if (target === activeAccountOwner) return false;
+  accountOwnerSyncSuppressed = true;
+  if (accountOwnerDiscardUid &&
+      activeAccountOwner === accountOwnerKey(accountOwnerDiscardUid)){
+    delete accountStates[activeAccountOwner];
+  } else {
+    saveDeviceState();
+  }
+  activeAccountOwner = target;
+  if (!accountStates[target]) accountStates[target] = {};
+  ACCOUNT_STATE_KEYS.forEach(function(key){
+    delete deviceState[key];
+    if (accountStates[target][key] !== undefined)
+      deviceState[key] = cloneAccountValue(accountStates[target][key]);
+  });
+  deviceState.accountStates = accountStates;
+  deviceState.activeAccountOwner = activeAccountOwner;
+  /* true: لا تلتقط متغيرات الحساب السابق العامة فوق نسخة الهدف */
+  saveDeviceState(true);
+  /* بعد كتابة نسخة الهدف لا يجوز أن يكتب pagehide متغيرات
+     الحساب السابق فوقها أثناء إعادة الفتح */
+  accountOwnerSwitching = true;
+  try {
+    var storedOwner = JSON.parse(window.localStorage.getItem(
+      DEVICE_STORE_KEY) || "{}").activeAccountOwner;
+    if (storedOwner !== target) return true;
+  } catch(e){ return true; }
+  window.location.reload();
+  return true;
+}
 function storedObject(name){
   var value = deviceState[name];
   return (value && typeof value === "object" && !Array.isArray(value))
     ? value : {};
 }
-function saveDeviceState(){
+function saveDeviceState(skipGlobalCapture){
+  if (accountOwnerSwitching) return;
   try {
     var snapshot = {};
     Object.keys(deviceState).forEach(function(key){
       snapshot[key] = deviceState[key];
     });
-    if (typeof readState !== "undefined" && readState)
-      snapshot.readState = readState;
-    if (typeof readStateDates !== "undefined" && readStateDates)
-      snapshot.readStateDates = readStateDates;
-    if (typeof wirdHistory !== "undefined" && wirdHistory)
-      snapshot.wirdHistory = wirdHistory;
-    if (typeof dailyWirdDoneDates !== "undefined")
-      snapshot.dailyWirdDoneDates = dailyWirdDoneDates;
-    if (typeof latifMorningDates !== "undefined")
-      snapshot.latifMorningDates = latifMorningDates;
-    if (typeof latifEveningDates !== "undefined")
-      snapshot.latifEveningDates = latifEveningDates;
-    if (typeof tasbihState !== "undefined" && tasbihState)
-      snapshot.tasbihState = tasbihState;
+    if (skipGlobalCapture !== true){
+      if (typeof readState !== "undefined" && readState)
+        snapshot.readState = readState;
+      if (typeof readStateDates !== "undefined" && readStateDates)
+        snapshot.readStateDates = readStateDates;
+      if (typeof wirdHistory !== "undefined" && wirdHistory)
+        snapshot.wirdHistory = wirdHistory;
+      if (typeof dailyWirdDoneDates !== "undefined")
+        snapshot.dailyWirdDoneDates = dailyWirdDoneDates;
+      if (typeof latifMorningDates !== "undefined")
+        snapshot.latifMorningDates = latifMorningDates;
+      if (typeof latifEveningDates !== "undefined")
+        snapshot.latifEveningDates = latifEveningDates;
+      if (typeof tasbihState !== "undefined" && tasbihState)
+        snapshot.tasbihState = tasbihState;
+    }
     /* Only a place the visitor actually has (chosen or detected) is
        saved; the Makkah waiting default must not stop the automatic
        lookup on the next open */
     if (typeof prayerPlace !== "undefined" && prayerPlace && prayerPlace.chosen)
       snapshot.prayerPlace = prayerPlace;
-    if (typeof bodySize === "number" && isFinite(bodySize))
+    if (skipGlobalCapture !== true &&
+        typeof bodySize === "number" && isFinite(bodySize))
       snapshot.bodySize = bodySize;
     deviceState = snapshot;
     /* أثناء تخصيص الرئيسية التغيير معاينة فقط: أي حفظ
@@ -16273,12 +16388,19 @@ function saveDeviceState(){
       else toStore.prayerCardMode =
         homeEditPreview.storedPrayerMode;
     }
+    accountStates[activeAccountOwner] =
+      captureAccountSnapshot(toStore);
+    toStore.accountStates = accountStates;
+    toStore.activeAccountOwner = activeAccountOwner;
+    snapshot.accountStates = accountStates;
+    snapshot.activeAccountOwner = activeAccountOwner;
     window.localStorage.setItem(DEVICE_STORE_KEY, JSON.stringify(toStore));
   } catch(e){}
   /* إن كان المشارك داخلاً بحسابه، أي تغيير في عدّه أو ورده
      يجدول مزامنة هادئة بعد توقفه؛ الدالة نفسها تتأكد أن
      أرقام الاستغفار تغيّرت فعلاً قبل أي قراءة أو كتابة */
-  if (window.__scheduleParticipantSync)
+  if (!accountOwnerSyncSuppressed &&
+      window.__scheduleParticipantSync)
     window.__scheduleParticipantSync();
 }
 window.addEventListener("pagehide", saveDeviceState);
@@ -26086,6 +26208,9 @@ function ensureParticipantFirebase(){
         participantAuth.setPersistence(
           firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
       participantAuth.onAuthStateChanged(function(user){
+        /* أول خطوة عند أي تبديل: افتح نسخة هذا الحساب وحده
+           (أو الزائر) وأعد الفتح، قبل أي مزامنة أو استرجاع */
+        if (switchAccountOwner(user ? user.uid : "")) return;
         var previousUid = participantUser ? participantUser.uid : "";
         participantUser = user || null;
         participantAuthKnown = true;
@@ -27316,7 +27441,9 @@ function participantLocalKey(localDaily){
   });
 }
 function syncParticipantStats(force){
-  if (!participantUser || !participantDb || participantSuppressSync)
+  if (!participantUser || !participantDb || participantSuppressSync ||
+      accountOwnerSwitching ||
+      activeAccountOwner !== accountOwnerKey(participantUser.uid))
     return Promise.resolve(false);
   if (participantSyncPromise){
     /* أي تغيير وصل أثناء مزامنة جارية يُزامَن بعدها مباشرة،
@@ -27339,6 +27466,10 @@ function syncParticipantStats(force){
   var ref = participantDb.collection("participants").doc(uid);
   setAccountStatus("جارٍ مزامنة إحصائياتك…", "");
   var promise = ref.get().then(function(snap){
+    if (accountOwnerSwitching ||
+        activeAccountOwner !== accountOwnerKey(uid) ||
+        !participantUser || participantUser.uid !== uid)
+      return {abortedAccountSwitch: true, backupPlan: null};
     var existing = snap.exists ? (snap.data() || {}) : {};
     /* الاسترجاع من الحساب أولاً: كان يُطبَّق بعد حساب حقول
        الإحصائيات، فتُكتب أهداف/عدّات ما قبل الاسترجاع وتبقى
@@ -27516,6 +27647,7 @@ function syncParticipantStats(force){
         });
     return writing.then(function(){ return boardInfo; });
   }).then(function(boardInfo){
+    if (boardInfo && boardInfo.abortedAccountSwitch) return false;
     /* من سمح بظهوره يُحدَّث سطره في اللوحة مع المزامنة؛
        تعذّر اللوحة وحدها لا يُفشل المزامنة ولا يمسّ حسابه */
     var boardStep = boardInfo && boardInfo.optIn && leaderboardEnabled
@@ -27619,7 +27751,9 @@ function participantAutoSyncOn(){
 }
 function scheduleParticipantSync(){
   if (!participantAutoSyncOn()) return;
-  if (!participantUser || !participantDb || participantSuppressSync)
+  if (!participantUser || !participantDb || participantSuppressSync ||
+      accountOwnerSwitching ||
+      activeAccountOwner !== accountOwnerKey(participantUser.uid))
     return;
   var localKey = participantLocalKey(participantLocalDaily());
   if (localKey === participantLastSyncedKey) return;
@@ -28481,7 +28615,7 @@ accountEl("accountLogoutBtn").addEventListener("click", function(){
     return participantAuth.signOut();
   }).then(function(){
     setAccountStatus("سجّلت الخروج، وتوقفت المزامنة. " +
-      "إحصائياتك على جهازك كما هي.", "");
+      "بيانات حسابك محفوظة له وحده.", "");
   }).catch(function(e){
     showParticipantError(e);
   }).then(function(){ setAccountBusy(false); });
@@ -28494,7 +28628,8 @@ accountEl("accountDeleteBtn").addEventListener("click", function(){
     btn.classList.add("armed");
     btn.textContent = "اضغط مرة أخرى للحذف";
     setAccountStatus("هذا يمسح بيانات المزامنة والحفظ السحابي " +
-      "من حسابك، ولا يمسّ إحصائياتك وإعداداتك على جهازك.",
+      "ونسخة هذا الحساب على جهازك، ولا يمسّ بيانات الزائر " +
+      "ولا أي حساب آخر.",
       "err");
     if (participantDeleteArmTimer)
       clearTimeout(participantDeleteArmTimer);
@@ -28514,6 +28649,7 @@ accountEl("accountDeleteBtn").addEventListener("click", function(){
   participantSyncTimer = null;
   participantSuppressSync = true;
   participantSuppressedUid = participantUser.uid;
+  accountOwnerDiscardUid = participantUser.uid;
   /* سطره في لوحة المنافسة يُمسح مع بياناته، قبل الخروج */
   deleteLeaderboardEntry(participantUser.uid)
     .then(function(){
@@ -28526,13 +28662,13 @@ accountEl("accountDeleteBtn").addEventListener("click", function(){
       delete deviceState.cloudSettings;
       delete deviceState.cloudRestoreNotice;
       saveDeviceState();
-      setAccountStatus("انحذفت بيانات المزامنة والحفظ السحابي، " +
-        "وسجّلت الخروج. إحصائياتك وإعداداتك على جهازك كما هي.",
+      setAccountStatus("انحذفت بيانات هذا الحساب، وسجّلت الخروج.",
         "ok");
     })
     .catch(function(e){
       participantSuppressSync = false;
       participantSuppressedUid = "";
+      accountOwnerDiscardUid = "";
       showParticipantError(e);
     })
     .then(function(){ setAccountBusy(false); });
@@ -28988,9 +29124,10 @@ function mergeMyConversation(){
     });
 }
 function seenReplyAt(){
+  if (!participantUser) return 0;
   try {
     return Number(window.localStorage.getItem(
-      "istighfar-reply-seen-at")) || 0;
+      "istighfar-reply-seen-at-" + participantUser.uid)) || 0;
   } catch(e){ return 0; }
 }
 function renderMessagesPage(){
@@ -29124,7 +29261,8 @@ function renderMessagesPage(){
   });
   if (newestReplyAt > seenAt){
     try {
-      window.localStorage.setItem("istighfar-reply-seen-at",
+      window.localStorage.setItem(
+        "istighfar-reply-seen-at-" + participantUser.uid,
         String(newestReplyAt));
     } catch(e){}
   }
