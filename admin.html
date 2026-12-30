@@ -372,10 +372,10 @@ textarea,input,select{max-width:100%}
       </section>
       <button type="button" class="alert-banner" id="newMessagesAlert" data-go="messages" hidden></button>
       <div class="summary" id="homeSummary" hidden>
-        <div class="tile hero"><b id="homeTotal">–</b><span>مجموع الاستغفار الكلي</span></div>
+        <div class="tile hero"><b id="homeTotal">–</b><span>مجموع الاستغفار الكلي منذ البدء (كل المشاركين: استغفار المسبحة + فقرات الورد المقروءة)</span></div>
         <div class="tile"><b id="homeCount">–</b><span>مشارك</span></div>
         <div class="tile"><b id="homeToday">–</b><span>أكملوا ورد اليوم</span></div>
-        <div class="tile"><b id="homeDhikrToday">–</b><span>ذكر المسبحة اليوم (دون الورد الخاص)</span></div>
+        <div class="tile"><b id="homeDhikrToday">–</b><span>ذكر المسبحة اليوم فقط (كل الأذكار العامة، دون الورد الخاص)</span></div>
       </div>
       <div class="nav-grid">
         <button class="nav-card" data-go="stats"><span class="icon"><svg class="svg-icon" aria-hidden="true"><use href="#i-chart"/></svg></span><b>الإحصائيات</b><span id="miniStats">التصنيفات الأربعة: يومياً وأسبوعياً وشهرياً</span></button>
@@ -2087,10 +2087,10 @@ function participantRow(r, i, todayKey){
   const wird = r.wirdToday && typeof r.wirdToday === "object" ? r.wirdToday : {};
   const stats = document.createElement("div"); stats.className = "pstats";
   const parts = [
-    ["مجموع الاستغفار", fmt(r.totalIstighfar)],
+    ["مجموع الاستغفار منذ البدء", fmt(r.totalIstighfar)],
     ["استغفار اليوم", fmt(todayTotal(r, todayKey))],
     ["ذكر المسبحة اليوم", fmt(todayDhikrTotal(r, todayKey))],
-    ["مجموع ذكر المسبحة", fmt(r.totalDhikr)],
+    ["مجموع ذكر المسبحة منذ البدء", fmt(r.totalDhikr)],
     ["استغفار الأسبوع", fmt(r.weekIstighfar)],
     ["المداومة", fmt(r.streakDays) + " يوم"],
     ["ورد اليوم", fmt(wird.read) + " / " + fmt(wird.total) + (wird.done ? " ✅" : "")],
