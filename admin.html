@@ -304,6 +304,41 @@ button .svg-icon{width:17px;height:17px}
   #statsCard .cat-branch .cat-square{width:56px}
   #statsCard[data-stats-view="numbers"] .cat-square{width:78px}
 }
+
+/* منع تجاوز العرض (لقطة احمد 2026-12-30: الإحصائيات مقصوصة
+   من اليمين): الشبكات كانت بأعمدة 1fr أي minmax(auto,1fr)،
+   فأي محتوى عريض (أزرار فلترة nowrap، أعمدة رسم بتسميات
+   nowrap) يمدّ عمود main الضمني فتتسع الصفحة كلها عن الشاشة
+   ويُقصّ يمينها في RTL. الحل: أعمدة minmax(0,1fr) وتصفير
+   الحد الأدنى لأبناء الشبكات والصفوف المرنة، فيبقى التمرير
+   الأفقي داخل العنصر وحده (أزرار الفلترة) لا بالصفحة. */
+html,body{overflow-x:clip}
+header,main{width:100%}
+main{grid-template-columns:minmax(0,1fr)}
+.page{grid-template-columns:minmax(0,1fr)}
+main>*,.page>*,#app,.card{min-width:0;max-width:100%}
+.summary,.nav-grid,.stats,#statsCard .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pstats,.profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.schedule-grid,.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools{grid-template-columns:minmax(0,1fr) 150px 150px}
+@media(max-width:480px){
+  .tools{grid-template-columns:minmax(0,1fr)}
+  .schedule-grid{grid-template-columns:minmax(0,1fr)}
+  .cat-grid{grid-template-columns:minmax(0,1fr)}
+  #statsCard .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  .pstats,.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.row>*,.stats-toolbar>*,.card-head>*,.toggle-row>*,.subhead>*,
+.cat-head>*,.cat-main>*,.wird-box>*,.country-row>*,.prow>*,
+.hist-top>*,.sup-item>*,.page-top>*{min-width:0}
+.seg,.stats-view-seg,.chart,.profile-week{max-width:100%}
+.bar-col{min-width:0}
+.bar-val,.bar-day{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+img,svg,video,canvas,table{max-width:100%}
+textarea,input,select{max-width:100%}
+.bottom-nav{width:max-content}
 </style>
 </head>
 <body>
