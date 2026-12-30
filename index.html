@@ -16246,7 +16246,7 @@ var ACCOUNT_STATE_KEYS = ["readState", "readStateDates",
   "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
   "latifEveningDates", "tasbihState", "wirdLatif",
   "deckBookmarks", "cloudSettings", "cloudRestoreNotice",
-  "countersResetAppliedAt",
+  "countersResetAppliedAt", "countersResetAppliedV",
   "participantAutoSync", "theme", "color", "readMode",
   "daysLayout", "prayerCardMode", "prayerTimeStrip",
   "prayerMethod", "asrFactor", "prayerOffsets", "timeFormat",
@@ -25547,14 +25547,11 @@ var countersResetCheckDone = false;
 var countersResetReadyResolve = null;
 var countersResetReady = new Promise(function(resolve){
   countersResetReadyResolve = resolve;
-  /* لا نعلّق المزامنة أكثر من 3 ثوانٍ بانتظار العلامة:
-     إن وصلت بعدها طُبّقت وزُومِن الصفر فوراً */
-  setTimeout(function(){
-    if (!countersResetCheckDone){
-      countersResetCheckDone = true;
-      resolve();
-    }
-  }, 3000);
+  /* لا مهلة تنهي الفحص قبل وصول العلامة: كانت 3 ثوانٍ
+     تنقضي والمحتوى لسا بالطريق، فتزامن الجلسة أرقام ما
+     قبل التصفير وتعيدها. الفحص ينتهي بوصول المحتوى أو
+     فشله/انقطاعه (مهلة الجلب نفسها)، والمزامنة تجلب
+     العلامة طازجة بنفسها أيضاً فلا تعتمد على هذه وحدها */
 });
 function countersResetMs(value){
   var ms = Date.parse(String(value || ""));
@@ -25594,14 +25591,27 @@ function renderAfterCountersReset(){
     renderCustomSessions();
   if (typeof renderAccount === "function") renderAccount();
 }
+/* نسخة تطبيق التصفير: البناء السابق وسَم العلامة مطبَّقة
+   على الجهاز وكتبها بالسحابة، ثم دمج أرقام ما قبلها فوق
+   الصفر، فصارت العلامة وحدها لا تثبت أن الأرقام صفر
+   (حساب الأدمن رجع 1,221). النسخة 2 تعيد التصفير مرة
+   واحدة لكل مالك/حساب لم يطبّقها، وبعدها العلامة الأحدث
+   وحدها تفعّل تصفيراً جديداً كالمعتاد */
+var COUNTERS_RESET_APPLY_V = 2;
+function countersResetLocalPending(markerMs){
+  return !!markerMs &&
+    (markerMs > countersResetAppliedMs() ||
+     Number(deviceState.countersResetAppliedV) <
+       COUNTERS_RESET_APPLY_V);
+}
 /* يرجع true إن طُبّق تصفير جديد على هذا المالك */
 function applyCountersResetIfNew(markerIso){
   var markerMs = countersResetMs(markerIso);
-  if (!markerMs || markerMs <= countersResetAppliedMs())
-    return false;
+  if (!countersResetLocalPending(markerMs)) return false;
   zeroLocalCounters();
   deviceState.countersResetAppliedAt =
     new Date(markerMs).toISOString();
+  deviceState.countersResetAppliedV = COUNTERS_RESET_APPLY_V;
   saveDeviceState();
   renderAfterCountersReset();
   return true;
@@ -27527,7 +27537,7 @@ function participantApplySettings(values){
    الجهاز، وما يُكتب من هذا الجهاز إلى الحساب. الاسترجاع
    يُطبَّق فوراً ويُحفظ على الجهاز، والكتابة خطوة لاحقة
    لا تُفشل مزامنة الأعداد إن رُفضت */
-function participantBackupPlan(existing, uid, countersReset){
+function participantBackupPlan(existing, uid, cloudCountersStale){
   var plan = {settingsToWrite: null, dataToWrite: null,
     appliedSettings: false, appliedData: false};
   var localSettings = participantSettingsPayload();
@@ -27555,15 +27565,21 @@ function participantBackupPlan(existing, uid, countersReset){
       hash: localSettingsJson};
   }
   var localData = participantDataPayload();
-  var mergedData = participantMergeData(
-    existing.dataBackup, localData);
-  /* تصفير الأدمن: الأذكار الخاصة وأهدافها من السحابة تبقى،
-     وعدّها وسجلاتها لا ترجع أبداً */
-  if (countersReset) mergedData = participantZeroData(mergedData);
+  /* تصفير الأدمن: إن كانت نسخة السحابة لسا من قبل العلامة
+     (لم تُكتب صفراً بعد) فعدّاتها وسجلاتها لا تُدمج أبداً،
+     وتبقى منها الأذكار الخاصة وأهدافها وحدها. كان الدمج
+     يأخذ الأكبر، فبعد تصفير الجهاز محلياً أعاد استرجاع
+     dataBackup القديم الأرقام كلها (حساب الأدمن: 1,221)
+     لأن علامة الجهاز صارت مطبَّقة فبدت المزامنة عادية.
+     عدّ الجهاز الحالي (صفر أو ما عمله بعد التصفير) يبقى */
+  var cloudData = cloudCountersStale
+    ? participantZeroData(existing.dataBackup)
+    : existing.dataBackup;
+  var mergedData = participantMergeData(cloudData, localData);
   plan.appliedData = participantStableJson(mergedData) !==
     participantStableJson(localData);
   if (plan.appliedData) participantApplyData(mergedData);
-  if (countersReset ||
+  if (cloudCountersStale ||
       !participantIsPlainObject(existing.dataBackup) ||
       participantStableJson(
         participantCleanData(existing.dataBackup)) !==
@@ -27623,10 +27639,16 @@ function syncParticipantStats(force){
   var promise = Promise.all([
     ref.get(),
     participantDb.collection("replies").doc(uid).get()
+      .catch(function(){ return null; }),
+    /* علامة تصفير الجميع طازجة مع كل مزامنة: جلسة فُتحت
+       قبل التصفير (أو فشل جلب محتواها عند الفتح) لا تبقى
+       على علامة قديمة فتزامن أرقام ما قبل التصفير وتعيدها */
+    participantDb.collection("site").doc("content").get()
       .catch(function(){ return null; })
   ]).then(function(results){
     var snap = results[0];
     var resetSnap = results[1];
+    var contentSnap = results[2];
     if (accountOwnerSwitching ||
         activeAccountOwner !== accountOwnerKey(uid) ||
         !participantUser || participantUser.uid !== uid)
@@ -27638,21 +27660,50 @@ function syncParticipantStats(force){
        صريح، بلا دمج أي رقم قديم من الجهاز أو السحابة */
     var memberResetAt = resetSnap && resetSnap.exists
       ? String((resetSnap.data() || {}).countersResetAt || "") : "";
+    var freshResetAt = contentSnap && contentSnap.exists
+      ? String((contentSnap.data() || {}).countersResetAt || "") : "";
+    if (countersResetMs(freshResetAt) >
+        countersResetMs(countersResetAtKnown))
+      countersResetAtKnown = freshResetAt;
     var resetMarkerMs = Math.max(
       countersResetMs(countersResetAtKnown),
       countersResetMs(memberResetAt));
-    var countersReset = resetMarkerMs > countersResetAppliedMs();
-    if (countersReset)
+    /* التصفير معلّق ما دام أحد الطرفين لم يطبّقه: الجهاز
+       (عدّه المحلي قديم) أو السحابة (مستندها لسا بأرقام ما
+       قبل العلامة ولم يُكتب صفراً). كان الشرط على الجهاز
+       وحده، فمن صفّر جهازه عند فتح الموقع ثم زامن دُمجت
+       سحابته القديمة فوق صفره ورجعت أرقامه، وكل مزامنة
+       بعدها تعيدها لأن علامة جهازه مطبَّقة أصلاً */
+    var localResetPending =
+      countersResetLocalPending(resetMarkerMs);
+    var cloudResetPending = !!resetMarkerMs &&
+      (resetMarkerMs > countersResetMs(
+        existing.countersResetAppliedAt) ||
+       Number(existing.countersResetAppliedV) <
+         COUNTERS_RESET_APPLY_V);
+    var countersReset = localResetPending || cloudResetPending;
+    if (localResetPending)
       applyCountersResetIfNew(
         new Date(resetMarkerMs).toISOString());
+    else if (cloudResetPending && resetMarkerMs)
+      /* الجهاز مطبّق والسحابة لا: عدّ الجهاز الحالي هو ما
+         بعد التصفير، ويُكتب مع العلامة فتصير السحابة صفراً
+         لما قبلها ولا ترجع أرقامها من أي مصدر */
+      deviceState.countersResetAppliedAt =
+        new Date(resetMarkerMs).toISOString();
+      deviceState.countersResetAppliedV =
+        COUNTERS_RESET_APPLY_V;
     /* الاسترجاع من الحساب أولاً: كان يُطبَّق بعد حساب حقول
        الإحصائيات، فتُكتب أهداف/عدّات ما قبل الاسترجاع وتبقى
        اللوحة على رقم قديم حتى المزامنة التالية */
+    /* مصادر السحابة وحدها تُحجب إن كانت من قبل العلامة؛
+       إن كانت مطبَّقة أصلاً (جهاز آخر صفّر وكتب) فما فيها
+       هو ما بعد التصفير ويُسترجع كما هو */
     var backupPlan = participantBackupPlan(
-      existing, uid, countersReset);
+      existing, uid, cloudResetPending);
     localDaily = participantLocalDaily();
     wp = wirdProgressToday();
-    var merged = countersReset
+    var merged = cloudResetPending
       ? participantMergeDaily({}, localDaily)
       : participantMergeDaily(existing.daily, localDaily);
     var existingDailySum = 0, existingDailyDhikrSum = 0;
@@ -27660,17 +27711,17 @@ function syncParticipantStats(force){
       existingDailySum += merged[key].total;
       existingDailyDhikrSum += merged[key].dhikrAll || 0;
     });
-    var legacyBase = countersReset ? 0 : participantCleanCount(
+    var legacyBase = cloudResetPending ? 0 : participantCleanCount(
       existing.legacyBase, 10000000000);
-    var existingTotal = countersReset ? 0 : participantCleanCount(
+    var existingTotal = cloudResetPending ? 0 : participantCleanCount(
       existing.totalIstighfar, 10000000000);
     if (existingTotal > existingDailySum + legacyBase)
       legacyBase = participantCleanCount(
         legacyBase + existingTotal - existingDailySum - legacyBase,
         10000000000);
-    var legacyDhikrBase = countersReset ? 0 : participantCleanCount(
+    var legacyDhikrBase = cloudResetPending ? 0 : participantCleanCount(
       existing.legacyDhikrBase, 10000000000);
-    var existingTotalDhikr = countersReset ? 0
+    var existingTotalDhikr = cloudResetPending ? 0
       : participantCleanCount(
         existing.totalDhikr, 10000000000);
     if (existingTotalDhikr >
@@ -27712,7 +27763,7 @@ function syncParticipantStats(force){
     participantLeaderboardOptIn = leaderboardOptIn;
     participantSyncedCountry = country;
     var statsFields = participantStatsFields(
-      countersReset ? {} : existing, true);
+      cloudResetPending ? {} : existing, true);
     var data = {
       schemaVersion: 1,
       displayName: displayName,
@@ -27741,6 +27792,8 @@ function syncParticipantStats(force){
       legacyDhikrBase: pruned.legacyDhikrBase,
       countersResetAppliedAt:
         deviceState.countersResetAppliedAt || "",
+      countersResetAppliedV:
+        Number(deviceState.countersResetAppliedV) || 0,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
     Object.keys(statsFields).forEach(function(key){
@@ -27769,6 +27822,7 @@ function syncParticipantStats(force){
       legacyBase: data.legacyBase,
       legacyDhikrBase: data.legacyDhikrBase,
       countersResetAppliedAt: data.countersResetAppliedAt,
+      countersResetAppliedV: data.countersResetAppliedV,
       stats: statsFields
     });
     var existingComparable = JSON.stringify({
@@ -27808,6 +27862,8 @@ function syncParticipantStats(force){
         existing.legacyDhikrBase, 10000000000),
       countersResetAppliedAt:
         existing.countersResetAppliedAt || "",
+      countersResetAppliedV:
+        Number(existing.countersResetAppliedV) || 0,
       stats: participantStatsFields(existing, false)
     });
     /* الحفظ السحابي: استرجاع إعداداته وأذكاره وسجلاته من

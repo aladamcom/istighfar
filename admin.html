@@ -2286,8 +2286,12 @@ function countersResetMs(v){
 function resetPendingFor(r){
   const marker = Math.max(countersResetMs(countersResetAt),
     countersResetMs(countersResetByUid[r.uid]));
+  /* النسخة 2: بناء سابق وسَم العلامة مطبَّقة ثم أعاد أرقام
+     ما قبلها من السحابة، فلا تُحسب أرقام حساب لم يزامن
+     بالنسخة المصححة بعد (حساب الأدمن رجع 1,221 بالموقع) */
   return marker > 0 &&
-    marker > countersResetMs(r.countersResetAppliedAt);
+    (marker > countersResetMs(r.countersResetAppliedAt) ||
+     Number(r.countersResetAppliedV) < 2);
 }
 function effectiveParticipantRow(r){
   if (!resetPendingFor(r)) return r;
