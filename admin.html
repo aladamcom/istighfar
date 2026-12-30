@@ -957,8 +957,12 @@ async function loadContent(){
       welcomeSince = typeof d.welcomeSince === "string" && d.welcomeSince
         ? d.welcomeSince : DEFAULT_WELCOME_SINCE;
       leaderboardEnabled = d.leaderboardEnabled === true;
-      countersResetAt = typeof d.countersResetAt === "string"
+      /* تحميل بدأ قبل التصفير لا يُرجع العلامة للوراء */
+      const loadedMarker = typeof d.countersResetAt === "string"
         ? d.countersResetAt : "";
+      if (Date.parse(loadedMarker || "") >= Date.parse(countersResetAt || "")
+          || !countersResetAt)
+        countersResetAt = loadedMarker;
     }
   } catch(e){ /* first run: saving will explain */ }
   if (!$("welcomeText").value) $("welcomeText").value = DEFAULT_WELCOME_TEXT;
@@ -2300,6 +2304,8 @@ function effectiveParticipantRow(r){
     participantTotalToday: 0, participantTotalWeek: 0,
     participantTotalMonth: 0,
     customGoalToday: 0, customNoGoalToday: 0,
+    latifToday: null, statsDate: "",
+    todaySpecial: 0, specialTodayCount: 0, specialWirdToday: null,
     customSessions: [], legacyBase: 0, legacyDhikrBase: 0 };
 }
 function refreshEffectiveRows(){
@@ -2314,6 +2320,9 @@ function renderCountersResetStatus(){
     : "لسا ما صار تصفير للجميع.";
 }
 function renderParticipantData(){
+    /* كل رسم يعيد حساب الصفوف الفعالة من الخام والعلامة
+       الحالية، فلا يبقى رقم ما قبل التصفير من رسم سابق */
+    refreshEffectiveRows();
     const todayKey = localDateKey();
     const rows = participantRows;
     const active = rows.filter(r =>
@@ -2365,6 +2374,26 @@ function renderParticipantData(){
    الجلب مرة واحدة عند الدخول، فبقي رقم اللوحة قديماً
    (33) بينما الموقع صار 39. للأدمن وحده؛ المشرف لا
    يُحمَّل له شيء من هذا */
+/* علامة التصفير حياً من site/content: جلسة لوحة مفتوحة
+   من قبل التصفير، أو سباق تحميل المحتوى مع المشاركين،
+   لا يبقيان أرقام ما قبل العلامة على الرئيسية */
+let contentLiveUnsub = null;
+function startContentLive(){
+  if (contentLiveUnsub || currentRole !== "admin") return;
+  contentLiveUnsub = onSnapshot(contentRef, snap => {
+    if (currentRole !== "admin" || !snap.exists()) return;
+    const marker = typeof snap.data().countersResetAt === "string"
+      ? snap.data().countersResetAt : "";
+    if (marker === countersResetAt) return;
+    countersResetAt = marker;
+    renderCountersResetStatus();
+    if (rawParticipantRows.length) renderParticipantData();
+  }, () => { /* loadContent يبقى مصدر العلامة */ });
+}
+function stopContentLive(){
+  if (contentLiveUnsub) contentLiveUnsub();
+  contentLiveUnsub = null;
+}
 let participantsLiveUnsub = null;
 function startParticipantsLive(){
   if (participantsLiveUnsub || currentRole !== "admin") return;
@@ -2426,16 +2455,24 @@ $("countersResetAllBtn").onclick = async e => {
     + "اللوحة تعرض صفراً فوراً، وكل جهاز يصفّر عند فتحه الموقع ويزامن الصفر فلا تعود الأرقام القديمة.\n"
     + "لا يمكن التراجع عنه.")) return;
   const marker = new Date().toISOString();
+  const previousMarker = countersResetAt;
+  /* الصفر يظهر فوراً قبل انتظار الحفظ: كان يُطبَّق بعد
+     انتهاء الكتابة، فمن انتقل للرئيسية أثناءها رأى
+     الأرقام القديمة (150/100/45) كأن التصفير لم يحدث.
+     إن فشل الحفظ ترجع العلامة والأرقام كما كانت */
+  countersResetAt = marker;
+  renderCountersResetStatus();
+  renderParticipantData();
   const saved = await save({ countersResetAt: marker },
     $("countersResetMsg"), e.target);
   if (saved){
-    countersResetAt = marker;
-    renderCountersResetStatus();
-    refreshEffectiveRows();
-    renderParticipantData();
     $("countersResetMsg").textContent =
       "انصفّرت العدادات ✅ اللوحة صفر هلق، وكل جهاز يصفّر عند فتحه الموقع.";
     logActivity("صفّر جميع عدادات المشاركين والزوار");
+  } else {
+    countersResetAt = previousMarker;
+    renderCountersResetStatus();
+    renderParticipantData();
   }
 };
 /* تصفير عضو وحده: علامة في مستند ردوده replies/{uid} يقرأها
@@ -2451,18 +2488,22 @@ $("profileResetBtn").onclick = async e => {
     + "لا يمكن التراجع عنه.")) return;
   const btn = e.target, msg = $("profileResetMsg");
   btn.disabled = true; msg.className = "msg"; msg.textContent = "عم نصفّر…";
+  const previousMarker = countersResetByUid[profileUid];
   try {
     const marker = new Date().toISOString();
+    /* صفره يظهر فوراً قبل انتظار الحفظ، ويرجع إن فشل */
+    countersResetByUid[profileUid] = marker;
+    renderParticipantData();
     await setDoc(doc(db, "replies", profileUid),
       { countersResetAt: marker, updatedAt: serverTimestamp() },
       { merge: true });
-    countersResetByUid[profileUid] = marker;
-    refreshEffectiveRows();
-    renderParticipantData();
     msg.className = "msg ok";
     msg.textContent = "انصفّرت عدّاداته ✅ وجهازه يصفّر عند فتحه الموقع.";
     logActivity("صفّر عدّادات مشارك واحد: " + name);
   } catch(err){
+    if (previousMarker) countersResetByUid[profileUid] = previousMarker;
+    else delete countersResetByUid[profileUid];
+    renderParticipantData();
     msg.className = "msg err"; msg.textContent = friendlyError(err);
   } finally { btn.disabled = false; }
 };
@@ -2929,6 +2970,7 @@ onAuthStateChanged(auth, async user => {
   currentUser = user || null;
   if (!user){
     stopParticipantsLive();
+    stopContentLive();
     currentRole = "none";
     $("loginCard").hidden = false;
     $("app").hidden = true;
@@ -2953,6 +2995,7 @@ onAuthStateChanged(auth, async user => {
   if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
   if (role === "none"){
     stopParticipantsLive();
+    stopContentLive();
     /* لا نسجّل خروجه: جلسة اللوحة منفصلة أصلاً، ونبقيه
        خارجاً بدون تحميل أي بيانات */
     currentRole = "none";
@@ -2974,12 +3017,14 @@ onAuthStateChanged(auth, async user => {
     + (user.email || user.displayName || "");
   if (role === "supervisor"){
     stopParticipantsLive();
+    stopContentLive();
     /* المشرف: الرسائل فقط، ولا يُحمَّل غيرها */
     showPage("messages");
     loadMessages();
     return;
   }
   showPage("home");
+  startContentLive();
   loadContent();
   loadParticipants().then(updateBroadcastCount);
   loadActivity();
