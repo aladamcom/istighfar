@@ -268,6 +268,9 @@ button .svg-icon{width:17px;height:17px}
 #statsCard .cat-sub{font-size:11px;line-height:1.55;margin-top:5px}
 #statsCard .cat-branch{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;margin-top:8px}
 #statsCard .cat-branch .cat-square{width:62px;border-radius:14px}
+.general-card{margin-top:8px}
+.general-squares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.general-squares .cat-square{width:auto;aspect-ratio:auto;padding:10px 4px}
 #statsCard .cat-branch .cat-square b{font-size:21px}
 #statsCard .cat-branch>span{font-size:11.5px;line-height:1.55}
 .branch-visual{min-width:0}
@@ -372,7 +375,7 @@ textarea,input,select{max-width:100%}
       </section>
       <button type="button" class="alert-banner" id="newMessagesAlert" data-go="messages" hidden></button>
       <div class="summary" id="homeSummary" hidden>
-        <div class="tile hero"><b id="homeTotal">–</b><span>مجموع الاستغفار الكلي منذ البدء (كل المشاركين: استغفار المسبحة + فقرات الورد المقروءة)</span></div>
+        <div class="tile hero"><b id="homeTotal">–</b><span>المجموع العام منذ البدء (كل المشاركين: المسبحة + الورد الخاص، دون الورد اليومي واللطيف)</span></div>
         <div class="tile"><b id="homeCount">–</b><span>مشارك</span></div>
         <div class="tile"><b id="homeToday">–</b><span>أكملوا ورد اليوم</span></div>
         <div class="tile"><b id="homeDhikrToday">–</b><span>ذكر المسبحة اليوم فقط (كل الأذكار العامة، دون الورد الخاص)</span></div>
@@ -416,10 +419,12 @@ textarea,input,select{max-width:100%}
           <button type="button" data-stats-period="monthly" aria-pressed="false">شهرياً</button>
         </div>
         <p class="period-label" id="statsPeriodLabel"></p>
+        <div id="generalStats"></div>
         <div class="cat-grid" id="categoryStats"></div>
         <div class="subhead stats-visual"><svg class="svg-icon" aria-hidden="true"><use href="#i-trending"/></svg><span id="categoryChartTitle">رسم الأعمدة</span></div>
         <div class="seg stats-visual" role="group" aria-label="تصنيف رسم الأعمدة">
-          <button type="button" data-stats-metric="dailyWird" aria-pressed="true">الورد اليومي</button>
+          <button type="button" data-stats-metric="general" aria-pressed="true">المجموع العام</button>
+          <button type="button" data-stats-metric="dailyWird" aria-pressed="false">الورد اليومي</button>
           <button type="button" data-stats-metric="latifMorning" aria-pressed="false">اللطيف صباحاً</button>
           <button type="button" data-stats-metric="latifEvening" aria-pressed="false">اللطيف مساءً</button>
           <button type="button" data-stats-metric="tasbih" aria-pressed="false">المسبحة</button>
@@ -1468,7 +1473,7 @@ function todayDhikrTotal(r, todayKey){
    الغائب لا يُخترع: يظهر صفراً بالمجموع العام و«غير مسجل»
    بملف المشارك، مع وسم واضح أنه لا بيانات واصلة بعد. */
 let statsPeriod = "daily";   /* daily | weekly | monthly */
-let statsMetric = "dailyWird";
+let statsMetric = "general";
 let statsView = "infographic"; /* infographic | numbers */
 try {
   const savedStatsView = localStorage.getItem("istighfarAdminStatsView");
@@ -1492,6 +1497,7 @@ const DONE_KINDS = {
     dayFlags: ["latifEveningDone", "latifEvening"] }
 };
 const METRIC_LABELS = {
+  general: "المجموع العام (المسبحة + الورد الخاص)",
   dailyWird: "الورد اليومي", latifMorning: "الورد اللطيف صباحاً",
   latifEvening: "الورد اللطيف مساءً", tasbih: "المسبحة",
   special: "الورد الخاص"
@@ -1647,6 +1653,52 @@ function specialCountOn(r, key, todayKey){
   }
   return 0;
 }
+/* المجموع العام منذ البدء: المسبحة + الورد الخاص وحدهما.
+   الورد اليومي واللطيف حسابهما لحالهما بالإنجاز والالتزام،
+   ولا يدخلان هذا المجموع أبداً (قاعدة احمد 2026-12-30)؛
+   لذلك لا يُستعمل totalIstighfar القديم هنا لأنه كان يضم
+   فقرات الورد المقروءة */
+function cumulativeCount(r, kind){
+  const map = countMapOf(r, kind);
+  if (map) return Object.entries(map).reduce((sum, [k, v]) => {
+    const n = isDateKey(k.slice(0, 10)) ? finiteCount(v) : null;
+    return sum + (n || 0);
+  }, 0);
+  const daily = r.daily && typeof r.daily === "object" ? r.daily : {};
+  let sum = 0, found = false;
+  for (const [key, day] of Object.entries(daily)){
+    if (!isDateKey(key) || !day || typeof day !== "object") continue;
+    const fields = kind === "tasbih" ? ["dhikrAll", "tasbihCount"]
+      : ["specialCount", "special", "specialWird", "customCount"];
+    for (const f of fields){
+      const v = finiteCount(day[f]);
+      if (v !== null){ sum += v; found = true; break; }
+    }
+  }
+  if (found) return sum;
+  return kind === "tasbih" ? (Number(r.totalDhikr) || 0) : 0;
+}
+function cumulativeGeneral(r){
+  return cumulativeCount(r, "tasbih") + cumulativeCount(r, "special");
+}
+function generalCountOn(r, key, todayKey){
+  return tasbihCountOn(r, key, todayKey)
+    + specialCountOn(r, key, todayKey);
+}
+/* التزام تصنيف قراءة عند الجميع: مجموع أيام الالتزام
+   المسجلة (مشارك × يوم) وأطول سلسلة حالية بين المشاركين */
+function doneAggregate(rows, kind, todayKey){
+  let commitment = 0, longestStreak = 0, withHistory = 0;
+  for (const r of rows){
+    const info = doneInfo(r, kind, todayKey);
+    if (!info.hasHistory) continue;
+    withHistory++;
+    commitment += info.dates.size;
+    longestStreak = Math.max(longestStreak,
+      streakFromDates(info.dates, todayKey));
+  }
+  return { commitment, longestStreak, withHistory };
+}
 function hasCountSource(r, kind, todayKey){
   if (countMapOf(r, kind)) return true;
   for (const span of ["Today", "Week", "Month"])
@@ -1762,6 +1814,7 @@ function aggregateCategories(rows, period, todayKey){
   }));
   const metrics = {};
   for (const kind of Object.keys(METRIC_LABELS)){
+    if (kind === "general") continue;
     const isDone = kind in DONE_KINDS;
     const bucketValues = buckets.map(bucket => perRow.reduce((sum, x) => {
       if (isDone)
@@ -1800,6 +1853,15 @@ function aggregateCategories(rows, period, todayKey){
         : rows.some(r => hasCountSource(r, kind, todayKey))
     };
   }
+  metrics.general = {
+    total: metrics.tasbih.total + metrics.special.total,
+    summaryOnly: metrics.tasbih.summaryOnly
+      || metrics.special.summaryOnly,
+    bucketValues: buckets.map((_, i) =>
+      metrics.tasbih.bucketValues[i] + metrics.special.bucketValues[i]),
+    unique: null,
+    hasSource: metrics.tasbih.hasSource || metrics.special.hasSource
+  };
   return { caption, buckets, metrics };
 }
 function catCard(num, title, kind){
@@ -1807,7 +1869,7 @@ function catCard(num, title, kind){
   if (kind) card.dataset.kind = kind;
   const head = document.createElement("div"); head.className = "cat-head";
   const n = document.createElement("span"); n.className = "cat-num";
-  n.textContent = fmt(num);
+  n.textContent = typeof num === "number" ? fmt(num) : num;
   head.append(n, document.createTextNode(title));
   card.appendChild(head);
   return card;
@@ -1874,6 +1936,25 @@ document.querySelectorAll("[data-stats-period]").forEach(b =>
     + (lastSync ? " • آخر مزامنة "
       + new Date(lastSync).toLocaleTimeString("ar-EG-u-nu-latn",
           { hour: "numeric", minute: "2-digit" }) : "") + ".";
+  /* المجموع العام مثل إحصائيات الموقع: اليوم والأسبوع والشهر
+     جنباً إلى جنب، من المسبحة + الورد الخاص فقط، مجموع
+     المشاركين؛ الورد اليومي واللطيف لا يدخلانه */
+  const generalTotals = ["daily", "weekly", "monthly"].map(period =>
+    aggregateCategories(rows, period, todayKey).metrics.general.total);
+  const gWrap = $("generalStats"); gWrap.replaceChildren();
+  const gCard = catCard("∑", "المجموع العام", "general");
+  gCard.classList.add("general-card");
+  const gSquares = document.createElement("div");
+  gSquares.className = "general-squares";
+  gSquares.append(
+    catSquare(generalTotals[0], "اليوم"),
+    catSquare(generalTotals[1], "الأسبوع (الأحد–اليوم)"),
+    catSquare(generalTotals[2], "الشهر الحالي"));
+  gCard.appendChild(gSquares);
+  catSub(gCard, "المسبحة + الورد الخاص فقط، مجموع "
+    + fmt(participantCount) + " مشارك — الورد اليومي واللطيف "
+    + "حسابهما لحالهما تحت، ولا يدخلان هذا المجموع");
+  gWrap.appendChild(gCard);
   const grid = $("categoryStats"); grid.replaceChildren();
   const doneUnit = statsPeriod === "daily"
     ? "مشارك أكمله اليوم" : "إنجاز (مشارك × يوم) بالفترة";
@@ -1894,6 +1975,10 @@ document.querySelectorAll("[data-stats-period]").forEach(b =>
   if (statsPeriod !== "daily")
     catSub(c1, "أنجزه " + fmt(metrics.dailyWird.unique)
       + " مشاركاً مختلفاً خلال الفترة");
+  const agg1 = doneAggregate(rows, "dailyWird", todayKey);
+  catSub(c1, "أيام الالتزام المسجلة (مجموع المشاركين): "
+    + fmt(agg1.commitment) + " يوم (مشارك × يوم)"
+    + " • أطول سلسلة حالية: " + fmt(agg1.longestStreak) + " يوم");
   if (!metrics.dailyWird.hasSource){
     c1.classList.add("absent"); catSub(c1, ABSENT_NOTE);
   }
@@ -1919,6 +2004,10 @@ document.querySelectorAll("[data-stats-period]").forEach(b =>
     visual.append(span, pctLabel, bar);
     row.append(catSquare(metrics[kind].total, branch), visual);
     c2.appendChild(row);
+    const agg = doneAggregate(rows, kind, todayKey);
+    catSub(c2, branch + " — أيام الالتزام المسجلة (مجموع المشاركين): "
+      + fmt(agg.commitment) + " يوم (مشارك × يوم)"
+      + " • أطول سلسلة حالية: " + fmt(agg.longestStreak) + " يوم");
   }
   if (statsPeriod !== "daily")
     catSub(c2, "مشاركون مختلفون بالفترة: صباحاً "
@@ -1945,25 +2034,36 @@ document.querySelectorAll("[data-stats-period]").forEach(b =>
       [3, "tasbih", "هدف المسبحة العام"],
       [4, "special", "هدف الورد الخاص"]]){
     const card = catCard(num, METRIC_LABELS[kind], kind);
-    let dailyGoal = 0, goalPresent = false, goalTodayCount = 0;
+    /* لكل عضو هدفه الخاص فيه؛ باللوحة يُجمع عدّ الجميع
+       وتُجمع أهداف الجميع، والنسبة عدّ أصحاب الهدف وحدهم
+       على مجموع أهدافهم (هدف الفترة = اليومي × أيامها) */
+    let dailyGoal = 0, goalPresent = false, goalOwners = 0;
+    let goalPeriodCount = 0;
+    const periodKeys = buckets.flatMap(b => b.keys);
     for (const r of rows){
       const info = goalInfo(r, kind);
       if (info.present) goalPresent = true;
       if (!(info.goal > 0)) continue;
+      goalOwners++;
       dailyGoal += info.goal;
-      goalTodayCount += kind === "tasbih"
-        ? tasbihCountOn(r, todayKey, todayKey)
-        : (finiteCount(r.customGoalToday) !== null
-            && r.statsDate === todayKey
-          ? Number(r.customGoalToday)
-          : specialCountOn(r, todayKey, todayKey));
+      if (kind === "special" && statsPeriod === "daily"
+          && finiteCount(r.customGoalToday) !== null
+          && r.statsDate === todayKey)
+        goalPeriodCount += Number(r.customGoalToday);
+      else
+        goalPeriodCount += periodKeys.reduce((sum, k) => sum
+          + (kind === "tasbih" ? tasbihCountOn(r, k, todayKey)
+             : specialCountOn(r, k, todayKey)), 0);
     }
     const periodGoal = dailyGoal * periodDays;
-    const pctCount = statsPeriod === "daily"
-      ? goalTodayCount : metrics[kind].total;
+    const pctCount = goalPeriodCount;
     const main = document.createElement("div"); main.className = "cat-main";
     main.append(
-      catSquare(metrics[kind].total, "عدّة بالفترة"),
+      catSquare(metrics[kind].total, statsPeriod === "daily"
+        ? "عدّ اليوم (مجموع المشاركين)"
+        : statsPeriod === "weekly"
+          ? "عدّ الأسبوع (مجموع المشاركين)"
+          : "عدّ الشهر (مجموع المشاركين)"),
       catVisual(periodGoal ? pctCount / periodGoal * 100 : 0,
         dailyGoal > 0
           ? (statsPeriod === "daily"
@@ -1973,7 +2073,8 @@ document.querySelectorAll("[data-stats-period]").forEach(b =>
     card.appendChild(main);
     const u = document.createElement("div"); u.className = "cat-unit";
     u.textContent = dailyGoal > 0
-      ? goalName + " اليومي (مجموع أهداف المشاركين) " + fmt(dailyGoal) + " — "
+      ? "مجموع أهداف الجميع اليومية " + fmt(dailyGoal)
+        + " (" + fmt(goalOwners) + " مشارك بهدف) — عدّ أصحاب الهدف "
         + fmt(pctCount) + " من " + fmt(periodGoal)
         + (statsPeriod === "daily" ? "" : " هدف الفترة")
       : goalName + (goalPresent ? ": بدون هدف" : ": غير مسجل بعد");
@@ -1996,7 +2097,9 @@ document.querySelectorAll("[data-stats-period]").forEach(b =>
     ? (statsPeriod === "monthly"
         ? "إنجازات الأسبوع (مشارك × يوم)"
         : "مشارك أكمله بذلك اليوم")
-    : (statsMetric === "tasbih"
+    : (statsMetric === "general"
+        ? "المجموع العام: المسبحة + الورد الخاص فقط"
+        : statsMetric === "tasbih"
         ? "عدّات المسبحة (دون الورد الخاص)" : "عدّات الورد الخاص"))
     + (metric.hasSource ? "" : " — " + ABSENT_NOTE);
   const chart = $("categoryChart"); chart.replaceChildren();
@@ -2040,7 +2143,7 @@ function countrySummary(rows){
     const name = countryOf(r);
     const entry = map.get(name) || { name, count: 0, total: 0 };
     entry.count += 1;
-    entry.total += Number(r.totalIstighfar) || 0;
+    entry.total += cumulativeGeneral(r);
     map.set(name, entry);
   }
   return [...map.values()].sort((a, b) =>
@@ -2059,7 +2162,7 @@ function renderCountries(rows){
     const name = document.createElement("div"); name.className = "country-name";
     name.textContent = c.name; row.appendChild(name);
     const nums = document.createElement("div"); nums.className = "country-nums";
-    for (const [label, value] of [["مشارك", fmt(c.count)], ["مجموع الاستغفار", fmt(c.total)]]){
+    for (const [label, value] of [["مشارك", fmt(c.count)], ["المجموع العام (مسبحة + خاص)", fmt(c.total)]]){
       const span = document.createElement("span");
       span.textContent = label + ": ";
       const b = document.createElement("b"); b.textContent = value;
@@ -2114,11 +2217,11 @@ function participantRow(r, i, todayKey){
   const wird = r.wirdToday && typeof r.wirdToday === "object" ? r.wirdToday : {};
   const stats = document.createElement("div"); stats.className = "pstats";
   const parts = [
-    ["مجموع الاستغفار منذ البدء", fmt(r.totalIstighfar)],
-    ["استغفار اليوم", fmt(todayTotal(r, todayKey))],
+    ["المجموع العام منذ البدء (مسبحة + خاص)", fmt(cumulativeGeneral(r))],
+    ["المجموع العام اليوم", fmt(generalCountOn(r, todayKey, todayKey))],
     ["ذكر المسبحة اليوم", fmt(todayDhikrTotal(r, todayKey))],
-    ["مجموع ذكر المسبحة منذ البدء", fmt(r.totalDhikr)],
-    ["استغفار الأسبوع", fmt(r.weekIstighfar)],
+    ["ذكر الورد الخاص اليوم", fmt(specialCountOn(r, todayKey, todayKey))],
+    ["مجموع ذكر المسبحة منذ البدء", fmt(cumulativeCount(r, "tasbih"))],
     ["المداومة", fmt(r.streakDays) + " يوم"],
     ["ورد اليوم", fmt(wird.read) + " / " + fmt(wird.total) + (wird.done ? " ✅" : "")],
     ["آخر نشاط", r.lastActiveDate || "—"]
@@ -2137,9 +2240,10 @@ function renderParticipants(){
   const q = $("pSearch").value.trim().toLowerCase();
   const sort = $("pSort").value;
   const keyFns = {
-    total: r => Number(r.totalIstighfar) || 0,
-    today: r => todayTotal(r, todayKey),
-    week: r => Number(r.weekIstighfar) || 0,
+    total: r => cumulativeGeneral(r),
+    today: r => generalCountOn(r, todayKey, todayKey),
+    week: r => periodBuckets("weekly", todayKey).buckets
+      .reduce((s, b) => s + generalCountOn(r, b.keys[0], todayKey), 0),
     streak: r => Number(r.streakDays) || 0,
     recent: r => r.lastActiveDate || ""
   };
@@ -2148,7 +2252,7 @@ function renderParticipants(){
   const absentBefore = localDateKey(new Date(Date.now() - 7 * 86400000));
   let rows = participantRows.filter(r =>
     (!activity || (activity === "today"
-      ? (todayTotal(r, todayKey) > 0 || r.lastActiveDate === todayKey)
+      ? (generalCountOn(r, todayKey, todayKey) > 0 || r.lastActiveDate === todayKey)
       : (!r.lastActiveDate || r.lastActiveDate <= absentBefore))) &&
     (!country || countryOf(r) === country) &&
     (!q || (r.displayName || "").toLowerCase().includes(q) ||
@@ -2314,8 +2418,7 @@ function effectiveParticipantRow(r){
 }
 function refreshEffectiveRows(){
   participantRows = rawParticipantRows.map(effectiveParticipantRow)
-    .sort((a, b) => (Number(b.totalIstighfar) || 0)
-      - (Number(a.totalIstighfar) || 0));
+    .sort((a, b) => cumulativeGeneral(b) - cumulativeGeneral(a));
 }
 function renderCountersResetStatus(){
   const el = $("countersResetStatus");
@@ -2339,7 +2442,7 @@ function renderParticipantData(){
     /* «أكملوا ورد اليوم» عدد من أكملوا، لا فقرات */
     const wirdDone = rows.filter(r =>
       doneInfo(r, "dailyWird", todayKey).dates.has(todayKey)).length;
-    const total = rows.reduce((s, r) => s + (Number(r.totalIstighfar) || 0), 0);
+    const total = rows.reduce((s, r) => s + cumulativeGeneral(r), 0);
     const dhikrToday = rows.reduce((s, r) => s + todayDhikrTotal(r, todayKey), 0);
     /* الورد الخاص وحده اليوم، بنفس مصدر إحصائيات التصنيف 4 */
     const specialToday = rows.reduce((s, r) =>
@@ -2928,13 +3031,13 @@ async function renderGrowth(rows){
   /* من لا تاريخ تسجيل له يُحسب بالأسبوع الحالي فقط حتى لا نخترع تاريخاً */
   const noDate = rows.filter(r => !dateValueOf(r.createdAt)).length;
   participantsByWeek[weeks.length - 1] = rows.length;
+  /* أسبوعي المجموع العام من المسبحة + الخاص وحدهما،
+     لا من daily.total القديم الذي ضمّ فقرات الورد */
   const istighfarByWeek = weeks.map(w => rows.reduce((sum, r) => {
-    const daily = r.daily && typeof r.daily === "object" ? r.daily : {};
-    return sum + Object.entries(daily).reduce((s, [key, d]) => {
-      const t = Date.parse(key + "T00:00:00");
-      return s + (!Number.isNaN(t) && t >= w.start.getTime()
-        && t < w.end.getTime() ? (Number(d && d.total) || 0) : 0);
-    }, 0);
+    let s = sum;
+    for (let t = w.start.getTime(); t < w.end.getTime(); t += 86400000)
+      s += generalCountOn(r, localDateKey(new Date(t)), localDateKey());
+    return s;
   }, 0));
   /* لقطات محفوظة من أسابيع سابقة تتقدم على الاشتقاق إن وجدت */
   try {
@@ -2947,13 +3050,14 @@ async function renderGrowth(rows){
       if (hit && countersResetMs(hit.at) >= countersResetMs(countersResetAt)){
         if (Number.isFinite(Number(hit.participants)))
           participantsByWeek[i] = Number(hit.participants);
-        if (Number.isFinite(Number(hit.weekIstighfar)))
+        if (Number(hit.v) >= 2 && Number.isFinite(Number(hit.weekIstighfar)))
           istighfarByWeek[i] = Number(hit.weekIstighfar);
       }
     });
     const current = { week: weeks[weeks.length - 1].key,
       participants: rows.length,
-      totalIstighfar: rows.reduce((s, r) => s + (Number(r.totalIstighfar) || 0), 0),
+      totalIstighfar: rows.reduce((s, r) => s + cumulativeGeneral(r), 0),
+      v: 2,
       weekIstighfar: istighfarByWeek[istighfarByWeek.length - 1],
       at: new Date().toISOString() };
     const next = saved.filter(x => x && x.week !== current.week)
