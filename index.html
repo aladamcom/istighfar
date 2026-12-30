@@ -14113,6 +14113,15 @@ try {
   .custom-settings-main small{display:block;color:var(--muted);line-height:1.6}
   .custom-settings-add{width:100%;min-height:46px;margin-top:9px}
   html[data-theme="dark"] .custom-settings-row{background:#152219;border-color:#26382e}
+  .private-goal-box{margin-top:10px;padding:10px;border:1.5px solid #ecd9a8;border-radius:16px;background:#fff8e8}
+  html[data-theme="dark"] .private-goal-box{background:#1d2a1c;border-color:#4a3d1c}
+  .private-goal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .private-goal-head strong{font-size:.88rem;color:var(--green-deep)}
+  html[data-theme="dark"] .private-goal-head strong{color:#ffe9b8}
+  .private-goal-head select{min-width:0;max-width:58%;border:1.5px solid #bcd8c6;border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:700;padding:6px 8px}
+  html[data-theme="dark"] .private-goal-head select{background:#152219;border-color:#26382e;color:#e8f2ec}
+  .private-goal-empty{margin:0;color:var(--muted);font-size:.82rem;line-height:1.7}
+  .goal-separation-note{margin:7px 2px 0;color:var(--muted);font-size:.76rem;line-height:1.65}
   @media (max-width:380px){.profile-actions-grid{grid-template-columns:1fr}.custom-settings-row{grid-template-columns:minmax(0,1fr) auto}.custom-settings-row .danger{grid-column:2}}
 
   /* Collected fixes 2026-12-29 evening */
@@ -15822,9 +15831,9 @@ try {
                ومفيدة») — one slim row: the ready counts as a
                segmented bar, any other number typed beside it -->
           <div class="auto-setting-card tasbih-goal">
-            <p class="auto-card-head"><strong>الهدف</strong><span id="tasbihGoalDhikr">«أستغفر الله»</span></p>
+            <p class="auto-card-head"><strong>هدف المسبحة العام</strong><span>للأذكار العامة فقط</span></p>
             <div class="goal-row">
-              <div class="goal-presets" id="tasbihTargets" role="group" aria-label="هدف الذكر">
+              <div class="goal-presets" id="tasbihTargets" role="group" aria-label="هدف المسبحة العام">
                 <button type="button" data-target="33" aria-pressed="true">33</button>
                 <button type="button" data-target="100" aria-pressed="false">100</button>
                 <button type="button" data-target="500" aria-pressed="false">500</button>
@@ -15835,15 +15844,42 @@ try {
                 <input type="text" id="tasbihCustomTarget" inputmode="numeric"
                        pattern="[0-9٠-٩۰-۹]*" maxlength="6" autocomplete="off"
                        placeholder="عدد آخر"
-                       aria-label="عدد مخصص لهدف الذكر — اكتب الرقم الذي تريده ثم اضغط اعتماد" />
+                       aria-label="عدد مخصص لهدف المسبحة العام — اكتب الرقم الذي تريده ثم اضغط اعتماد" />
                 <button type="submit" id="tasbihCustomTargetApply"
-                        title="اعتماد العدد المخصص" aria-label="اعتماد العدد المخصص">✓</button>
+                        title="اعتماد العدد المخصص لهدف المسبحة العام" aria-label="اعتماد العدد المخصص لهدف المسبحة العام">✓</button>
               </form>
             </div>
+            <p class="goal-separation-note">تغييره لا يغيّر هدف الورد الخاص.</p>
           </div>
 
           <div class="auto-setting-card" id="customDhikrSettingsCard">
             <p class="auto-card-head"><strong>ذكري الخاص</strong><span>إضافة وتعديل وحذف</span></p>
+            <div class="private-goal-box" id="privateGoalBox">
+              <div class="private-goal-head">
+                <strong>هدف الورد الخاص</strong>
+                <select id="privateGoalSelect" aria-label="اختر الذكر الخاص لتحديد هدفه"></select>
+              </div>
+              <div id="privateGoalControls">
+                <div class="goal-row">
+                  <div class="goal-presets" id="privateGoalTargets" role="group" aria-label="هدف الورد الخاص">
+                    <button type="button" data-private-target="33" aria-pressed="false">33</button>
+                    <button type="button" data-private-target="100" aria-pressed="false">100</button>
+                    <button type="button" data-private-target="500" aria-pressed="false">500</button>
+                    <button type="button" data-private-target="1000" aria-pressed="false">1000</button>
+                    <button type="button" data-private-target="0" aria-pressed="false">بدون حد</button>
+                  </div>
+                  <form class="goal-custom" id="privateGoalCustomForm">
+                    <input type="text" id="privateGoalCustom" inputmode="numeric"
+                           pattern="[0-9٠-٩۰-۹]*" maxlength="6" autocomplete="off"
+                           placeholder="عدد آخر"
+                           aria-label="عدد مخصص لهدف الورد الخاص — اكتب الرقم الذي تريده ثم اضغط اعتماد" />
+                    <button type="submit" title="اعتماد العدد المخصص لهدف الورد الخاص" aria-label="اعتماد العدد المخصص لهدف الورد الخاص">✓</button>
+                  </form>
+                </div>
+                <p class="goal-separation-note">تغييره لا يغيّر هدف المسبحة العام.</p>
+              </div>
+              <p class="private-goal-empty" id="privateGoalEmpty" hidden>أضف ذكراً خاصاً أولاً لتحديد هدفه هنا.</p>
+            </div>
             <div class="custom-settings-list" id="customSettingsList"></div>
             <button type="button" class="setting-action custom-settings-add" id="customSettingsAdd">أضف ذكراً خاصاً</button>
           </div>
@@ -20092,6 +20128,16 @@ var tasbihState = (function(){
     });
   }
   var customTargets = {};
+  var customTargetUpdatedAt = {};
+  var savedTargetTimes = saved.customTargetUpdatedAt;
+  if (savedTargetTimes && typeof savedTargetTimes === "object" &&
+      !Array.isArray(savedTargetTimes)){
+    Object.keys(savedTargetTimes).forEach(function(key){
+      var ms = Math.floor(Number(savedTargetTimes[key]));
+      if (isFinite(ms) && ms > 0)
+        customTargetUpdatedAt[key.slice(0, 120)] = ms;
+    });
+  }
   var savedTargets = saved.customTargets;
   if (savedTargets && typeof savedTargets === "object" &&
       !Array.isArray(savedTargets)){
@@ -20120,6 +20166,7 @@ var tasbihState = (function(){
     counts: cleanCounts(saved.counts),
     custom: custom,
     customTargets: customTargets,
+    customTargetUpdatedAt: customTargetUpdatedAt,
     customNotes: customNotes,
     bigNumber: saved.bigNumber,
     shape: saved.shape,
@@ -20453,6 +20500,21 @@ function dailyTotal(){
    count it was added with (0 = no limit); built-in adhkar use the
    shared preset goal */
 function currentTarget(){ return targetForDhikr(tasbihState.dhikr); }
+function setGeneralGoal(value){
+  tasbihState.target = Math.max(0, Math.min(999999,
+    Math.floor(Number(value)) || 0));
+}
+function setPrivateGoal(name, value){
+  if (!isCustomDhikr(name)) return false;
+  var goal = Math.max(0, Math.min(999999,
+    Math.floor(Number(value)) || 0));
+  tasbihState.customTargets[name] = goal;
+  if (!tasbihState.customTargetUpdatedAt ||
+      typeof tasbihState.customTargetUpdatedAt !== "object")
+    tasbihState.customTargetUpdatedAt = {};
+  tasbihState.customTargetUpdatedAt[name] = Date.now();
+  return true;
+}
 function targetForDhikr(name){
   if (isCustomDhikr(name))
     return Object.prototype.hasOwnProperty.call(tasbihState.customTargets, name)
@@ -20666,11 +20728,10 @@ function renderTasbih(){
     (target ? " — الدورة " + cycle + " من " + target +
       "، بقى " + remaining : " — بدون حد") +
     "، ومجموع اليوم " + daily);
-  document.getElementById("tasbihGoalDhikr").textContent =
-    "«" + tasbihState.dhikr + "»";
   document.querySelectorAll("#tasbihTargets button").forEach(function(chip){
     chip.setAttribute("aria-pressed",
-      parseInt(chip.getAttribute("data-target"), 10) === target ? "true" : "false");
+      parseInt(chip.getAttribute("data-target"), 10) ===
+        (tasbihState.target || 0) ? "true" : "false");
   });
   /* The one goal lives in the adhkar settings' slim row.
      The custom-count row mirrors it: filled and gold while a
@@ -20678,8 +20739,9 @@ function renderTasbih(){
      the participant is typing it is left alone */
   var customTargetInput = document.getElementById("tasbihCustomTarget");
   if (customTargetInput && document.activeElement !== customTargetInput){
-    var isCustomTarget = [0, 33, 100, 500, 1000].indexOf(target) === -1;
-    customTargetInput.value = isCustomTarget ? String(target) : "";
+    var generalGoal = tasbihState.target || 0;
+    var isCustomTarget = [0, 33, 100, 500, 1000].indexOf(generalGoal) === -1;
+    customTargetInput.value = isCustomTarget ? String(generalGoal) : "";
     var customRow = customTargetInput.closest(".goal-custom");
     if (customRow) customRow.classList.toggle("active", isCustomTarget);
   }
@@ -21214,6 +21276,8 @@ function openDhikrSheet(){
           tasbihState.customLog = tasbihState.customLog.filter(
             function(entry){ return entry.dhikr !== dhikr; });
           delete tasbihState.customTargets[dhikr];
+          if (tasbihState.customTargetUpdatedAt)
+            delete tasbihState.customTargetUpdatedAt[dhikr];
           delete tasbihState.customNotes[dhikr];
           if (tasbihState.dhikr === dhikr) tasbihState.dhikr = DHIKRS[0];
           deleteArmedDhikr = null;
@@ -21323,9 +21387,11 @@ function openDhikrSheet(){
         moveExternalLog(old, existing);
         moveCustomLog(old, existing);
         delete tasbihState.customTargets[old];
+        if (tasbihState.customTargetUpdatedAt)
+          delete tasbihState.customTargetUpdatedAt[old];
         if (isCustomDhikr(existing)){
           if (customTargetTouched)
-            tasbihState.customTargets[existing] = customTargetChoice;
+            setPrivateGoal(existing, customTargetChoice);
           if (note) tasbihState.customNotes[existing] = note;
           else delete tasbihState.customNotes[existing];
         }
@@ -21353,14 +21419,20 @@ function openDhikrSheet(){
         moveCustomLog(old, text);
         /* The goal and the note follow the renamed dhikr */
         if (Object.prototype.hasOwnProperty.call(
-              tasbihState.customTargets, old))
+              tasbihState.customTargets, old)){
           tasbihState.customTargets[text] = tasbihState.customTargets[old];
+          if (!tasbihState.customTargetUpdatedAt)
+            tasbihState.customTargetUpdatedAt = {};
+          tasbihState.customTargetUpdatedAt[text] =
+            tasbihState.customTargetUpdatedAt[old] || Date.now();
+        }
         delete tasbihState.customTargets[old];
+        if (tasbihState.customTargetUpdatedAt)
+          delete tasbihState.customTargetUpdatedAt[old];
         delete tasbihState.customNotes[old];
       }
       if (customTargetTouched){
-        if (customTargetChoice > 0) tasbihState.customTargets[text] = customTargetChoice;
-        else delete tasbihState.customTargets[text];
+        setPrivateGoal(text, customTargetChoice);
       }
       if (note) tasbihState.customNotes[text] = note;
       else delete tasbihState.customNotes[text];
@@ -21385,8 +21457,7 @@ function openDhikrSheet(){
       return;
     }
     tasbihState.custom.push(text);
-    if (customTargetChoice > 0) tasbihState.customTargets[text] = customTargetChoice;
-    else delete tasbihState.customTargets[text];
+    setPrivateGoal(text, customTargetChoice);
     if (note) tasbihState.customNotes[text] = note;
     tasbihState.dhikr = text;
     closeCustomForm();
@@ -21400,9 +21471,54 @@ function openDhikrSheet(){
       : "أُضيف ذكرك «" + text + "» بدون حد");
   });
   var customSettingsArmed = null;
+  var privateGoalName = "";
+  function renderPrivateGoalControls(){
+    var select = document.getElementById("privateGoalSelect");
+    var controls = document.getElementById("privateGoalControls");
+    var empty = document.getElementById("privateGoalEmpty");
+    if (!select || !controls || !empty) return;
+    if (!tasbihState.custom.length){
+      privateGoalName = "";
+      select.replaceChildren();
+      select.hidden = true;
+      controls.hidden = true;
+      empty.hidden = false;
+      return;
+    }
+    if (tasbihState.custom.indexOf(privateGoalName) === -1)
+      privateGoalName = isCustomDhikr(tasbihState.dhikr)
+        ? tasbihState.dhikr : tasbihState.custom[0];
+    select.hidden = false;
+    controls.hidden = false;
+    empty.hidden = true;
+    select.replaceChildren();
+    tasbihState.custom.forEach(function(name){
+      var option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      option.selected = name === privateGoalName;
+      select.appendChild(option);
+    });
+    var goal = targetForDhikr(privateGoalName);
+    document.querySelectorAll("#privateGoalTargets button")
+      .forEach(function(chip){
+        chip.setAttribute("aria-pressed",
+          parseInt(chip.getAttribute("data-private-target"), 10) === goal
+            ? "true" : "false");
+      });
+    var input = document.getElementById("privateGoalCustom");
+    if (input && document.activeElement !== input){
+      var custom = [0, 33, 100, 500, 1000].indexOf(goal) === -1;
+      input.value = custom ? String(goal) : "";
+      var row = input.closest(".goal-custom");
+      if (row) row.classList.toggle("active", custom);
+    }
+  }
+  window.renderPrivateGoalControls = renderPrivateGoalControls;
   function renderCustomSettings(){
     var list = document.getElementById("customSettingsList");
     if (!list) return;
+    renderPrivateGoalControls();
     list.textContent = "";
     if (!tasbihState.custom.length){
       var empty = document.createElement("p");
@@ -21422,7 +21538,8 @@ function openDhikrSheet(){
         (tasbihState.customNotes[dhikr] ? " • " + tasbihState.customNotes[dhikr] : "");
       main.append(name, meta);
       main.addEventListener("click", function(){
-        tasbihState.dhikr = dhikr; buildDhikrList(); renderTasbih();
+        tasbihState.dhikr = dhikr; privateGoalName = dhikr;
+        buildDhikrList(); renderTasbih();
         saveDeviceState(); closeTasbihSettings();
       });
       var edit = document.createElement("button");
@@ -21445,7 +21562,10 @@ function openDhikrSheet(){
         delete tasbihState.daily.counts[dhikr]; deleteDhikrHistory(dhikr);
         tasbihState.externalLog = tasbihState.externalLog.filter(function(entry){ return entry.dhikr !== dhikr; });
         tasbihState.customLog = tasbihState.customLog.filter(function(entry){ return entry.dhikr !== dhikr; });
-        delete tasbihState.customTargets[dhikr]; delete tasbihState.customNotes[dhikr];
+        delete tasbihState.customTargets[dhikr];
+        if (tasbihState.customTargetUpdatedAt)
+          delete tasbihState.customTargetUpdatedAt[dhikr];
+        delete tasbihState.customNotes[dhikr];
         if (tasbihState.dhikr === dhikr) tasbihState.dhikr = DHIKRS[0];
         customSettingsArmed = null; buildDhikrList(); renderCustomSettings();
         renderTasbih(); saveDeviceState(); showToast("حُذف ذكرك «" + dhikr + "»");
@@ -21462,14 +21582,9 @@ function openDhikrSheet(){
   document.querySelectorAll("#tasbihTargets button").forEach(function(chip){
     chip.addEventListener("click", function(){
       var chosen = parseInt(chip.getAttribute("data-target"), 10);
-      /* Picking a preset while a custom dhikr is selected updates that
-         dhikr's own chosen count; otherwise it sets the shared goal */
-      if (isCustomDhikr(tasbihState.dhikr)){
-        tasbihState.customTargets[tasbihState.dhikr] = chosen;
-        buildDhikrList();
-      } else {
-        tasbihState.target = chosen;
-      }
+      /* هذا الشريط لهدف المسبحة العام وحده، مهما كان الذكر
+         الحالي؛ هدف الخاص له شريطه المستقل أسفل */
+      setGeneralGoal(chosen);
       /* الجاهز وحده يكفي: فراغ المخصص يبقى خالياً بلا خطأ */
       document.getElementById("tasbihCustomTarget").value = "";
       renderTasbih();
@@ -21478,10 +21593,8 @@ function openDhikrSheet(){
       refreshAuto();
     });
   });
-  /* «عدد مخصص»: any goal number the participant writes, applied to
-     the current dhikr exactly like a preset — a custom dhikr keeps
-     it as its own count, built-in adhkar share it. Arabic-Indic
-     digits from an Arabic keyboard are accepted too */
+  /* «عدد مخصص» لهدف المسبحة العام وحده، مهما كان الذكر
+     الحالي. Arabic-Indic digits are accepted too */
   document.getElementById("tasbihCustomTargetForm")
     .addEventListener("submit", function(e){
       e.preventDefault();
@@ -21495,7 +21608,7 @@ function openDhikrSheet(){
         /* فراغ خالٍ مع هدف جاهز مختار: الهدف محفوظ، بلا خطأ */
         renderTasbih();
         saveDeviceState();
-        showToast("هدفك محفوظ كما اخترته ✓");
+        showToast("هدف المسبحة العام محفوظ كما اخترته ✓");
         input.blur();
         return;
       }
@@ -21505,18 +21618,67 @@ function openDhikrSheet(){
         return;
       }
       if (chosen > 999999) chosen = 999999;
-      if (isCustomDhikr(tasbihState.dhikr)){
-        tasbihState.customTargets[tasbihState.dhikr] = chosen;
-        buildDhikrList();
-      } else {
-        tasbihState.target = chosen;
-      }
+      setGeneralGoal(chosen);
       input.value = String(chosen);
       renderTasbih();
       if (window.renderCustomDhikrSettings) renderCustomSettings();
       refreshAuto();
       saveDeviceState();
-      showToast("صار هدف «" + tasbihState.dhikr + "» " + chosen);
+      showToast("صار هدف المسبحة العام " + chosen);
+      input.blur();
+    });
+  document.getElementById("privateGoalSelect")
+    .addEventListener("change", function(){
+      privateGoalName = this.value;
+      renderPrivateGoalControls();
+    });
+  document.querySelectorAll("#privateGoalTargets button")
+    .forEach(function(chip){
+      chip.addEventListener("click", function(){
+        var chosen = parseInt(
+          chip.getAttribute("data-private-target"), 10);
+        if (!setPrivateGoal(privateGoalName, chosen)) return;
+        document.getElementById("privateGoalCustom").value = "";
+        buildDhikrList();
+        renderTasbih();
+        renderCustomSettings();
+        refreshAuto();
+        saveDeviceState();
+        showToast(chosen > 0
+          ? "صار هدف الورد الخاص «" + privateGoalName + "» " + chosen
+          : "صار الورد الخاص «" + privateGoalName + "» بدون حد");
+      });
+    });
+  document.getElementById("privateGoalCustomForm")
+    .addEventListener("submit", function(e){
+      e.preventDefault();
+      var input = document.getElementById("privateGoalCustom");
+      var raw = String(input.value || "")
+        .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+        .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+        .replace(/[^0-9]/g, "");
+      if (!raw){
+        renderPrivateGoalControls();
+        saveDeviceState();
+        showToast("هدف الورد الخاص محفوظ كما اخترته ✓");
+        input.blur();
+        return;
+      }
+      var chosen = parseInt(raw, 10);
+      if (!isFinite(chosen) || chosen < 1){
+        showToast("اكتب عدداً صحيحاً أكبر من صفر");
+        input.focus();
+        return;
+      }
+      if (chosen > 999999) chosen = 999999;
+      if (!setPrivateGoal(privateGoalName, chosen)) return;
+      input.value = String(chosen);
+      buildDhikrList();
+      renderTasbih();
+      renderCustomSettings();
+      refreshAuto();
+      saveDeviceState();
+      showToast("صار هدف الورد الخاص «" + privateGoalName + "» " + chosen);
       input.blur();
     });
   /* «الرقم الكبير»: cycle count or today's total, applied at once
@@ -26657,6 +26819,15 @@ function participantCleanCustomLog(raw){
   if (typeof cleanCustomLog === "function") return cleanCustomLog(raw);
   return [];
 }
+function participantCleanTimestampMap(raw){
+  var clean = {};
+  if (!participantIsPlainObject(raw)) return clean;
+  Object.keys(raw).sort().slice(0, 60).forEach(function(key){
+    var ms = Math.floor(Number(raw[key]));
+    if (isFinite(ms) && ms > 0) clean[key.slice(0, 120)] = ms;
+  });
+  return clean;
+}
 function participantCleanDoneDates(raw){
   var seen = {}, clean = [];
   (Array.isArray(raw) ? raw : []).forEach(function(key){
@@ -26719,7 +26890,17 @@ function participantStatsFields(existing, includeLocal){
       split[iso][kind] = Math.max(split[iso][kind], n);
     });
   });
-  var customGoals = participantCleanCountMap(existing.customGoals, 60, true);
+  var existingCustom = participantCleanCustom(
+    existing.dataBackup && existing.dataBackup.custom);
+  var rawCustomGoals = participantCleanCountMap(
+    existing.customGoals, 60, true);
+  var customGoals = {};
+  if (existingCustom.length)
+    existingCustom.forEach(function(name){
+      if (Object.prototype.hasOwnProperty.call(rawCustomGoals, name))
+        customGoals[name] = rawCustomGoals[name];
+    });
+  else customGoals = rawCustomGoals;
   var sessionsById = {};
   participantCleanCustomLog(existing.customSessions).forEach(function(e){
     sessionsById[e.id] = e;
@@ -26752,7 +26933,8 @@ function participantStatsFields(existing, includeLocal){
       : participantCleanSplitHistory(tasbihState.splitHistory);
     split = participantMergeSplitHistory(split, localSplit);
     tasbihGoal = participantCleanCount(tasbihState.target, 999999);
-    Object.keys(tasbihState.customTargets || {}).forEach(function(name){
+    customGoals = {};
+    (tasbihState.custom || []).forEach(function(name){
       customGoals[name] = participantCleanCount(
         tasbihState.customTargets[name], 999999);
     });
@@ -26818,10 +27000,20 @@ function participantCleanData(raw){
       counts: participantCleanCountMap(raw.daily.counts, 80)};
   var read = participantCleanReadState(
     raw.readState, raw.readStateDates);
+  var rawTargets = participantCleanCountMap(
+    raw.customTargets, 60, true);
+  var rawTargetTimes = participantCleanTimestampMap(
+    raw.customTargetUpdatedAt);
+  var targets = {}, targetTimes = {};
+  custom.forEach(function(name){
+    if (Object.prototype.hasOwnProperty.call(rawTargets, name))
+      targets[name] = Math.min(999999, rawTargets[name]);
+    if (rawTargetTimes[name]) targetTimes[name] = rawTargetTimes[name];
+  });
   return {
     custom: custom,
-    customTargets: participantCleanCountMap(
-      raw.customTargets, 60, true),
+    customTargets: targets,
+    customTargetUpdatedAt: targetTimes,
     customNotes: notes,
     counts: participantCleanCountMap(raw.counts, 200),
     history: participantCleanDateCounts(raw.history, 400),
@@ -26843,6 +27035,7 @@ function participantDataPayload(){
   return participantCleanData({
     custom: tasbihState.custom,
     customTargets: tasbihState.customTargets,
+    customTargetUpdatedAt: tasbihState.customTargetUpdatedAt,
     customNotes: tasbihState.customNotes,
     counts: tasbihState.counts,
     history: tasbihState.history,
@@ -26962,10 +27155,21 @@ function participantMergeData(cloudRaw, local){
         customLogById[entry.id] = entry;
     });
   });
+  var mergedTargets = {}, mergedTargetTimes = {};
+  custom.forEach(function(name){
+    var cloudMs = cloud.customTargetUpdatedAt[name] || 0;
+    var localMs = local.customTargetUpdatedAt[name] || 0;
+    var source = localMs >= cloudMs ? local : cloud;
+    if (Object.prototype.hasOwnProperty.call(
+          source.customTargets, name))
+      mergedTargets[name] = source.customTargets[name];
+    var ms = Math.max(cloudMs, localMs);
+    if (ms) mergedTargetTimes[name] = ms;
+  });
   return participantCleanData({
     custom: custom,
-    customTargets: participantMergeCountMaps(
-      cloud.customTargets, local.customTargets),
+    customTargets: mergedTargets,
+    customTargetUpdatedAt: mergedTargetTimes,
     customNotes: notes,
     counts: participantMergeCountMaps(cloud.counts, local.counts),
     history: participantMergeCountMaps(
@@ -26993,6 +27197,7 @@ function participantMergeData(cloudRaw, local){
 function participantApplyData(data){
   tasbihState.custom = data.custom;
   tasbihState.customTargets = data.customTargets;
+  tasbihState.customTargetUpdatedAt = data.customTargetUpdatedAt || {};
   tasbihState.customNotes = data.customNotes;
   tasbihState.counts = data.counts;
   tasbihState.history = data.history;

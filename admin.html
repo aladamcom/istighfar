@@ -226,6 +226,79 @@ button .svg-icon{width:17px;height:17px}
 .profile-cat .profile-grid{margin-top:8px}
 .profile-cat .progress{margin-top:10px}
 .profile-cat-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
+
+/* إحصائيات مضغوطة: انفوجرافيك أو لوحة أرقام، والأرقام مربعات موسومة */
+#statsCard{padding:14px}
+.stats-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stats-view-seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--mint)}
+.stats-view-seg button{padding:7px 14px;font-size:12.5px;background:transparent;color:var(--muted);box-shadow:none}
+.stats-view-seg button[aria-pressed="true"]{background:linear-gradient(145deg,var(--green),var(--deep));color:#fff;box-shadow:0 5px 13px rgba(29,122,85,.25)}
+#statsCard .stats{grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 2px}
+#statsCard .stat{aspect-ratio:1.55;border-radius:16px;padding:8px;display:grid;place-content:center;gap:2px;background:linear-gradient(155deg,#fff,var(--mint));border:1px solid rgba(201,162,75,.45)}
+#statsCard .stat b{font-size:27px}
+#statsCard .subhead{margin:13px 0 7px}
+#statsCard .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:7px 0 2px;padding-bottom:2px}
+#statsCard .seg::-webkit-scrollbar{display:none}
+#statsCard .seg button{flex:1 0 auto;padding:7px 11px;font-size:12px;white-space:nowrap}
+#statsCard .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+#statsCard .cat-card{padding:10px;border-radius:17px;position:relative;overflow:hidden}
+#statsCard .cat-card::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--green),var(--gold))}
+#statsCard .cat-card[data-kind="latif"]::before{background:linear-gradient(90deg,#2c9468,#9bc7a8)}
+#statsCard .cat-card[data-kind="tasbih"]::before{background:linear-gradient(90deg,var(--gold),#e3c878)}
+#statsCard .cat-card[data-kind="special"]::before{background:linear-gradient(90deg,var(--deep2),var(--gold))}
+#statsCard .cat-head{font-size:13px;gap:6px}
+#statsCard .cat-num{width:21px;height:21px;font-size:11px}
+.cat-main{display:flex;align-items:center;gap:9px;margin-top:8px}
+.cat-square{flex:none;width:74px;aspect-ratio:1;border-radius:16px;display:grid;place-content:center;text-align:center;padding:5px;background:linear-gradient(155deg,var(--deep2),var(--deep));color:#fff;border:2px solid rgba(201,162,75,.75);box-shadow:0 8px 18px rgba(11,61,44,.18)}
+.cat-square b{display:block;font-size:clamp(19px,6vw,27px);line-height:1.1;overflow-wrap:anywhere}
+.cat-square span{display:block;font-size:10px;line-height:1.45;color:var(--gold-soft);margin-top:2px}
+.cat-side{min-width:0;flex:1}
+.cat-ring{--pct:0;--ring:var(--green);width:58px;aspect-ratio:1;margin-inline:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ring) calc(var(--pct)*1%),#dcebe1 0);position:relative}
+.cat-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+.cat-ring b{position:relative;z-index:1;font-size:14px;color:var(--deep)}
+.cat-ring-label{text-align:center;font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+.cat-bar{height:8px;border-radius:99px;background:#dcebe1;overflow:hidden;margin-top:8px}
+.cat-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--gold))}
+#statsCard .cat-unit{font-size:11.5px;line-height:1.55}
+#statsCard .cat-sub{font-size:11px;line-height:1.55;margin-top:5px}
+#statsCard .cat-branch{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;margin-top:8px}
+#statsCard .cat-branch .cat-square{width:62px;border-radius:14px}
+#statsCard .cat-branch .cat-square b{font-size:21px}
+#statsCard .cat-branch>span{font-size:11.5px;line-height:1.55}
+.branch-visual{min-width:0}
+.branch-visual .cat-bar{margin-top:5px}
+.branch-pct{font-size:11px;font-weight:800;color:var(--deep)}
+#statsCard .chart{height:104px;gap:5px}
+#statsCard .bar{max-width:34px}
+#categoryChart[data-metric="latifMorning"] .bar,#categoryChart[data-metric="latifEvening"] .bar{background:linear-gradient(180deg,#63b98a,#2c9468)}
+#categoryChart[data-metric="tasbih"] .bar{background:linear-gradient(180deg,#e3c878,var(--gold))}
+#categoryChart[data-metric="special"] .bar{background:linear-gradient(180deg,#2c9468,var(--deep))}
+#categoryChart .bar.today{background:linear-gradient(180deg,#e3c878,var(--gold))}
+#growthParticipants{height:92px}
+#statsCard .country-list{gap:6px}
+#statsCard .country-row{padding:9px 11px;border-radius:13px}
+#statsCard .plist{gap:7px}
+#statsCard .prow{padding:10px}
+#statsCard .pstats{margin-top:7px;gap:5px}
+#statsCard .pstat{padding:6px 3px 4px;border-radius:11px}
+#statsCard .pstat b{font-size:14px}
+/* لوحة الأرقام: مربعات فقط، بلا حلقات أو أعمدة أو رسوم */
+#statsCard[data-stats-view="numbers"] .cat-ring,
+#statsCard[data-stats-view="numbers"] .cat-ring-label,
+#statsCard[data-stats-view="numbers"] .cat-bar,
+#statsCard[data-stats-view="numbers"] .branch-pct,
+#statsCard[data-stats-view="numbers"] .stats-visual{display:none!important}
+#statsCard[data-stats-view="numbers"] .cat-main{justify-content:center}
+#statsCard[data-stats-view="numbers"] .cat-square{width:88px;background:linear-gradient(155deg,#fff,var(--mint));color:var(--deep);border-color:var(--line);box-shadow:none}
+#statsCard[data-stats-view="numbers"] .cat-square span{color:var(--muted)}
+#statsCard[data-stats-view="numbers"] .cat-branch{grid-template-columns:72px 1fr}
+#statsCard[data-stats-view="numbers"] .cat-branch .cat-square{width:72px}
+@media(max-width:380px){
+  .cat-square{width:66px}.cat-ring{width:50px}
+  #statsCard .cat-branch{grid-template-columns:56px 1fr}
+  #statsCard .cat-branch .cat-square{width:56px}
+  #statsCard[data-stats-view="numbers"] .cat-square{width:78px}
+}
 </style>
 </head>
 <body>
@@ -281,8 +354,14 @@ button .svg-icon{width:17px;height:17px}
     <!-- الإحصائيات -->
     <section class="page" data-page="stats" hidden>
       <div class="page-top"><button class="ghost back-btn" data-go="home">› الرئيسية</button><span class="page-title"><svg class="svg-icon" aria-hidden="true"><use href="#i-chart"/></svg>الإحصائيات</span></div>
-      <section class="card" id="statsCard">
-        <div class="row" style="margin-top:0;justify-content:flex-end"><button class="ghost" id="statsRefresh"><svg class="svg-icon" aria-hidden="true"><use href="#i-refresh"/></svg>تحديث</button></div>
+      <section class="card" id="statsCard" data-stats-view="infographic">
+        <div class="stats-toolbar">
+          <div class="stats-view-seg" role="group" aria-label="طريقة عرض الإحصائيات">
+            <button type="button" data-stats-view="infographic" aria-pressed="true">انفوجرافيك</button>
+            <button type="button" data-stats-view="numbers" aria-pressed="false">لوحة أرقام</button>
+          </div>
+          <button class="ghost" id="statsRefresh"><svg class="svg-icon" aria-hidden="true"><use href="#i-refresh"/></svg>تحديث</button>
+        </div>
         <div class="stats">
           <div class="stat"><b id="statCount">–</b><span>مشارك مسجل</span></div>
           <div class="stat"><b id="statActive">–</b><span>نشطون اليوم</span></div>
@@ -296,19 +375,19 @@ button .svg-icon{width:17px;height:17px}
         </div>
         <p class="period-label" id="statsPeriodLabel"></p>
         <div class="cat-grid" id="categoryStats"></div>
-        <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-trending"/></svg><span id="categoryChartTitle">رسم الأعمدة</span></div>
-        <div class="seg" role="group" aria-label="تصنيف رسم الأعمدة">
+        <div class="subhead stats-visual"><svg class="svg-icon" aria-hidden="true"><use href="#i-trending"/></svg><span id="categoryChartTitle">رسم الأعمدة</span></div>
+        <div class="seg stats-visual" role="group" aria-label="تصنيف رسم الأعمدة">
           <button type="button" data-stats-metric="dailyWird" aria-pressed="true">الورد اليومي</button>
           <button type="button" data-stats-metric="latifMorning" aria-pressed="false">اللطيف صباحاً</button>
           <button type="button" data-stats-metric="latifEvening" aria-pressed="false">اللطيف مساءً</button>
           <button type="button" data-stats-metric="tasbih" aria-pressed="false">المسبحة</button>
           <button type="button" data-stats-metric="special" aria-pressed="false">الورد الخاص</button>
         </div>
-        <p class="chart-unit" id="categoryChartUnit"></p>
-        <div class="chart" id="categoryChart"></div>
-        <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-users"/></svg>نمو المشاركين أسبوعياً (تراكمي)</div>
-        <div class="chart" id="growthParticipants"></div>
-        <p class="growth-note" id="growthNote"></p>
+        <p class="chart-unit stats-visual" id="categoryChartUnit"></p>
+        <div class="chart stats-visual" id="categoryChart"></div>
+        <div class="subhead stats-visual"><svg class="svg-icon" aria-hidden="true"><use href="#i-users"/></svg>نمو المشاركين أسبوعياً (تراكمي)</div>
+        <div class="chart stats-visual" id="growthParticipants"></div>
+        <p class="growth-note stats-visual" id="growthNote"></p>
         <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-globe"/></svg>المشاركون حسب الدولة</div>
         <div class="country-list" id="countryList"></div>
         <div class="subhead"><svg class="svg-icon" aria-hidden="true"><use href="#i-trophy"/></svg>أفضل المشاركين</div>
@@ -1321,6 +1400,20 @@ function todayDhikrTotal(r, todayKey){
    بملف المشارك، مع وسم واضح أنه لا بيانات واصلة بعد. */
 let statsPeriod = "daily";   /* daily | weekly | monthly */
 let statsMetric = "dailyWird";
+let statsView = "infographic"; /* infographic | numbers */
+try {
+  const savedStatsView = localStorage.getItem("istighfarAdminStatsView");
+  if (savedStatsView === "numbers" || savedStatsView === "infographic")
+    statsView = savedStatsView;
+} catch(e){}
+function applyStatsView(){
+  const card = $("statsCard");
+  if (card) card.dataset.statsView = statsView;
+  document.querySelectorAll("[data-stats-view]").forEach(b => {
+    if (b.tagName === "BUTTON")
+      b.setAttribute("aria-pressed", String(b.dataset.statsView === statsView));
+  });
+}
 const DONE_KINDS = {
   dailyWird: { datesField: "dailyWirdDoneDates",
     dayFlags: ["wirdDone", "dailyWirdDone"] },
@@ -1641,14 +1734,39 @@ function aggregateCategories(rows, period, todayKey){
   }
   return { caption, buckets, metrics };
 }
-function catCard(num, title){
+function catCard(num, title, kind){
   const card = document.createElement("div"); card.className = "cat-card";
+  if (kind) card.dataset.kind = kind;
   const head = document.createElement("div"); head.className = "cat-head";
   const n = document.createElement("span"); n.className = "cat-num";
   n.textContent = fmt(num);
   head.append(n, document.createTextNode(title));
   card.appendChild(head);
   return card;
+}
+function catSquare(value, label){
+  const square = document.createElement("div");
+  square.className = "cat-square";
+  const b = document.createElement("b"); b.textContent = fmt(value);
+  const span = document.createElement("span"); span.textContent = label;
+  square.append(b, span);
+  return square;
+}
+function catVisual(pct, label, color){
+  const side = document.createElement("div"); side.className = "cat-side";
+  const safe = Math.max(0, Math.min(100, Math.round(pct || 0)));
+  const ring = document.createElement("div"); ring.className = "cat-ring";
+  ring.style.setProperty("--pct", safe);
+  if (color) ring.style.setProperty("--ring", color);
+  const b = document.createElement("b"); b.textContent = fmt(safe) + "%";
+  ring.appendChild(b);
+  const caption = document.createElement("div");
+  caption.className = "cat-ring-label"; caption.textContent = label;
+  const bar = document.createElement("div"); bar.className = "cat-bar";
+  const fill = document.createElement("i"); fill.style.width = safe + "%";
+  bar.appendChild(fill);
+  side.append(ring, caption, bar);
+  return side;
 }
 function catSub(card, text){
   const sub = document.createElement("div"); sub.className = "cat-sub";
@@ -1660,24 +1778,42 @@ function renderCategoryStats(rows){
   const todayKey = localDateKey();
   const { caption, buckets, metrics } =
     aggregateCategories(rows, statsPeriod, todayKey);
-  document.querySelectorAll("[data-stats-period]").forEach(b =>
+  document.querySelectorAll("button[data-stats-view]").forEach(b =>
+  b.addEventListener("click", () => {
+    statsView = b.dataset.statsView === "numbers"
+      ? "numbers" : "infographic";
+    try { localStorage.setItem("istighfarAdminStatsView", statsView); }
+    catch(e){}
+    applyStatsView();
+  }));
+applyStatsView();
+document.querySelectorAll("[data-stats-period]").forEach(b =>
     b.setAttribute("aria-pressed",
       String(b.dataset.statsPeriod === statsPeriod)));
   document.querySelectorAll("[data-stats-metric]").forEach(b =>
     b.setAttribute("aria-pressed",
       String(b.dataset.statsMetric === statsMetric)));
+  applyStatsView();
+  const participantCount = rows.length;
+  const countShareBase = metrics.tasbih.total + metrics.special.total;
   $("statsPeriodLabel").textContent = "الفترة: " + caption + ".";
   const grid = $("categoryStats"); grid.replaceChildren();
   const doneUnit = statsPeriod === "daily"
     ? "مشارك أكمله اليوم" : "إنجاز (مشارك × يوم) بالفترة";
   /* 1 الورد اليومي: عدد من أكملوا، لا فقرات */
-  const c1 = catCard(1, "الورد اليومي");
-  const v1 = document.createElement("div"); v1.className = "cat-value";
-  v1.textContent = fmt(metrics.dailyWird.total);
+  const c1 = catCard(1, "الورد اليومي", "dailyWird");
+  const main1 = document.createElement("div"); main1.className = "cat-main";
+  main1.append(
+    catSquare(metrics.dailyWird.total, statsPeriod === "daily"
+      ? "أكملوا اليوم" : "إنجاز بالفترة"),
+    catVisual(participantCount
+      ? metrics.dailyWird.unique / participantCount * 100 : 0,
+      "من المشاركين", "var(--green)"));
+  c1.appendChild(main1);
   const u1 = document.createElement("div"); u1.className = "cat-unit";
   u1.textContent = statsPeriod === "daily"
     ? "مشارك أكملوا ورد اليوم" : doneUnit;
-  c1.append(v1, u1);
+  c1.appendChild(u1);
   if (statsPeriod !== "daily")
     catSub(c1, "أنجزه " + fmt(metrics.dailyWird.unique)
       + " مشاركاً مختلفاً خلال الفترة");
@@ -1686,15 +1822,26 @@ function renderCategoryStats(rows){
   }
   grid.appendChild(c1);
   /* 2 الورد اللطيف بفرعيه */
-  const c2 = catCard(2, "الورد اللطيف");
+  const c2 = catCard(2, "الورد اللطيف", "latif");
   for (const [kind, branch] of [["latifMorning", "صباحاً"],
       ["latifEvening", "مساءً"]]){
     const row = document.createElement("div"); row.className = "cat-branch";
-    const b = document.createElement("b");
-    b.textContent = fmt(metrics[kind].total);
+    const visual = document.createElement("div");
+    visual.className = "branch-visual";
     const span = document.createElement("span");
     span.textContent = branch + " — " + doneUnit;
-    row.append(b, span); c2.appendChild(row);
+    const pct = participantCount
+      ? Math.round(metrics[kind].unique / participantCount * 100) : 0;
+    const pctLabel = document.createElement("div");
+    pctLabel.className = "branch-pct";
+    pctLabel.textContent = fmt(pct) + "% من المشاركين";
+    const bar = document.createElement("div"); bar.className = "cat-bar";
+    const fill = document.createElement("i");
+    fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    bar.appendChild(fill);
+    visual.append(span, pctLabel, bar);
+    row.append(catSquare(metrics[kind].total, branch), visual);
+    c2.appendChild(row);
   }
   if (statsPeriod !== "daily")
     catSub(c2, "مشاركون مختلفون بالفترة: صباحاً "
@@ -1713,12 +1860,18 @@ function renderCategoryStats(rows){
   for (const [num, kind, unit] of [
       [3, "tasbih", "عدّة مسبحة بالفترة (دون الورد الخاص)"],
       [4, "special", "عدّة ورد خاص بالفترة"]]){
-    const card = catCard(num, METRIC_LABELS[kind]);
-    const v = document.createElement("div"); v.className = "cat-value";
-    v.textContent = fmt(metrics[kind].total);
+    const card = catCard(num, METRIC_LABELS[kind], kind);
+    const main = document.createElement("div"); main.className = "cat-main";
+    main.append(
+      catSquare(metrics[kind].total, "عدّة بالفترة"),
+      catVisual(countShareBase
+        ? metrics[kind].total / countShareBase * 100 : 0,
+        "من المسبحة + الخاص",
+        kind === "tasbih" ? "var(--gold)" : "var(--deep2)"));
+    card.appendChild(main);
     const u = document.createElement("div"); u.className = "cat-unit";
     u.textContent = unit;
-    card.append(v, u);
+    card.appendChild(u);
     if (metrics[kind].summaryOnly)
       catSub(card, "المجموع من ملخص الموقع "
         + (statsPeriod === "weekly" ? "الأسبوعي" : "الشهري")
@@ -1741,6 +1894,7 @@ function renderCategoryStats(rows){
         ? "عدّات المسبحة (دون الورد الخاص)" : "عدّات الورد الخاص"))
     + (metric.hasSource ? "" : " — " + ABSENT_NOTE);
   const chart = $("categoryChart"); chart.replaceChildren();
+  chart.dataset.metric = statsMetric;
   const max = Math.max(...metric.bucketValues, 1);
   buckets.forEach((bucket, i) => {
     const value = metric.bucketValues[i];
@@ -1749,7 +1903,7 @@ function renderCategoryStats(rows){
     val.textContent = fmt(value);
     const bar = document.createElement("div");
     bar.className = "bar" + (bucket.current ? " today" : "");
-    bar.style.height = Math.max(4, Math.round(value / max * 78)) + "px";
+    bar.style.height = Math.max(4, Math.round(value / max * 58)) + "px";
     bar.title = bucket.title + ": " + fmt(value);
     const day = document.createElement("div");
     day.className = "bar-day" + (bucket.current ? " today" : "");
