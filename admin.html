@@ -376,6 +376,7 @@ textarea,input,select{max-width:100%}
         <div class="tile"><b id="homeCount">–</b><span>مشارك</span></div>
         <div class="tile"><b id="homeToday">–</b><span>أكملوا ورد اليوم</span></div>
         <div class="tile"><b id="homeDhikrToday">–</b><span>ذكر المسبحة اليوم فقط (كل الأذكار العامة، دون الورد الخاص)</span></div>
+        <div class="tile"><b id="homeSpecialToday">–</b><span>ذكر الورد الخاص اليوم فقط (كل المشاركين، دون المسبحة)</span></div>
       </div>
       <div class="nav-grid">
         <button class="nav-card" data-go="stats"><span class="icon"><svg class="svg-icon" aria-hidden="true"><use href="#i-chart"/></svg></span><b>الإحصائيات</b><span id="miniStats">التصنيفات الأربعة: يومياً وأسبوعياً وشهرياً</span></button>
@@ -2263,10 +2264,14 @@ function renderParticipantData(){
       doneInfo(r, "dailyWird", todayKey).dates.has(todayKey)).length;
     const total = rows.reduce((s, r) => s + (Number(r.totalIstighfar) || 0), 0);
     const dhikrToday = rows.reduce((s, r) => s + todayDhikrTotal(r, todayKey), 0);
+    /* الورد الخاص وحده اليوم، بنفس مصدر إحصائيات التصنيف 4 */
+    const specialToday = rows.reduce((s, r) =>
+      s + specialCountOn(r, todayKey, todayKey), 0);
     $("homeTotal").textContent = fmt(total);
     $("homeCount").textContent = fmt(rows.length);
     $("homeToday").textContent = fmt(wirdDone);
     $("homeDhikrToday").textContent = fmt(dhikrToday);
+    $("homeSpecialToday").textContent = fmt(specialToday);
     $("statCount").textContent = fmt(rows.length);
     $("statActive").textContent = fmt(active);
     $("miniStats").textContent = "أكملوا ورد اليوم: " + fmt(wirdDone) + " مشارك";
