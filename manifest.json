@@ -1,1 +1,32 @@
-{"background_color":"#fdf8ec","description":"ورد الاستغفار اليومي لأيام الأسبوع، وصية سيدي الشيخ عون القدومي","dir":"rtl","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icon-512.png","type":"image/png"}],"lang":"ar","name":"استغفارات سيدي حسن البصري","scope":"./","short_name":"الاستغفارات","start_url":"./index.html","theme_color":"#0b5a43"}
+{
+  "name": "استغفارات سيدي حسن البصري",
+  "short_name": "الاستغفارات",
+  "description": "ورد الاستغفار اليومي لأيام الأسبوع، وصية سيدي الشيخ عون القدومي",
+  "lang": "ar",
+  "dir": "rtl",
+  "scope": "./",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdf8ec",
+  "theme_color": "#0b5a43",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

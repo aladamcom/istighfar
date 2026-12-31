@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /istighfar/admin.html
+Disallow: /admin.html
+
+Sitemap: https://aladamcom.github.io/istighfar/sitemap.xml
