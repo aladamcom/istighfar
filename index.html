@@ -14787,6 +14787,17 @@ try {
   html[data-theme="dark"] .undo-wird-btn{color:#a9e6c4}
   /* زر البطاقات للبطاقات وحدها؛ بالقائمة الكاملة زر آخر الورد */
   #view-day:not(.deck-cards) #undoWirdBtnCards{display:none!important}
+  /* 1.0.8: زر التراجع تحت زر العدّ مباشرة بترتيب الورقة
+     المرنة (كان بلا ترتيب فصعد فوق العنوان وضاع)، ظاهر
+     وقابل للضغط فوق أي طبقة */
+  #view-day.deck-cards #undoWirdBtnCards{
+    order:6;flex:none;position:relative;z-index:5;
+    pointer-events:auto;
+  }
+  #view-adhkar:not(.deck-cards) #undoAdhkarBtnCards{display:none!important}
+  #view-adhkar.deck-cards #undoAdhkarBtnCards{
+    flex:none;position:relative;z-index:5;pointer-events:auto;
+  }
   .wird-reminder{
     display:flex;align-items:center;gap:9px;min-width:0;
     margin:0 0 9px;padding:8px 12px;border-radius:14px;
@@ -15857,6 +15868,11 @@ try {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
         </button>
       </div>
+      <!-- تراجع عن إكمال الذكر الحالي بوضع البطاقات، تحت
+           زر العدّ مباشرة مثل ورد اليوم -->
+      <button type="button" class="undo-wird-btn" id="undoAdhkarBtnCards" hidden>
+        تراجع عن إكمال هذا الذكر
+      </button>
       <!-- «قرأته كله» بآخر الورد اللطيف مثل ورد الاستغفار
            اليومي: ضغطة واحدة تحسبه تاماً لمن قرأه كاملاً -->
       <div class="read-all adhkar-read-all" id="adhkarReadAll" aria-live="polite">
@@ -16149,9 +16165,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.7 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.8 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.0.7</bdi>
+          نسخة الصفحة <bdi>1.0.8</bdi>
         </p>
       </div>
     </div>
@@ -16909,7 +16925,7 @@ delete deviceState.hijriOffset;
    وهو زائر يبقى له وحده ولا ينتقل لأي حساب */
 var ACCOUNT_GUEST_OWNER = "guest";
 var ACCOUNT_STATE_KEYS = ["readState", "readStateDates",
-  "readStateUpdatedAt",
+  "readStateUpdatedAt", "wirdUndoAt",
   "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
   "latifEveningDates", "tasbihState", "wirdLatif",
   "deckBookmarks", "cloudSettings", "cloudRestoreNotice",
@@ -16961,7 +16977,7 @@ var activeAccountOwner =
 /* إحصائيات وتقدّم نسخة الزائر؛ إعدادات الشكل والصلاة
    ليست إحصائية فلا تُمسّ بالتصفير */
 var GUEST_STAT_KEYS = ["readState", "readStateDates",
-  "readStateUpdatedAt",
+  "readStateUpdatedAt", "wirdUndoAt",
   "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
   "latifEveningDates", "tasbihState", "wirdLatif",
   "deckBookmarks", "cloudSettings", "cloudRestoreNotice",
@@ -17057,6 +17073,8 @@ function saveDeviceState(skipGlobalCapture){
       if (typeof readStateUpdatedAt !== "undefined" &&
           readStateUpdatedAt)
         snapshot.readStateUpdatedAt = readStateUpdatedAt;
+      if (typeof wirdUndoAt !== "undefined" && wirdUndoAt)
+        snapshot.wirdUndoAt = wirdUndoAt;
       if (typeof wirdHistory !== "undefined" && wirdHistory)
         snapshot.wirdHistory = wirdHistory;
       if (typeof dailyWirdDoneDates !== "undefined")
@@ -17176,6 +17194,23 @@ var readStateUpdatedAt = (function(){
   return clean;
 })();
 function touchReadState(day){ readStateUpdatedAt[day] = Date.now(); }
+/* 1.0.8: علامة تراجع مؤرّخة لكل تاريخ ورد (مفتاح القراءة
+   نفسه): التراجع عن الإكمال يثبت بعد تحديث الصفحة
+   والمزامنة، فلا تعيده السحابة مكتملاً بدمج الأكبر أو
+   بتواريخ الإكمال، ما لم يُكمل من جديد بعدها */
+var wirdUndoAt = (function(){
+  var saved = storedObject("wirdUndoAt");
+  var clean = {};
+  Object.keys(saved).forEach(function(key){
+    var ms = Math.floor(Number(saved[key]));
+    if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(key) &&
+        isFinite(ms) && ms > 0) clean[key] = ms;
+  });
+  return clean;
+})();
+function markWirdUndo(){
+  wirdUndoAt[readingDateKey(new Date())] = Date.now();
+}
 var readState = (function(){
   var saved = storedObject("readState");
   var savedDates = storedObject("readStateDates");
@@ -17583,7 +17618,9 @@ function paintDeckChip(card){
      الورد اللطيف keeps «مرة واحدة» beside its repeated
      adhkar, where the count is real information */
   var dailyWird = !!(card.closest && card.closest("#grid"));
-  chip.hidden = dailyWird && remaining > 0;
+  /* 1.0.8: «اكتملت» مرة واحدة بس — زر العدّ تحت البطاقة
+     يقولها، فشارة البطاقة تختفي عند الإكمال ولا تكررها */
+  chip.hidden = remaining <= 0 || (dailyWird && remaining > 0);
   chip.textContent = remaining <= 0 ? "اكتملت ✓"
     : repeat <= 1 ? "مرة واحدة"
     : remaining === 1 ? "باقي مرة واحدة"
@@ -17768,6 +17805,10 @@ function paintDeckExtras(kind, cards, index, on, noun){
     btn.setAttribute("aria-label", left <= 0
       ? "اكتملت — اضغط للانتقال إلى التالية"
       : "اضغط للعدّ — باقي " + left + " من " + times);
+  }
+  if (kind === "adhkar"){
+    var undoAdhkar = document.getElementById("undoAdhkarBtnCards");
+    if (undoAdhkar) undoAdhkar.hidden = !(on && left <= 0);
   }
   document.getElementById(kind + "CountPrev").disabled = index <= 0;
   document.getElementById(kind + "CountNext").disabled =
@@ -19018,12 +19059,14 @@ function renderDay(key){
       readState[key][i] = false;
       readStateDates[key] = readingDateKey(new Date());
       touchReadState(key);
+      if (key === todayDayKey()) markWirdUndo();
       card.classList.remove("read");
       card.dataset.remaining = "1";
       paintDeckChip(card);
       readBtn.setAttribute("aria-pressed", "false");
       if (typeof recordWirdHistory === "function") recordWirdHistory(key);
       saveDeviceState();
+      if (key === todayDayKey()) requestImmediateParticipantSync();
       updateComplete();
       updateReadingBar();
       applyWirdDeck();
@@ -19106,8 +19149,10 @@ function undoWirdCompletion(){
   readState[key][readState[key].length - 1] = false;
   readStateDates[key] = readingDateKey(new Date());
   touchReadState(key);
+  markWirdUndo();
   if (typeof recordWirdHistory === "function") recordWirdHistory(key);
   saveDeviceState();
+  requestImmediateParticipantSync();
   renderDay(key);
   if (typeof renderHomeWird === "function") renderHomeWird();
   if (typeof renderStats === "function") renderStats();
@@ -19118,6 +19163,14 @@ function undoWirdCompletion(){
   var b = document.getElementById(id);
   if (b) b.addEventListener("click", undoWirdCompletion);
 });
+var undoAdhkarBtnCards = document.getElementById("undoAdhkarBtnCards");
+if (undoAdhkarBtnCards)
+  undoAdhkarBtnCards.addEventListener("click", function(){
+    /* نفس إعادة البدء التي بزر القائمة: عدّ الذكر الحالي
+       يرجع صفراً ويُحفظ بوقته فلا تعيده المزامنة مكتملاً */
+    countAdhkarCard(adhkarDeckIndex, 420, {fromButton: true});
+    showToast("رجع هذا الذكر غير مكتمل");
+  });
 
 /* نصوص الورد للمشاركة حرفياً كما سلّمها احمد في
    wird-texts/{saturday..friday}.txt، برابط الموقع بآخرها،
@@ -22692,6 +22745,8 @@ function recordWirdHistory(dayName){
   wirdHistory[dateKey + "|" + dayName] =
     {read: read, total: total, done: read === total,
      updatedAt: Date.now()};
+  /* إكمال جديد بعد تراجع يلغي علامته */
+  if (read === total) delete wirdUndoAt[dateKey];
   var anyDone = Object.keys(wirdHistory).some(function(key){
     return key.split("|")[0] === dateKey && wirdHistory[key].done;
   });
@@ -22699,9 +22754,27 @@ function recordWirdHistory(dayName){
   saveDeviceState();
   if (changed) requestImmediateParticipantSync();
 }
-/* بذرة من سجل الورد المحفوظ قبل حقول التواريخ الصريحة */
+/* بذرة من سجل الورد المحفوظ قبل حقول التواريخ الصريحة،
+   وعلامة التراجع الأحدث من سجل الإكمال تُلغيه محلياً:
+   آخر فقرة ترجع غير مقروءة وتاريخ الإكمال يخرج، فلا
+   يرجع الورد مكتملاً بعد تحديث الصفحة */
 Object.keys(wirdHistory).forEach(function(key){
-  if (wirdHistory[key].done)
+  var entry = wirdHistory[key];
+  var undoMs = wirdUndoAt[key.split("|")[0]] || 0;
+  if (undoMs && undoMs >= (entry.updatedAt || 0) && entry.done){
+    entry.read = Math.max(0, entry.total - 1);
+    entry.done = false;
+    entry.updatedAt = undoMs;
+    var dayName = key.split("|")[1];
+    if (readState[dayName] &&
+        readStateDates[dayName] === key.split("|")[0] &&
+        readState[dayName].every(Boolean)){
+      readState[dayName][readState[dayName].length - 1] = false;
+      readStateUpdatedAt[dayName] = Math.max(
+        readStateUpdatedAt[dayName] || 0, undoMs);
+    }
+    markDoneDate(dailyWirdDoneDates, key.split("|")[0], false);
+  } else if (entry.done)
     markDoneDate(dailyWirdDoneDates, key.split("|")[0], true);
 });
 /* How far through a given date's wird the visitor got */
@@ -23502,7 +23575,10 @@ function adhkarState(period){
 }
 function saveAdhkarState(period, counts){
   var saved = storedObject("wirdLatif");
-  saved[period] = {date: adhkarDateKey(period), counts: counts};
+  /* وقت آخر تغيير: التراجع عن إكمال ذكر أحدث من إكماله،
+     فدمج المزامنة يأخذ الأحدث ولا يعيده بالأكبر */
+  saved[period] = {date: adhkarDateKey(period), counts: counts,
+    updatedAt: Date.now()};
   deviceState.wirdLatif = saved;
   var complete = adhkarItems(period).every(function(entry){
     return (counts[entry.index] || 0) >= entry.item.repeat;
@@ -23511,7 +23587,7 @@ function saveAdhkarState(period, counts){
     period === "morning" ? latifMorningDates : latifEveningDates,
     adhkarDateKey(period), complete);
   saveDeviceState();
-  if (changed && complete) requestImmediateParticipantSync();
+  if (changed) requestImmediateParticipantSync();
 }
 function adhkarItems(period){
   var items = [];
@@ -26279,8 +26355,13 @@ function finishCountersResetCheck(){
   if (countersResetReadyResolve) countersResetReadyResolve();
 }
 var siteAnnouncementState = {text: "", on: false};
+var siteContentLoaded = false; /* اكتملت قراءة محتوى الموقع
+   (الإعلان) — الجرس يحدّث عدده مرة واحدة بعد اكتمالها */
 function loadSiteContent(){
-  if (!window.fetch){ finishCountersResetCheck(); return; }
+  if (!window.fetch){
+    siteContentLoaded = true;
+    finishCountersResetCheck(); return;
+  }
   var closeBtn = document.getElementById("siteAnnouncementClose");
   if (closeBtn && !closeBtn.dataset.bound){
     closeBtn.dataset.bound = "1";
@@ -26302,6 +26383,7 @@ function loadSiteContent(){
     .then(function(docData){
       var fields = docData && docData.fields;
       if (!fields){
+        siteContentLoaded = true;
         siteAnnouncementState = {text: "", on: false};
         if (window.__refreshHeaderBell) window.__refreshHeaderBell();
         finishCountersResetCheck();
@@ -26330,6 +26412,7 @@ function loadSiteContent(){
         announcementOn = false;
       if (!isNaN(annEnd) && annNow > annEnd)
         announcementOn = false;
+      siteContentLoaded = true;
       siteAnnouncementState = {
         text: announcement,
         on: !!(announcementOn && announcement)
@@ -26463,6 +26546,8 @@ function loadSiteContent(){
     })
     .catch(function(){
       if (timer) clearTimeout(timer);
+      siteContentLoaded = true;
+      if (window.__refreshHeaderBell) window.__refreshHeaderBell();
       finishCountersResetCheck();
       if (!sheikhArticlesData){
         sheikhArticlesFailed = true;
@@ -27712,8 +27797,13 @@ function participantCleanWirdLatif(raw){
         var n = participantCleanCount(mine.counts[key], 10000);
         if (n > 0) counts[key.slice(0, 20)] = n;
       });
-    if (Object.keys(counts).length)
+    var updatedAt = Math.floor(Number(mine.updatedAt));
+    if (Object.keys(counts).length ||
+        (isFinite(updatedAt) && updatedAt > 0)){
       clean[period] = {date: String(mine.date), counts: counts};
+      if (isFinite(updatedAt) && updatedAt > 0)
+        clean[period].updatedAt = updatedAt;
+    }
   });
   return clean;
 }
@@ -27841,6 +27931,10 @@ function participantStatsFields(existing, includeLocal){
       var entry = (wirdHistory || {})[
         iso.replace(/-0/g, "-") + "|" + dayName] ||
         (wirdHistory || {})[iso + "|" + dayName];
+      var undoMs = (typeof wirdUndoAt !== "undefined" &&
+        wirdUndoAt[iso.replace(/-0/g, "-")]) || 0;
+      if (undoMs && (!entry || undoMs >= (entry.updatedAt || 0)))
+        return false;
       return !(entry && !entry.done && entry.updatedAt);
     });
     morningDates = participantMergeDoneDates(morningDates, latifMorningDates);
@@ -27853,6 +27947,17 @@ function participantStatsFields(existing, includeLocal){
             [adhkarDateKey(branch[0])]);
           if (branch[0] === "morning") morningDates = merged;
           else eveningDates = merged;
+        } else {
+          /* تراجع عن إكمال اللطيف اليوم: تاريخه يخرج من
+             حقول الإحصائيات ولا يبقى من السحابة */
+          var savedLatif = storedObject("wirdLatif")[branch[0]];
+          if (savedLatif && savedLatif.updatedAt &&
+              savedLatif.date === adhkarDateKey(branch[0])){
+            var iso = participantNormalizeDateKey(savedLatif.date);
+            var kept = branch[1].filter(function(d){ return d !== iso; });
+            if (branch[0] === "morning") morningDates = kept;
+            else eveningDates = kept;
+          }
         }
       });
     var localSplit = typeof statsSplitByDate === "function"
@@ -27971,6 +28076,7 @@ function participantCleanData(raw){
     readStateDates: read.readStateDates,
     readStateUpdatedAt: participantCleanTimestampMap(
       raw.readStateUpdatedAt),
+    wirdUndoAt: participantCleanTimestampMap(raw.wirdUndoAt),
     wirdLatif: participantCleanWirdLatif(raw.wirdLatif),
     dailyWirdDoneDates: participantCleanDoneDates(raw.dailyWirdDoneDates),
     latifMorningDates: participantCleanDoneDates(raw.latifMorningDates),
@@ -27994,6 +28100,7 @@ function participantDataPayload(){
     readState: readState,
     readStateDates: readStateDates,
     readStateUpdatedAt: readStateUpdatedAt,
+    wirdUndoAt: (typeof wirdUndoAt !== "undefined" ? wirdUndoAt : {}),
     wirdLatif: deviceState.wirdLatif,
     dailyWirdDoneDates: dailyWirdDoneDates,
     latifMorningDates: latifMorningDates,
@@ -28098,14 +28205,65 @@ function participantMergeData(cloudRaw, local){
   ["morning", "evening"].forEach(function(period){
     var c = cloud.wirdLatif[period];
     var l = local.wirdLatif[period];
-    if (c && l && c.date === l.date)
-      latif[period] = {date: l.date,
-        counts: participantMergeCountMaps(c.counts, l.counts)};
+    if (c && l && c.date === l.date){
+      /* الأحدث بوقت التغيير يفوز وحده: تراجعٌ عن إكمال
+         ذكر لا يعيده دمج الأكبر مكتملاً؛ بلا وقتين
+         (بيانات قديمة) يبقى دمج الأكبر كما كان */
+      var cMs = c.updatedAt || 0, lMs = l.updatedAt || 0;
+      if (cMs !== lMs) latif[period] = cMs > lMs ? c : l;
+      else latif[period] = {date: l.date,
+        counts: participantMergeCountMaps(c.counts, l.counts),
+        updatedAt: Math.max(cMs, lMs) || undefined};
+    }
     else if (c && (!l || participantDateValue(c.date) >
         participantDateValue(l.date)))
       latif[period] = c;
     else if (l) latif[period] = l;
   });
+  /* علامات التراجع تندمج بالأحدث، وتُطبَّق على السجل
+     والعلامات وتواريخ الإكمال فلا ترجع السحابة بالورد
+     مكتملاً بعد تراجع أحدث منها */
+  var mergedUndo = {};
+  [cloud.wirdUndoAt, local.wirdUndoAt].forEach(function(map){
+    Object.keys(map || {}).forEach(function(key){
+      mergedUndo[key] = Math.max(mergedUndo[key] || 0, map[key] || 0);
+    });
+  });
+  Object.keys(mergedUndo).forEach(function(dateKey){
+    var undoMs = mergedUndo[dateKey];
+    Object.keys(wirdHist).forEach(function(key){
+      if (key.split("|")[0] !== dateKey) return;
+      var entry = wirdHist[key];
+      if (undoMs >= (entry.updatedAt || 0) && entry.done){
+        entry.read = Math.max(0, entry.total - 1);
+        entry.done = false;
+        entry.updatedAt = undoMs;
+      }
+    });
+    var parts = dateKey.split("-");
+    var dayName = DAY_KEYS[new Date(+parts[0], +parts[1] - 1,
+      +parts[2]).getDay()];
+    if (mergedRead.readState[dayName] &&
+        mergedRead.readStateDates[dayName] === dateKey &&
+        undoMs >= ((mergedRead.readStateUpdatedAt || {})[dayName] || 0) &&
+        mergedRead.readState[dayName].every(Boolean)){
+      mergedRead.readState[dayName] =
+        mergedRead.readState[dayName].slice();
+      mergedRead.readState[dayName][
+        mergedRead.readState[dayName].length - 1] = false;
+      mergedRead.readStateUpdatedAt[dayName] = undoMs;
+    }
+  });
+  function latifDatesAfterUndo(period, dates){
+    var mine = latif[period];
+    if (!mine || !mine.updatedAt) return dates;
+    var complete = adhkarItems(period).every(function(entry){
+      return (mine.counts[entry.index] || 0) >= entry.item.repeat;
+    });
+    if (complete) return dates;
+    var iso = participantNormalizeDateKey(mine.date);
+    return dates.filter(function(d){ return d !== iso; });
+  }
   var bookmarks = {wird: [], adhkar: []};
   ["wird", "adhkar"].forEach(function(kind){
     bookmarks[kind] = local.deckBookmarks[kind].slice();
@@ -28150,6 +28308,7 @@ function participantMergeData(cloudRaw, local){
     readStateDates: mergedRead.readStateDates,
     readStateUpdatedAt: mergedRead.readStateUpdatedAt,
     wirdLatif: latif,
+    wirdUndoAt: mergedUndo,
     dailyWirdDoneDates: participantMergeDoneDates(
       cloud.dailyWirdDoneDates, local.dailyWirdDoneDates)
       .filter(function(iso){
@@ -28158,12 +28317,17 @@ function participantMergeData(cloudRaw, local){
           +parts[1] - 1, +parts[2]).getDay()];
         var entry = wirdHist[iso.replace(/-0/g, "-") + "|" + dayName] ||
           wirdHist[iso + "|" + dayName];
+        var undoMs = mergedUndo[iso.replace(/-0/g, "-")] || 0;
+        if (undoMs && (!entry || undoMs >= (entry.updatedAt || 0)))
+          return false;
         return !(entry && !entry.done && entry.updatedAt);
       }),
-    latifMorningDates: participantMergeDoneDates(
-      cloud.latifMorningDates, local.latifMorningDates),
-    latifEveningDates: participantMergeDoneDates(
-      cloud.latifEveningDates, local.latifEveningDates),
+    latifMorningDates: latifDatesAfterUndo("morning",
+      participantMergeDoneDates(
+        cloud.latifMorningDates, local.latifMorningDates)),
+    latifEveningDates: latifDatesAfterUndo("evening",
+      participantMergeDoneDates(
+        cloud.latifEveningDates, local.latifEveningDates)),
     splitHistory: participantMergeSplitHistory(
       cloud.splitHistory, local.splitHistory),
     deckBookmarks: bookmarks,
@@ -28182,6 +28346,7 @@ function participantZeroData(data){
   zeroed.readState = {};
   zeroed.readStateDates = {};
   zeroed.readStateUpdatedAt = {};
+  zeroed.wirdUndoAt = {};
   zeroed.wirdLatif = {};
   zeroed.dailyWirdDoneDates = [];
   zeroed.latifMorningDates = [];
@@ -28204,6 +28369,7 @@ function participantApplyData(data){
   readState = data.readState;
   readStateDates = data.readStateDates;
   readStateUpdatedAt = data.readStateUpdatedAt || {};
+  wirdUndoAt = data.wirdUndoAt || {};
   deviceState.wirdLatif = data.wirdLatif;
   dailyWirdDoneDates = data.dailyWirdDoneDates || [];
   latifMorningDates = data.latifMorningDates || [];
@@ -28476,6 +28642,18 @@ function syncParticipantStats(force){
     var merged = cloudResetPending
       ? participantMergeDaily({}, localDaily)
       : participantMergeDaily(existing.daily, localDaily);
+    /* تراجع اليوم: عدّ فقرات الورد بالسجل اليومي لا يرجع
+       كاملاً بدمج الأكبر مع سجل السحابة */
+    var undoTodayMs = (typeof wirdUndoAt !== "undefined" &&
+      wirdUndoAt[readingDateKey(new Date())]) || 0;
+    if (undoTodayMs && merged[participantIsoDate(new Date())]){
+      var todayEntry = (wirdHistory || {})[
+        readingDateKey(new Date()) + "|" + todayDayKey()];
+      if (!todayEntry || undoTodayMs >= (todayEntry.updatedAt || 0))
+        merged[participantIsoDate(new Date())].wird = Math.min(
+          merged[participantIsoDate(new Date())].wird,
+          Math.max(0, WIRDS[todayDayKey()].length - 1));
+    }
     var existingDailyDhikrSum = 0;
     Object.keys(merged).forEach(function(key){
       existingDailyDhikrSum += merged[key].dhikrAll || 0;
@@ -31213,8 +31391,50 @@ renderSheikhPage();
   });
   var bellFetchedForUid = "";
   var bellFetchedAt = 0;
-  var bellMessageCount = 0;
   var bellMenuOpen = false;
+  /* 1.0.8: آخر عدد محفوظ على الجهاز يُعرض فوراً، ولا
+     يتحدث إلا مرة واحدة بس تكتمل قراءة الجديد كله
+     (الإعلان والرسائل) — كان يعطي واحداً أولاً ثم يكمل
+     لأنه يقرأ كل مصدر بوقته */
+  var BELL_CACHE_KEY = "istighfar-bell-cache-v1";
+  var bellOwner = (typeof activeAccountOwner !== "undefined")
+    ? activeAccountOwner : "guest";
+  var bellCache = (function(){
+    try {
+      var raw = JSON.parse(window.localStorage.getItem(
+        BELL_CACHE_KEY) || "null");
+      if (raw && raw.owner === bellOwner)
+        return {
+          messages: Math.max(0, Math.floor(Number(raw.messages)) || 0),
+          ann: raw.ann ? 1 : 0,
+          wird: raw.wird ? 1 : 0,
+          total: Math.max(0, Math.floor(Number(raw.total)) || 0),
+          annText: typeof raw.annText === "string" ? raw.annText : ""
+        };
+    } catch(e){}
+    return null;
+  })();
+  var bellMessageCount = bellCache ? bellCache.messages : 0;
+  var bellMessagesReady = false;
+  var bellInitialPending = true;
+  /* مهلة أخيرة حتى لا يبقى العدد معلّقاً إن تعذّرت قراءة */
+  setTimeout(function(){
+    if (bellInitialPending){
+      bellInitialPending = false;
+      refreshBell();
+    }
+  }, 12000);
+  function saveBellCache(messages, ann, wird, total, annText){
+    bellCache = {messages: messages, ann: ann, wird: wird,
+      total: total, annText: annText || ""};
+    try {
+      window.localStorage.setItem(BELL_CACHE_KEY, JSON.stringify({
+        owner: bellOwner, messages: messages, ann: ann,
+        wird: wird, total: total, annText: annText || "",
+        at: Date.now()
+      }));
+    } catch(e){}
+  }
   function bellDismissedAnnouncement(){
     try {
       return window.localStorage.getItem(
@@ -31239,17 +31459,45 @@ renderSheikhPage();
     var ann = bellAnnouncementActive() ? 1 : 0;
     var wird = bellWirdPending() ? 1 : 0;
     var total = bellMessageCount + ann + wird;
+    var messagesShown = bellMessageCount;
+    var annTextShown = typeof siteAnnouncementState !== "undefined"
+      ? siteAnnouncementState.text : "";
+    if (bellInitialPending){
+      var readingDone = bellMessagesReady &&
+        (typeof siteContentLoaded === "undefined" ||
+         siteContentLoaded);
+      if (readingDone){
+        bellInitialPending = false;
+      } else if (bellCache){
+        /* آخر عدد محفوظ كما هو حتى تكتمل القراءة */
+        messagesShown = bellCache.messages;
+        ann = bellCache.ann;
+        wird = bellCache.wird;
+        total = bellCache.total;
+        annTextShown = bellCache.annText;
+      } else {
+        /* أول مرة بلا محفوظ: لا عدد ناقص يومض ثم يكمل */
+        messagesShown = 0; ann = 0; wird = 0; total = 0;
+      }
+    }
+    if (!bellInitialPending)
+      saveBellCache(bellMessageCount, ann, wird, total,
+        annTextShown);
     /* 1.0.7: كل سطر يظهر بس إذا جديده موجود — رسالة
        جديدة، إعلان جديد ما شافه، ورد ما كمّله — والعدد
        مجموع الجداد بس، وبلا جديد سطر «لا إشعارات جديدة» */
     var item = el("bellItemMessages");
-    if (item) item.hidden = !(bellMessageCount > 0);
+    if (item) item.hidden = !(messagesShown > 0);
     item = el("bellItemAnnouncement");
     if (item) item.hidden = !ann;
     item = el("bellItemWird");
     if (item) item.hidden = !wird;
     item = el("bellEmpty");
-    if (item) item.hidden = total > 0;
+    if (item){
+      item.hidden = total > 0;
+      item.textContent = bellInitialPending && !bellCache
+        ? "جارٍ قراءة الإشعارات…" : "لا إشعارات جديدة";
+    }
     var badge = el("headerBellBadge");
     if (badge){
       badge.hidden = !(total > 0);
@@ -31259,20 +31507,18 @@ renderSheikhPage();
     if (bell) bell.setAttribute("aria-label",
       total > 0 ? "الإشعارات — " + total + " جديد" : "الإشعارات");
     var sub = el("bellMessagesSub");
-    if (sub) sub.textContent = bellMessageCount > 0
-      ? bellMessageCount + " رد جديد" : "لا رسائل جديدة";
+    if (sub) sub.textContent = messagesShown > 0
+      ? messagesShown + " رد جديد" : "لا رسائل جديدة";
     var count = el("bellMessagesCount");
     if (count){
-      count.hidden = !(bellMessageCount > 0);
-      count.textContent = bellMessageCount > 9
-        ? "9+" : String(bellMessageCount);
+      count.hidden = !(messagesShown > 0);
+      count.textContent = messagesShown > 9
+        ? "9+" : String(messagesShown);
     }
     sub = el("bellAnnouncementSub");
     if (sub){
-      var annText = typeof siteAnnouncementState !== "undefined"
-        ? siteAnnouncementState.text : "";
-      sub.textContent = annText ? annText : "لا إعلان الآن";
-      sub.title = annText || "";
+      sub.textContent = annTextShown ? annTextShown : "لا إعلان الآن";
+      sub.title = annTextShown || "";
     }
     count = el("bellAnnouncementCount");
     if (count) count.hidden = !ann;
@@ -31283,8 +31529,9 @@ renderSheikhPage();
         wirdDone = typeof wirdProgressToday === "function" &&
           wirdProgressToday().done;
       } catch(e){}
-      sub.textContent = wirdDone ? "اكتمل ✓"
-        : "لم يكتمل بعد — ابدأ وردك";
+      sub.textContent = bellInitialPending && bellCache
+        ? "لم يكتمل بعد — ابدأ وردك"
+        : wirdDone ? "اكتمل ✓" : "لم يكتمل بعد — ابدأ وردك";
     }
     count = el("bellWirdCount");
     if (count) count.hidden = !wird;
@@ -31302,14 +31549,25 @@ renderSheikhPage();
   }
   function bellCountFromMessages(){
     if (!participantUser || !myMessages){
-      bellMessageCount = 0; refreshBell(); return;
+      /* حساب داخل لسا ما عرفناه: لا نصفر العدد المحفوظ
+         ولا نعتبر القراءة اكتملت */
+      if (bellOwner !== "guest" && !participantUser){
+        refreshBell(); return;
+      }
+      bellMessageCount = 0;
+      bellMessagesReady = true;
+      refreshBell(); return;
     }
     bellMessageCount = countNewReplies(myMessages, false);
+    bellMessagesReady = true;
     refreshBell();
   }
   function fetchBellCount(){
     if (!participantUser){
-      bellMessageCount = 0; refreshBell(); return;
+      if (bellOwner !== "guest"){ refreshBell(); return; }
+      bellMessageCount = 0;
+      bellMessagesReady = true;
+      refreshBell(); return;
     }
     if (myMessages){ bellCountFromMessages(); return; }
     var uid = participantUser.uid;
@@ -31317,9 +31575,11 @@ renderSheikhPage();
         Date.now() - bellFetchedAt < 60000){ refreshBell(); return; }
     bellFetchedForUid = uid;
     bellFetchedAt = Date.now();
-    if (typeof ensureParticipantFirebase !== "function") return;
+    if (typeof ensureParticipantFirebase !== "function"){
+      bellMessagesReady = true; refreshBell(); return;
+    }
     ensureParticipantFirebase().then(function(){
-      if (!participantDb) return null;
+      if (!participantDb) throw new Error("no-db");
       return participantDb.collection("replies").doc(uid).get();
     }).then(function(doc){
       if (!participantUser || participantUser.uid !== uid) return;
@@ -31327,8 +31587,13 @@ renderSheikhPage();
         Array.isArray((doc.data() || {}).items)
         ? doc.data().items : [];
       bellMessageCount = countNewReplies(items, true);
+      bellMessagesReady = true;
       refreshBell();
-    }).catch(function(){ refreshBell(); });
+    }).catch(function(){
+      /* تعذّرت القراءة: يبقى آخر عدد محفوظ ولا يتصفر */
+      bellMessagesReady = true;
+      refreshBell();
+    });
   }
   function renderBellMenu(){
     var menu = el("headerBellMenu");
