@@ -14625,6 +14625,77 @@ try {
     line-height:17px;text-align:center;pointer-events:none;
   }
   .header-bell-badge[hidden]{display:none!important}
+  /* قائمة الجرس ثابتة تحت الترويسة حتى لا يقصّها overflow
+     الترويسة، وبمقاسات بكسل فلا تكبر مع خط الصفحة */
+  .header-bell-menu{
+    position:fixed;top:54px;inset-inline-end:12px;z-index:1200;
+    width:min(320px,calc(100vw - 24px));box-sizing:border-box;
+    padding:6px;border-radius:16px;background:#fff;color:#17352a;
+    border:1px solid rgba(11,90,67,.18);
+    box-shadow:0 18px 44px rgba(4,40,28,.28);text-align:start;
+  }
+  .header-bell-menu[hidden]{display:none!important}
+  .header-bell-item{
+    display:flex;align-items:center;gap:10px;width:100%;min-width:0;
+    box-sizing:border-box;padding:10px;border:0;border-radius:12px;
+    background:transparent;color:inherit;font:inherit;text-align:start;
+    cursor:pointer;touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .header-bell-item:hover,.header-bell-item:active{background:#eef7f1}
+  .header-bell-item-icon{
+    flex:none;width:36px;height:36px;border-radius:50%;
+    display:grid;place-items:center;background:#eef7f1;color:var(--green);
+  }
+  .header-bell-item-icon svg{width:19px;height:19px;display:block}
+  .header-bell-item-text{flex:1 1 auto;min-width:0}
+  .header-bell-item-text strong{
+    display:block;font-size:14px;font-weight:900;line-height:1.5;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .header-bell-item-text small{
+    display:block;font-size:12px;font-weight:700;line-height:1.55;
+    color:#5f7268;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .header-bell-item-count{
+    flex:none;min-width:22px;height:22px;padding:0 6px;
+    box-sizing:border-box;border-radius:999px;background:#c0392b;
+    color:#fff;font-size:11px;font-weight:900;line-height:22px;
+    text-align:center;
+  }
+  .header-bell-item-count[hidden]{display:none!important}
+  html[data-theme="dark"] .header-bell-menu{
+    background:#152219;color:#d9f2e2;border-color:#26382e}
+  html[data-theme="dark"] .header-bell-item:hover,
+  html[data-theme="dark"] .header-bell-item:active{background:#1d2f24}
+  html[data-theme="dark"] .header-bell-item-icon{background:#1d2f24;color:#7fd6a8}
+  html[data-theme="dark"] .header-bell-item-text small{color:#9db8aa}
+  .font-subrow{
+    display:flex;align-items:center;gap:10px;min-width:0;padding:5px 0;
+  }
+  .font-subrow + .font-subrow{border-top:1px solid var(--line)}
+  .font-subrow-label{
+    flex:1 1 auto;min-width:0;font-weight:900;line-height:1.6;
+    overflow-wrap:break-word;
+  }
+  .font-subrow .font-ctl{flex:none}
+  @media (max-width:360px){
+    .font-subrow{gap:7px}
+    .font-subrow .font-ctl button{min-width:46px;padding-inline:11px}
+    .font-subrow .font-ctl .font-value{min-width:44px}
+  }
+  .undo-wird-btn{
+    display:block;width:min(330px,100%);min-height:42px;
+    margin:9px auto 0;padding:7px 18px;border-radius:999px;
+    border:1.5px solid var(--green);background:transparent;
+    color:var(--green-deep);font:inherit;font-size:.92rem;
+    font-weight:900;line-height:1.6;cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .undo-wird-btn[hidden]{display:none!important}
+  html[data-theme="dark"] .undo-wird-btn{color:#a9e6c4}
   .wird-reminder{
     display:flex;align-items:center;gap:9px;min-width:0;
     margin:0 0 9px;padding:8px 12px;border-radius:14px;
@@ -14670,12 +14741,6 @@ try {
     display:flex;align-items:center;gap:12px;min-width:0;padding:2px 0;
   }
   .acc-switch-row .setting-text{flex:1;min-width:0}
-  #view-settings.settings-en .settings-list{direction:ltr}
-  #view-settings.settings-en .settings-head,
-  #view-settings.settings-en .page-head{direction:ltr}
-  #view-settings.settings-en .auto-enable-switch[aria-checked="true"] i{
-    transform:translateX(22px);
-  }
   html[data-theme="dark"] .acc-chevron{color:#7fd6a8}
 
 </style>
@@ -14723,10 +14788,30 @@ try {
 </div>
 <header class="hero app-header">
   <button type="button" class="header-bell" id="headerBell"
-          aria-label="رسائلي" title="رسائلي">
+          aria-label="الإشعارات" title="الإشعارات"
+          aria-haspopup="true" aria-expanded="false"
+          aria-controls="headerBellMenu">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
     <span class="header-bell-badge" id="headerBellBadge" hidden>0</span>
   </button>
+  <div class="header-bell-menu" id="headerBellMenu" role="menu"
+       aria-label="الإشعارات" hidden>
+    <button type="button" class="header-bell-item" id="bellItemMessages" role="menuitem">
+      <span class="header-bell-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14.5a2 2 0 0 1-2 2H8l-4.5 4v-13A2 2 0 0 1 5.5 5.5h13.5a2 2 0 0 1 2 2Z"/></svg></span>
+      <span class="header-bell-item-text"><strong>رسائلي</strong><small id="bellMessagesSub">لا رسائل جديدة</small></span>
+      <span class="header-bell-item-count" id="bellMessagesCount" hidden>0</span>
+    </button>
+    <button type="button" class="header-bell-item" id="bellItemAnnouncement" role="menuitem">
+      <span class="header-bell-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 14-5v12L3 13Z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.6M20 9a4 4 0 0 1 0 6"/></svg></span>
+      <span class="header-bell-item-text"><strong>إعلان الأدمن</strong><small id="bellAnnouncementSub">لا إعلان الآن</small></span>
+      <span class="header-bell-item-count" id="bellAnnouncementCount" hidden>1</span>
+    </button>
+    <button type="button" class="header-bell-item" id="bellItemWird" role="menuitem">
+      <span class="header-bell-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.2-2.3-7-2.3v14c2.8 0 5.2.7 7 2.3 1.8-1.6 4.2-2.3 7-2.3v-14c-2.8 0-5.2.7-7 2.3Z"/><path d="M12 6v14"/></svg></span>
+      <span class="header-bell-item-text"><strong>ورد اليوم</strong><small id="bellWirdSub">لم يكتمل بعد</small></span>
+      <span class="header-bell-item-count" id="bellWirdCount" hidden>1</span>
+    </button>
+  </div>
   <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
   <div class="app-header-row">
     <figure class="hero-icon">
@@ -15219,6 +15304,9 @@ try {
     <button type="button" class="read-all-btn" id="readAllBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4.5 12"/></svg>
       <span id="readAllLabel">قرأته كله</span>
+    </button>
+    <button type="button" class="undo-wird-btn" id="undoWirdBtn" hidden>
+      تراجع عن إكمال ورد اليوم
     </button>
   </div>
 
@@ -15776,19 +15864,30 @@ try {
 
         <h3 class="settings-head">المظهر</h3>
         <div class="setting-card settings-group">
-        <div class="acc-item" data-acc="wirdFont">
-          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-wirdFont">
+        <div class="acc-item" data-acc="font">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-font">
             <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 10.5 5 16 19M7 14.5h7M18.5 19 21 12.5 23.5 19" transform="translate(-1.5 0)"/></svg></span>
-            <span class="setting-text"><strong>خط الورد</strong></span>
-            <span class="acc-value" id="accValueWirdFont"></span>
+            <span class="setting-text"><strong>الخط</strong></span>
+            <span class="acc-value" id="accValueFont"></span>
             <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
           </button>
-          <div class="acc-body" id="accBody-wirdFont" hidden>
-            <span class="font-ctl" role="group" aria-label="حجم خط الورد">
-              <button type="button" id="settingsFontDown" aria-label="تصغير خط الورد">أ−</button>
-              <span class="font-value" id="settingsFontValue" aria-hidden="true">100٪</span>
-              <button type="button" id="settingsFontUp" aria-label="تكبير خط الورد">أ+</button>
-            </span>
+          <div class="acc-body" id="accBody-font" hidden>
+            <div class="font-subrow">
+              <span class="font-subrow-label">خط الورد</span>
+              <span class="font-ctl" role="group" aria-label="حجم خط الورد">
+                <button type="button" id="settingsFontDown" aria-label="تصغير خط الورد">أ−</button>
+                <span class="font-value" id="settingsFontValue" aria-hidden="true">100٪</span>
+                <button type="button" id="settingsFontUp" aria-label="تكبير خط الورد">أ+</button>
+              </span>
+            </div>
+            <div class="font-subrow">
+              <span class="font-subrow-label">خط الصفحة</span>
+              <span class="font-ctl" role="group" aria-label="حجم خط الصفحة">
+                <button type="button" id="pageFontDown" aria-label="تصغير خط الصفحة">أ−</button>
+                <span class="font-value" id="pageFontValue" aria-hidden="true">100٪</span>
+                <button type="button" id="pageFontUp" aria-label="تكبير خط الصفحة">أ+</button>
+              </span>
+            </div>
           </div>
         </div>
         <div class="acc-item" data-acc="colors">
@@ -15833,22 +15932,6 @@ try {
 
 <h3 class="settings-head">تفضيلاتي</h3>
         <div class="setting-card settings-group">
-        <div class="acc-item" data-acc="pageFont">
-          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-pageFont">
-            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 10 4l6 16M6.2 14h7.6M17 20l3.5-9L24 20" transform="translate(-1 0)"/></svg></span>
-            <span class="setting-text"><strong>خط الصفحة</strong></span>
-            <span class="acc-value" id="accValuePageFont"></span>
-            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          </button>
-          <div class="acc-body" id="accBody-pageFont" hidden>
-            <span class="font-ctl" role="group" aria-label="حجم خط الصفحة">
-              <button type="button" id="pageFontDown" aria-label="تصغير خط الصفحة">أ−</button>
-              <span class="font-value" id="pageFontValue" aria-hidden="true">100٪</span>
-              <button type="button" id="pageFontUp" aria-label="تكبير خط الصفحة">أ+</button>
-            </span>
-            <p class="acc-note">من 90٪ إلى 120٪، والترويسة والشريط السفلي ثابتان.</p>
-          </div>
-        </div>
         <div class="acc-item" data-acc="autoDark">
           <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-autoDark">
             <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
@@ -15909,21 +15992,6 @@ try {
             <p class="acc-note">شريط على الرئيسية إذا ورد اليوم لم يكتمل، بلا إشعارات هاتف.</p>
           </div>
         </div>
-        <div class="acc-item" data-acc="lang">
-          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-lang">
-            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>
-            <span class="setting-text"><strong>لغة الإعدادات</strong></span>
-            <span class="acc-value" id="accValueLang"></span>
-            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          </button>
-          <div class="acc-body" id="accBody-lang" hidden>
-            <span class="segmented" role="group" aria-label="لغة الإعدادات">
-              <button type="button" data-pref-lang="ar" aria-pressed="true">عربي</button>
-              <button type="button" data-pref-lang="en" aria-pressed="false">English</button>
-            </span>
-            <p class="acc-note">للإعدادات وحدها، وباقي الصفحة عربي كما هو.</p>
-          </div>
-        </div>
         <div class="acc-item" data-acc="calendar">
           <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-calendar">
             <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
@@ -15981,9 +16049,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.4 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.5 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.0.4</bdi>
+          نسخة الصفحة <bdi>1.0.5</bdi>
         </p>
       </div>
     </div>
@@ -16741,6 +16809,7 @@ delete deviceState.hijriOffset;
    وهو زائر يبقى له وحده ولا ينتقل لأي حساب */
 var ACCOUNT_GUEST_OWNER = "guest";
 var ACCOUNT_STATE_KEYS = ["readState", "readStateDates",
+  "readStateUpdatedAt",
   "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
   "latifEveningDates", "tasbihState", "wirdLatif",
   "deckBookmarks", "cloudSettings", "cloudRestoreNotice",
@@ -16792,6 +16861,7 @@ var activeAccountOwner =
 /* إحصائيات وتقدّم نسخة الزائر؛ إعدادات الشكل والصلاة
    ليست إحصائية فلا تُمسّ بالتصفير */
 var GUEST_STAT_KEYS = ["readState", "readStateDates",
+  "readStateUpdatedAt",
   "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
   "latifEveningDates", "tasbihState", "wirdLatif",
   "deckBookmarks", "cloudSettings", "cloudRestoreNotice",
@@ -16884,6 +16954,9 @@ function saveDeviceState(skipGlobalCapture){
         snapshot.readState = readState;
       if (typeof readStateDates !== "undefined" && readStateDates)
         snapshot.readStateDates = readStateDates;
+      if (typeof readStateUpdatedAt !== "undefined" &&
+          readStateUpdatedAt)
+        snapshot.readStateUpdatedAt = readStateUpdatedAt;
       if (typeof wirdHistory !== "undefined" && wirdHistory)
         snapshot.wirdHistory = wirdHistory;
       if (typeof dailyWirdDoneDates !== "undefined")
@@ -16991,6 +17064,18 @@ var dailyWirdDoneDates = cleanDoneDates(deviceState.dailyWirdDoneDates);
 var latifMorningDates = cleanDoneDates(deviceState.latifMorningDates);
 var latifEveningDates = cleanDoneDates(deviceState.latifEveningDates);
 var readStateDates = {};
+/* وقت آخر تغيير لعلامات كل ورد: التراجع عن الإكمال أحدث
+   من الإكمال نفسه، فلا تعيده المزامنة بدمج العلامات */
+var readStateUpdatedAt = (function(){
+  var saved = storedObject("readStateUpdatedAt");
+  var clean = {};
+  Object.keys(saved).forEach(function(day){
+    var ms = Math.floor(Number(saved[day]));
+    if (WIRDS[day] && isFinite(ms) && ms > 0) clean[day] = ms;
+  });
+  return clean;
+})();
+function touchReadState(day){ readStateUpdatedAt[day] = Date.now(); }
 var readState = (function(){
   var saved = storedObject("readState");
   var savedDates = storedObject("readStateDates");
@@ -17094,6 +17179,10 @@ function updateComplete(){
     document.getElementById("readAllBtn").disabled = allRead;
     document.getElementById("readAllLabel").textContent =
       allRead ? "أتممته" : "قرأته كله";
+    var undoBtn = document.getElementById("undoWirdBtn");
+    if (undoBtn)
+      undoBtn.hidden = !(allRead &&
+        currentDay === todayDayKey());
     document.getElementById("readAllText").innerHTML = allRead
       ? "بارك الله فيك، أتممت ورد يوم " + DAY_NAMES[currentDay] +
         "<small>تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، " +
@@ -17104,6 +17193,7 @@ function updateComplete(){
   }
   /* Part read, part remaining: a gentle notice that the wird is not
      complete yet, however many are left — even one */
+  if (window.__refreshHeaderBell) window.__refreshHeaderBell();
   var incomplete = document.getElementById("incomplete");
   if (incomplete){
     var left = duas.length - read;
@@ -17685,6 +17775,7 @@ function completeWirdCard(i, delay){
   if (!duas || !readState[key] || readState[key][i]) return false;
   readState[key][i] = true;
   readStateDates[key] = readingDateKey(new Date());
+  touchReadState(key);
   var card = document.getElementById("grid").children[i];
   if (card){
     card.classList.add("read", "deck-complete-flash");
@@ -18825,6 +18916,7 @@ function renderDay(key){
       }
       readState[key][i] = false;
       readStateDates[key] = readingDateKey(new Date());
+      touchReadState(key);
       card.classList.remove("read");
       card.dataset.remaining = "1";
       paintDeckChip(card);
@@ -18883,6 +18975,7 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
   if (!readState[key] || readState[key].every(Boolean)) return;
   readState[key] = readState[key].map(function(){ return true; });
   readStateDates[key] = readingDateKey(new Date());
+  touchReadState(key);
   document.querySelectorAll("#grid .card").forEach(function(card){
     card.classList.add("read");
     card.dataset.remaining = "0";
@@ -18900,6 +18993,25 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
     .scrollIntoView({behavior: "smooth", block: "center"});
   scheduleCompletion({kind: "wird", day: key,
     total: WIRDS[key].length}, 420);
+});
+
+/* تراجع عن إكمال ورد اليوم: آخر فقرة وحدها ترجع غير
+   مقروءة فيرجع الورد غير مكتمل ويظهر تذكيره، بلا مساس
+   بعدّ المسبحة ولا بباقي الإحصائيات */
+document.getElementById("undoWirdBtn").addEventListener("click", function(){
+  var key = todayDayKey();
+  if (currentDay !== key || !readState[key] ||
+      !readState[key].every(Boolean)) return;
+  readState[key][readState[key].length - 1] = false;
+  readStateDates[key] = readingDateKey(new Date());
+  touchReadState(key);
+  if (typeof recordWirdHistory === "function") recordWirdHistory(key);
+  saveDeviceState();
+  renderDay(key);
+  if (typeof renderHomeWird === "function") renderHomeWird();
+  if (typeof renderStats === "function") renderStats();
+  if (window.__refreshHeaderBell) window.__refreshHeaderBell();
+  showToast("رجع ورد اليوم غير مكتمل");
 });
 
 /* نصوص الورد للمشاركة حرفياً كما سلّمها احمد في
@@ -22462,6 +22574,9 @@ var wirdHistory = (function(){
     var total = WIRDS[parts[1]].length;
     var read = Math.max(0, Math.min(total, Math.floor(Number(entry.read)) || 0));
     clean[key] = {read: read, total: total, done: read === total};
+    var updatedAt = Math.floor(Number(entry.updatedAt));
+    if (isFinite(updatedAt) && updatedAt > 0)
+      clean[key].updatedAt = updatedAt;
   });
   return clean;
 })();
@@ -22470,13 +22585,14 @@ function recordWirdHistory(dayName){
   var read = (readState[dayName] || []).filter(Boolean).length;
   var dateKey = readingDateKey(new Date());
   wirdHistory[dateKey + "|" + dayName] =
-    {read: read, total: total, done: read === total};
+    {read: read, total: total, done: read === total,
+     updatedAt: Date.now()};
   var anyDone = Object.keys(wirdHistory).some(function(key){
     return key.split("|")[0] === dateKey && wirdHistory[key].done;
   });
   var changed = markDoneDate(dailyWirdDoneDates, dateKey, anyDone);
   saveDeviceState();
-  if (changed && anyDone) requestImmediateParticipantSync();
+  if (changed) requestImmediateParticipantSync();
 }
 /* بذرة من سجل الورد المحفوظ قبل حقول التواريخ الصريحة */
 Object.keys(wirdHistory).forEach(function(key){
@@ -25998,6 +26114,7 @@ function countersResetAppliedMs(){
 function zeroLocalCounters(){
   readState = {};
   readStateDates = {};
+  readStateUpdatedAt = {};
   wirdHistory = {};
   dailyWirdDoneDates = [];
   latifMorningDates = [];
@@ -26056,6 +26173,7 @@ function finishCountersResetCheck(){
   countersResetCheckDone = true;
   if (countersResetReadyResolve) countersResetReadyResolve();
 }
+var siteAnnouncementState = {text: "", on: false};
 function loadSiteContent(){
   if (!window.fetch){ finishCountersResetCheck(); return; }
   var closeBtn = document.getElementById("siteAnnouncementClose");
@@ -26064,6 +26182,7 @@ function loadSiteContent(){
     closeBtn.addEventListener("click", function(){
       var box = document.getElementById("siteAnnouncement");
       if (box){ box.hidden = true; box.dataset.dismissed = "1"; }
+      if (window.__refreshHeaderBell) window.__refreshHeaderBell();
     });
   }
   var ctrl = window.AbortController ? new AbortController() : null;
@@ -26078,6 +26197,8 @@ function loadSiteContent(){
     .then(function(docData){
       var fields = docData && docData.fields;
       if (!fields){
+        siteAnnouncementState = {text: "", on: false};
+        if (window.__refreshHeaderBell) window.__refreshHeaderBell();
         finishCountersResetCheck();
         leaderboardEnabled = false;
         if (typeof renderAccount === "function") renderAccount();
@@ -26104,14 +26225,17 @@ function loadSiteContent(){
         announcementOn = false;
       if (!isNaN(annEnd) && annNow > annEnd)
         announcementOn = false;
-      if (announcementOn && announcement){
-        var box = document.getElementById("siteAnnouncement");
-        var text = document.getElementById("siteAnnouncementText");
-        if (box && text && !box.dataset.dismissed){
-          text.textContent = announcement;
-          box.hidden = false;
-        }
-      }
+      siteAnnouncementState = {
+        text: announcement,
+        on: !!(announcementOn && announcement)
+      };
+      var annBox = document.getElementById("siteAnnouncement");
+      var annText = document.getElementById("siteAnnouncementText");
+      if (annText && announcement) annText.textContent = announcement;
+      if (annBox)
+        annBox.hidden = !(siteAnnouncementState.on &&
+          !annBox.dataset.dismissed);
+      if (window.__refreshHeaderBell) window.__refreshHeaderBell();
       /* نصوص أوراد معدّلة من لوحة التحكم إن وجدت: يوم ←
          فقرات، وتُستعمل بدل الأصلية لذلك اليوم وحده.
          بلا تعديل يبقى كل ورد على نصه الأصلي كما هو */
@@ -27438,8 +27562,12 @@ function participantCleanWirdHistory(raw){
     var total = WIRDS[parts[1]].length;
     var read = Math.min(total,
       participantCleanCount(entry.read, 1000));
-    if (read > 0)
+    var updatedAt = Math.floor(Number(entry.updatedAt));
+    if (read > 0 || (isFinite(updatedAt) && updatedAt > 0)){
       clean[key] = {read: read, total: total, done: read === total};
+      if (isFinite(updatedAt) && updatedAt > 0)
+        clean[key].updatedAt = updatedAt;
+    }
   });
   return clean;
 }
@@ -27599,6 +27727,17 @@ function participantStatsFields(existing, includeLocal){
     if (wirdProgressToday().done)
       dailyDates = participantMergeDoneDates(dailyDates,
         [participantIsoDate(new Date())]);
+    /* تراجع عن الإكمال: آخر سجل لورد ذلك اليوم غير مكتمل
+       ومؤرّخ، فتاريخ الإكمال يخرج ولا يبقى من السحابة */
+    dailyDates = dailyDates.filter(function(iso){
+      var parts = iso.split("-");
+      var dayName = DAY_KEYS[new Date(+parts[0], +parts[1] - 1,
+        +parts[2]).getDay()];
+      var entry = (wirdHistory || {})[
+        iso.replace(/-0/g, "-") + "|" + dayName] ||
+        (wirdHistory || {})[iso + "|" + dayName];
+      return !(entry && !entry.done && entry.updatedAt);
+    });
     morningDates = participantMergeDoneDates(morningDates, latifMorningDates);
     eveningDates = participantMergeDoneDates(eveningDates, latifEveningDates);
     [["morning", morningDates], ["evening", eveningDates]]
@@ -27725,6 +27864,8 @@ function participantCleanData(raw){
     wirdHistory: participantCleanWirdHistory(raw.wirdHistory),
     readState: read.readState,
     readStateDates: read.readStateDates,
+    readStateUpdatedAt: participantCleanTimestampMap(
+      raw.readStateUpdatedAt),
     wirdLatif: participantCleanWirdLatif(raw.wirdLatif),
     dailyWirdDoneDates: participantCleanDoneDates(raw.dailyWirdDoneDates),
     latifMorningDates: participantCleanDoneDates(raw.latifMorningDates),
@@ -27747,6 +27888,7 @@ function participantDataPayload(){
     wirdHistory: wirdHistory,
     readState: readState,
     readStateDates: readStateDates,
+    readStateUpdatedAt: readStateUpdatedAt,
     wirdLatif: deviceState.wirdLatif,
     dailyWirdDoneDates: dailyWirdDoneDates,
     latifMorningDates: latifMorningDates,
@@ -27796,19 +27938,38 @@ function participantMergeData(cloudRaw, local){
   var wirdHist = {};
   [cloud.wirdHistory, local.wirdHistory].forEach(function(map){
     Object.keys(map).forEach(function(key){
-      if (!wirdHist[key] || map[key].read > wirdHist[key].read)
-        wirdHist[key] = map[key];
+      var old = wirdHist[key];
+      var newer = !old ||
+        (map[key].updatedAt || 0) > (old.updatedAt || 0) ||
+        ((map[key].updatedAt || 0) === (old.updatedAt || 0) &&
+         map[key].read > old.read);
+      if (newer) wirdHist[key] = map[key];
     });
   });
-  var mergedRead = {readState: {}, readStateDates: {}};
+  var mergedRead = {readState: {}, readStateDates: {},
+    readStateUpdatedAt: {}};
   if (typeof WIRDS !== "undefined")
     Object.keys(WIRDS).forEach(function(day){
       var cloudAt = participantDateValue(
         cloud.readStateDates[day]);
       var localAt = participantDateValue(
         local.readStateDates[day]);
+      var cloudMs = (cloud.readStateUpdatedAt || {})[day] || 0;
+      var localMs = (local.readStateUpdatedAt || {})[day] || 0;
+      if (cloudMs || localMs)
+        mergedRead.readStateUpdatedAt[day] =
+          Math.max(cloudMs, localMs);
       if (!cloudAt && !localAt) return;
-      if (cloudAt > localAt){
+      /* الأحدث بوقت التغيير يفوز وحده: تراجعٌ بعد إكمال لا
+         يعيده دمج العلامات مكتملاً */
+      if (cloudMs !== localMs){
+        var newer = cloudMs > localMs ? cloud : local;
+        if (newer.readState[day]){
+          mergedRead.readState[day] = newer.readState[day];
+          mergedRead.readStateDates[day] =
+            newer.readStateDates[day];
+        }
+      } else if (cloudAt > localAt){
         mergedRead.readState[day] = cloud.readState[day];
         mergedRead.readStateDates[day] =
           cloud.readStateDates[day];
@@ -27882,9 +28043,18 @@ function participantMergeData(cloudRaw, local){
     wirdHistory: wirdHist,
     readState: mergedRead.readState,
     readStateDates: mergedRead.readStateDates,
+    readStateUpdatedAt: mergedRead.readStateUpdatedAt,
     wirdLatif: latif,
     dailyWirdDoneDates: participantMergeDoneDates(
-      cloud.dailyWirdDoneDates, local.dailyWirdDoneDates),
+      cloud.dailyWirdDoneDates, local.dailyWirdDoneDates)
+      .filter(function(iso){
+        var parts = iso.split("-");
+        var dayName = DAY_KEYS[new Date(+parts[0],
+          +parts[1] - 1, +parts[2]).getDay()];
+        var entry = wirdHist[iso.replace(/-0/g, "-") + "|" + dayName] ||
+          wirdHist[iso + "|" + dayName];
+        return !(entry && !entry.done && entry.updatedAt);
+      }),
     latifMorningDates: participantMergeDoneDates(
       cloud.latifMorningDates, local.latifMorningDates),
     latifEveningDates: participantMergeDoneDates(
@@ -27906,6 +28076,7 @@ function participantZeroData(data){
   zeroed.wirdHistory = {};
   zeroed.readState = {};
   zeroed.readStateDates = {};
+  zeroed.readStateUpdatedAt = {};
   zeroed.wirdLatif = {};
   zeroed.dailyWirdDoneDates = [];
   zeroed.latifMorningDates = [];
@@ -27927,6 +28098,7 @@ function participantApplyData(data){
   wirdHistory = data.wirdHistory;
   readState = data.readState;
   readStateDates = data.readStateDates;
+  readStateUpdatedAt = data.readStateUpdatedAt || {};
   deviceState.wirdLatif = data.wirdLatif;
   dailyWirdDoneDates = data.dailyWirdDoneDates || [];
   latifMorningDates = data.latifMorningDates || [];
@@ -30657,7 +30829,6 @@ renderSheikhPage();
   prefs.autoDark = prefs.autoDark === true;
   prefs.clickSound = prefs.clickSound === true;
   prefs.wirdReminder = prefs.wirdReminder !== false;
-  prefs.lang = prefs.lang === "en" ? "en" : "ar";
   prefs.calendar = prefs.calendar === "gregorian"
     ? "gregorian" : "hijri";
   function savePrefs(){
@@ -30695,15 +30866,14 @@ renderSheikhPage();
   }
   function updateAccValues(){
     var v;
-    v = el("accValueWirdFont");
+    v = el("accValueFont");
     if (v && el("settingsFontValue"))
-      v.textContent = el("settingsFontValue").textContent;
+      v.textContent = el("settingsFontValue").textContent +
+        " / " + prefs.pageFont + "٪";
     v = el("accValueColors");
     if (v) v.textContent = pressedText("[data-color-option]");
     v = el("accValuePrayerCard");
     if (v) v.textContent = pressedText("[data-prayer-strip]");
-    v = el("accValuePageFont");
-    if (v) v.textContent = prefs.pageFont + "٪";
     v = el("pageFontValue");
     if (v) v.textContent = prefs.pageFont + "٪";
     v = el("accValueAutoDark");
@@ -30715,12 +30885,9 @@ renderSheikhPage();
     if (v) v.textContent = onOff(prefs.clickSound);
     v = el("accValueWirdReminder");
     if (v) v.textContent = onOff(prefs.wirdReminder);
-    v = el("accValueLang");
-    if (v) v.textContent = prefs.lang === "en" ? "English" : "عربي";
     v = el("accValueCalendar");
     if (v) v.textContent =
       prefs.calendar === "gregorian" ? "ميلادي" : "هجري";
-    if (prefs.lang === "en") applySettingsLang();
   }
   function setSwitch(id, on){
     var sw = el(id);
@@ -30732,11 +30899,6 @@ renderSheikhPage();
       typeof tasbihState !== "undefined" && !!tasbihState.vibrate);
     setSwitch("prefClickSound", prefs.clickSound);
     setSwitch("prefWirdReminder", prefs.wirdReminder);
-    document.querySelectorAll("[data-pref-lang]").forEach(function(b){
-      b.setAttribute("aria-pressed",
-        b.getAttribute("data-pref-lang") === prefs.lang
-          ? "true" : "false");
-    });
     document.querySelectorAll("[data-pref-calendar]").forEach(
       function(b){
         b.setAttribute("aria-pressed",
@@ -30850,6 +31012,7 @@ renderSheikhPage();
     strip.hidden = !prefs.wirdReminder || done;
     var text = el("wirdReminderText");
     if (text) text.textContent = "ورد اليوم لم يكتمل بعد";
+    if (typeof refreshBell === "function") refreshBell();
   }
   el("prefWirdReminder").addEventListener("click", function(){
     prefs.wirdReminder = !prefs.wirdReminder;
@@ -30877,137 +31040,91 @@ renderSheikhPage();
     });
   });
 
-  /* لغة الإعدادات وحدها: نصوصها بالإنجليزية وباقي الصفحة عربي */
-  var LANG_EN = {
-    "الإعدادات": "Settings",
-    "اختياراتك على جهازك، والمزامنة اختيارية بحسابك":
-      "Your choices on this device; sync is optional with your account",
-    "حسابي والمزامنة": "Account & sync",
-    "المظهر": "Appearance",
-    "تفضيلاتي": "My preferences",
-    "الصفحة والرابط": "Page & link",
-    "خط الورد": "Wird font",
-    "ألوان الصفحة": "Page colours",
-    "أخضر وذهبي": "Green & gold",
-    "أزرق ليلي": "Night blue",
-    "رملي دافئ": "Warm sand",
-    "داكن": "Dark",
-    "شكل بطاقة الصلاة": "Prayer card shape",
-    "البطاقة": "Card",
-    "الأوقات": "Times",
-    "خط الصفحة": "Page font",
-    "من 90٪ إلى 120٪، والترويسة والشريط السفلي ثابتان.":
-      "From 90% to 120%; header and bottom bar stay fixed.",
-    "الوضع الليلي التلقائي": "Automatic dark mode",
-    "حسب وضع جهازك": "Follow your device",
-    "يتبع الوضع الليلي في هاتفك، وإطفاؤه يرجع لاختيارك اليدوي.":
-      "Follows your phone dark mode; turning it off restores your manual choice.",
-    "اهتزاز المسبحة": "Tasbih vibration",
-    "نفس مفتاح إعدادات الأذكار، قيمة واحدة بالمكانين.":
-      "Same switch as adhkar settings, one value in both places.",
-    "صوت نقرة المسبحة": "Tasbih click sound",
-    "صوت نقرة خفيف": "Soft click sound",
-    "عند العدّ بالضغط فقط، ومطفي افتراضياً.":
-      "On tap counting only, off by default.",
-    "تذكير بالورد": "Wird reminder",
-    "تذكير داخل الصفحة": "In-page reminder",
-    "شريط على الرئيسية إذا ورد اليوم لم يكتمل، بلا إشعارات هاتف.":
-      "A strip on Home if today's wird is unfinished, no phone notifications.",
-    "لغة الإعدادات": "Settings language",
-    "عربي": "Arabic",
-    "للإعدادات وحدها، وباقي الصفحة عربي كما هو.":
-      "Settings only; the rest of the page stays Arabic.",
-    "التقويم": "Calendar",
-    "هجري": "Hijri",
-    "ميلادي": "Gregorian",
-    "التاريخ الكبير ببطاقة اليوم، والآخر تحته كما هو.":
-      "The large date on today's card; the other stays below it.",
-    "يعمل": "On",
-    "مطفأ": "Off",
-    "مشاركة الصفحة": "Share page",
-    "ثبّت على الشاشة الرئيسية": "Install on home screen",
-    "كتطبيق بضغطة واحدة": "As an app in one tap",
-    "ثبّت": "Install",
-    "تسجيل الخروج": "Sign out",
-    "الدخول بجوجل": "Sign in with Google",
-    "احفظ تقدمك": "Save your progress",
-    "اختياري، بضغطة واحدة": "Optional, in one tap",
-    "أوافق على": "I agree to the",
-    "سياسة الخصوصية": "Privacy policy",
-    "بدخولك بجوجل تحصل على:": "Signing in with Google gives you:",
-    "حفظ سحابي واسترجاع": "Cloud save & restore",
-    "ترتيبك في لوحة المنافسة": "Your leaderboard rank",
-    "مزامنة بين أجهزتك": "Sync between your devices",
-    "ملفك الشخصي": "Your profile",
-    "راسل الأدمن": "Message the admin",
-    "نسخة الصفحة": "Page version"
-  };
-  var langApplying = false;
-  function applySettingsLang(){
-    var view = el("view-settings");
-    if (!view) return;
-    view.classList.toggle("settings-en", prefs.lang === "en");
-    if (prefs.lang !== "en") return;
-    langApplying = true;
-    var walker = document.createTreeWalker(
-      view, NodeFilter.SHOW_TEXT, null, false);
-    var node;
-    while ((node = walker.nextNode())){
-      var raw = node.nodeValue;
-      var trimmed = raw.replace(/\s+/g, " ").trim();
-      if (trimmed && LANG_EN[trimmed])
-        node.nodeValue = raw.replace(trimmed, LANG_EN[trimmed]);
-    }
-    langApplying = false;
-  }
-  document.querySelectorAll("[data-pref-lang]").forEach(function(b){
-    b.addEventListener("click", function(){
-      prefs.lang = b.getAttribute("data-pref-lang");
-      savePrefs();
-      if (prefs.lang === "ar"){
-        /* الرجوع للعربي يعيد فتح الصفحة بنصوصها الأصلية */
-        window.location.reload();
-        return;
-      }
-      syncPrefControls(); applySettingsLang();
-    });
-  });
   var settingsView = el("view-settings");
-  if (settingsView && window.MutationObserver){
-    new MutationObserver(function(){
-      if (prefs.lang === "en" && !langApplying) applySettingsLang();
-    }).observe(settingsView,
-      {childList: true, subtree: true, characterData: true});
-  }
 
-  /* جرس الترويسة: عدد الردود الجديدة، قراءة خفيفة بلا كتابة،
-     والضغط يفتح رسائلي. لا يزحم العنوان لأنه مطلق بالزاوية */
+  /* جرس الترويسة يجمع: رسائل جديدة + إعلان الأدمن +
+     تذكير ورد اليوم إن لم يكتمل، والعدد مجموعهم، والضغط
+     يفتح قائمة صغيرة وكل سطر يدخل على مكانه */
   var bellFetchedForUid = "";
   var bellFetchedAt = 0;
-  function setBellCount(n){
+  var bellMessageCount = 0;
+  function bellAnnouncementActive(){
+    var box = el("siteAnnouncement");
+    return !!(typeof siteAnnouncementState !== "undefined" &&
+      siteAnnouncementState.on && siteAnnouncementState.text &&
+      !(box && box.dataset.dismissed));
+  }
+  function bellWirdPending(){
+    if (!prefs.wirdReminder) return false;
+    try {
+      return !(typeof wirdProgressToday === "function" &&
+        wirdProgressToday().done);
+    } catch(e){ return false; }
+  }
+  function refreshBell(){
+    var ann = bellAnnouncementActive() ? 1 : 0;
+    var wird = bellWirdPending() ? 1 : 0;
+    var total = bellMessageCount + ann + wird;
     var badge = el("headerBellBadge");
-    if (!badge) return;
-    badge.hidden = !(n > 0);
-    badge.textContent = n > 9 ? "9+" : String(n);
+    if (badge){
+      badge.hidden = !(total > 0);
+      badge.textContent = total > 9 ? "9+" : String(total);
+    }
     var bell = el("headerBell");
     if (bell) bell.setAttribute("aria-label",
-      n > 0 ? "رسائلي — " + n + " رد جديد" : "رسائلي");
+      total > 0 ? "الإشعارات — " + total + " جديد" : "الإشعارات");
+    var sub = el("bellMessagesSub");
+    if (sub) sub.textContent = bellMessageCount > 0
+      ? bellMessageCount + " رد جديد" : "لا رسائل جديدة";
+    var count = el("bellMessagesCount");
+    if (count){
+      count.hidden = !(bellMessageCount > 0);
+      count.textContent = bellMessageCount > 9
+        ? "9+" : String(bellMessageCount);
+    }
+    sub = el("bellAnnouncementSub");
+    if (sub){
+      var annText = typeof siteAnnouncementState !== "undefined"
+        ? siteAnnouncementState.text : "";
+      sub.textContent = annText ? annText : "لا إعلان الآن";
+      sub.title = annText || "";
+    }
+    count = el("bellAnnouncementCount");
+    if (count) count.hidden = !ann;
+    sub = el("bellWirdSub");
+    if (sub){
+      var wirdDone = false;
+      try {
+        wirdDone = typeof wirdProgressToday === "function" &&
+          wirdProgressToday().done;
+      } catch(e){}
+      sub.textContent = wirdDone ? "اكتمل ✓"
+        : "لم يكتمل بعد — ابدأ وردك";
+    }
+    count = el("bellWirdCount");
+    if (count) count.hidden = !wird;
   }
+  window.__refreshHeaderBell = refreshBell;
   function bellCountFromMessages(){
-    if (!participantUser || !myMessages){ setBellCount(0); return; }
+    if (!participantUser || !myMessages){
+      bellMessageCount = 0; refreshBell(); return;
+    }
     var seen = typeof seenReplyAt === "function" ? seenReplyAt() : 0;
     var n = 0;
     myMessages.forEach(function(item){
       if (item.fromAdmin && (Number(item.at) || 0) > seen) n++;
     });
-    setBellCount(n);
+    bellMessageCount = n;
+    refreshBell();
   }
   function fetchBellCount(){
-    if (!participantUser){ setBellCount(0); return; }
+    if (!participantUser){
+      bellMessageCount = 0; refreshBell(); return;
+    }
     if (myMessages){ bellCountFromMessages(); return; }
     var uid = participantUser.uid;
     if (bellFetchedForUid === uid &&
-        Date.now() - bellFetchedAt < 60000) return;
+        Date.now() - bellFetchedAt < 60000){ refreshBell(); return; }
     bellFetchedForUid = uid;
     bellFetchedAt = Date.now();
     if (typeof ensureParticipantFirebase !== "function") return;
@@ -31025,11 +31142,66 @@ renderSheikhPage();
       items.forEach(function(item){
         if (item && (Number(item.at) || 0) > seen) n++;
       });
-      setBellCount(n);
-    }).catch(function(){});
+      bellMessageCount = n;
+      refreshBell();
+    }).catch(function(){ refreshBell(); });
+  }
+  function closeBellMenu(){
+    var menu = el("headerBellMenu");
+    if (menu) menu.hidden = true;
+    var bell = el("headerBell");
+    if (bell) bell.setAttribute("aria-expanded", "false");
   }
   el("headerBell").addEventListener("click", function(){
+    var menu = el("headerBellMenu");
+    if (!menu) return;
+    var willOpen = menu.hidden;
+    refreshBell();
+    fetchBellCount();
+    menu.hidden = !willOpen;
+    el("headerBell").setAttribute("aria-expanded",
+      willOpen ? "true" : "false");
+  });
+  el("bellItemMessages").addEventListener("click", function(){
+    closeBellMenu();
     if (typeof pushView === "function") pushView("messages");
+  });
+  el("bellItemAnnouncement").addEventListener("click", function(){
+    closeBellMenu();
+    var box = el("siteAnnouncement");
+    if (box && typeof siteAnnouncementState !== "undefined" &&
+        siteAnnouncementState.on && siteAnnouncementState.text){
+      delete box.dataset.dismissed;
+      box.hidden = false;
+      var text = el("siteAnnouncementText");
+      if (text) text.textContent = siteAnnouncementState.text;
+    }
+    if (typeof pushView === "function") pushView("home");
+    refreshBell();
+    setTimeout(function(){
+      if (box && !box.hidden)
+        box.scrollIntoView({behavior: "smooth", block: "center"});
+      else window.scrollTo({top: 0, behavior: "smooth"});
+    }, 60);
+  });
+  el("bellItemWird").addEventListener("click", function(){
+    closeBellMenu();
+    if (typeof openDay === "function")
+      openDay(DAY_KEYS[new Date().getDay()]);
+  });
+  document.addEventListener("click", function(e){
+    var menu = el("headerBellMenu");
+    if (!menu || menu.hidden) return;
+    if (e.target && e.target.closest &&
+        e.target.closest("#headerBellMenu, #headerBell")) return;
+    closeBellMenu();
+  });
+  document.addEventListener("keydown", function(e){
+    var menu = el("headerBellMenu");
+    if (e.key === "Escape" && menu && !menu.hidden){
+      closeBellMenu();
+      el("headerBell").focus();
+    }
   });
   if (typeof renderMessagesPage === "function"){
     var originalRenderMessages = renderMessagesPage;
@@ -31038,7 +31210,7 @@ renderSheikhPage();
       bellCountFromMessages();
     };
   }
-  setInterval(fetchBellCount, 20000);
+  setInterval(function(){ fetchBellCount(); refreshBell(); }, 20000);
 
   /* قيم الأكورديون تتبع أي تغيير داخل الإعدادات */
   if (settingsView)
@@ -31051,7 +31223,7 @@ renderSheikhPage();
   syncPrefControls();
   updateWirdReminder();
   fetchBellCount();
-  if (prefs.lang === "en") applySettingsLang();
+  refreshBell();
 })();
 
 </script>
