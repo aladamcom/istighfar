@@ -5246,18 +5246,18 @@ try {
 
   /* الهدف: سطر واحد — الأعداد الجاهزة شريطاً، وعدد آخر بجانبه */
   #tasbihSettingsSheet .tasbih-goal{padding-top:4px}
-  #tasbihSettingsSheet .goal-row{display:flex;gap:6px;align-items:stretch}
+  #tasbihSettingsSheet .goal-row{display:flex;gap:6px;align-items:stretch;min-width:0}
   #tasbihSettingsSheet .goal-presets{
-    flex:1.55;min-width:0;gap:2px;padding:3px;
+    flex:1.7 1 0;min-width:0;gap:2px;padding:3px;
     background:#eef4ef;border-radius:12px;
   }
   html[data-theme="dark"] #tasbihSettingsSheet .goal-presets{background:#152219}
   #tasbihSettingsSheet .goal-presets button{
-    border:0;background:transparent;border-radius:9px;
-    min-height:34px;padding:2px 1px;font-size:.82rem;line-height:1.5;
-    color:var(--muted);
+    flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:9px;
+    min-height:34px;padding:2px 0;font-size:.8rem;line-height:1.5;
+    color:var(--muted);white-space:nowrap;overflow:hidden;
   }
-  #tasbihSettingsSheet .goal-presets button:last-child{flex:1.35;font-size:.76rem}
+  #tasbihSettingsSheet .goal-presets button:last-child{flex:1.6 1 0;font-size:.74rem}
   #tasbihSettingsSheet .goal-presets button:hover,
   #tasbihSettingsSheet .goal-presets button:active{background:#e2efe5}
   html[data-theme="dark"] #tasbihSettingsSheet .goal-presets button{color:#9db3a4}
@@ -5270,8 +5270,9 @@ try {
     background:#0e6b4f;color:#fff;
   }
   #tasbihSettingsSheet .goal-custom{
-    flex:1;min-width:104px;margin-top:0;gap:5px;
+    flex:1 1 0;min-width:0;margin-top:0;gap:5px;
   }
+  #tasbihSettingsSheet .goal-custom input{min-width:0}
   #tasbihSettingsSheet .goal-custom input{
     min-height:40px;padding:4px 8px;font-size:.85rem;line-height:1.5;
     border-radius:12px;
@@ -14113,14 +14114,17 @@ try {
   .custom-settings-main small{display:block;color:var(--muted);line-height:1.6}
   .custom-settings-add{width:100%;min-height:46px;margin-top:9px}
   html[data-theme="dark"] .custom-settings-row{background:#152219;border-color:#26382e}
-  .private-goal-box{margin-top:10px;padding:10px;border:1.5px solid #ecd9a8;border-radius:16px;background:#fff8e8}
-  html[data-theme="dark"] .private-goal-box{background:#1d2a1c;border-color:#4a3d1c}
-  .private-goal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-  .private-goal-head strong{font-size:.88rem;color:var(--green-deep)}
-  html[data-theme="dark"] .private-goal-head strong{color:#ffe9b8}
-  .private-goal-head select{min-width:0;max-width:58%;border:1.5px solid #bcd8c6;border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:700;padding:6px 8px}
-  html[data-theme="dark"] .private-goal-head select{background:#152219;border-color:#26382e;color:#e8f2ec}
-  .private-goal-empty{margin:0;color:var(--muted);font-size:.82rem;line-height:1.7}
+  .custom-goal-form{grid-column:1/-1;display:flex;align-items:center;gap:6px;min-width:0}
+  .custom-goal-form label{display:flex;align-items:center;gap:6px;flex:1;min-width:0;font-weight:800;font-size:.82rem;color:var(--muted);white-space:nowrap}
+  .custom-goal-form input{flex:1;min-width:0;min-height:38px;border:1.5px solid #bcd8c6;border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-weight:800;text-align:center;padding:4px 8px;outline:none}
+  .custom-goal-form input:focus{border-color:var(--green-bright)}
+  .custom-goal-save,.custom-goal-none{flex:none;min-height:38px;border-radius:11px;font:inherit;font-weight:800;font-size:.82rem;padding:4px 12px;cursor:pointer;white-space:nowrap}
+  .custom-goal-save{border:0;background:var(--green);color:#fff}
+  .custom-goal-none{border:1.5px solid var(--line);background:transparent;color:var(--muted)}
+  html[data-theme="dark"] .custom-goal-form input{background:#0e1a13;border-color:#2c4636;color:#e9f2ec}
+  .custom-target-input{width:100%;box-sizing:border-box;min-height:42px;border:1.5px solid #bcd8c6;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:800;text-align:center;padding:6px 10px;outline:none}
+  .custom-target-input:focus{border-color:var(--green-bright)}
+  html[data-theme="dark"] .custom-target-input{background:#0e1a13;border-color:#2c4636;color:#e9f2ec}
   .goal-separation-note{margin:7px 2px 0;color:var(--muted);font-size:.76rem;line-height:1.65}
   @media (max-width:380px){.profile-actions-grid{grid-template-columns:1fr}.custom-settings-row{grid-template-columns:minmax(0,1fr) auto}.custom-settings-row .danger{grid-column:2}}
 
@@ -14394,12 +14398,13 @@ try {
   #view-stats .s2-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   #view-stats .s2-card:active{transform:scale(.985)}
   .bottom-tab-profile .bottom-profile-avatar{
-    width:29px;height:29px;border-radius:50%;flex:none;display:grid;
-    place-items:center;overflow:hidden;background:var(--mint);
+    position:relative;width:29px;height:29px;border-radius:50%;flex:none;
+    display:grid;place-items:center;overflow:hidden;background:var(--mint);
     color:var(--green-deep);border:2px solid transparent;
     font-size:.82rem;font-weight:900;line-height:1}
   .bottom-tab-profile .bottom-profile-avatar img{
-    width:100%;height:100%;object-fit:cover;display:block}
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center;display:block;border-radius:50%}
   .bottom-tab-profile .bottom-profile-avatar svg{width:19px;height:19px}
   .bottom-tab-profile[aria-current="page"] .bottom-profile-avatar{
     border-color:var(--green)}
@@ -14422,24 +14427,33 @@ try {
   .messages-list{display:grid;gap:0;border:1.5px solid var(--line);
     border-radius:18px;overflow:hidden;background:var(--card-bg)}
   .message-inbox-row{
-    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;
-    width:100%;box-sizing:border-box;text-align:start;border:0;
-    border-top:1px solid var(--line);background:transparent;color:var(--ink);
-    font:inherit;padding:11px 13px;cursor:pointer;min-height:58px;
-    -webkit-tap-highlight-color:transparent}
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;
+    align-items:center;width:100%;box-sizing:border-box;text-align:start;
+    border:0;border-top:1px solid var(--line);background:transparent;
+    color:var(--ink);font:inherit;padding:10px 13px;cursor:pointer;
+    min-height:56px;-webkit-tap-highlight-color:transparent}
   .message-inbox-row:first-child{border-top:0}
   .message-inbox-row:active{background:var(--tint)}
   .message-inbox-row.is-unread{background:color-mix(in srgb,var(--gold-soft) 42%,var(--card-bg))}
   .message-inbox-title{
-    min-width:0;font-weight:900;color:var(--green-deep);line-height:1.55;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    min-width:0;font-weight:900;font-size:.95rem;color:var(--green-deep);
+    line-height:1.55;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis}
   .message-inbox-date{
-    color:var(--muted);font-size:.76rem;font-weight:700;line-height:1.7;
+    color:var(--muted);font-size:.68rem;font-weight:600;line-height:1.6;
     white-space:nowrap}
   .message-inbox-meta{
-    grid-column:1/-1;min-width:0;color:var(--muted);font-size:.82rem;
-    font-weight:700;line-height:1.55;white-space:nowrap;overflow:hidden;
-    text-overflow:ellipsis}
+    grid-column:1/-1;min-width:0;display:flex;align-items:center;gap:6px;
+    color:var(--muted);font-size:.8rem;font-weight:600;line-height:1.55;
+    white-space:nowrap;overflow:hidden}
+  .message-inbox-sender{flex:none;font-weight:800;color:var(--green-deep)}
+  .message-inbox-chip{
+    flex:none;font-size:.68rem;font-weight:800;line-height:1.5;
+    padding:1px 8px;border-radius:999px;
+    background:var(--gold-soft,#f6ead2);color:#8a6414}
+  .message-inbox-excerpt{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html[data-theme="dark"] .message-inbox-chip{background:#3a2f16;color:#e8c87a}
   .message-unread-dot{
     display:inline-block;width:8px;height:8px;border-radius:50%;
     background:var(--gold);margin-inline-end:6px;vertical-align:middle}
@@ -14450,9 +14464,12 @@ try {
   .message-detail-title{
     margin:0;color:var(--green-deep);font-size:1.08rem;line-height:1.6;
     overflow-wrap:anywhere}
-  @media (max-width:380px){
+  @media (max-width:430px){
+    #tasbihSettingsSheet .goal-row{flex-direction:column}
+    #tasbihSettingsSheet .goal-presets{flex:none;width:100%;box-sizing:border-box}
+    #tasbihSettingsSheet .goal-custom{flex:none;width:100%}
     .message-inbox-row{padding-inline:10px}
-    .message-inbox-date{font-size:.72rem}
+    .message-inbox-date{font-size:.64rem}
     .bottom-tab-profile .bottom-profile-avatar{width:27px;height:27px}
   }
 
@@ -15342,19 +15359,11 @@ try {
         <input type="text" id="customDhikrInput" maxlength="120"
                placeholder="اكتب الذكر كما تحب أن تقرأه… مثل: يا حيُّ يا قيُّوم"
                aria-label="اكتب ذكرك الخاص" autocomplete="off" />
-        <span class="custom-count-label" id="customCountLabel">عدد المرات</span>
-        <div class="custom-count-chips" role="group"
-             aria-labelledby="customCountLabel">
-          <button type="button" data-custom-target="1" aria-pressed="false">1</button>
-          <button type="button" data-custom-target="3" aria-pressed="false">3</button>
-          <button type="button" data-custom-target="7" aria-pressed="false">7</button>
-          <button type="button" data-custom-target="10" aria-pressed="false">10</button>
-          <button type="button" data-custom-target="33" aria-pressed="false">33</button>
-          <button type="button" data-custom-target="100" aria-pressed="false">100</button>
-          <button type="button" data-custom-target="500" aria-pressed="false">500</button>
-          <button type="button" data-custom-target="1000" aria-pressed="false">1000</button>
-          <button type="button" data-custom-target="0" aria-pressed="true">بدون حد</button>
-        </div>
+        <label class="custom-count-label" for="customDhikrTarget">هدفك — اكتب الرقم بنفسك</label>
+        <input type="text" class="custom-target-input" id="customDhikrTarget"
+               inputmode="numeric" pattern="[0-9٠-٩۰-۹]*" maxlength="6"
+               autocomplete="off" placeholder="اتركه فارغاً لبدون حد"
+               aria-label="هدف الورد الخاص — اكتب الرقم الذي تريده، أو اتركه فارغاً لبدون حد" />
         <input type="text" class="custom-note-input" id="customDhikrNoteInput"
                maxlength="80" autocomplete="off"
                placeholder="ملاحظة (اختياري): متى تقوله، أو من أين أخذته"
@@ -15669,9 +15678,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.1 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.0.0</bdi>
+          نسخة الصفحة <bdi>1.0.1</bdi>
         </p>
       </div>
     </div>
@@ -15991,11 +16000,7 @@ try {
                placeholder="ابحث عن ذكر… مثل: سبحان، صلِّ، حيّ"
                aria-label="ابحث عن ذكر في القائمة" autocomplete="off" />
         <div class="dhikr-list" id="dhikrList" role="listbox" aria-label="الأذكار"></div>
-        <p class="dhikr-empty" id="dhikrEmpty" hidden>لا ذكر بهذا الاسم — جرّب كلمة أخرى، أو أضفه ذكراً خاصاً بك.</p>
-        <button type="button" class="dhikr-add-btn" id="customDhikrAdd">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          أضف ذكرك الخاص
-        </button>
+        <p class="dhikr-empty" id="dhikrEmpty" hidden>لا ذكر بهذا الاسم — جرّب كلمة أخرى، أو أضفه من إعدادات المسبحة.</p>
       </div>
     </div>
     <div class="dhikr-sheet" id="tasbihSettingsSheet" role="dialog" aria-modal="true"
@@ -16039,32 +16044,6 @@ try {
 
           <div class="auto-setting-card" id="customDhikrSettingsCard">
             <p class="auto-card-head"><strong>ذكري الخاص</strong><span>إضافة وتعديل وحذف</span></p>
-            <div class="private-goal-box" id="privateGoalBox">
-              <div class="private-goal-head">
-                <strong>هدف الورد الخاص</strong>
-                <select id="privateGoalSelect" aria-label="اختر الذكر الخاص لتحديد هدفه"></select>
-              </div>
-              <div id="privateGoalControls">
-                <div class="goal-row">
-                  <div class="goal-presets" id="privateGoalTargets" role="group" aria-label="هدف الورد الخاص">
-                    <button type="button" data-private-target="33" aria-pressed="false">33</button>
-                    <button type="button" data-private-target="100" aria-pressed="false">100</button>
-                    <button type="button" data-private-target="500" aria-pressed="false">500</button>
-                    <button type="button" data-private-target="1000" aria-pressed="false">1000</button>
-                    <button type="button" data-private-target="0" aria-pressed="false">بدون حد</button>
-                  </div>
-                  <form class="goal-custom" id="privateGoalCustomForm">
-                    <input type="text" id="privateGoalCustom" inputmode="numeric"
-                           pattern="[0-9٠-٩۰-۹]*" maxlength="6" autocomplete="off"
-                           placeholder="عدد آخر"
-                           aria-label="عدد مخصص لهدف الورد الخاص — اكتب الرقم الذي تريده ثم اضغط اعتماد" />
-                    <button type="submit" title="اعتماد العدد المخصص لهدف الورد الخاص" aria-label="اعتماد العدد المخصص لهدف الورد الخاص">✓</button>
-                  </form>
-                </div>
-                <p class="goal-separation-note">تغييره لا يغيّر هدف المسبحة العام.</p>
-              </div>
-              <p class="private-goal-empty" id="privateGoalEmpty" hidden>أضف ذكراً خاصاً أولاً لتحديد هدفه هنا.</p>
-            </div>
             <div class="custom-settings-list" id="customSettingsList"></div>
             <button type="button" class="setting-action custom-settings-add" id="customSettingsAdd">أضف ذكراً خاصاً</button>
           </div>
@@ -21444,27 +21423,26 @@ function openDhikrSheet(){
   var noteInput = document.getElementById("customDhikrNoteInput");
   var customTargetChoice = 0;
   var customTargetTouched = false;
-  function paintCustomTargetChips(){
-    form.querySelectorAll("[data-custom-target]").forEach(function(btn){
-      btn.setAttribute("aria-pressed",
-        parseInt(btn.getAttribute("data-custom-target"), 10) ===
-          customTargetChoice ? "true" : "false");
-    });
+  var customTargetInputEl = document.getElementById("customDhikrTarget");
+  function readCustomTargetInput(){
+    var raw = String(customTargetInputEl.value || "")
+      .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+      .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+      .replace(/[^0-9]/g, "");
+    if (!raw) return 0;
+    var n = parseInt(raw, 10);
+    return isFinite(n) && n > 0 ? Math.min(n, 999999) : 0;
   }
-  form.querySelectorAll("[data-custom-target]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      customTargetChoice =
-        parseInt(btn.getAttribute("data-custom-target"), 10);
-      customTargetTouched = true;
-      paintCustomTargetChips();
-    });
+  customTargetInputEl.addEventListener("input", function(){
+    customTargetTouched = true;
+    customTargetChoice = readCustomTargetInput();
   });
   var editingDhikr = null;
   var deleteArmedDhikr = null;
   var deleteArmedUntil = 0;
-  /* The sheet list: every dhikr as a clean row, the current one checked;
-     the visitor's own adhkar carry edit/delete (their goal lives
-     on the tasbih screen alone) */
+  /* قائمة الأذكار للاختيار بس: الورد الخاص يظهر هنا
+     للاختيار، وإدارته كلها (إضافة وتعديل وحذف وهدف)
+     بمكان واحد في إعدادات المسبحة */
   function buildDhikrList(){
     dhikrList.innerHTML = "";
     /* Search filters the list as the participant types, matching
@@ -21522,65 +21500,6 @@ function openDhikrSheet(){
         closeDhikrSheet();
       });
       row.appendChild(main);
-      if (custom){
-        var editBtn = document.createElement("button");
-        editBtn.type = "button";
-        editBtn.className = "dhikr-row-btn";
-        editBtn.textContent = "تعديل";
-        editBtn.setAttribute("aria-label", "تعديل ذكرك: " + dhikr);
-        editBtn.addEventListener("click", function(){
-          closeDhikrSheet();
-          openCustomForm(dhikr);
-        });
-        row.appendChild(editBtn);
-        var delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "dhikr-row-btn danger";
-        delBtn.textContent = "حذف";
-        delBtn.setAttribute("aria-label", "حذف ذكرك: " + dhikr);
-        delBtn.addEventListener("click", function(){
-          if (deleteArmedDhikr !== dhikr || Date.now() > deleteArmedUntil){
-            deleteArmedDhikr = dhikr;
-            deleteArmedUntil = Date.now() + 3000;
-            buildDhikrList();
-            var armed = dhikrList.querySelector(".dhikr-row-btn.danger.armed");
-            if (armed) armed.focus();
-            setTimeout(function(){
-              if (deleteArmedDhikr === dhikr && Date.now() > deleteArmedUntil){
-                deleteArmedDhikr = null;
-                buildDhikrList();
-              }
-            }, 3100);
-            return;
-          }
-          tasbihState.custom.splice(tasbihState.custom.indexOf(dhikr), 1);
-          delete tasbihState.counts[dhikr];
-          ensureDaily();
-          delete tasbihState.daily.counts[dhikr];
-          deleteDhikrHistory(dhikr);
-          tasbihState.externalLog = tasbihState.externalLog.filter(
-            function(entry){ return entry.dhikr !== dhikr; });
-          tasbihState.customLog = tasbihState.customLog.filter(
-            function(entry){ return entry.dhikr !== dhikr; });
-          delete tasbihState.customTargets[dhikr];
-          if (tasbihState.customTargetUpdatedAt)
-            delete tasbihState.customTargetUpdatedAt[dhikr];
-          delete tasbihState.customNotes[dhikr];
-          if (tasbihState.dhikr === dhikr) tasbihState.dhikr = DHIKRS[0];
-          deleteArmedDhikr = null;
-          if (editingDhikr === dhikr) closeCustomForm();
-          buildDhikrList();
-          renderTasbih();
-          showToast("حُذف ذكرك «" + dhikr + "»");
-        });
-        if (deleteArmedDhikr === dhikr && Date.now() <= deleteArmedUntil){
-          delBtn.classList.add("armed");
-          delBtn.textContent = "متأكد؟";
-          delBtn.setAttribute("aria-label",
-            "اضغط مرة أخرى لتأكيد حذف ذكرك: " + dhikr);
-        }
-        row.appendChild(delBtn);
-      }
       dhikrList.appendChild(row);
     });
     document.getElementById("dhikrEmpty").hidden = shown !== 0;
@@ -21600,12 +21519,13 @@ function openDhikrSheet(){
         Object.prototype.hasOwnProperty.call(
           tasbihState.customTargets, editing)
       ? tasbihState.customTargets[editing] : 0;
-    paintCustomTargetChips();
+    customTargetInputEl.value = customTargetChoice > 0
+      ? String(customTargetChoice) : "";
     noteInput.value = editing
       ? (tasbihState.customNotes[editing] || "") : "";
     formNote.textContent = editing
-      ? "عدّل هدفك أو ملاحظتك إن أردت؛ بدون حد يعني بلا نسبة مخترعة."
-      : "اختر هدفك إن أردت، أو اتركه بدون حد.";
+      ? "عدّل هدفك أو ملاحظتك إن أردت؛ فراغ الهدف يعني بدون حد."
+      : "اكتب هدفك برقمك إن أردت، أو اتركه فارغاً لبدون حد.";
     input.value = editing || "";
     form.hidden = false;
     refreshAuto(); /* pause counting while editing a dhikr */
@@ -21632,10 +21552,6 @@ function openDhikrSheet(){
   });
   document.getElementById("dhikrSheetClose").addEventListener("click", closeDhikrSheet);
   document.getElementById("dhikrSheetBackdrop").addEventListener("click", closeDhikrSheet);
-  document.getElementById("customDhikrAdd").addEventListener("click", function(){
-    closeDhikrSheet();
-    openCustomForm(null);
-  });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && tasbihSettingsOpen) closeTasbihSettings();
     else if (e.key === "Escape" && dhikrSheetOpen) closeDhikrSheet();
@@ -21649,10 +21565,11 @@ function openDhikrSheet(){
       input.focus();
       return;
     }
-    /* The count comes from the ready chips above (1/3/7/10/33/
-       100); editing changes it only when a chip was tapped, so
-       a custom number set in the settings is never lost by
-       merely renaming. The optional note stays on the device */
+    /* الهدف رقم يكتبه المشارك بنفسه؛ التعديل لا يغيّره
+       إلا إذا لمس حقل الرقم، فلا يضيع هدفه بمجرد إعادة
+       التسمية. الملاحظة اختيارية وتبقى على الجهاز */
+    if (customTargetTouched)
+      customTargetChoice = readCustomTargetInput();
     var note = String(noteInput.value || "")
       .replace(/\s+/g, " ").trim().slice(0, 80);
     var existing = findDhikr(text);
@@ -21757,54 +21674,12 @@ function openDhikrSheet(){
       : "أُضيف ذكرك «" + text + "» بدون حد");
   });
   var customSettingsArmed = null;
-  var privateGoalName = "";
-  function renderPrivateGoalControls(){
-    var select = document.getElementById("privateGoalSelect");
-    var controls = document.getElementById("privateGoalControls");
-    var empty = document.getElementById("privateGoalEmpty");
-    if (!select || !controls || !empty) return;
-    if (!tasbihState.custom.length){
-      privateGoalName = "";
-      select.replaceChildren();
-      select.hidden = true;
-      controls.hidden = true;
-      empty.hidden = false;
-      return;
-    }
-    if (tasbihState.custom.indexOf(privateGoalName) === -1)
-      privateGoalName = isCustomDhikr(tasbihState.dhikr)
-        ? tasbihState.dhikr : tasbihState.custom[0];
-    select.hidden = false;
-    controls.hidden = false;
-    empty.hidden = true;
-    select.replaceChildren();
-    tasbihState.custom.forEach(function(name){
-      var option = document.createElement("option");
-      option.value = name;
-      option.textContent = name;
-      option.selected = name === privateGoalName;
-      select.appendChild(option);
-    });
-    var goal = targetForDhikr(privateGoalName);
-    document.querySelectorAll("#privateGoalTargets button")
-      .forEach(function(chip){
-        chip.setAttribute("aria-pressed",
-          parseInt(chip.getAttribute("data-private-target"), 10) === goal
-            ? "true" : "false");
-      });
-    var input = document.getElementById("privateGoalCustom");
-    if (input && document.activeElement !== input){
-      var custom = [0, 33, 100, 500, 1000].indexOf(goal) === -1;
-      input.value = custom ? String(goal) : "";
-      var row = input.closest(".goal-custom");
-      if (row) row.classList.toggle("active", custom);
-    }
-  }
-  window.renderPrivateGoalControls = renderPrivateGoalControls;
+  /* الورد الخاص بمكان واحد: إعدادات المسبحة. كل بطاقة
+     فيها الذكر وهدفه برقم يكتبه المشارك وتعديل وحذف،
+     وبلا صندوق هدف منفصل ولا بطاقات مكررة */
   function renderCustomSettings(){
     var list = document.getElementById("customSettingsList");
     if (!list) return;
-    renderPrivateGoalControls();
     list.textContent = "";
     if (!tasbihState.custom.length){
       var empty = document.createElement("p");
@@ -21824,7 +21699,7 @@ function openDhikrSheet(){
         (tasbihState.customNotes[dhikr] ? " • " + tasbihState.customNotes[dhikr] : "");
       main.append(name, meta);
       main.addEventListener("click", function(){
-        tasbihState.dhikr = dhikr; privateGoalName = dhikr;
+        tasbihState.dhikr = dhikr;
         buildDhikrList(); renderTasbih();
         saveDeviceState(); closeTasbihSettings();
       });
@@ -21856,7 +21731,51 @@ function openDhikrSheet(){
         customSettingsArmed = null; buildDhikrList(); renderCustomSettings();
         renderTasbih(); saveDeviceState(); showToast("حُذف ذكرك «" + dhikr + "»");
       });
-      row.append(main, edit, del); list.appendChild(row);
+      var goalForm = document.createElement("form");
+      goalForm.className = "custom-goal-form";
+      var goalLabel = document.createElement("label");
+      goalLabel.textContent = "هدفك";
+      var goalInput = document.createElement("input");
+      goalInput.type = "text"; goalInput.inputMode = "numeric";
+      goalInput.maxLength = 6; goalInput.autocomplete = "off";
+      goalInput.placeholder = "اكتب الرقم";
+      goalInput.value = goal > 0 ? String(goal) : "";
+      goalInput.setAttribute("aria-label",
+        "هدف الورد الخاص «" + dhikr + "» — اكتب الرقم بنفسك");
+      goalLabel.appendChild(goalInput);
+      var goalSave = document.createElement("button");
+      goalSave.type = "submit"; goalSave.className = "custom-goal-save";
+      goalSave.textContent = "اعتماد";
+      var goalNone = document.createElement("button");
+      goalNone.type = "button"; goalNone.className = "custom-goal-none";
+      goalNone.textContent = "بدون حد";
+      goalNone.addEventListener("click", function(){
+        if (!setPrivateGoal(dhikr, 0)) return;
+        buildDhikrList(); renderCustomSettings(); renderTasbih();
+        refreshAuto(); saveDeviceState();
+        showToast("صار الورد الخاص «" + dhikr + "» بدون حد");
+        scheduleTasbihSettingsAutoClose();
+      });
+      goalForm.addEventListener("submit", function(e){
+        e.preventDefault();
+        var raw = String(goalInput.value || "")
+          .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+          .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+          .replace(/[^0-9]/g, "");
+        var chosen = parseInt(raw, 10);
+        if (!raw || !isFinite(chosen) || chosen < 1){
+          showToast("اكتب رقم هدفك بنفسك، أو اضغط «بدون حد»");
+          goalInput.focus(); return;
+        }
+        if (chosen > 999999) chosen = 999999;
+        if (!setPrivateGoal(dhikr, chosen)) return;
+        buildDhikrList(); renderCustomSettings(); renderTasbih();
+        refreshAuto(); saveDeviceState();
+        showToast("صار هدف الورد الخاص «" + dhikr + "» " + chosen);
+        scheduleTasbihSettingsAutoClose();
+      });
+      goalForm.append(goalLabel, goalSave, goalNone);
+      row.append(main, edit, del, goalForm); list.appendChild(row);
     });
   }
   window.renderCustomDhikrSettings = renderCustomSettings;
@@ -21913,63 +21832,6 @@ function openDhikrSheet(){
       refreshAuto();
       saveDeviceState();
       showToast("صار هدف المسبحة العام " + chosen);
-      input.blur();
-      scheduleTasbihSettingsAutoClose();
-    });
-  document.getElementById("privateGoalSelect")
-    .addEventListener("change", function(){
-      privateGoalName = this.value;
-      renderPrivateGoalControls();
-    });
-  document.querySelectorAll("#privateGoalTargets button")
-    .forEach(function(chip){
-      chip.addEventListener("click", function(){
-        var chosen = parseInt(
-          chip.getAttribute("data-private-target"), 10);
-        if (!setPrivateGoal(privateGoalName, chosen)) return;
-        document.getElementById("privateGoalCustom").value = "";
-        buildDhikrList();
-        renderTasbih();
-        renderCustomSettings();
-        refreshAuto();
-        saveDeviceState();
-        showToast(chosen > 0
-          ? "صار هدف الورد الخاص «" + privateGoalName + "» " + chosen
-          : "صار الورد الخاص «" + privateGoalName + "» بدون حد");
-        scheduleTasbihSettingsAutoClose();
-      });
-    });
-  document.getElementById("privateGoalCustomForm")
-    .addEventListener("submit", function(e){
-      e.preventDefault();
-      var input = document.getElementById("privateGoalCustom");
-      var raw = String(input.value || "")
-        .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
-        .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
-        .replace(/[^0-9]/g, "");
-      if (!raw){
-        renderPrivateGoalControls();
-        saveDeviceState();
-        showToast("هدف الورد الخاص محفوظ كما اخترته ✓");
-        input.blur();
-        scheduleTasbihSettingsAutoClose();
-        return;
-      }
-      var chosen = parseInt(raw, 10);
-      if (!isFinite(chosen) || chosen < 1){
-        showToast("اكتب عدداً صحيحاً أكبر من صفر");
-        input.focus();
-        return;
-      }
-      if (chosen > 999999) chosen = 999999;
-      if (!setPrivateGoal(privateGoalName, chosen)) return;
-      input.value = String(chosen);
-      buildDhikrList();
-      renderTasbih();
-      renderCustomSettings();
-      refreshAuto();
-      saveDeviceState();
-      showToast("صار هدف الورد الخاص «" + privateGoalName + "» " + chosen);
       input.blur();
       scheduleTasbihSettingsAutoClose();
     });
@@ -26436,13 +26298,11 @@ function renderAccount(){
     if (!headPhoto) bottomImg.removeAttribute("src");
   }
   if (bottomInitial){
-    var bottomName = participantUser ? participantProfileName() : "";
-    bottomInitial.hidden = !!headPhoto || !bottomName;
-    bottomInitial.textContent = bottomName ? bottomName.charAt(0) : "";
+    bottomInitial.hidden = true;
+    bottomInitial.textContent = "";
   }
   if (bottomIcon)
-    bottomIcon.hidden = !!headPhoto ||
-      !!(participantUser && participantProfileName());
+    bottomIcon.hidden = !!headPhoto;
   var profileLogout = accountEl("profileLogoutBtn");
   if (profileLogout) profileLogout.hidden = !participantUser;
   var benefitBoard = accountEl("accountBenefitLeaderboard");
@@ -29792,12 +29652,33 @@ function renderMessagesPage(){
     dateEl.textContent = sheikhDateText(item.at);
     var metaEl = document.createElement("span");
     metaEl.className = "message-inbox-meta";
+    var senderEl = document.createElement("span");
+    senderEl.className = "message-inbox-sender";
+    senderEl.textContent = messageSenderLabel(item);
+    metaEl.appendChild(senderEl);
+    if (item.broadcast || item.welcome || isNewReply){
+      var chipEl = document.createElement("span");
+      chipEl.className = "message-inbox-chip";
+      chipEl.textContent = item.welcome ? "ترحيب"
+        : item.broadcast ? "رسالة جماعية" : "رد جديد";
+      metaEl.appendChild(chipEl);
+    }
+    /* المقتطف سطر واحد وبلا تكرار: إذا العنوان مأخوذ من
+       نص الرسالة نفسه فلا يعاد النص تحته */
     var excerpt = String(item.text || "").replace(/\s+/g, " ").trim();
-    metaEl.textContent = messageSenderLabel(item) +
-      (item.broadcast ? " • رسالة جماعية" : "") +
-      (item.welcome ? " • ترحيب" : "") +
-      (excerpt ? ": " + excerpt
-        : item.images && item.images.length ? ": صورة مرفقة" : "");
+    var shownTitle = messageDisplayTitle(item);
+    if (excerpt && (excerpt === shownTitle ||
+        excerpt.indexOf(shownTitle.replace(/…$/, "")) === 0))
+      excerpt = "";
+    if (!excerpt && item.images && item.images.length &&
+        shownTitle !== "صورة مرفقة")
+      excerpt = "صورة مرفقة";
+    if (excerpt){
+      var excerptEl = document.createElement("span");
+      excerptEl.className = "message-inbox-excerpt";
+      excerptEl.textContent = excerpt;
+      metaEl.appendChild(excerptEl);
+    }
     row.appendChild(titleEl);
     row.appendChild(dateEl);
     row.appendChild(metaEl);
