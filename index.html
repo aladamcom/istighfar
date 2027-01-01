@@ -14387,6 +14387,108 @@ try {
   html[data-theme="dark"] #view-stats .s2-card.weakest .s2-count b{color:#e8a37a}
   @media (prefers-reduced-motion:reduce){
     #view-stats .s2-fill,#view-stats .s2-private-fill{transition:none}}
+
+  /* تعديلات احمد 2027-01-01: بطاقات إحصائيات تدخل لاختصاصها،
+     صورة المشارك بالشريط، وملف ورسائل خفيفة بلا عجقة */
+  #view-stats .s2-card{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #view-stats .s2-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  #view-stats .s2-card:active{transform:scale(.985)}
+  .bottom-tab-profile .bottom-profile-avatar{
+    width:29px;height:29px;border-radius:50%;flex:none;display:grid;
+    place-items:center;overflow:hidden;background:var(--mint);
+    color:var(--green-deep);border:2px solid transparent;
+    font-size:.82rem;font-weight:900;line-height:1}
+  .bottom-tab-profile .bottom-profile-avatar img{
+    width:100%;height:100%;object-fit:cover;display:block}
+  .bottom-tab-profile .bottom-profile-avatar svg{width:19px;height:19px}
+  .bottom-tab-profile[aria-current="page"] .bottom-profile-avatar{
+    border-color:var(--green)}
+  html[data-theme="dark"] .bottom-tab-profile .bottom-profile-avatar{
+    background:#1a2f23;color:#7fd6a8}
+  #settingsAccountCard.is-signed-in{cursor:pointer}
+  .account-open-chevron{
+    flex:none;color:var(--muted);font-size:1.45rem;font-weight:900;
+    line-height:1;padding-inline-start:2px}
+  .account-open-chevron[hidden]{display:none!important}
+  .account-group .account-actions{grid-template-columns:1fr!important}
+  .message-title-input{
+    width:100%;box-sizing:border-box;border:1.5px solid var(--tint-border);
+    border-radius:14px;background:var(--card-bg);color:var(--ink);
+    font:inherit;font-weight:800;padding:10px 12px;min-height:46px}
+  .message-title-input:focus{outline:2px solid rgba(21,154,76,.4);
+    outline-offset:1px;border-color:var(--green-bright)}
+  html[data-theme="dark"] .message-title-input{
+    background:#0e1a13;border-color:#2c4636;color:#e9f2ec}
+  .messages-list{display:grid;gap:0;border:1.5px solid var(--line);
+    border-radius:18px;overflow:hidden;background:var(--card-bg)}
+  .message-inbox-row{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;
+    width:100%;box-sizing:border-box;text-align:start;border:0;
+    border-top:1px solid var(--line);background:transparent;color:var(--ink);
+    font:inherit;padding:11px 13px;cursor:pointer;min-height:58px;
+    -webkit-tap-highlight-color:transparent}
+  .message-inbox-row:first-child{border-top:0}
+  .message-inbox-row:active{background:var(--tint)}
+  .message-inbox-row.is-unread{background:color-mix(in srgb,var(--gold-soft) 42%,var(--card-bg))}
+  .message-inbox-title{
+    min-width:0;font-weight:900;color:var(--green-deep);line-height:1.55;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .message-inbox-date{
+    color:var(--muted);font-size:.76rem;font-weight:700;line-height:1.7;
+    white-space:nowrap}
+  .message-inbox-meta{
+    grid-column:1/-1;min-width:0;color:var(--muted);font-size:.82rem;
+    font-weight:700;line-height:1.55;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis}
+  .message-unread-dot{
+    display:inline-block;width:8px;height:8px;border-radius:50%;
+    background:var(--gold);margin-inline-end:6px;vertical-align:middle}
+  .message-detail{display:grid;gap:10px;min-width:0}
+  .message-detail[hidden]{display:none!important}
+  .message-detail-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .message-detail-actions .setting-action{flex:1 1 130px;min-height:44px}
+  .message-detail-title{
+    margin:0;color:var(--green-deep);font-size:1.08rem;line-height:1.6;
+    overflow-wrap:anywhere}
+  @media (max-width:380px){
+    .message-inbox-row{padding-inline:10px}
+    .message-inbox-date{font-size:.72rem}
+    .bottom-tab-profile .bottom-profile-avatar{width:27px;height:27px}
+  }
+
+  /* روابط الصفحات الرسمية: سطر أيقونات واحد خفيف،
+     ورقم النسخة أسفل الإعدادات */
+  .official-links{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    flex-wrap:nowrap;padding:10px 4px 4px;min-width:0}
+  .official-link{
+    width:44px;height:44px;flex:0 1 44px;border-radius:50%;
+    display:grid;place-items:center;text-decoration:none;
+    border:1.5px solid var(--line);background:var(--card-bg);
+    color:var(--green-deep);-webkit-tap-highlight-color:transparent}
+  .official-link:active{transform:scale(.96)}
+  .official-link svg{width:22px;height:22px;display:block}
+  .official-link.wa{color:#128c4a;background:#e9f8ef}
+  .official-link.tg{color:#1976a8;background:#e1f0fb}
+  .official-link.contact{color:var(--green-deep);background:var(--mint);
+    font:inherit;cursor:pointer;padding:0}
+  html[data-theme="dark"] .official-link{border-color:#26382e}
+  html[data-theme="dark"] .official-link.wa{background:#10251a;color:#5ed598}
+  html[data-theme="dark"] .official-link.tg{background:#10202c;color:#6fc3ee}
+  html[data-theme="dark"] .official-link.contact{background:#16241c;color:#a9e6c4}
+  .settings-version{
+    margin:14px 0 2px;text-align:center;color:var(--muted);
+    font-size:.82rem;font-weight:800;line-height:1.6}
+  .settings-version bdi{font-weight:900;color:var(--green-deep)}
+  @media (max-width:360px){
+    .official-links{gap:8px}
+    .official-link{width:42px;height:42px;flex-basis:42px}
+  }
+
+  .profile-actions-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .profile-actions-grid>*{min-width:0}
+  .profile-actions-grid .setting-action{
+    padding-inline:6px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -14948,7 +15050,7 @@ try {
         </section>
 
         <div class="s2-grid">
-          <section class="s2-card" aria-label="الورد اليومي">
+          <section class="s2-card" id="s2DailyCard" role="button" tabindex="0" aria-label="الورد اليومي — اضغط لفتح ورد اليوم">
             <span class="s2-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.2-2.3-7-2.3v14c2.8 0 5.2.7 7 2.3 1.8-1.6 4.2-2.3 7-2.3v-14c-2.8 0-5.2.7-7 2.3Z"/><path d="M12 6v14"/></svg>
             </span>
@@ -14957,7 +15059,7 @@ try {
             <span class="s2-track"><span class="s2-fill" id="s2DailyFill"></span></span>
           </section>
 
-          <section class="s2-card" aria-label="الورد اللطيف صباحاً ومساءً">
+          <section class="s2-card" id="s2LatifCard" role="button" tabindex="0" aria-label="الورد اللطيف — اضغط لفتحه">
             <span class="s2-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.8v1.6M1.8 8h1.6M3.6 3.6l1.1 1.1M12.4 3.6l-1.1 1.1"/><path d="M20.5 15.5A6.5 6.5 0 1 1 12 8a5.2 5.2 0 0 0 8.5 7.5Z"/></svg>
             </span>
@@ -14966,7 +15068,7 @@ try {
             <span class="s2-track"><span class="s2-fill gold" id="s2LatifFill"></span></span>
           </section>
 
-          <section class="s2-card" id="s2TasbihCard" aria-label="المسبحة">
+          <section class="s2-card" id="s2TasbihCard" role="button" tabindex="0" aria-label="المسبحة — اضغط لفتحها">
             <span class="s2-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="6.4" stroke-dasharray="0.1 3.9" stroke-width="3"/><circle cx="12" cy="18.6" r="1.7" fill="currentColor" stroke="none"/><path d="M12 20.3v2"/></svg>
             </span>
@@ -14976,7 +15078,7 @@ try {
             <span class="s2-track"><span class="s2-fill" id="s2TasbihFill"></span></span>
           </section>
 
-          <section class="s2-card" id="s2CustomCard" aria-label="الورد الخاص">
+          <section class="s2-card" id="s2CustomCard" role="button" tabindex="0" aria-label="الورد الخاص — اضغط لفتح أورادك الخاصة">
             <span class="s2-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>
             </span>
@@ -14992,12 +15094,6 @@ try {
           <div class="s2-chart" id="s2Chart"></div>
         </section>
 
-        <section class="s2-panel" aria-label="أورادي الخاصة">
-          <h3>أورادي الخاصة</h3>
-          <div id="s2PrivateLines"></div>
-          <h4 class="participant-sessions-head">سجل جلسات الورد الخاص</h4>
-          <div id="statsCustomSessions"></div>
-        </section>
 
         <button type="button" class="leaderboard-entry" id="statsLeaderboardBtn">
           <span class="leaderboard-entry-icon" aria-hidden="true">
@@ -15122,6 +15218,12 @@ try {
                  aria-label="اكتب رسالتك للأدمن">
           <h3>اكتب رسالتك</h3>
           <div class="field">
+            <label for="messageTitleInput">عنوان الرسالة</label>
+            <input type="text" class="message-title-input"
+                   id="messageTitleInput" maxlength="80"
+                   placeholder="عنوان قصير لرسالتك">
+          </div>
+          <div class="field">
             <label for="messageInput">رسالتك للأدمن</label>
             <textarea id="messageInput" maxlength="1000"
                       placeholder="السلام عليكم، أكتب رسالتك هنا أو أرفق صورة…"></textarea>
@@ -15154,15 +15256,21 @@ try {
              aria-live="polite"></p>
         </section>
         <div class="sheikh-section-head" id="messagesListHead" hidden>
-          <h3 id="messagesListTitle">رسائلك المرسلة</h3>
-          <button type="button" class="sheikh-refresh"
-                  id="messagesRefreshBtn">تحديث</button>
+          <h3 id="messagesListTitle">رسائلي</h3>
         </div>
+        <section class="message-detail" id="messageDetail" hidden
+                 aria-label="تفاصيل الرسالة">
+          <div class="message-detail-actions">
+            <button type="button" class="setting-action"
+                    id="messageDetailBackBtn">رجوع للرسائل</button>
+            <button type="button" class="setting-action"
+                    id="messageDetailReplyBtn">رد على الأدمن</button>
+          </div>
+          <div id="messageDetailBody"></div>
+        </section>
         <p class="messages-empty" id="messagesEmpty" role="status"
            aria-live="polite" hidden></p>
         <div class="messages-list" id="messagesList" hidden></div>
-        <button type="button" class="setting-action leaderboard-refresh"
-                id="messagesMarkAllBtn" hidden>علّم كل الرسائل كمقروءة</button>
       </div>
     </div>
   </section>
@@ -15396,7 +15504,7 @@ try {
       </div>
       <div class="settings-list">
         <h3 class="settings-head">حسابي والمزامنة</h3>
-        <div class="setting-card settings-group account-group">
+        <div class="setting-card settings-group account-group" id="settingsAccountCard">
           <div class="setting-row-card setting-group-row account-row">
             <span class="setting-icon account-icon" id="accountAvatar" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.4-5.2 7-5.2s6.2 1.8 7 5.2"/></svg>
@@ -15411,6 +15519,8 @@ try {
               <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
               <span>الدخول بجوجل</span>
             </button>
+            <span class="account-open-chevron" id="accountOpenChevron"
+                  aria-hidden="true" hidden>‹</span>
           </div>
 <div class="privacy-consent" data-privacy-consent-row hidden>
             <input type="checkbox" class="privacy-consent-check"
@@ -15470,12 +15580,8 @@ try {
              aria-live="polite" hidden></p>
           <div class="account-actions" id="accountActions" hidden>
             <button type="button" class="setting-action"
-                    id="accountSyncBtn">زامن الآن</button>
-            <button type="button" class="setting-action"
                     id="accountLogoutBtn">تسجيل الخروج</button>
           </div>
-          <button type="button" class="setting-action account-profile-open"
-                  id="settingsProfileBtn" hidden>ملفي الشخصي وإحصائياتي</button>
         </div>
 
         <h3 class="settings-head">المظهر</h3>
@@ -15544,14 +15650,18 @@ try {
             <p><strong>آيفون (سفاري):</strong> اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</p>
           </div>
         </div>
-        <div class="compact-links" aria-label="روابط وتواصل">
-          <a class="compact-link-btn wa" href="https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800" rel="noopener" aria-label="قناة واتساب — اضغط للفتح"><span class="compact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></span><span>قناة واتساب</span></a>
-          <a class="compact-link-btn tg" href="https://t.me/istighfer" rel="noopener" aria-label="تيليغرام — اضغط للفتح"><span class="compact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.6Z"/></svg></span><span>تيليغرام</span></a>
-          <button type="button" class="compact-link-btn contact" id="contactAdminBtn" aria-label="تواصل معي — رسالة للأدمن">
-            <span class="compact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5a2 2 0 0 1-2 2H8l-4.5 4v-13A2 2 0 0 1 5.5 5.5h13.5a2 2 0 0 1 2 2Z"/></svg></span>
-            <span>تواصل معي</span>
-          </button>
-        </div>
+        <!-- روابط الصفحات الرسمية الموجودة أصلاً، أيقونات
+             بسطر واحد. لا رابط رسمي محفوظ ليوتيوب أو
+             انستغرام أو فيسبوك أو X بعد، فلا زر وهمي لها -->
+        <nav class="official-links" aria-label="الصفحات الرسمية والتواصل">
+          <a class="official-link wa" href="https://whatsapp.com/channel/0029VaCg1kL2P59oCsrUo800" rel="noopener"
+             aria-label="قناة واتساب الرسمية" title="قناة واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
+          <a class="official-link tg" href="https://t.me/istighfer" rel="noopener"
+             aria-label="قناة تيليغرام الرسمية" title="تيليغرام"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.6Z"/></svg></a>
+          <button type="button" class="official-link contact"
+                  id="contactAdminBtn" aria-label="تواصل معي — رسالة للأدمن"
+                  title="تواصل معي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5a2 2 0 0 1-2 2H8l-4.5 4v-13A2 2 0 0 1 5.5 5.5h13.5a2 2 0 0 1 2 2Z"/></svg></button>
+        </nav>
         </div>
         <div class="setting-card setting-about-card">
           <span class="setting-icon" aria-hidden="true">
@@ -15559,6 +15669,10 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق -->
+        <p class="settings-version" id="settingsVersion">
+          نسخة الصفحة <bdi>1.0.0</bdi>
+        </p>
       </div>
     </div>
   </section>
@@ -15671,41 +15785,9 @@ try {
           </div>
           <button type="button" class="setting-action account-board-open"
                   id="accountLeaderboardBtn">افتح لوحة المنافسة</button>
-          <div class="account-board-row" id="accountAutoSyncRow" hidden>
-            <span class="account-board-text">
-              <strong>المزامنة التلقائية</strong>
-              <small id="accountAutoSyncSub">تُحفظ تغييراتك بحسابك
-                أثناء استعمالك، دون ضغط «زامن الآن».</small>
-            </span>
-            <button type="button" class="auto-enable-switch"
-                    id="accountAutoSyncSwitch" role="switch"
-                    aria-checked="true"
-                    aria-label="المزامنة التلقائية"><i></i></button>
-          </div>
           </div>
         </section>
 
-        <section class="profile-group-card" aria-label="تصنيفات شغلي">
-          <h3 class="profile-group-title">شغلي</h3>
-          <div class="profile-category-list">
-            <button type="button" data-profile-stat-category>
-              <span>الورد اليومي</span>
-              <small>أنجز اليوم · أيام الالتزام · السلسلة</small>
-            </button>
-            <button type="button" data-profile-stat-category>
-              <span>الورد اللطيف</span>
-              <small>صباحاً ومساءً · أنجز اليوم · أيام الالتزام · السلسلة</small>
-            </button>
-            <button type="button" data-profile-stat-category>
-              <span>المسبحة</span>
-              <small>عدّ اليوم · هدف المشارك · النسبة على الهدف</small>
-            </button>
-            <button type="button" data-profile-stat-category>
-              <span>الورد الخاص</span>
-              <small>عدّ اليوم · هدف المشارك · النسبة على الهدف · سجل الجلسات</small>
-            </button>
-          </div>
-        </section>
 
         <section class="profile-group-card" aria-label="الخصوصية والحساب">
           <h3 class="profile-group-title">الخصوصية والحساب</h3>
@@ -16270,6 +16352,14 @@ try {
       <svg aria-hidden="true"><use href="#icon-tasbih"/></svg>
       <span class="tab-label">مسبحة</span><span class="tab-dot" aria-hidden="true"></span>
     </button>
+    <button type="button" class="bottom-tab bottom-tab-profile" data-section="profile" aria-label="ملفي الشخصي" title="ملفي الشخصي">
+      <span class="bottom-profile-avatar" id="bottomProfileAvatar" aria-hidden="true">
+        <svg id="bottomProfileIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.4-5.2 7-5.2s6.2 1.8 7 5.2"/></svg>
+        <span id="bottomProfileInitial" hidden></span>
+        <img id="bottomProfileImg" alt="" hidden>
+      </span>
+      <span class="tab-label">ملفي</span><span class="tab-dot" aria-hidden="true"></span>
+    </button>
   </div>
 </nav>
 
@@ -16290,8 +16380,7 @@ try {
     <h4>عند إنشاء الحساب والدخول بجوجل</h4>
     <p>الدخول بجوجل اختياري، وبموافقتك على هذه السياسة
       وإتمام الدخول يُنشأ حسابك. الحفظ السحابي والمزامنة
-      يعملان تلقائياً ما لم توقف المزامنة التلقائية من
-      إعدادات حسابك: إحصائياتك وإعداداتك وأذكارك الخاصة
+      يعملان تلقائياً: إحصائياتك وإعداداتك وأذكارك الخاصة
       وسجل جلساتها بالتاريخ والوقت والعدد محفوظة بحسابك
       وتسترجعها على أي جهاز تدخل منه.</p>
     <h4>ما يظهر للأدمن</h4>
@@ -18799,9 +18888,9 @@ var SECTION_TITLES = {
 var VIEW_SECTION = {
   home: "home", istighfar: "istighfar", day: "istighfar",
   tasbih: "tasbih", settings: "settings",
-  stats: "settings", profile: "settings",
+  stats: "profile", profile: "profile",
   leaderboard: "home", qibla: "home",
-  sheikh: "home", article: "home", messages: "settings",
+  sheikh: "home", article: "home", messages: "profile",
   adhkar: "home", prayer: "home"
 };
 
@@ -21499,7 +21588,6 @@ function openDhikrSheet(){
   document.getElementById("dhikrSearch")
     .addEventListener("input", buildDhikrList);
   function openCustomForm(editing){
-    closeExternalForm();
     editingDhikr = editing;
     formLabel.textContent = editing ? "عدّل ذكرك الخاص" : "أضف ذكرك الخاص";
     saveBtn.textContent = editing ? "حفظ التعديل ✓" : "حفظ الذكر ✓";
@@ -21551,7 +21639,7 @@ function openDhikrSheet(){
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && tasbihSettingsOpen) closeTasbihSettings();
     else if (e.key === "Escape" && dhikrSheetOpen) closeDhikrSheet();
-    else if (e.key === "Escape" && !extForm.hidden) closeExternalForm();
+    else if (e.key === "Escape" && !form.hidden) closeCustomForm();
   });
   form.addEventListener("submit", function(event){
     event.preventDefault();
@@ -22455,8 +22543,9 @@ function statsDayWord(n){
     : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً";
 }
 /* إحصائيات شكل 2: مجموع اليوم (المسبحة + الورد الخاص فقط)،
-   أربع بطاقات، الرسم الأسبوعي، وسطر بكل ورد خاص وسجل
-   جلساته تحت الرسم. نفس البيانات والحسابات كما كانت */
+   أربع بطاقات كلٌّ تدخل على اختصاصها، والرسم الأسبوعي وحده
+   تحتها — بلا أوراد خاصة ولا سجل جلسات هنا. نفس البيانات
+   والحسابات كما كانت */
 function renderStats(){
   var byDate = statsSplitByDate();
   var sums = statsCalendarSums(byDate);
@@ -22527,11 +22616,6 @@ function renderStats(){
      today: sums.custom.today, goal: customGoal,
      pct: customGoal > 0 ? customGoalToday / customGoal * 100 : null}
   ];
-  var weakest = null;
-  counts.forEach(function(item){
-    if (item.pct === null || item.pct >= 100) return;
-    if (!weakest || item.pct < weakest.pct) weakest = item;
-  });
   counts.forEach(function(item){
     var el = document.getElementById(item.count);
     el.textContent = "";
@@ -22542,9 +22626,9 @@ function renderStats(){
       ? " من " + homeStatNumber(item.goal) : " • بدون هدف"));
     document.getElementById(item.fill).style.width =
       (item.pct === null ? 0 : Math.min(100, item.pct)) + "%";
-    var isWeakest = weakest && item.card === weakest.card;
-    document.getElementById(item.card).classList.toggle("weakest", !!isWeakest);
-    document.getElementById(item.badge).hidden = !isWeakest;
+    var needsAttention = item.pct !== null && item.pct < 50;
+    document.getElementById(item.card).classList.toggle("weakest", needsAttention);
+    document.getElementById(item.badge).hidden = !needsAttention;
   });
 
   /* الرسم الأسبوعي: عمود لكل يوم من هذا الأسبوع
@@ -22587,47 +22671,43 @@ function renderStats(){
     chart.appendChild(el);
   });
 
-  /* سطر بكل ورد خاص وخط تقدمه اليوم، وسجل جلساته */
-  var lines = document.getElementById("s2PrivateLines");
-  lines.textContent = "";
-  if (!(tasbihState.custom || []).length){
-    var empty = document.createElement("p");
-    empty.className = "profile-session-empty";
-    empty.textContent =
-      "أضف ذكرك الخاص من إعدادات المسبحة، وسيظهر هنا بسطر وخط تقدم.";
-    lines.appendChild(empty);
-  }
-  var fills = [];
-  (tasbihState.custom || []).forEach(function(name){
-    var count = tasbihState.daily.counts[name] || 0;
-    var goal = targetForDhikr(name);
-    var row = document.createElement("div");
-    row.className = "s2-private-line";
-    var head = document.createElement("div");
-    head.className = "s2-private-head";
-    var nameEl = document.createElement("span"); nameEl.textContent = name;
-    var countEl = document.createElement("span");
-    countEl.textContent = goal > 0
-      ? homeStatNumber(count) + " من " + homeStatNumber(goal)
-      : homeStatNumber(count) + " • بدون هدف";
-    head.appendChild(nameEl); head.appendChild(countEl);
-    var track = document.createElement("span");
-    track.className = "s2-private-track";
-    var fill = document.createElement("span");
-    fill.className = "s2-private-fill";
-    track.appendChild(fill);
-    row.appendChild(head); row.appendChild(track);
-    lines.appendChild(row);
-    fills.push({fill: fill,
-      pct: goal > 0 ? Math.min(100, count / goal * 100) : 0});
-  });
-  requestAnimationFrame(function(){
-    fills.forEach(function(item){ item.fill.style.width = item.pct + "%"; });
-  });
-  if (typeof renderCustomSessions === "function")
-    renderCustomSessions();
 }
 
+
+/* بطاقات الإحصائيات الأربع تدخل كلٌّ على اختصاصها */
+(function(){
+  function bindStatCard(id, open){
+    var card = document.getElementById(id);
+    if (!card) return;
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", function(e){
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault(); open();
+    });
+  }
+  bindStatCard("s2DailyCard", function(){
+    var todayKey = DAY_KEYS[new Date().getDay()];
+    var done = typeof wirdProgressToday === "function" &&
+      wirdProgressToday().done;
+    openDay(todayKey);
+    if (done && typeof readMode !== "undefined" && readMode === "cards"){
+      wirdDeckGo(0, -1);
+      setTimeout(function(){ ensureDeckVisible("grid"); }, 60);
+    }
+  });
+  bindStatCard("s2LatifCard", function(){ pushView("adhkar"); });
+  bindStatCard("s2TasbihCard", function(){ pushView("tasbih"); });
+  bindStatCard("s2CustomCard", function(){
+    pushView("tasbih");
+    if (typeof openTasbihSettings === "function"){
+      openTasbihSettings();
+      var box = document.getElementById("customDhikrSettingsCard");
+      if (box) setTimeout(function(){
+        box.scrollIntoView({block: "start"});
+      }, 60);
+    }
+  });
+})();
 document.getElementById("incompleteResume").addEventListener("click", function(){
   var cards = document.querySelectorAll("#grid .card");
   for (var i = 0; i < cards.length; i++){
@@ -26272,14 +26352,28 @@ function renderAccount(){
   var actions = accountEl("accountActions");
   if (!title || !sub || !loginBtn || !actions) return;
   var consentGiven = renderPrivacyConsent();
+  var settingsCard = accountEl("settingsAccountCard");
+  if (settingsCard){
+    settingsCard.classList.toggle("is-signed-in", !!participantUser);
+    if (participantUser){
+      settingsCard.setAttribute("role", "button");
+      settingsCard.setAttribute("tabindex", "0");
+      settingsCard.setAttribute("aria-label",
+        "ملفي الشخصي — اضغط للدخول");
+    } else {
+      settingsCard.removeAttribute("role");
+      settingsCard.removeAttribute("tabindex");
+      settingsCard.removeAttribute("aria-label");
+    }
+  }
+  var accountChevron = accountEl("accountOpenChevron");
+  if (accountChevron) accountChevron.hidden = !participantUser;
   if (participantUser){
     title.textContent = participantProfileName() || "حسابك متصل";
     sub.textContent = participantUser.email || "متصل بحساب جوجل";
     sub.classList.toggle("is-email", !!participantUser.email);
     loginBtn.hidden = true;
     actions.hidden = false;
-    var profileBtnIn = accountEl("settingsProfileBtn");
-    if (profileBtnIn) profileBtnIn.hidden = false;
     /* مسجّل أصلاً: موافقته محفوظة فلا تُطلب كل دخول */
     if (!consentGiven) setPrivacyConsent(true);
   } else {
@@ -26288,8 +26382,6 @@ function renderAccount(){
     sub.classList.remove("is-email");
     loginBtn.hidden = false;
     actions.hidden = true;
-    var profileBtnOut = accountEl("settingsProfileBtn");
-    if (profileBtnOut) profileBtnOut.hidden = true;
   }
   /* ترويسة مختصرة: الدولة وآخر مزامنة بسطر هادئ واحد،
      وبلا أرقام — أرقامه في الإحصائية */
@@ -26334,25 +26426,29 @@ function renderAccount(){
     profileInitial.textContent = profileName && profileName.textContent
       ? profileName.textContent.charAt(0) : "؟";
   }
+  var bottomImg = accountEl("bottomProfileImg");
+  var bottomInitial = accountEl("bottomProfileInitial");
+  var bottomIcon = accountEl("bottomProfileIcon");
+  if (bottomImg){
+    bottomImg.hidden = !headPhoto;
+    if (headPhoto && bottomImg.getAttribute("src") !== headPhoto)
+      bottomImg.src = headPhoto;
+    if (!headPhoto) bottomImg.removeAttribute("src");
+  }
+  if (bottomInitial){
+    var bottomName = participantUser ? participantProfileName() : "";
+    bottomInitial.hidden = !!headPhoto || !bottomName;
+    bottomInitial.textContent = bottomName ? bottomName.charAt(0) : "";
+  }
+  if (bottomIcon)
+    bottomIcon.hidden = !!headPhoto ||
+      !!(participantUser && participantProfileName());
   var profileLogout = accountEl("profileLogoutBtn");
   if (profileLogout) profileLogout.hidden = !participantUser;
   var benefitBoard = accountEl("accountBenefitLeaderboard");
   if (benefitBoard) benefitBoard.hidden = !leaderboardEnabled;
   var deleteRow = accountEl("accountDeleteRow");
   if (deleteRow) deleteRow.hidden = !participantUser;
-  var autoRow = accountEl("accountAutoSyncRow");
-  var autoSwitch = accountEl("accountAutoSyncSwitch");
-  var autoSub = accountEl("accountAutoSyncSub");
-  if (autoRow) autoRow.hidden = !participantUser;
-  if (autoSwitch){
-    autoSwitch.setAttribute("aria-checked",
-      participantAutoSyncOn() ? "true" : "false");
-    autoSwitch.disabled = !participantUser;
-  }
-  if (autoSub)
-    autoSub.textContent = participantAutoSyncOn()
-      ? "تُحفظ تغييراتك بحسابك أثناء استعمالك."
-      : "متوقفة — زامن يدوياً بزر «زامن الآن» متى شئت.";
   /* المزايا العملية: دعوة لغير الداخلين، ومفعّلة للداخلين */
   var benefits = accountEl("accountBenefits");
   var benefitsHead = accountEl("accountBenefitsHead");
@@ -26408,7 +26504,7 @@ function renderAccount(){
       : participantLeaderboardOptIn
         ? "أنت ظاهر باسمك ودولتك ومجموعك، دون بريدك ورقمك."
         : "بسماحك يظهر اسمك ودولتك ومجموعك وترتيبك، دون بريدك ورقمك.";
-  ["accountSyncBtn", "accountLogoutBtn", "profileLogoutBtn",
+  ["accountLogoutBtn", "profileLogoutBtn",
    "accountDeleteBtn"].forEach(function(id){
     var btn = accountEl(id);
     if (btn) btn.disabled = participantBusy;
@@ -28138,13 +28234,9 @@ function syncParticipantStats(force){
   participantSyncPromise = promise;
   return promise;
 }
-/* المزامنة التلقائية مفتاح حقيقي على هذا الجهاز: إيقافه
-   يوقف الجدولة والدورية وعند إخفاء الصفحة، و«زامن الآن»
-   اليدوي يبقى يعمل دائماً */
-function participantAutoSyncOn(){
-  try { return deviceState.participantAutoSync !== false; }
-  catch(e){ return true; }
-}
+/* المزامنة التلقائية تعمل دائماً بلا مفتاح ظاهر وبلا زر
+   يدوي (احمد: «خليها تلقائي بدون اظهارها») */
+function participantAutoSyncOn(){ return true; }
 function scheduleParticipantSync(){
   if (!participantAutoSyncOn()) return;
   if (!participantUser || !participantDb || participantSuppressSync ||
@@ -28985,15 +29077,6 @@ accountEl("signinStripClose").addEventListener("click", function(){
   saveDeviceState();
   renderAccount();
 });
-accountEl("accountSyncBtn").addEventListener("click", function(){
-  if (participantBusy || !participantUser) return;
-  participantSuppressSync = false;
-  participantSuppressedUid = "";
-  setAccountBusy(true);
-  syncParticipantStats(true).then(function(){
-    setAccountBusy(false);
-  });
-});
 accountEl("accountLogoutBtn").addEventListener("click", function(){
   if (participantBusy || !participantUser || !participantAuth) return;
   participantLeaving = true;
@@ -29084,17 +29167,6 @@ window.addEventListener("pagehide", function(){
   }
 });
 setInterval(scheduleParticipantSync, 60000);
-accountEl("accountAutoSyncSwitch")
-  .addEventListener("click", function(){
-    deviceState.participantAutoSync = !participantAutoSyncOn();
-    saveDeviceState();
-    if (!participantAutoSyncOn() && participantSyncTimer){
-      clearTimeout(participantSyncTimer);
-      participantSyncTimer = null;
-    }
-    renderAccount();
-    if (participantAutoSyncOn()) scheduleParticipantSync();
-  });
 renderAccount();
 /* بعد استرجاع من الحساب وإعادة الفتح: رسالة تؤكد ما
    رجع، ورجوع لصفحته التي كان عليها قبل الاسترجاع */
@@ -29171,6 +29243,7 @@ var lastMessageSentAt = 0;
 var pendingMessageImages = [];
 var messageImagesBusy = false;
 var messageImageViewerReturnFocus = null;
+var openMessageId = "";
 var MESSAGE_IMAGE_MAX = 3;
 var MESSAGE_IMAGE_CHARS = 210000;
 var MESSAGE_IMAGES_TOTAL_CHARS = 660000;
@@ -29265,6 +29338,8 @@ function sanitizeParticipantMessages(raw){
   (Array.isArray(raw) ? raw : []).forEach(function(item){
     if (!item || typeof item !== "object") return;
     var text = String(item.text || "").trim().slice(0, 1000);
+    var title = String(item.title || "").replace(/\s+/g, " ")
+      .trim().slice(0, 80);
     var images = sanitizeMessageImages(item.images);
     var dropped = Math.floor(Number(item.droppedImages)) || 0;
     dropped = Math.max(0, Math.min(30, dropped));
@@ -29272,6 +29347,7 @@ function sanitizeParticipantMessages(raw){
     var entry = {
       id: String(item.id || "").slice(0, 80) ||
         ("m" + out.length + "-" + text.length),
+      title: title,
       text: text,
       at: item.at === undefined || item.at === null
         ? "" : item.at
@@ -29506,11 +29582,11 @@ function renderArticleReader(){
    الأدمن مرتبة زمنياً بقسم «رسائلي». لا شيء إدارياً هنا */
 function mergeMyConversation(){
   return myOwnMessages.map(function(m){
-      return {id: m.id, text: m.text, at: m.at,
+      return {id: m.id, title: m.title || "", text: m.text, at: m.at,
         images: m.images || [],
         droppedImages: m.droppedImages || 0, fromAdmin: false};
     }).concat(myReplies.map(function(m){
-      return {id: m.id, text: m.text, at: m.at,
+      return {id: m.id, title: m.title || "", text: m.text, at: m.at,
         images: [], droppedImages: 0, fromAdmin: true,
         from: m.from === "supervisor" ? "supervisor" : "admin",
         senderName: m.senderName || "",
@@ -29526,6 +29602,87 @@ function seenReplyAt(){
       "istighfar-reply-seen-at-" + participantUser.uid)) || 0;
   } catch(e){ return 0; }
 }
+function messageDisplayTitle(item){
+  var title = String(item.title || "").replace(/\s+/g, " ").trim();
+  if (title) return title;
+  var text = String(item.text || "").replace(/\s+/g, " ").trim();
+  if (text) return text.length > 58 ? text.slice(0, 58) + "…" : text;
+  if (item.images && item.images.length) return "صورة مرفقة";
+  return item.fromAdmin ? "رسالة من الأدمن" : "رسالتك للأدمن";
+}
+function messageSenderLabel(item){
+  if (!item.fromAdmin) return "أنت";
+  return item.from === "supervisor"
+    ? "المشرف" + (item.senderName ? " (" + item.senderName + ")" : "")
+    : "الأدمن";
+}
+function buildMessageCard(item, isNewReply){
+  var card = document.createElement("div");
+  card.className = "message-card" + (isNewReply ? " is-unread" : "");
+  var title = document.createElement("h3");
+  title.className = "message-detail-title";
+  title.textContent = messageDisplayTitle(item);
+  card.appendChild(title);
+  var headRow = document.createElement("div");
+  headRow.className = "message-head";
+  var who = document.createElement("strong");
+  who.textContent = messageSenderLabel(item);
+  headRow.appendChild(who);
+  if (isNewReply){
+    var chip = document.createElement("span");
+    chip.className = "message-new-chip";
+    chip.textContent = "رد جديد";
+    headRow.appendChild(chip);
+  }
+  if (item.broadcast || item.welcome){
+    var kindChip = document.createElement("span");
+    kindChip.className = "message-new-chip";
+    kindChip.textContent = item.welcome ? "ترحيب" : "رسالة جماعية";
+    headRow.appendChild(kindChip);
+  }
+  var meta = document.createElement("small");
+  meta.textContent = sheikhDateTimeText(item.at);
+  if (meta.textContent) headRow.appendChild(meta);
+  card.appendChild(headRow);
+  if (item.text){
+    var text = document.createElement("p");
+    text.className = "message-text";
+    text.textContent = item.text;
+    card.appendChild(text);
+  }
+  if (item.images && item.images.length){
+    var imagesWrap = document.createElement("div");
+    imagesWrap.className = "message-images" +
+      (item.images.length > 1 ? " multi" : "");
+    item.images.forEach(function(src, index){
+      var imageBtn = document.createElement("button");
+      imageBtn.type = "button";
+      imageBtn.className = "message-image-btn";
+      imageBtn.setAttribute("aria-label",
+        "تكبير الصورة المرفقة " + (index + 1) +
+        " من " + item.images.length);
+      var image = document.createElement("img");
+      image.className = "message-image"; image.src = src;
+      image.alt = "صورة مرفقة بالرسالة"; image.loading = "lazy";
+      image.decoding = "async";
+      imageBtn.appendChild(image);
+      imageBtn.addEventListener("click", function(){
+        openMessageImageViewer(src);
+      });
+      imagesWrap.appendChild(imageBtn);
+    });
+    card.appendChild(imagesWrap);
+  }
+  if (item.droppedImages){
+    var droppedNote = document.createElement("p");
+    droppedNote.className = "message-image-note";
+    droppedNote.textContent = item.droppedImages > 1
+      ? "حُذفت صور هذه الرسالة القديمة لتوفير مساحة لصور أحدث."
+      : "حُذفت صورة هذه الرسالة القديمة لتوفير مساحة لصور أحدث.";
+    card.appendChild(droppedNote);
+  }
+  return card;
+}
 function renderMessagesPage(){
   var gate = accountEl("messagesGate");
   var form = accountEl("messageFormBox");
@@ -29533,25 +29690,25 @@ function renderMessagesPage(){
   var listTitle = accountEl("messagesListTitle");
   var empty = accountEl("messagesEmpty");
   var list = accountEl("messagesList");
-  var markAll = accountEl("messagesMarkAllBtn");
+  var detail = accountEl("messageDetail");
+  var detailBody = accountEl("messageDetailBody");
   var title = accountEl("messagesTitle");
   var sub = accountEl("messagesSub");
   if (!gate || !form || !empty || !list) return;
   if (title) title.textContent = "رسائلي";
-  if (sub) sub.textContent =
-    "محادثتك مع الأدمن، ورسائلك تصله وحده";
-  if (listTitle) listTitle.textContent = "المحادثة";
-  if (markAll) markAll.hidden = true;
+  if (sub) sub.textContent = "محادثتك مع الأدمن، ورسائلك تصله وحده";
+  if (listTitle) listTitle.textContent = "رسائلي";
   if (!participantUser){
+    openMessageId = "";
     gate.hidden = false;
     form.hidden = true;
     if (head) head.hidden = true;
+    if (detail) detail.hidden = true;
     empty.hidden = true;
     list.hidden = true;
     var loginBtn = accountEl("messagesLoginBtn");
     if (loginBtn)
-      loginBtn.disabled = participantBusy ||
-        !renderPrivacyConsent();
+      loginBtn.disabled = participantBusy || !renderPrivacyConsent();
     if (!participantAuthKnown){
       gate.hidden = true;
       empty.hidden = false;
@@ -29560,16 +29717,46 @@ function renderMessagesPage(){
     return;
   }
   gate.hidden = true;
-  form.hidden = false;
-  if (head) head.hidden = false;
   var items = myMessages;
-  list.textContent = "";
   if (!items){
+    form.hidden = false;
+    if (head) head.hidden = false;
+    if (detail) detail.hidden = true;
     empty.hidden = false;
     empty.textContent = "جارٍ تحميل محادثتك…";
     list.hidden = true;
     return;
   }
+  var seenAt = seenReplyAt();
+  var openItem = null;
+  if (openMessageId){
+    for (var i = 0; i < items.length; i++)
+      if (String(items[i].id) === openMessageId) openItem = items[i];
+    if (!openItem) openMessageId = "";
+  }
+  if (openItem && detail && detailBody){
+    form.hidden = true;
+    if (head) head.hidden = true;
+    empty.hidden = true;
+    list.hidden = true;
+    detail.hidden = false;
+    detailBody.textContent = "";
+    var isNew = openItem.fromAdmin &&
+      (Number(openItem.at) || 0) > seenAt;
+    detailBody.appendChild(buildMessageCard(openItem, isNew));
+    if (isNew){
+      try {
+        window.localStorage.setItem(
+          "istighfar-reply-seen-at-" + participantUser.uid,
+          String(Number(openItem.at) || seenAt));
+      } catch(e){}
+    }
+    return;
+  }
+  form.hidden = false;
+  if (head) head.hidden = false;
+  if (detail) detail.hidden = true;
+  list.textContent = "";
   if (!items.length){
     empty.hidden = false;
     empty.textContent =
@@ -29579,90 +29766,50 @@ function renderMessagesPage(){
   }
   empty.hidden = true;
   list.hidden = false;
-  var seenAt = seenReplyAt();
-  var newestReplyAt = seenAt;
-  items.forEach(function(item){
+  items.slice().sort(function(a, b){
+    return (Number(b.at) || 0) - (Number(a.at) || 0);
+  }).forEach(function(item){
     var isNewReply = item.fromAdmin &&
       (Number(item.at) || 0) > seenAt;
-    if (item.fromAdmin)
-      newestReplyAt = Math.max(newestReplyAt,
-        Number(item.at) || 0);
-    var card = document.createElement("div");
-    card.className = "message-card" +
+    var row = document.createElement("button");
+    row.type = "button";
+    row.className = "message-inbox-row" +
       (isNewReply ? " is-unread" : "");
-    var headRow = document.createElement("div");
-    headRow.className = "message-head";
-    var who = document.createElement("strong");
-    who.textContent = item.fromAdmin
-      ? (item.from === "supervisor"
-        ? "المشرف" + (item.senderName
-          ? " (" + item.senderName + ")" : "")
-        : "الأدمن")
-      : "أنت";
-    headRow.appendChild(who);
+    row.setAttribute("aria-label",
+      messageDisplayTitle(item) + " — اضغط لفتح الرسالة");
+    var titleEl = document.createElement("span");
+    titleEl.className = "message-inbox-title";
     if (isNewReply){
-      var chip = document.createElement("span");
-      chip.className = "message-new-chip";
-      chip.textContent = "رد جديد";
-      headRow.appendChild(chip);
+      var dot = document.createElement("span");
+      dot.className = "message-unread-dot";
+      dot.setAttribute("aria-hidden", "true");
+      titleEl.appendChild(dot);
     }
-    if (item.broadcast || item.welcome){
-      var kindChip = document.createElement("span");
-      kindChip.className = "message-new-chip";
-      kindChip.textContent = item.welcome ? "ترحيب" : "رسالة جماعية";
-      headRow.appendChild(kindChip);
-    }
-    var meta = document.createElement("small");
-    meta.textContent = sheikhDateTimeText(item.at);
-    if (meta.textContent) headRow.appendChild(meta);
-    card.appendChild(headRow);
-    if (item.text){
-      var text = document.createElement("p");
-      text.className = "message-text";
-      text.textContent = item.text;
-      card.appendChild(text);
-    }
-    if (item.images && item.images.length){
-      var imagesWrap = document.createElement("div");
-      imagesWrap.className = "message-images" +
-        (item.images.length > 1 ? " multi" : "");
-      item.images.forEach(function(src, index){
-        var imageBtn = document.createElement("button");
-        imageBtn.type = "button";
-        imageBtn.className = "message-image-btn";
-        imageBtn.setAttribute("aria-label",
-          "تكبير الصورة المرفقة " + (index + 1) +
-          " من " + item.images.length);
-        var image = document.createElement("img");
-        image.className = "message-image"; image.src = src;
-        image.alt = "صورة مرفقة بالرسالة"; image.loading = "lazy";
-        image.decoding = "async";
-        imageBtn.appendChild(image);
-        imageBtn.addEventListener("click", function(){
-          openMessageImageViewer(src);
-        });
-        imagesWrap.appendChild(imageBtn);
-      });
-      card.appendChild(imagesWrap);
-    }
-    if (item.droppedImages){
-      var droppedNote = document.createElement("p");
-      droppedNote.className = "message-image-note";
-      droppedNote.textContent = item.droppedImages > 1
-        ? "حُذفت صور هذه الرسالة القديمة لتوفير مساحة لصور أحدث."
-        : "حُذفت صورة هذه الرسالة القديمة لتوفير مساحة لصور أحدث.";
-      card.appendChild(droppedNote);
-    }
-    list.appendChild(card);
+    titleEl.appendChild(document.createTextNode(
+      messageDisplayTitle(item)));
+    var dateEl = document.createElement("span");
+    dateEl.className = "message-inbox-date";
+    dateEl.textContent = sheikhDateText(item.at);
+    var metaEl = document.createElement("span");
+    metaEl.className = "message-inbox-meta";
+    var excerpt = String(item.text || "").replace(/\s+/g, " ").trim();
+    metaEl.textContent = messageSenderLabel(item) +
+      (item.broadcast ? " • رسالة جماعية" : "") +
+      (item.welcome ? " • ترحيب" : "") +
+      (excerpt ? ": " + excerpt
+        : item.images && item.images.length ? ": صورة مرفقة" : "");
+    row.appendChild(titleEl);
+    row.appendChild(dateEl);
+    row.appendChild(metaEl);
+    row.addEventListener("click", function(){
+      openMessageId = String(item.id);
+      renderMessagesPage();
+      window.scrollTo(0, 0);
+    });
+    list.appendChild(row);
   });
-  if (newestReplyAt > seenAt){
-    try {
-      window.localStorage.setItem(
-        "istighfar-reply-seen-at-" + participantUser.uid,
-        String(newestReplyAt));
-    } catch(e){}
-  }
 }
+
 function messagesErrorText(e){
   var code = (e && e.code) || "";
   if (code.indexOf("permission-denied") !== -1)
@@ -29707,6 +29854,8 @@ function loadMessages(force){
           item.text.trim();
       }).map(function(item){
         return {id: String(item.id || "").slice(0, 80),
+          title: typeof item.title === "string"
+            ? item.title.replace(/\s+/g, " ").trim().slice(0, 80) : "",
           text: item.text.trim().slice(0, 2000),
           at: item.at || "",
           from: item.from === "supervisor" ? "supervisor" : "admin",
@@ -29742,7 +29891,8 @@ function loadMessages(force){
         !welcomeSeenLocal && createdMs &&
         !isNaN(welcomeSinceMs) && createdMs >= welcomeSinceMs){
       myReplies = [{
-        id: "welcome", text: welcomeText, at: createdMs,
+        id: "welcome", title: "أهلاً وسهلاً بك",
+        text: welcomeText, at: createdMs,
         from: "admin", senderName: "الأدمن", welcome: true
       }].concat(myReplies);
       try {
@@ -29932,10 +30082,19 @@ function closeMessageImageViewer(){
 function sendParticipantMessage(){
   if (messagesBusy || !participantUser) return;
   var input = accountEl("messageInput");
+  var titleInput = accountEl("messageTitleInput");
+  var messageTitle = titleInput
+    ? titleInput.value.replace(/\s+/g, " ").trim().slice(0, 80) : "";
   var text = input ? input.value.trim() : "";
   if (messageImagesBusy){
     setFormStatus("messageStatus",
       "انتظر تجهيز الصورة لحظة ثم أرسل.", "err");
+    return;
+  }
+  if (!messageTitle){
+    setFormStatus("messageStatus",
+      "اكتب عنواناً لرسالتك قبل الإرسال.", "err");
+    if (titleInput) titleInput.focus();
     return;
   }
   if (!text && !pendingMessageImages.length){
@@ -29960,6 +30119,7 @@ function sendParticipantMessage(){
   var message = {
     id: "m" + Date.now().toString(36) +
       Math.random().toString(36).slice(2, 7),
+    title: messageTitle,
     text: text.slice(0, 1000), at: Date.now()
   };
   if (sentImages.length) message.images = sentImages;
@@ -29983,6 +30143,8 @@ function sendParticipantMessage(){
     myMessages = mergeMyConversation();
     messagesLoadedForUid = uid;
     if (input) input.value = "";
+    if (titleInput) titleInput.value = "";
+    openMessageId = "";
     pendingMessageImages = [];
     syncMessageCount();
     renderMessagesPage();
@@ -30019,16 +30181,25 @@ accountEl("sheikhWordCard").addEventListener("keydown",
     e.preventDefault();
     pushView("sheikh");
   });
-accountEl("settingsProfileBtn").addEventListener("click", function(){
-  pushView("profile");
-});
+var settingsAccountCardEl = accountEl("settingsAccountCard");
+if (settingsAccountCardEl){
+  settingsAccountCardEl.addEventListener("click", function(e){
+    if (!participantUser) return;
+    if (e.target.closest &&
+        e.target.closest("button,a,input,label,.privacy-consent"))
+      return;
+    pushView("profile");
+  });
+  settingsAccountCardEl.addEventListener("keydown", function(e){
+    if (!participantUser || (e.key !== "Enter" && e.key !== " "))
+      return;
+    if (e.target !== settingsAccountCardEl) return;
+    e.preventDefault(); pushView("profile");
+  });
+}
 accountEl("profileStatsBtn").addEventListener("click", function(){
   pushView("stats");
 });
-document.querySelectorAll("[data-profile-stat-category]")
-  .forEach(function(btn){
-    btn.addEventListener("click", function(){ pushView("stats"); });
-  });
 accountEl("contactAdminBtn").addEventListener("click", function(){
   pushView("messages");
 });
@@ -30088,8 +30259,28 @@ accountEl("messageImageViewerBody").addEventListener("click",
 document.addEventListener("keydown", function(event){
   if (event.key === "Escape") closeMessageImageViewer();
 });
-accountEl("messagesRefreshBtn").addEventListener("click",
-  function(){ loadMessages(true); });
+accountEl("messageDetailBackBtn").addEventListener("click",
+  function(){
+    openMessageId = "";
+    renderMessagesPage();
+  });
+accountEl("messageDetailReplyBtn").addEventListener("click",
+  function(){
+    var current = null;
+    (myMessages || []).forEach(function(item){
+      if (String(item.id) === openMessageId) current = item;
+    });
+    openMessageId = "";
+    renderMessagesPage();
+    var titleInput = accountEl("messageTitleInput");
+    var input = accountEl("messageInput");
+    if (titleInput && current && !titleInput.value){
+      var base = messageDisplayTitle(current);
+      titleInput.value = (base.indexOf("رد:") === 0
+        ? base : "رد: " + base).slice(0, 80);
+    }
+    if (input) input.focus();
+  });
 if (typeof viewHooks !== "undefined"){
   viewHooks.sheikh = function(){
     renderSheikhPage();
