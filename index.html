@@ -4913,7 +4913,7 @@ try {
   }
   .color-swatch.green{background:linear-gradient(135deg,#0b5a43 55%,#c19a4b 55%)}
   .color-swatch.night{background:linear-gradient(135deg,#0e3a5f 55%,#7db8dd 55%)}
-  .color-swatch.sand{background:linear-gradient(135deg,#b08264 55%,#f4e8d7 55%)}
+  .color-swatch.sand{background:linear-gradient(135deg,#0b5a43 55%,#f4e8d7 55%)}
   .color-swatch.dark{background:linear-gradient(135deg,#101b15 55%,#2ea36f 55%)}
   .color-option[aria-pressed="true"]{
     border-color:var(--green);background:#f2f9f4;
@@ -4941,12 +4941,15 @@ try {
   /* رملي دافئ بألوان هادئة جداً مثل «صراط» وأهدى
      (احمد 2027-01-01): بيج رملي فاتح وبني محمر خفيف */
   html[data-color="sand"]:not([data-theme="dark"]){
-    --green:#b08264;--green-deep:#8a5f47;--green-bright:#c49a7d;
-    --ink:#453629;--muted:#97826d;--line:#eadfcd;--gold:#bb9a6b;
-    --mint:#f4e8d7;--mint-deep:#a67c5f;
+    --green:#0b5a43;--green-deep:#084734;--green-bright:#159a4c;
+    --ink:#3d3226;--muted:#8a7a66;--line:#eadfcd;--gold:#bb9a6b;
+    --mint:#eef0dd;--mint-deep:#2e7d5b;
+    --blue:#e9e6d4;--blue-deep:#5f7a6a;--peach:#f7e3d3;--peach-deep:#b35a2e;
+    --sand:#f7e8c3;--sand-deep:#8a6414;--lavender:#ece4d8;--lavender-deep:#7a6a58;
+    --rose:#f6e0d8;--rose-deep:#a05a4a;
     --page-bg:#f6eee1;--sheet-bg:#faf4ea;--card-bg:#fdf9f1;
     --tint:#f7efe1;--tint-border:#e6d7bf;
-    --hero-1:#c09a7c;--hero-glow:rgba(244,232,215,.6);
+    --hero-1:#0f7355;--hero-glow:rgba(244,232,215,.45);
     --bar-bg:rgba(250,244,234,.96);
   }
   html[data-color]:not([data-theme="dark"]) body{background:var(--page-bg)}
@@ -14366,6 +14369,56 @@ try {
   .message-detail-actions button{flex:1}
   .home-stats-line{display:block;text-align:center;color:var(--muted);font-weight:800;font-size:.85rem;line-height:1.8;padding-top:6px}
   @media (prefers-reduced-motion:reduce){.stats2-fill{transition:none}}
+
+  /* ---------- إصلاح شكل 2027-01-01 (فيديو احمد) ---------- */
+  /* 1 الترويسة: الجرس لا يزاحم العنوان ولا الوصية */
+  .app-header{padding-inline:clamp(10px,3vw,28px)}
+  .app-header-row{width:100%;min-width:0;gap:8px;justify-content:center}
+  .hero-icon{width:clamp(44px,12vw,60px);height:clamp(44px,12vw,60px)}
+  .app-header-text{flex:1 1 auto;min-width:0}
+  .hero .app-header-title{font-size:clamp(15px,4.5vw,29px);white-space:nowrap;max-width:100%}
+  .app-header-subtitle{font-size:clamp(10px,2.7vw,14px);padding-inline:9px;white-space:normal;text-align:center;border-radius:16px;line-height:1.55;max-width:100%}
+  .header-bell{width:36px;height:36px;min-height:36px;margin-inline-start:0}
+  .header-bell svg{width:18px;height:18px}
+  /* 2 أسطح صلبة على متغيرات الثيم بكل الثيمات الفاتحة */
+  html:not([data-theme="dark"]) .prayer-card,
+  html:not([data-theme="dark"]) .calendar-card{background:linear-gradient(180deg,var(--card-bg) 0%,var(--tint) 100%);border-color:var(--tint-border)}
+  html:not([data-theme="dark"]) .daily-istighfar{background:linear-gradient(160deg,var(--hero-1) 0%,var(--green) 55%,var(--green-deep) 100%)}
+  html:not([data-theme="dark"]) .hadith,
+  html:not([data-theme="dark"]) .verse-card{background:linear-gradient(180deg,var(--tint) 0%,var(--card-bg) 100%);border-color:var(--tint-border)}
+  html:not([data-theme="dark"]) .hadith p{color:var(--ink)}
+  html:not([data-theme="dark"]) .day-card{background:linear-gradient(180deg,var(--card-bg) 0%,color-mix(in srgb,var(--day-bg) 58%,var(--card-bg)) 100%)}
+  html:not([data-theme="dark"]) .day-badge{background:linear-gradient(180deg,var(--card-bg) 0%,var(--day-bg) 135%)}
+  html:not([data-theme="dark"]) .home-stats{background-color:var(--card-bg);border-color:var(--tint-border)}
+  html:not([data-theme="dark"]) .home-stats:hover,
+  html:not([data-theme="dark"]) .home-stats:active{background-color:var(--tint)}
+  /* 3 سطر البنود: بالكبيرة فقط، سطر واحد بلا دفع للأعمدة */
+  .home-stats-line{display:none}
+  .home-slot[data-size="large"] .home-stats-line{display:block;font-size:12px;line-height:1.6;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  /* 4 أسماء أيام الرسم: px ثابت لا يكبر مع خط الصفحة */
+  #view-stats .week-col-name,.home-bar-day small{font-size:10px!important;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0}
+  #view-stats .week-chart{gap:2px}
+  .home-stats-bars{gap:3px}
+  /* 5 الشريط والمسنن لا يغطيان آخر المحتوى */
+  html{scroll-padding-bottom:150px}
+  body{padding-bottom:calc(var(--bar-h,58px) + 72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sheet{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-bar{width:min(340px,calc(100vw - 24px));box-sizing:border-box}
+  .bottom-tabs{gap:2px}
+  .bottom-tab{flex:1 1 0;min-width:0}
+  .fab-wrap{bottom:calc(var(--bar-h,58px) + 18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* 6 تحديث الحديث وسهم الخصوصية */
+  .verse-card{padding-inline:14px}
+  .verse-card .verse-kind{padding-inline:48px}
+  .verse-card p,.verse-card .src{padding-inline:6px}
+  .verse-card .verse-next{top:8px;inset-inline-start:8px;width:36px;height:36px;min-height:36px}
+  .account-privacy-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;padding-inline:14px;min-width:0}
+  .account-privacy-btn span{flex:none;margin-inline-start:auto}
+  @media (max-width:380px){
+    .app-header-row{gap:7px}
+    .hero-icon{width:44px;height:44px}
+    .header-bell{width:34px;height:34px;min-height:34px}
+  }
 </style>
 </head>
 <body>
@@ -22760,7 +22813,7 @@ function renderStatsNew(ctx){
         ? Math.max(12, Math.round(col.count / dMax * 112)) : 7) + "px";
       wrap.appendChild(bar);
       var name = document.createElement("span");
-      name.className = "week-col-name"; name.textContent = col.label;
+      name.className = "week-col-name"; name.textContent = ({"الأحد":"أحد","الاثنين":"اثنين","الثلاثاء":"ثلاثاء","الأربعاء":"أربعاء","الخميس":"خميس","الجمعة":"جمعة","السبت":"سبت"}[col.label] || col.label);
       var dot = document.createElement("span");
       dot.className = "week-col-dot"; dot.setAttribute("aria-hidden","true");
       el.appendChild(value); el.appendChild(wrap);
@@ -22812,7 +22865,7 @@ function renderStatsNew(ctx){
         ? Math.max(12, Math.round(col.count / maxCol * 112)) : 7) + "px";
       wrap.appendChild(bar);
       var name = document.createElement("span");
-      name.className = "week-col-name"; name.textContent = col.label;
+      name.className = "week-col-name"; name.textContent = ({"الأحد":"أحد","الاثنين":"اثنين","الثلاثاء":"ثلاثاء","الأربعاء":"أربعاء","الخميس":"خميس","الجمعة":"جمعة","السبت":"سبت"}[col.label] || col.label);
       var dot = document.createElement("span");
       dot.className = "week-col-dot"; dot.setAttribute("aria-hidden", "true");
       el.appendChild(value); el.appendChild(wrap);
@@ -22929,7 +22982,7 @@ function renderStats(){
     wrap.appendChild(bar);
     var name = document.createElement("span");
     name.className = "week-col-name";
-    name.textContent = col.label;
+    name.textContent = ({"الأحد":"أحد","الاثنين":"اثنين","الثلاثاء":"ثلاثاء","الأربعاء":"أربعاء","الخميس":"خميس","الجمعة":"جمعة","السبت":"سبت"}[col.label] || col.label);
     var dot = document.createElement("span");
     dot.className = "week-col-dot";
     dot.setAttribute("aria-hidden", "true");
