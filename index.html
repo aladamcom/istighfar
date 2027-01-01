@@ -23,14 +23,22 @@ try {
   var savedColor = savedDevice && savedDevice.color;
   if (savedColor === "night" || savedColor === "sand")
     document.documentElement.setAttribute("data-color", savedColor);
-  if (savedDevice && savedDevice.theme === "dark"){
+  var savedPrefs104 = (savedDevice && savedDevice.prefs104 &&
+    typeof savedDevice.prefs104 === "object") ? savedDevice.prefs104 : {};
+  if (isFinite(savedPrefs104.pageFont))
+    document.documentElement.style.fontSize =
+      (16 * Math.min(120, Math.max(90, savedPrefs104.pageFont)) / 100) + "px";
+  var autoDark104 = savedPrefs104.autoDark === true &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+  if (autoDark104 || (savedDevice && savedDevice.theme === "dark")){
     document.documentElement.setAttribute("data-theme", "dark");
     document.querySelector('meta[name="theme-color"]')
       .setAttribute("content", "#0e1913");
   } else if (savedColor === "night" || savedColor === "sand"){
     document.querySelector('meta[name="theme-color"]')
       .setAttribute("content",
-        savedColor === "night" ? "#0e3a5f" : "#6e4215");
+        savedColor === "night" ? "#0e3a5f" : "#0b5a43");
   }
   if (savedDevice && isFinite(savedDevice.bodySize))
     document.documentElement.style.setProperty("--body-size",
@@ -4927,7 +4935,7 @@ try {
   }
   .color-swatch.green{background:linear-gradient(135deg,#0b5a43 55%,#c19a4b 55%)}
   .color-swatch.night{background:linear-gradient(135deg,#0e3a5f 55%,#7db8dd 55%)}
-  .color-swatch.sand{background:linear-gradient(135deg,#8a5520 55%,#e8c97a 55%)}
+  .color-swatch.sand{background:linear-gradient(135deg,#0b5a43 55%,#e8c97a 55%)}
   .color-swatch.dark{background:linear-gradient(135deg,#101b15 55%,#2ea36f 55%)}
   .color-option[aria-pressed="true"]{
     border-color:var(--green);background:#f2f9f4;
@@ -4952,14 +4960,16 @@ try {
     --hero-1:#1d5c8f;--hero-glow:rgba(125,184,221,.45);
     --bar-bg:rgba(245,249,252,.96);
   }
+  /* رملي دافئ هادئ (1.0.4): خلفيات رملية ولمسات ذهبية فقط،
+     والأخضر يبقى هوية الترويسة والأزرار كما هو — لا يتبدل
+     بالبني كما حدث قبل وضرب الشكل */
   html[data-color="sand"]:not([data-theme="dark"]){
-    --green:#8a5520;--green-deep:#6e4215;--green-bright:#b97a35;
-    --ink:#2b1f13;--muted:#7d6c57;--line:#ecdfc9;--gold:#b8862b;
-    --mint:#f7e8c3;--mint-deep:#8a6414;
-    --page-bg:#f6ecdb;--sheet-bg:#fffaf1;--card-bg:#fffdf6;
-    --tint:#f8efdc;--tint-border:#e3d0a8;
-    --hero-1:#9c6527;--hero-glow:rgba(232,201,122,.5);
-    --bar-bg:rgba(255,250,241,.96);
+    --ink:#22301f;--muted:#6d7263;--line:#eadfc6;--gold:#b8862b;
+    --mint:#f3e7c9;--mint-deep:#2e7d5b;
+    --page-bg:#f6eedd;--sheet-bg:#fffaf0;--card-bg:#fffdf7;
+    --tint:#f8f0dd;--tint-border:#e6d5ae;
+    --hero-1:#0f7355;--hero-glow:rgba(232,201,122,.42);
+    --bar-bg:rgba(255,250,240,.96);
   }
   html[data-color]:not([data-theme="dark"]) body{background:var(--page-bg)}
   html[data-color]:not([data-theme="dark"]) .sheet{background:var(--sheet-bg)}
@@ -14589,6 +14599,85 @@ try {
   .profile-actions-grid>*{min-width:0}
   .profile-actions-grid .setting-action{
     padding-inline:6px;overflow-wrap:anywhere}
+  /* ---------- 1.0.4: إعدادات مجمعة أكورديون + تفضيلات ----------
+     كل سطر يفتح خياراته تحته. الترويسة والشريط السفلي
+     بمقاسات بكسل ثابتة فلا يكبران مع خط الصفحة ولا يقصّان */
+  .app-header .bismillah{font-size:clamp(15px,3.4vw,18px)}
+  .hero .app-header-title{font-size:clamp(18px,4.9vw,30px)}
+  .app-header-subtitle{font-size:clamp(11px,2.8vw,15px)}
+  @media (max-width:380px){
+    .hero .app-header-title{font-size:16px}
+    .app-header-subtitle{font-size:10px}
+  }
+  .header-bell{
+    position:absolute;top:10px;inset-inline-end:12px;z-index:3;
+    width:36px;height:36px;min-height:36px;border-radius:50%;
+    border:1px solid rgba(255,233,184,.55);
+    background:rgba(255,255,255,.12);color:#fff;
+    display:grid;place-items:center;padding:0;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .header-bell svg{width:19px;height:19px;display:block;pointer-events:none}
+  .header-bell-badge{
+    position:absolute;top:-4px;inset-inline-start:-4px;
+    min-width:17px;height:17px;padding:0 4px;border-radius:999px;
+    background:#c0392b;color:#fff;font-size:10px;font-weight:900;
+    line-height:17px;text-align:center;pointer-events:none;
+  }
+  .header-bell-badge[hidden]{display:none!important}
+  .wird-reminder{
+    display:flex;align-items:center;gap:9px;min-width:0;
+    margin:0 0 9px;padding:8px 12px;border-radius:14px;
+    background:var(--tint);border:1px solid var(--tint-border);
+    color:var(--ink);font-size:.84rem;font-weight:800;line-height:1.6;
+  }
+  .wird-reminder[hidden]{display:none!important}
+  .wird-reminder span{flex:1;min-width:0}
+  .wird-reminder button{
+    flex:none;min-height:34px;padding:4px 14px;border:0;border-radius:999px;
+    background:var(--green);color:#fff;font:inherit;font-size:.8rem;font-weight:900;
+  }
+  html[data-theme="dark"] .wird-reminder{background:#152219;border-color:#26382e;color:#d9f2e2}
+  .acc-item{min-width:0}
+  .acc-head{
+    display:flex;align-items:center;gap:10px;width:100%;min-width:0;
+    padding:8px 0;min-height:50px;border:0;background:transparent;
+    color:inherit;font:inherit;text-align:start;cursor:pointer;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .acc-head .setting-text{flex:1 1 auto;min-width:0}
+  .acc-value{
+    flex:none;max-width:38%;font-size:.78rem;font-weight:800;
+    color:var(--muted);white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .acc-chevron{
+    flex:none;width:22px;height:22px;display:grid;place-items:center;
+    color:var(--green);transition:transform .18s ease;
+  }
+  .acc-chevron svg{width:16px;height:16px;display:block}
+  .acc-item.open .acc-chevron{transform:rotate(180deg)}
+  .acc-body{padding:2px 0 12px;min-width:0}
+  .acc-body[hidden]{display:none!important}
+  .acc-body .color-options{margin:0;
+    grid-template-columns:repeat(4,minmax(0,1fr))}
+  .acc-body .color-option{white-space:normal;overflow-wrap:break-word}
+  .acc-body .segmented{display:flex;width:100%}
+  .acc-body .segmented button{flex:1;min-width:0}
+  .acc-note{margin:7px 2px 0;font-size:.76rem;font-weight:600;
+    line-height:1.65;color:var(--muted)}
+  .acc-switch-row{
+    display:flex;align-items:center;gap:12px;min-width:0;padding:2px 0;
+  }
+  .acc-switch-row .setting-text{flex:1;min-width:0}
+  #view-settings.settings-en .settings-list{direction:ltr}
+  #view-settings.settings-en .settings-head,
+  #view-settings.settings-en .page-head{direction:ltr}
+  #view-settings.settings-en .auto-enable-switch[aria-checked="true"] i{
+    transform:translateX(22px);
+  }
+  html[data-theme="dark"] .acc-chevron{color:#7fd6a8}
+
 </style>
 </head>
 <body>
@@ -14633,6 +14722,11 @@ try {
 </div>
 </div>
 <header class="hero app-header">
+  <button type="button" class="header-bell" id="headerBell"
+          aria-label="رسائلي" title="رسائلي">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+    <span class="header-bell-badge" id="headerBellBadge" hidden>0</span>
+  </button>
   <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
   <div class="app-header-row">
     <figure class="hero-icon">
@@ -14724,6 +14818,10 @@ try {
            ورقة تاريخ ذهبية فيها اليوم والتاريخان مرة واحدة،
            وبجانبها تذكير الورد بحالته، وضغطة البطاقة تفتح
            ورد اليوم نفسه -->
+      <div class="wird-reminder" id="wirdReminder" hidden>
+        <span id="wirdReminderText">ورد اليوم لم يكتمل بعد</span>
+        <button type="button" id="wirdReminderBtn">ابدأ وردك</button>
+      </div>
       <div class="home-choices day-wird" data-home-card="wird" data-home-label="اليوم والورد">
           <button type="button" class="home-choice is-todo" id="startToday"
                   aria-label="ورد اليوم — ابدأ وردك">
@@ -15678,46 +15776,168 @@ try {
 
         <h3 class="settings-head">المظهر</h3>
         <div class="setting-card settings-group">
-        <div class="setting-row-card setting-group-row">
-          <span class="setting-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 10.5 5 16 19M7 14.5h7M18.5 19 21 12.5 23.5 19" transform="translate(-1.5 0)"/></svg>
-          </span>
-          <span class="setting-text"><strong>خط الورد</strong></span>
-          <span class="font-ctl" role="group" aria-label="حجم خط الورد">
-            <button type="button" id="settingsFontDown" aria-label="تصغير خط الورد">أ−</button>
-            <span class="font-value" id="settingsFontValue" aria-hidden="true">100٪</span>
-            <button type="button" id="settingsFontUp" aria-label="تكبير خط الورد">أ+</button>
-          </span>
-        </div>
-        <!-- ألوان الصفحة بلا عنوان (احمد 2026-12-28:
-             «شيل كلمة ألوان الصفحة»): الخيارات وحدها
-             تحت خط الورد، واسمها لقارئ الشاشة فقط -->
-        <div class="setting-group-block setting-colors-block">
-          <div class="color-options" role="group" aria-label="ألوان الصفحة">
-            <button type="button" class="color-option" data-color-option="green" aria-pressed="true">
-              <span class="color-swatch green" aria-hidden="true"></span>أخضر وذهبي
-            </button>
-            <button type="button" class="color-option" data-color-option="night" aria-pressed="false">
-              <span class="color-swatch night" aria-hidden="true"></span>أزرق ليلي
-            </button>
-            <button type="button" class="color-option" data-color-option="sand" aria-pressed="false">
-              <span class="color-swatch sand" aria-hidden="true"></span>رملي دافئ
-            </button>
-            <button type="button" class="color-option" data-color-option="dark" aria-pressed="false">
-              <span class="color-swatch dark" aria-hidden="true"></span>داكن
-            </button>
+        <div class="acc-item" data-acc="wirdFont">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-wirdFont">
+            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 10.5 5 16 19M7 14.5h7M18.5 19 21 12.5 23.5 19" transform="translate(-1.5 0)"/></svg></span>
+            <span class="setting-text"><strong>خط الورد</strong></span>
+            <span class="acc-value" id="accValueWirdFont"></span>
+            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-body" id="accBody-wirdFont" hidden>
+            <span class="font-ctl" role="group" aria-label="حجم خط الورد">
+              <button type="button" id="settingsFontDown" aria-label="تصغير خط الورد">أ−</button>
+              <span class="font-value" id="settingsFontValue" aria-hidden="true">100٪</span>
+              <button type="button" id="settingsFontUp" aria-label="تكبير خط الورد">أ+</button>
+            </span>
           </div>
         </div>
+        <div class="acc-item" data-acc="colors">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-colors">
+            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21c4 0 7-2 7-5"/></svg></span>
+            <span class="setting-text"><strong>ألوان الصفحة</strong></span>
+            <span class="acc-value" id="accValueColors"></span>
+            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-body" id="accBody-colors" hidden>
+            <div class="color-options" role="group" aria-label="ألوان الصفحة">
+              <button type="button" class="color-option" data-color-option="green" aria-pressed="true">
+                <span class="color-swatch green" aria-hidden="true"></span>أخضر وذهبي
+              </button>
+              <button type="button" class="color-option" data-color-option="night" aria-pressed="false">
+                <span class="color-swatch night" aria-hidden="true"></span>أزرق ليلي
+              </button>
+              <button type="button" class="color-option" data-color-option="sand" aria-pressed="false">
+                <span class="color-swatch sand" aria-hidden="true"></span>رملي دافئ
+              </button>
+              <button type="button" class="color-option" data-color-option="dark" aria-pressed="false">
+                <span class="color-swatch dark" aria-hidden="true"></span>داكن
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="acc-item" data-acc="prayerCard">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-prayerCard">
+            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg></span>
+            <span class="setting-text"><strong>شكل بطاقة الصلاة</strong></span>
+            <span class="acc-value" id="accValuePrayerCard"></span>
+            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-body" id="accBody-prayerCard" hidden>
+            <span class="segmented" role="group" aria-label="شكل بطاقة الصلاة على الرئيسية">
+              <button type="button" data-prayer-strip="off" aria-pressed="true">البطاقة</button>
+              <button type="button" data-prayer-strip="on" aria-pressed="false">الأوقات</button>
+            </span>
+          </div>
+        </div>
+        </div>
 
-        <div class="setting-row-card setting-group-row">
-          <span class="setting-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>
-          </span>
-          <span class="setting-text"><strong>شكل بطاقة الصلاة</strong></span>
-          <span class="segmented" role="group" aria-label="شكل بطاقة الصلاة على الرئيسية">
-            <button type="button" data-prayer-strip="off" aria-pressed="true">البطاقة</button>
-            <button type="button" data-prayer-strip="on" aria-pressed="false">الأوقات</button>
-          </span>
+<h3 class="settings-head">تفضيلاتي</h3>
+        <div class="setting-card settings-group">
+        <div class="acc-item" data-acc="pageFont">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-pageFont">
+            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 10 4l6 16M6.2 14h7.6M17 20l3.5-9L24 20" transform="translate(-1 0)"/></svg></span>
+            <span class="setting-text"><strong>خط الصفحة</strong></span>
+            <span class="acc-value" id="accValuePageFont"></span>
+            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-body" id="accBody-pageFont" hidden>
+            <span class="font-ctl" role="group" aria-label="حجم خط الصفحة">
+              <button type="button" id="pageFontDown" aria-label="تصغير خط الصفحة">أ−</button>
+              <span class="font-value" id="pageFontValue" aria-hidden="true">100٪</span>
+              <button type="button" id="pageFontUp" aria-label="تكبير خط الصفحة">أ+</button>
+            </span>
+            <p class="acc-note">من 90٪ إلى 120٪، والترويسة والشريط السفلي ثابتان.</p>
+          </div>
+        </div>
+        <div class="acc-item" data-acc="autoDark">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-autoDark">
+            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
+            <span class="setting-text"><strong>الوضع الليلي التلقائي</strong></span>
+            <span class="acc-value" id="accValueAutoDark"></span>
+            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-body" id="accBody-autoDark" hidden>
+            <div class="acc-switch-row">
+              <span class="setting-text"><strong>حسب وضع جهازك</strong></span>
+              <button type="button" class="auto-enable-switch" id="prefAutoDark" role="switch" aria-checked="false" aria-label="حسب وضع جهازك"><i></i></button>
+            </div>
+            <p class="acc-note">يتبع الوضع الليلي في هاتفك، وإطفاؤه يرجع لاختيارك اليدوي.</p>
+          </div>
+        </div>
+        <div class="acc-item" data-acc="vibrate">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-vibrate">
+            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="17" rx="1.8"/><path d="M4.8 8.5v7M19.2 8.5v7"/></svg></span>
+            <span class="setting-text"><strong>اهتزاز المسبحة</strong></span>
+            <span class="acc-value" id="accValueVibrate"></span>
+            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-body" id="accBody-vibrate" hidden>
+            <div class="acc-switch-row">
+              <span class="setting-text"><strong>اهتزاز المسبحة</strong></span>
+              <button type="button" class="auto-enable-switch" id="prefVibrate" role="switch" aria-checked="false" aria-label="اهتزاز المسبحة"><i></i></button>
+            </div>
+            <p class="acc-note">نفس مفتاح إعدادات الأذكار، قيمة واحدة بالمكانين.</p>
+          </div>
+        </div>
+        <div class="acc-item" data-acc="clickSound">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-clickSound">
+            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></span>
+            <span class="setting-text"><strong>صوت نقرة المسبحة</strong></span>
+            <span class="acc-value" id="accValueClickSound"></span>
+            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-body" id="accBody-clickSound" hidden>
+            <div class="acc-switch-row">
+              <span class="setting-text"><strong>صوت نقرة خفيف</strong></span>
+              <button type="button" class="auto-enable-switch" id="prefClickSound" role="switch" aria-checked="false" aria-label="صوت نقرة خفيف"><i></i></button>
+            </div>
+            <p class="acc-note">عند العدّ بالضغط فقط، ومطفي افتراضياً.</p>
+          </div>
+        </div>
+        <div class="acc-item" data-acc="wirdReminder">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-wirdReminder">
+            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span>
+            <span class="setting-text"><strong>تذكير بالورد</strong></span>
+            <span class="acc-value" id="accValueWirdReminder"></span>
+            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-body" id="accBody-wirdReminder" hidden>
+            <div class="acc-switch-row">
+              <span class="setting-text"><strong>تذكير داخل الصفحة</strong></span>
+              <button type="button" class="auto-enable-switch" id="prefWirdReminder" role="switch" aria-checked="false" aria-label="تذكير داخل الصفحة"><i></i></button>
+            </div>
+            <p class="acc-note">شريط على الرئيسية إذا ورد اليوم لم يكتمل، بلا إشعارات هاتف.</p>
+          </div>
+        </div>
+        <div class="acc-item" data-acc="lang">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-lang">
+            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+            <span class="setting-text"><strong>لغة الإعدادات</strong></span>
+            <span class="acc-value" id="accValueLang"></span>
+            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-body" id="accBody-lang" hidden>
+            <span class="segmented" role="group" aria-label="لغة الإعدادات">
+              <button type="button" data-pref-lang="ar" aria-pressed="true">عربي</button>
+              <button type="button" data-pref-lang="en" aria-pressed="false">English</button>
+            </span>
+            <p class="acc-note">للإعدادات وحدها، وباقي الصفحة عربي كما هو.</p>
+          </div>
+        </div>
+        <div class="acc-item" data-acc="calendar">
+          <button type="button" class="acc-head" aria-expanded="false" aria-controls="accBody-calendar">
+            <span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <span class="setting-text"><strong>التقويم</strong></span>
+            <span class="acc-value" id="accValueCalendar"></span>
+            <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="acc-body" id="accBody-calendar" hidden>
+            <span class="segmented" role="group" aria-label="التقويم">
+              <button type="button" data-pref-calendar="hijri" aria-pressed="true">هجري</button>
+              <button type="button" data-pref-calendar="gregorian" aria-pressed="false">ميلادي</button>
+            </span>
+            <p class="acc-note">التاريخ الكبير ببطاقة اليوم، والآخر تحته كما هو.</p>
+          </div>
         </div>
         </div>
 
@@ -15761,9 +15981,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.2 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.4 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.0.2</bdi>
+          نسخة الصفحة <bdi>1.0.4</bdi>
         </p>
       </div>
     </div>
@@ -16530,7 +16750,7 @@ var ACCOUNT_STATE_KEYS = ["readState", "readStateDates",
   "prayerMethod", "asrFactor", "prayerOffsets", "timeFormat",
   "countdownSeconds", "prayerQibla", "prayerCountdownSize",
   "homeLayout", "homeLayoutVersion", "homeIconsUnified",
-  "bodySize"];
+  "bodySize", "prefs104"];
 function accountOwnerKey(uid){
   return uid ? "uid:" + String(uid) : ACCOUNT_GUEST_OWNER;
 }
@@ -18074,7 +18294,7 @@ function syncThemeUI(){
   if (meta) meta.setAttribute("content",
     dark ? "#0e1913" :
     color === "night" ? "#0e3a5f" :
-    color === "sand" ? "#6e4215" : "#ffffff");
+    color === "sand" ? "#0b5a43" : "#ffffff");
   /* The colour picker: داكن shows pressed while dark is on,
      otherwise the chosen colour does */
   document.querySelectorAll("[data-color-option]").forEach(function(btn){
@@ -19265,11 +19485,29 @@ function renderCalendar(){
     gregText = new Intl.DateTimeFormat("ar-u-nu-latn",
       {day: "numeric", month: "long", year: "numeric"}).format(now);
   } catch(e){}
-  document.getElementById("dateDay").textContent = hp.day;
-  document.getElementById("dateMonth").textContent =
-    HIJRI_MONTHS[hp.month - 1];
-  document.getElementById("dateYear").textContent = hp.year + " هـ";
-  document.getElementById("gregDate").textContent = gregText;
+  /* التقويم باختيار المشارك (1.0.4): الكبير هجري أو ميلادي،
+     والآخر تحته كاملاً كما كان، بلا حذف أي تاريخ */
+  var prefs104cal = (deviceState.prefs104 &&
+    deviceState.prefs104.calendar === "gregorian");
+  if (prefs104cal){
+    var gregMonth = "";
+    try {
+      gregMonth = new Intl.DateTimeFormat("ar-u-nu-latn",
+        {month: "long"}).format(now);
+    } catch(e){}
+    document.getElementById("dateDay").textContent = now.getDate();
+    document.getElementById("dateMonth").textContent = gregMonth;
+    document.getElementById("dateYear").textContent =
+      now.getFullYear() + " م";
+    document.getElementById("gregDate").textContent =
+      hp.day + " " + HIJRI_MONTHS[hp.month - 1] + " " + hp.year + " هـ";
+  } else {
+    document.getElementById("dateDay").textContent = hp.day;
+    document.getElementById("dateMonth").textContent =
+      HIJRI_MONTHS[hp.month - 1];
+    document.getElementById("dateYear").textContent = hp.year + " هـ";
+    document.getElementById("gregDate").textContent = gregText;
+  }
   if (hp.month === 9){
     /* Inside Ramadan: greet and show the day instead of counting down */
     document.getElementById("ramadanText").innerHTML =
@@ -21270,6 +21508,12 @@ function scheduleTasbihSave(){
   }, 700);
 }
 function incrementTasbih(fromAuto){
+  if (!fromAuto){
+    if (tasbihState.vibrate && navigator.vibrate){
+      try { navigator.vibrate(8); } catch(e){}
+    }
+    if (window.__tasbihClickSound) window.__tasbihClickSound();
+  }
   tasbihState.counts[tasbihState.dhikr] = tasbihTotal() + 1;
   recordCustomSession(tasbihState.dhikr, 1, fromAuto ? "auto" : "tap");
   scheduleTasbihSave();
@@ -22070,7 +22314,6 @@ function openDhikrSheet(){
       var rect = settingsFab.getBoundingClientRect();
       deviceState.settingsFabY = placeSettingsFab(rect.top);
       saveDeviceState();
-      showToast("ثُبّت مكان زر الإعدادات هنا");
     }
   }
   settingsFab.addEventListener("pointerup", endSettingsDrag);
@@ -30399,6 +30642,417 @@ if (typeof viewHooks !== "undefined"){
 }
 syncMessageCount();
 renderSheikhPage();
+
+
+/* ---------- 1.0.4: تفضيلاتي + أكورديون الإعدادات + جرس الترويسة ----------
+   كلها على الجهاز وحده (prefs104 ضمن نسخة الحساب، لا مزامنة
+   سحابية جديدة)، وبلا لمس البيانات أو الحسابات أو اللوحة */
+(function(){
+  var prefs = (deviceState.prefs104 &&
+    typeof deviceState.prefs104 === "object" &&
+    !Array.isArray(deviceState.prefs104)) ? deviceState.prefs104 : {};
+  if (!isFinite(prefs.pageFont)) prefs.pageFont = 100;
+  prefs.pageFont = Math.min(120, Math.max(90,
+    Math.round(prefs.pageFont / 5) * 5));
+  prefs.autoDark = prefs.autoDark === true;
+  prefs.clickSound = prefs.clickSound === true;
+  prefs.wirdReminder = prefs.wirdReminder !== false;
+  prefs.lang = prefs.lang === "en" ? "en" : "ar";
+  prefs.calendar = prefs.calendar === "gregorian"
+    ? "gregorian" : "hijri";
+  function savePrefs(){
+    deviceState.prefs104 = prefs;
+    saveDeviceState();
+  }
+  function el(id){ return document.getElementById(id); }
+  function onOff(v){ return v ? "يعمل" : "مطفأ"; }
+
+  /* أكورديون: كل سطر يفتح خياراته تحته، وواحد مفتوح بكل مجموعة */
+  document.querySelectorAll(".acc-item").forEach(function(item){
+    var head = item.querySelector(".acc-head");
+    var body = item.querySelector(".acc-body");
+    if (!head || !body) return;
+    head.addEventListener("click", function(){
+      var willOpen = body.hidden;
+      var group = item.parentNode;
+      if (group) group.querySelectorAll(".acc-item").forEach(
+        function(other){
+          other.classList.remove("open");
+          var ob = other.querySelector(".acc-body");
+          var oh = other.querySelector(".acc-head");
+          if (ob) ob.hidden = true;
+          if (oh) oh.setAttribute("aria-expanded", "false");
+        });
+      body.hidden = !willOpen;
+      item.classList.toggle("open", willOpen);
+      head.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+  });
+
+  function pressedText(selector){
+    var btn = document.querySelector(selector + "[aria-pressed=\"true\"]");
+    return btn ? btn.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+  function updateAccValues(){
+    var v;
+    v = el("accValueWirdFont");
+    if (v && el("settingsFontValue"))
+      v.textContent = el("settingsFontValue").textContent;
+    v = el("accValueColors");
+    if (v) v.textContent = pressedText("[data-color-option]");
+    v = el("accValuePrayerCard");
+    if (v) v.textContent = pressedText("[data-prayer-strip]");
+    v = el("accValuePageFont");
+    if (v) v.textContent = prefs.pageFont + "٪";
+    v = el("pageFontValue");
+    if (v) v.textContent = prefs.pageFont + "٪";
+    v = el("accValueAutoDark");
+    if (v) v.textContent = onOff(prefs.autoDark);
+    v = el("accValueVibrate");
+    if (v) v.textContent = onOff(
+      typeof tasbihState !== "undefined" && tasbihState.vibrate);
+    v = el("accValueClickSound");
+    if (v) v.textContent = onOff(prefs.clickSound);
+    v = el("accValueWirdReminder");
+    if (v) v.textContent = onOff(prefs.wirdReminder);
+    v = el("accValueLang");
+    if (v) v.textContent = prefs.lang === "en" ? "English" : "عربي";
+    v = el("accValueCalendar");
+    if (v) v.textContent =
+      prefs.calendar === "gregorian" ? "ميلادي" : "هجري";
+    if (prefs.lang === "en") applySettingsLang();
+  }
+  function setSwitch(id, on){
+    var sw = el(id);
+    if (sw) sw.setAttribute("aria-checked", on ? "true" : "false");
+  }
+  function syncPrefControls(){
+    setSwitch("prefAutoDark", prefs.autoDark);
+    setSwitch("prefVibrate",
+      typeof tasbihState !== "undefined" && !!tasbihState.vibrate);
+    setSwitch("prefClickSound", prefs.clickSound);
+    setSwitch("prefWirdReminder", prefs.wirdReminder);
+    document.querySelectorAll("[data-pref-lang]").forEach(function(b){
+      b.setAttribute("aria-pressed",
+        b.getAttribute("data-pref-lang") === prefs.lang
+          ? "true" : "false");
+    });
+    document.querySelectorAll("[data-pref-calendar]").forEach(
+      function(b){
+        b.setAttribute("aria-pressed",
+          b.getAttribute("data-pref-calendar") === prefs.calendar
+            ? "true" : "false");
+      });
+    updateAccValues();
+  }
+
+  /* خط الصفحة 90–120٪: الترويسة والشريط ثابتان بالبكسل */
+  function applyPageFont(){
+    document.documentElement.style.fontSize =
+      (16 * prefs.pageFont / 100) + "px";
+    updateAccValues();
+  }
+  el("pageFontUp").addEventListener("click", function(){
+    prefs.pageFont = Math.min(120, prefs.pageFont + 5);
+    savePrefs(); applyPageFont();
+  });
+  el("pageFontDown").addEventListener("click", function(){
+    prefs.pageFont = Math.max(90, prefs.pageFont - 5);
+    savePrefs(); applyPageFont();
+  });
+
+  /* الوضع الليلي التلقائي حسب الجهاز، واليدوي يرجع عند إطفائه */
+  var darkQuery = window.matchMedia
+    ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function applyAutoDark(){
+    if (!prefs.autoDark) return;
+    if (darkQuery && darkQuery.matches)
+      document.documentElement.setAttribute("data-theme", "dark");
+    else
+      document.documentElement.removeAttribute("data-theme");
+    if (typeof syncThemeUI === "function") syncThemeUI();
+  }
+  if (darkQuery && darkQuery.addEventListener)
+    darkQuery.addEventListener("change", applyAutoDark);
+  el("prefAutoDark").addEventListener("click", function(){
+    prefs.autoDark = !prefs.autoDark;
+    savePrefs();
+    if (prefs.autoDark) applyAutoDark();
+    else if (typeof setTheme === "function")
+      setTheme(deviceState.theme === "dark");
+    syncPrefControls();
+  });
+  /* أي تبديل يدوي للوضع أو اللون يطفي التلقائي حتى لا يقاتله */
+  function manualThemeChoice(){
+    if (!prefs.autoDark) return;
+    prefs.autoDark = false;
+    savePrefs(); syncPrefControls();
+  }
+  var themeToggleEl = el("themeToggle");
+  if (themeToggleEl)
+    themeToggleEl.addEventListener("click", manualThemeChoice);
+  document.querySelectorAll("[data-color-option]").forEach(function(b){
+    b.addEventListener("click", manualThemeChoice);
+  });
+
+  /* اهتزاز المسبحة: نفس قيمة إعدادات الأذكار، مكانان وقيمة واحدة */
+  el("prefVibrate").addEventListener("click", function(){
+    if (typeof tasbihState === "undefined") return;
+    tasbihState.vibrate = !tasbihState.vibrate;
+    if (typeof renderExtrasSettings === "function")
+      renderExtrasSettings();
+    if (tasbihState.vibrate && navigator.vibrate){
+      try { navigator.vibrate(35); } catch(e){}
+    }
+    saveDeviceState(); syncPrefControls();
+  });
+  var vibrateSwitchEl = el("vibrateSwitch");
+  if (vibrateSwitchEl)
+    vibrateSwitchEl.addEventListener("click", function(){
+      setTimeout(syncPrefControls, 0);
+    });
+
+  /* صوت نقرة خفيف مولّد على الجهاز، مطفي افتراضياً،
+     وعند العدّ بالضغط فقط لا العدّ التلقائي */
+  var clickCtx = null;
+  window.__tasbihClickSound = function(){
+    if (!prefs.clickSound) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!clickCtx) clickCtx = new AC();
+      if (clickCtx.state === "suspended") clickCtx.resume();
+      var osc = clickCtx.createOscillator();
+      var gain = clickCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = 1250;
+      gain.gain.setValueAtTime(0.045, clickCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001, clickCtx.currentTime + 0.045);
+      osc.connect(gain); gain.connect(clickCtx.destination);
+      osc.start(); osc.stop(clickCtx.currentTime + 0.05);
+    } catch(e){}
+  };
+  el("prefClickSound").addEventListener("click", function(){
+    prefs.clickSound = !prefs.clickSound;
+    savePrefs(); syncPrefControls();
+    if (prefs.clickSound) window.__tasbihClickSound();
+  });
+
+  /* تذكير بالورد داخل الصفحة بس: شريط على الرئيسية */
+  function updateWirdReminder(){
+    var strip = el("wirdReminder");
+    if (!strip) return;
+    var done = false;
+    try {
+      done = typeof wirdProgressToday === "function" &&
+        wirdProgressToday().done;
+    } catch(e){}
+    strip.hidden = !prefs.wirdReminder || done;
+    var text = el("wirdReminderText");
+    if (text) text.textContent = "ورد اليوم لم يكتمل بعد";
+  }
+  el("prefWirdReminder").addEventListener("click", function(){
+    prefs.wirdReminder = !prefs.wirdReminder;
+    savePrefs(); syncPrefControls(); updateWirdReminder();
+  });
+  el("wirdReminderBtn").addEventListener("click", function(){
+    var start = el("startToday");
+    if (start) start.click();
+  });
+  if (typeof renderHomeWird === "function"){
+    var originalRenderHomeWird = renderHomeWird;
+    renderHomeWird = function(){
+      originalRenderHomeWird();
+      updateWirdReminder();
+    };
+  }
+  setInterval(updateWirdReminder, 60000);
+
+  /* التقويم هجري/ميلادي */
+  document.querySelectorAll("[data-pref-calendar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      prefs.calendar = b.getAttribute("data-pref-calendar");
+      savePrefs(); syncPrefControls();
+      if (typeof renderCalendar === "function") renderCalendar();
+    });
+  });
+
+  /* لغة الإعدادات وحدها: نصوصها بالإنجليزية وباقي الصفحة عربي */
+  var LANG_EN = {
+    "الإعدادات": "Settings",
+    "اختياراتك على جهازك، والمزامنة اختيارية بحسابك":
+      "Your choices on this device; sync is optional with your account",
+    "حسابي والمزامنة": "Account & sync",
+    "المظهر": "Appearance",
+    "تفضيلاتي": "My preferences",
+    "الصفحة والرابط": "Page & link",
+    "خط الورد": "Wird font",
+    "ألوان الصفحة": "Page colours",
+    "أخضر وذهبي": "Green & gold",
+    "أزرق ليلي": "Night blue",
+    "رملي دافئ": "Warm sand",
+    "داكن": "Dark",
+    "شكل بطاقة الصلاة": "Prayer card shape",
+    "البطاقة": "Card",
+    "الأوقات": "Times",
+    "خط الصفحة": "Page font",
+    "من 90٪ إلى 120٪، والترويسة والشريط السفلي ثابتان.":
+      "From 90% to 120%; header and bottom bar stay fixed.",
+    "الوضع الليلي التلقائي": "Automatic dark mode",
+    "حسب وضع جهازك": "Follow your device",
+    "يتبع الوضع الليلي في هاتفك، وإطفاؤه يرجع لاختيارك اليدوي.":
+      "Follows your phone dark mode; turning it off restores your manual choice.",
+    "اهتزاز المسبحة": "Tasbih vibration",
+    "نفس مفتاح إعدادات الأذكار، قيمة واحدة بالمكانين.":
+      "Same switch as adhkar settings, one value in both places.",
+    "صوت نقرة المسبحة": "Tasbih click sound",
+    "صوت نقرة خفيف": "Soft click sound",
+    "عند العدّ بالضغط فقط، ومطفي افتراضياً.":
+      "On tap counting only, off by default.",
+    "تذكير بالورد": "Wird reminder",
+    "تذكير داخل الصفحة": "In-page reminder",
+    "شريط على الرئيسية إذا ورد اليوم لم يكتمل، بلا إشعارات هاتف.":
+      "A strip on Home if today's wird is unfinished, no phone notifications.",
+    "لغة الإعدادات": "Settings language",
+    "عربي": "Arabic",
+    "للإعدادات وحدها، وباقي الصفحة عربي كما هو.":
+      "Settings only; the rest of the page stays Arabic.",
+    "التقويم": "Calendar",
+    "هجري": "Hijri",
+    "ميلادي": "Gregorian",
+    "التاريخ الكبير ببطاقة اليوم، والآخر تحته كما هو.":
+      "The large date on today's card; the other stays below it.",
+    "يعمل": "On",
+    "مطفأ": "Off",
+    "مشاركة الصفحة": "Share page",
+    "ثبّت على الشاشة الرئيسية": "Install on home screen",
+    "كتطبيق بضغطة واحدة": "As an app in one tap",
+    "ثبّت": "Install",
+    "تسجيل الخروج": "Sign out",
+    "الدخول بجوجل": "Sign in with Google",
+    "احفظ تقدمك": "Save your progress",
+    "اختياري، بضغطة واحدة": "Optional, in one tap",
+    "أوافق على": "I agree to the",
+    "سياسة الخصوصية": "Privacy policy",
+    "بدخولك بجوجل تحصل على:": "Signing in with Google gives you:",
+    "حفظ سحابي واسترجاع": "Cloud save & restore",
+    "ترتيبك في لوحة المنافسة": "Your leaderboard rank",
+    "مزامنة بين أجهزتك": "Sync between your devices",
+    "ملفك الشخصي": "Your profile",
+    "راسل الأدمن": "Message the admin",
+    "نسخة الصفحة": "Page version"
+  };
+  var langApplying = false;
+  function applySettingsLang(){
+    var view = el("view-settings");
+    if (!view) return;
+    view.classList.toggle("settings-en", prefs.lang === "en");
+    if (prefs.lang !== "en") return;
+    langApplying = true;
+    var walker = document.createTreeWalker(
+      view, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())){
+      var raw = node.nodeValue;
+      var trimmed = raw.replace(/\s+/g, " ").trim();
+      if (trimmed && LANG_EN[trimmed])
+        node.nodeValue = raw.replace(trimmed, LANG_EN[trimmed]);
+    }
+    langApplying = false;
+  }
+  document.querySelectorAll("[data-pref-lang]").forEach(function(b){
+    b.addEventListener("click", function(){
+      prefs.lang = b.getAttribute("data-pref-lang");
+      savePrefs();
+      if (prefs.lang === "ar"){
+        /* الرجوع للعربي يعيد فتح الصفحة بنصوصها الأصلية */
+        window.location.reload();
+        return;
+      }
+      syncPrefControls(); applySettingsLang();
+    });
+  });
+  var settingsView = el("view-settings");
+  if (settingsView && window.MutationObserver){
+    new MutationObserver(function(){
+      if (prefs.lang === "en" && !langApplying) applySettingsLang();
+    }).observe(settingsView,
+      {childList: true, subtree: true, characterData: true});
+  }
+
+  /* جرس الترويسة: عدد الردود الجديدة، قراءة خفيفة بلا كتابة،
+     والضغط يفتح رسائلي. لا يزحم العنوان لأنه مطلق بالزاوية */
+  var bellFetchedForUid = "";
+  var bellFetchedAt = 0;
+  function setBellCount(n){
+    var badge = el("headerBellBadge");
+    if (!badge) return;
+    badge.hidden = !(n > 0);
+    badge.textContent = n > 9 ? "9+" : String(n);
+    var bell = el("headerBell");
+    if (bell) bell.setAttribute("aria-label",
+      n > 0 ? "رسائلي — " + n + " رد جديد" : "رسائلي");
+  }
+  function bellCountFromMessages(){
+    if (!participantUser || !myMessages){ setBellCount(0); return; }
+    var seen = typeof seenReplyAt === "function" ? seenReplyAt() : 0;
+    var n = 0;
+    myMessages.forEach(function(item){
+      if (item.fromAdmin && (Number(item.at) || 0) > seen) n++;
+    });
+    setBellCount(n);
+  }
+  function fetchBellCount(){
+    if (!participantUser){ setBellCount(0); return; }
+    if (myMessages){ bellCountFromMessages(); return; }
+    var uid = participantUser.uid;
+    if (bellFetchedForUid === uid &&
+        Date.now() - bellFetchedAt < 60000) return;
+    bellFetchedForUid = uid;
+    bellFetchedAt = Date.now();
+    if (typeof ensureParticipantFirebase !== "function") return;
+    ensureParticipantFirebase().then(function(){
+      if (!participantDb) return null;
+      return participantDb.collection("replies").doc(uid).get();
+    }).then(function(doc){
+      if (!participantUser || participantUser.uid !== uid) return;
+      var items = doc && doc.exists &&
+        Array.isArray((doc.data() || {}).items)
+        ? doc.data().items : [];
+      var seen = typeof seenReplyAt === "function"
+        ? seenReplyAt() : 0;
+      var n = 0;
+      items.forEach(function(item){
+        if (item && (Number(item.at) || 0) > seen) n++;
+      });
+      setBellCount(n);
+    }).catch(function(){});
+  }
+  el("headerBell").addEventListener("click", function(){
+    if (typeof pushView === "function") pushView("messages");
+  });
+  if (typeof renderMessagesPage === "function"){
+    var originalRenderMessages = renderMessagesPage;
+    renderMessagesPage = function(){
+      originalRenderMessages();
+      bellCountFromMessages();
+    };
+  }
+  setInterval(fetchBellCount, 20000);
+
+  /* قيم الأكورديون تتبع أي تغيير داخل الإعدادات */
+  if (settingsView)
+    settingsView.addEventListener("click", function(){
+      setTimeout(updateAccValues, 0);
+    });
+
+  applyPageFont();
+  applyAutoDark();
+  syncPrefControls();
+  updateWirdReminder();
+  fetchBellCount();
+  if (prefs.lang === "en") applySettingsLang();
+})();
 
 </script>
 </body>
