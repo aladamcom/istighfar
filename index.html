@@ -35,6 +35,20 @@ try {
   if (savedDevice && isFinite(savedDevice.bodySize))
     document.documentElement.style.setProperty("--body-size",
       Math.min(1.6, Math.max(1.02, savedDevice.bodySize)).toFixed(2) + "rem");
+  /* صورة الشريط السفلي المحفوظة على الجهاز: يبدأ تحميلها من
+     أول لحظة فتظهر فوراً قبل وصول الحساب من جوجل */
+  var savedBottomPhoto = JSON.parse(window.localStorage.getItem(
+    "istighfar-bottom-profile-photo-v1") || "null");
+  if (savedBottomPhoto && typeof savedBottomPhoto.photo === "string" &&
+      /^https:\/\/lh[0-9]\.googleusercontent\.com\/[^\s"'<>]+$/i
+        .test(savedBottomPhoto.photo)){
+    var photoPreload = document.createElement("link");
+    photoPreload.rel = "preload";
+    photoPreload.as = "image";
+    photoPreload.href = savedBottomPhoto.photo;
+    photoPreload.setAttribute("fetchpriority", "high");
+    document.head.appendChild(photoPreload);
+  }
 } catch(e){}
 </script>
 <meta property="og:type" content="website" />
@@ -14473,6 +14487,75 @@ try {
     .bottom-tab-profile .bottom-profile-avatar{width:27px;height:27px}
   }
 
+  /* المحادثة زي الواتس: ترويسة أثقل من الرسائل، وفقاعات
+     رسائلي جهة وردود الأدمن جهة، والوقت صغير بكل فقاعة */
+  .message-thread{
+    display:grid;gap:8px;min-width:0;padding:12px;
+    border:1.5px solid var(--line);border-radius:20px;
+    background:color-mix(in srgb,var(--tint) 55%,var(--card-bg))}
+  .message-thread-head{
+    display:grid;gap:2px;min-width:0;padding:11px 14px;
+    border-radius:15px;color:#fff;
+    background:linear-gradient(155deg,var(--green) 0%,
+      var(--green-deep) 100%);
+    box-shadow:0 8px 20px rgba(4,40,28,.22)}
+  .message-thread-head .message-detail-title{color:#fff}
+  .message-thread-head-meta{
+    display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;
+    color:rgba(255,255,255,.86);font-size:.78rem;font-weight:700;
+    line-height:1.6;min-width:0}
+  .message-thread-head-meta .message-new-chip{
+    background:rgba(255,255,255,.18);color:#fff}
+  .message-date-sep{
+    justify-self:center;max-width:100%;padding:2px 12px;
+    border-radius:999px;background:var(--card-bg);
+    border:1px solid var(--line);color:var(--muted);
+    font-size:.72rem;font-weight:800;line-height:1.7;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .message-bubble{
+    width:fit-content;max-width:86%;min-width:0;
+    padding:9px 12px 7px;border-radius:16px;
+    border:1px solid var(--line);background:var(--card-bg);
+    color:var(--ink);box-shadow:0 3px 10px rgba(4,40,28,.08);
+    overflow-wrap:anywhere}
+  .message-bubble.from-admin{
+    justify-self:start;border-bottom-right-radius:5px}
+  .message-bubble.is-mine{
+    justify-self:end;border-bottom-left-radius:5px;
+    border-color:var(--tint-border);
+    background:color-mix(in srgb,var(--mint) 72%,var(--card-bg))}
+  .message-bubble.is-unread{border-color:var(--gold)}
+  .message-bubble.is-selected{
+    outline:2.5px solid var(--gold);outline-offset:1px}
+  .message-bubble-sender{
+    display:block;color:var(--green-deep);font-size:.78rem;
+    font-weight:900;line-height:1.6}
+  .message-bubble-title{
+    display:block;font-weight:900;line-height:1.65;
+    color:var(--green-deep);overflow-wrap:anywhere}
+  .message-bubble .message-text{margin-top:2px}
+  .message-bubble-meta{
+    display:flex;align-items:center;justify-content:flex-end;
+    flex-wrap:wrap;gap:4px 7px;margin-top:5px;
+    color:var(--muted);font-size:.68rem;font-weight:700;
+    line-height:1.6}
+  .message-bubble-meta .message-new-chip{
+    font-size:.66rem;padding:0 8px}
+  html[data-theme="dark"] .message-thread{
+    background:#0d1711;border-color:#26382e}
+  html[data-theme="dark"] .message-bubble{
+    background:#18261e;border-color:#2b4436}
+  html[data-theme="dark"] .message-bubble.is-mine{
+    background:#123b2a;border-color:#1f5c40}
+  html[data-theme="dark"] .message-bubble-sender,
+  html[data-theme="dark"] .message-bubble-title{color:#a9e6c4}
+  html[data-theme="dark"] .message-date-sep{
+    background:#18261e;border-color:#2b4436}
+  @media (max-width:430px){
+    .message-thread{padding:9px}
+    .message-bubble{max-width:88%;padding-inline:11px}
+  }
+
   /* روابط الصفحات الرسمية: سطر أيقونات واحد خفيف،
      ورقم النسخة أسفل الإعدادات */
   .official-links{
@@ -15678,9 +15761,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.1 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.2 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.0.1</bdi>
+          نسخة الصفحة <bdi>1.0.2</bdi>
         </p>
       </div>
     </div>
@@ -16335,7 +16418,7 @@ try {
       <span class="bottom-profile-avatar" id="bottomProfileAvatar" aria-hidden="true">
         <svg id="bottomProfileIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.4-5.2 7-5.2s6.2 1.8 7 5.2"/></svg>
         <span id="bottomProfileInitial" hidden></span>
-        <img id="bottomProfileImg" alt="" hidden>
+        <img id="bottomProfileImg" alt="" hidden fetchpriority="high" decoding="async">
       </span>
       <span class="tab-label">ملفي</span><span class="tab-dot" aria-hidden="true"></span>
     </button>
@@ -21937,9 +22020,16 @@ function openDhikrSheet(){
   var suppressSettingsClick = false;
   function clampSettingsFabY(y){
     var bar = document.querySelector(".bottom-bar");
-    var maxY = Math.max(8, window.innerHeight - settingsFab.offsetHeight -
+    /* زي ما هو، بس ما يتعدى الترويسة: حدّه الأعلى تحتها
+       فلا يغطي عنوان الصفحة ولا أيقونة المجموعة، حتى لو
+       سحبه المشارك لفوق أو كان مكانه المحفوظ فوقها */
+    var header = document.querySelector(".app-header");
+    var minY = header
+      ? header.offsetTop + header.offsetHeight + 8 : 8;
+    var maxY = Math.max(minY, window.innerHeight -
+      settingsFab.offsetHeight -
       (bar ? bar.offsetHeight : 82) - 20);
-    return Math.min(maxY, Math.max(8, y));
+    return Math.min(maxY, Math.max(minY, y));
   }
   function placeSettingsFab(y){
     var top = clampSettingsFabY(y);
@@ -21997,7 +22087,17 @@ function openDhikrSheet(){
     saveDeviceState();
   });
   window.addEventListener("resize", function(){
-    if (!settingsFab.style.top) return; /* still at its default height */
+    if (!settingsFab.style.top){
+      var tasbihView = settingsFab.closest(".view");
+      if (tasbihView && tasbihView.hidden) return;
+      /* مكانه الافتراضي: لا يتحرك إلا إن صار فوق الترويسة */
+      var header = document.querySelector(".app-header");
+      var minY = header
+        ? header.offsetTop + header.offsetHeight + 8 : 8;
+      if (settingsFab.getBoundingClientRect().top < minY)
+        placeSettingsFab(minY);
+      return;
+    }
     placeSettingsFab(settingsFab.getBoundingClientRect().top);
   });
   settingsFab.addEventListener("click", function(){
@@ -26020,6 +26120,30 @@ function participantProfilePhoto(){
       cleanProfilePhotoSrc(participantUser.photoURL);
   return "";
 }
+/* صورة الشريط السفلي محفوظة على الجهاز مع صاحبها، فتظهر
+   فوراً عند فتح الصفحة قبل وصول الحساب وملفه، ولا تبقى
+   لحساب آخر ولا لزائر بعد معرفة الحالة */
+var BOTTOM_PROFILE_PHOTO_KEY =
+  "istighfar-bottom-profile-photo-v1";
+function cachedBottomProfilePhoto(){
+  try {
+    var saved = JSON.parse(window.localStorage.getItem(
+      BOTTOM_PROFILE_PHOTO_KEY) || "null");
+    if (!saved || typeof saved.uid !== "string" || !saved.uid)
+      return null;
+    var photo = cleanProfilePhotoSrc(saved.photo);
+    return photo ? {uid: saved.uid, photo: photo} : null;
+  } catch(e){ return null; }
+}
+function saveBottomProfilePhoto(uid, photo){
+  try {
+    if (uid && photo)
+      window.localStorage.setItem(BOTTOM_PROFILE_PHOTO_KEY,
+        JSON.stringify({uid: uid, photo: photo}));
+    else
+      window.localStorage.removeItem(BOTTOM_PROFILE_PHOTO_KEY);
+  } catch(e){}
+}
 function resetProfileDraft(){
   var p = participantProfile;
   if (p){
@@ -26291,18 +26415,35 @@ function renderAccount(){
   var bottomImg = accountEl("bottomProfileImg");
   var bottomInitial = accountEl("bottomProfileInitial");
   var bottomIcon = accountEl("bottomProfileIcon");
+  /* قبل معرفة الحساب أو قبل وصول ملفه: الصورة المحفوظة على
+     الجهاز تظهر فوراً. وبعد معرفة الملف تُحفظ صورته الحالية
+     أو تُمسح إن اختار بلا صورة، والزائر لا يراها */
+  var bottomPhoto = headPhoto;
+  if (participantUser &&
+      participantProfileUid === participantUser.uid)
+    saveBottomProfilePhoto(participantUser.uid, headPhoto);
+  else if (!bottomPhoto){
+    var cachedPhoto = cachedBottomProfilePhoto();
+    if (cachedPhoto && (!participantAuthKnown ||
+        (participantUser &&
+         cachedPhoto.uid === participantUser.uid)))
+      bottomPhoto = cachedPhoto.photo;
+    else if (participantAuthKnown && cachedPhoto)
+      saveBottomProfilePhoto("", "");
+  }
   if (bottomImg){
-    bottomImg.hidden = !headPhoto;
-    if (headPhoto && bottomImg.getAttribute("src") !== headPhoto)
-      bottomImg.src = headPhoto;
-    if (!headPhoto) bottomImg.removeAttribute("src");
+    bottomImg.hidden = !bottomPhoto;
+    if (bottomPhoto &&
+        bottomImg.getAttribute("src") !== bottomPhoto)
+      bottomImg.src = bottomPhoto;
+    if (!bottomPhoto) bottomImg.removeAttribute("src");
   }
   if (bottomInitial){
     bottomInitial.hidden = true;
     bottomInitial.textContent = "";
   }
   if (bottomIcon)
-    bottomIcon.hidden = !!headPhoto;
+    bottomIcon.hidden = !!bottomPhoto;
   var profileLogout = accountEl("profileLogoutBtn");
   if (profileLogout) profileLogout.hidden = !participantUser;
   var benefitBoard = accountEl("accountBenefitLeaderboard");
@@ -29476,39 +29617,51 @@ function messageSenderLabel(item){
     ? "المشرف" + (item.senderName ? " (" + item.senderName + ")" : "")
     : "الأدمن";
 }
-function buildMessageCard(item, isNewReply){
-  var card = document.createElement("div");
-  card.className = "message-card" + (isNewReply ? " is-unread" : "");
-  var title = document.createElement("h3");
-  title.className = "message-detail-title";
-  title.textContent = messageDisplayTitle(item);
-  card.appendChild(title);
-  var headRow = document.createElement("div");
-  headRow.className = "message-head";
-  var who = document.createElement("strong");
-  who.textContent = messageSenderLabel(item);
-  headRow.appendChild(who);
-  if (isNewReply){
-    var chip = document.createElement("span");
-    chip.className = "message-new-chip";
-    chip.textContent = "رد جديد";
-    headRow.appendChild(chip);
+function messageTimeText(at){
+  var date = null;
+  if (typeof at === "number" && isFinite(at) && at > 0)
+    date = new Date(at);
+  else if (typeof at === "string" && at.trim()){
+    var num = Number(at);
+    date = isFinite(num) && num > 100000000000
+      ? new Date(num) : new Date(at);
   }
-  if (item.broadcast || item.welcome){
-    var kindChip = document.createElement("span");
-    kindChip.className = "message-new-chip";
-    kindChip.textContent = item.welcome ? "ترحيب" : "رسالة جماعية";
-    headRow.appendChild(kindChip);
+  if (!date || isNaN(date.getTime())) return "";
+  try {
+    return date.toLocaleTimeString("ar-EG-u-nu-latn", {
+      hour: "numeric", minute: "2-digit"});
+  } catch(e){ return ""; }
+}
+/* فقاعة واحدة زي الواتس: رسائلي جهة وردود الأدمن جهة،
+   والوقت صغير بآخر الفقاعة */
+function buildMessageBubble(item, isNewReply, isSelected){
+  var bubble = document.createElement("div");
+  bubble.className = "message-bubble " +
+    (item.fromAdmin ? "from-admin" : "is-mine") +
+    (isNewReply ? " is-unread" : "") +
+    (isSelected ? " is-selected" : "");
+  bubble.setAttribute("data-message-id", String(item.id));
+  if (item.fromAdmin){
+    var sender = document.createElement("span");
+    sender.className = "message-bubble-sender";
+    sender.textContent = messageSenderLabel(item);
+    bubble.appendChild(sender);
   }
-  var meta = document.createElement("small");
-  meta.textContent = sheikhDateTimeText(item.at);
-  if (meta.textContent) headRow.appendChild(meta);
-  card.appendChild(headRow);
+  var explicitTitle = String(item.title || "")
+    .replace(/\s+/g, " ").trim();
+  var plainText = String(item.text || "")
+    .replace(/\s+/g, " ").trim();
+  if (explicitTitle && explicitTitle !== plainText){
+    var title = document.createElement("span");
+    title.className = "message-bubble-title";
+    title.textContent = explicitTitle;
+    bubble.appendChild(title);
+  }
   if (item.text){
     var text = document.createElement("p");
     text.className = "message-text";
     text.textContent = item.text;
-    card.appendChild(text);
+    bubble.appendChild(text);
   }
   if (item.images && item.images.length){
     var imagesWrap = document.createElement("div");
@@ -29531,7 +29684,7 @@ function buildMessageCard(item, isNewReply){
       });
       imagesWrap.appendChild(imageBtn);
     });
-    card.appendChild(imagesWrap);
+    bubble.appendChild(imagesWrap);
   }
   if (item.droppedImages){
     var droppedNote = document.createElement("p");
@@ -29539,9 +29692,59 @@ function buildMessageCard(item, isNewReply){
     droppedNote.textContent = item.droppedImages > 1
       ? "حُذفت صور هذه الرسالة القديمة لتوفير مساحة لصور أحدث."
       : "حُذفت صورة هذه الرسالة القديمة لتوفير مساحة لصور أحدث.";
-    card.appendChild(droppedNote);
+    bubble.appendChild(droppedNote);
   }
-  return card;
+  var meta = document.createElement("div");
+  meta.className = "message-bubble-meta";
+  if (item.broadcast || item.welcome || isNewReply){
+    var chip = document.createElement("span");
+    chip.className = "message-new-chip";
+    chip.textContent = item.welcome ? "ترحيب"
+      : item.broadcast ? "رسالة جماعية" : "رد جديد";
+    meta.appendChild(chip);
+  }
+  var time = document.createElement("small");
+  time.textContent = messageTimeText(item.at);
+  if (time.textContent) meta.appendChild(time);
+  if (meta.childNodes.length) bubble.appendChild(meta);
+  return bubble;
+}
+/* المحادثة كاملة: ترويسة الرسالة المفتوحة بلون أثقل من
+   الفقاعات، وتحت فاصل تاريخ لكل يوم وفقاعاته بالترتيب */
+function buildMessageThread(items, openItem, seenAt){
+  var thread = document.createElement("div");
+  thread.className = "message-thread";
+  var head = document.createElement("div");
+  head.className = "message-thread-head";
+  var title = document.createElement("h3");
+  title.className = "message-detail-title";
+  title.textContent = messageDisplayTitle(openItem);
+  head.appendChild(title);
+  var headMeta = document.createElement("div");
+  headMeta.className = "message-thread-head-meta";
+  var who = document.createElement("strong");
+  who.textContent = messageSenderLabel(openItem);
+  headMeta.appendChild(who);
+  var when = document.createElement("span");
+  when.textContent = sheikhDateText(openItem.at);
+  if (when.textContent) headMeta.appendChild(when);
+  head.appendChild(headMeta);
+  thread.appendChild(head);
+  var lastDate = "";
+  items.forEach(function(item){
+    var dateText = sheikhDateText(item.at);
+    if (dateText && dateText !== lastDate){
+      lastDate = dateText;
+      var sep = document.createElement("div");
+      sep.className = "message-date-sep";
+      sep.textContent = dateText;
+      thread.appendChild(sep);
+    }
+    thread.appendChild(buildMessageBubble(item,
+      item.fromAdmin && (Number(item.at) || 0) > seenAt,
+      String(item.id) === String(openItem.id)));
+  });
+  return thread;
 }
 function renderMessagesPage(){
   var gate = accountEl("messagesGate");
@@ -29601,14 +29804,19 @@ function renderMessagesPage(){
     list.hidden = true;
     detail.hidden = false;
     detailBody.textContent = "";
-    var isNew = openItem.fromAdmin &&
-      (Number(openItem.at) || 0) > seenAt;
-    detailBody.appendChild(buildMessageCard(openItem, isNew));
-    if (isNew){
+    detailBody.appendChild(
+      buildMessageThread(items, openItem, seenAt));
+    var latestReplyAt = seenAt;
+    items.forEach(function(item){
+      if (item.fromAdmin)
+        latestReplyAt = Math.max(latestReplyAt,
+          Number(item.at) || 0);
+    });
+    if (latestReplyAt > seenAt){
       try {
         window.localStorage.setItem(
           "istighfar-reply-seen-at-" + participantUser.uid,
-          String(Number(openItem.at) || seenAt));
+          String(latestReplyAt));
       } catch(e){}
     }
     return;
@@ -29685,7 +29893,11 @@ function renderMessagesPage(){
     row.addEventListener("click", function(){
       openMessageId = String(item.id);
       renderMessagesPage();
-      window.scrollTo(0, 0);
+      var selected = document.querySelector(
+        ".message-bubble.is-selected");
+      if (selected && selected.scrollIntoView)
+        selected.scrollIntoView({block: "center"});
+      else window.scrollTo(0, 0);
     });
     list.appendChild(row);
   });
