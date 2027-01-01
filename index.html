@@ -12844,6 +12844,86 @@ try {
     line-height:1.9;color:var(--muted);padding:8px 6px;
   }
   .leaderboard-refresh{width:100%;justify-content:center;min-height:44px}
+  /* منصة أول ثلاث مثل صورة احمد 2027-01-01: الأول بالنص
+     أعلى، الثاني والثالث بجانبيه، والقائمة المرتبة بعدها.
+     ألوانها من متغيرات ثيم الصفحة وحدها */
+  .leaderboard-podium{
+    border:1.5px solid var(--line);border-radius:22px;
+    background:var(--card-bg);padding:18px 10px 0;overflow:hidden;
+  }
+  .leaderboard-podium-grid{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    gap:8px;align-items:end;
+  }
+  .leaderboard-podium-item{
+    min-width:0;display:flex;flex-direction:column;align-items:center;
+    text-align:center;
+  }
+  .leaderboard-podium-item.p1{grid-column:2}
+  .leaderboard-podium-item.p2{grid-column:1}
+  .leaderboard-podium-item.p3{grid-column:3}
+  .leaderboard-podium-avatar{
+    width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;
+    display:grid;place-items:center;background:var(--mint);
+    color:var(--mint-deep);font-weight:900;font-size:1.15rem;line-height:1;
+    border:2px solid var(--tint-border);
+  }
+  .leaderboard-podium-item.p1 .leaderboard-podium-avatar{
+    width:64px;height:64px;font-size:1.4rem;
+    border-color:var(--gold);background:var(--gold-soft);
+  }
+  .leaderboard-podium-avatar img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .leaderboard-podium-item.is-me .leaderboard-podium-avatar{
+    border-color:var(--green);
+    box-shadow:0 0 0 3px var(--tint);
+  }
+  .leaderboard-podium-name{
+    margin-top:7px;max-width:100%;font-weight:900;font-size:.92rem;
+    line-height:1.55;color:var(--ink);overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap;
+  }
+  .leaderboard-podium-item .leaderboard-you{margin-top:2px}
+  .leaderboard-podium-total{
+    font-weight:900;font-size:1rem;line-height:1.6;
+    color:var(--green-deep);font-variant-numeric:tabular-nums;
+  }
+  .leaderboard-podium-block{
+    width:100%;margin-top:8px;border-radius:14px 14px 0 0;
+    background:var(--tint);display:grid;place-items:center;
+    font-weight:900;font-size:1.35rem;line-height:1;color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .leaderboard-podium-item.p1 .leaderboard-podium-block{
+    height:74px;background:var(--gold-soft);color:var(--green-deep);
+    font-size:1.6rem;
+  }
+  .leaderboard-podium-item.p2 .leaderboard-podium-block{height:54px}
+  .leaderboard-podium-item.p3 .leaderboard-podium-block{height:40px}
+  .leaderboard-podium-item.is-me .leaderboard-podium-block{
+    background:var(--mint);color:var(--green-deep);
+  }
+  html[data-theme="dark"] .leaderboard-podium{
+    background:#152219;border-color:#26382e;
+  }
+  html[data-theme="dark"] .leaderboard-podium-name{color:#e8f2ec}
+  html[data-theme="dark"] .leaderboard-podium-total{color:#a9e6c4}
+  html[data-theme="dark"] .leaderboard-podium-avatar{
+    background:#173327;color:#7fd6a8;border-color:#26382e;
+  }
+  html[data-theme="dark"] .leaderboard-podium-item.p1 .leaderboard-podium-avatar{
+    background:#2a2110;border-color:var(--gold);
+  }
+  html[data-theme="dark"] .leaderboard-podium-block{
+    background:#1a2a21;color:#9db3a5;
+  }
+  html[data-theme="dark"] .leaderboard-podium-item.p1 .leaderboard-podium-block{
+    background:#2a2110;color:#e8c97a;
+  }
+  html[data-theme="dark"] .leaderboard-podium-item.is-me .leaderboard-podium-block{
+    background:#173327;color:#a9e6c4;
+  }
   html[data-theme="dark"] .leaderboard-mine{
     background:linear-gradient(180deg,#13241b,#101b15);border-color:#2b4a38;
   }
@@ -14665,26 +14745,35 @@ try {
     text-align:center;
   }
   .header-bell-item-count[hidden]{display:none!important}
+  .header-bell-empty{
+    margin:0;padding:14px 10px;text-align:center;
+    font-size:13px;font-weight:800;line-height:1.7;color:#5f7268;
+  }
+  html[data-theme="dark"] .header-bell-empty{color:#9db8aa}
   html[data-theme="dark"] .header-bell-menu{
     background:#152219;color:#d9f2e2;border-color:#26382e}
   html[data-theme="dark"] .header-bell-item:hover,
   html[data-theme="dark"] .header-bell-item:active{background:#1d2f24}
   html[data-theme="dark"] .header-bell-item-icon{background:#1d2f24;color:#7fd6a8}
   html[data-theme="dark"] .header-bell-item-text small{color:#9db8aa}
-  .font-subrow{
-    display:flex;align-items:center;gap:10px;min-width:0;padding:5px 0;
+  /* الخط: بطاقتان صغيرتان جنب بعض، العنوان فوق أداته
+     وبمحاذاة واحدة في البطاقتين */
+  .font-cards{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:8px;min-width:0;padding:4px 0 2px;
   }
-  .font-subrow + .font-subrow{border-top:1px solid var(--line)}
-  .font-subrow-label{
-    flex:1 1 auto;min-width:0;font-weight:900;line-height:1.6;
+  .font-card{
+    min-width:0;padding:10px 6px 12px;border:1px solid var(--line);
+    border-radius:14px;text-align:center;background:rgba(255,255,255,.45);
+  }
+  html[data-theme="dark"] .font-card{background:rgba(255,255,255,.04)}
+  .font-card-label{
+    display:block;font-weight:900;line-height:1.6;margin-bottom:8px;
     overflow-wrap:break-word;
   }
-  .font-subrow .font-ctl{flex:none}
-  @media (max-width:360px){
-    .font-subrow{gap:7px}
-    .font-subrow .font-ctl button{min-width:46px;padding-inline:11px}
-    .font-subrow .font-ctl .font-value{min-width:44px}
-  }
+  .font-card .font-ctl{max-width:100%}
+  .font-card .font-ctl button{min-width:34px;padding-inline:6px}
+  .font-card .font-ctl .font-value{min-width:36px}
   .undo-wird-btn{
     display:block;width:min(330px,100%);min-height:42px;
     margin:9px auto 0;padding:7px 18px;border-radius:999px;
@@ -14696,6 +14785,8 @@ try {
   }
   .undo-wird-btn[hidden]{display:none!important}
   html[data-theme="dark"] .undo-wird-btn{color:#a9e6c4}
+  /* زر البطاقات للبطاقات وحدها؛ بالقائمة الكاملة زر آخر الورد */
+  #view-day:not(.deck-cards) #undoWirdBtnCards{display:none!important}
   .wird-reminder{
     display:flex;align-items:center;gap:9px;min-width:0;
     margin:0 0 9px;padding:8px 12px;border-radius:14px;
@@ -14796,21 +14887,22 @@ try {
   </button>
   <div class="header-bell-menu" id="headerBellMenu" role="menu"
        aria-label="الإشعارات" hidden>
-    <button type="button" class="header-bell-item" id="bellItemMessages" role="menuitem">
+    <button type="button" class="header-bell-item" id="bellItemMessages" role="menuitem" hidden>
       <span class="header-bell-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14.5a2 2 0 0 1-2 2H8l-4.5 4v-13A2 2 0 0 1 5.5 5.5h13.5a2 2 0 0 1 2 2Z"/></svg></span>
       <span class="header-bell-item-text"><strong>رسائلي</strong><small id="bellMessagesSub">لا رسائل جديدة</small></span>
       <span class="header-bell-item-count" id="bellMessagesCount" hidden>0</span>
     </button>
-    <button type="button" class="header-bell-item" id="bellItemAnnouncement" role="menuitem">
+    <button type="button" class="header-bell-item" id="bellItemAnnouncement" role="menuitem" hidden>
       <span class="header-bell-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 14-5v12L3 13Z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.6M20 9a4 4 0 0 1 0 6"/></svg></span>
       <span class="header-bell-item-text"><strong>إعلان الأدمن</strong><small id="bellAnnouncementSub">لا إعلان الآن</small></span>
       <span class="header-bell-item-count" id="bellAnnouncementCount" hidden>1</span>
     </button>
-    <button type="button" class="header-bell-item" id="bellItemWird" role="menuitem">
+    <button type="button" class="header-bell-item" id="bellItemWird" role="menuitem" hidden>
       <span class="header-bell-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.2-2.3-7-2.3v14c2.8 0 5.2.7 7 2.3 1.8-1.6 4.2-2.3 7-2.3v-14c-2.8 0-5.2.7-7 2.3Z"/><path d="M12 6v14"/></svg></span>
       <span class="header-bell-item-text"><strong>ورد اليوم</strong><small id="bellWirdSub">لم يكتمل بعد</small></span>
       <span class="header-bell-item-count" id="bellWirdCount" hidden>1</span>
     </button>
+    <p class="header-bell-empty" id="bellEmpty">لا إشعارات جديدة</p>
   </div>
   <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
   <div class="app-header-row">
@@ -15292,6 +15384,11 @@ try {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
     </button>
   </div>
+  <!-- تراجع عن الإكمال بوضع البطاقات أيضاً، تحت زر العدّ
+       مباشرة حتى لا يضيع بآخر الورد -->
+  <button type="button" class="undo-wird-btn" id="undoWirdBtnCards" hidden>
+    تراجع عن إكمال ورد اليوم
+  </button>
 
   <!-- The gentle finish: one tap at the very end marks the whole
        wird read, for whoever read it through without tapping each
@@ -15418,6 +15515,7 @@ try {
                  aria-label="ترتيبك"></section>
         <p class="leaderboard-state" id="leaderboardState" role="status"
            aria-live="polite">جارٍ تحميل اللوحة…</p>
+        <div class="leaderboard-podium" id="leaderboardPodium" hidden></div>
         <div class="leaderboard-list" id="leaderboardList" hidden></div>
         <button type="button" class="setting-action leaderboard-refresh"
                 id="leaderboardRefreshBtn">تحديث اللوحة</button>
@@ -15872,21 +15970,23 @@ try {
             <span class="acc-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
           </button>
           <div class="acc-body" id="accBody-font" hidden>
-            <div class="font-subrow">
-              <span class="font-subrow-label">خط الورد</span>
+            <div class="font-cards">
+            <div class="font-card">
+              <span class="font-card-label">خط الورد</span>
               <span class="font-ctl" role="group" aria-label="حجم خط الورد">
                 <button type="button" id="settingsFontDown" aria-label="تصغير خط الورد">أ−</button>
                 <span class="font-value" id="settingsFontValue" aria-hidden="true">100٪</span>
                 <button type="button" id="settingsFontUp" aria-label="تكبير خط الورد">أ+</button>
               </span>
             </div>
-            <div class="font-subrow">
-              <span class="font-subrow-label">خط الصفحة</span>
+            <div class="font-card">
+              <span class="font-card-label">خط الصفحة</span>
               <span class="font-ctl" role="group" aria-label="حجم خط الصفحة">
                 <button type="button" id="pageFontDown" aria-label="تصغير خط الصفحة">أ−</button>
                 <span class="font-value" id="pageFontValue" aria-hidden="true">100٪</span>
                 <button type="button" id="pageFontUp" aria-label="تكبير خط الصفحة">أ+</button>
               </span>
+            </div>
             </div>
           </div>
         </div>
@@ -16049,9 +16149,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.5 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.7 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.0.5</bdi>
+          نسخة الصفحة <bdi>1.0.7</bdi>
         </p>
       </div>
     </div>
@@ -17179,10 +17279,11 @@ function updateComplete(){
     document.getElementById("readAllBtn").disabled = allRead;
     document.getElementById("readAllLabel").textContent =
       allRead ? "أتممته" : "قرأته كله";
-    var undoBtn = document.getElementById("undoWirdBtn");
-    if (undoBtn)
-      undoBtn.hidden = !(allRead &&
-        currentDay === todayDayKey());
+    var undoShow = allRead && currentDay === todayDayKey();
+    ["undoWirdBtn", "undoWirdBtnCards"].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b) b.hidden = !undoShow;
+    });
     document.getElementById("readAllText").innerHTML = allRead
       ? "بارك الله فيك، أتممت ورد يوم " + DAY_NAMES[currentDay] +
         "<small>تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، " +
@@ -18998,7 +19099,7 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
 /* تراجع عن إكمال ورد اليوم: آخر فقرة وحدها ترجع غير
    مقروءة فيرجع الورد غير مكتمل ويظهر تذكيره، بلا مساس
    بعدّ المسبحة ولا بباقي الإحصائيات */
-document.getElementById("undoWirdBtn").addEventListener("click", function(){
+function undoWirdCompletion(){
   var key = todayDayKey();
   if (currentDay !== key || !readState[key] ||
       !readState[key].every(Boolean)) return;
@@ -19012,6 +19113,10 @@ document.getElementById("undoWirdBtn").addEventListener("click", function(){
   if (typeof renderStats === "function") renderStats();
   if (window.__refreshHeaderBell) window.__refreshHeaderBell();
   showToast("رجع ورد اليوم غير مكتمل");
+}
+["undoWirdBtn", "undoWirdBtnCards"].forEach(function(id){
+  var b = document.getElementById(id);
+  if (b) b.addEventListener("click", undoWirdCompletion);
 });
 
 /* نصوص الورد للمشاركة حرفياً كما سلّمها احمد في
@@ -29005,6 +29110,8 @@ function renderLeaderboardMine(){
 function renderLeaderboard(){
   var state = accountEl("leaderboardState");
   var list = accountEl("leaderboardList");
+  var podium = accountEl("leaderboardPodium");
+  if (podium){ podium.hidden = true; podium.textContent = ""; }
   var worldBtn = accountEl("leaderboardScopeWorld");
   var countryBtn = accountEl("leaderboardScopeCountry");
   if (!state || !list || !worldBtn || !countryBtn) return;
@@ -29075,6 +29182,58 @@ function renderLeaderboard(){
   state.hidden = true;
   list.hidden = false;
   var myUid = participantUser ? participantUser.uid : "";
+  /* منصة أول ثلاث فوق القائمة، والقائمة المرتبة بعدها
+     كاملة كما كانت بلا تغيير بيانات أو ظهور */
+  if (podium && entries.length){
+    var grid = document.createElement("div");
+    grid.className = "leaderboard-podium-grid";
+    entries.slice(0, 3).forEach(function(entry, idx){
+      var rank = 1;
+      entries.forEach(function(other){
+        if (other.totalIstighfar > entry.totalIstighfar) rank++;
+      });
+      var cell = document.createElement("div");
+      cell.className = "leaderboard-podium-item p" + (idx + 1) +
+        (entry.uid === myUid ? " is-me" : "");
+      var avatar = document.createElement("span");
+      avatar.className = "leaderboard-podium-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      if (entry.photo){
+        var avatarImg = document.createElement("img");
+        avatarImg.src = entry.photo;
+        avatarImg.alt = "";
+        avatarImg.loading = "lazy";
+        avatarImg.decoding = "async";
+        avatar.appendChild(avatarImg);
+      } else {
+        avatar.textContent = entry.displayName
+          ? entry.displayName.charAt(0) : "؟";
+      }
+      cell.appendChild(avatar);
+      var name = document.createElement("span");
+      name.className = "leaderboard-podium-name";
+      name.textContent = entry.displayName;
+      name.title = entry.displayName;
+      cell.appendChild(name);
+      if (entry.uid === myUid){
+        var you = document.createElement("span");
+        you.className = "leaderboard-you";
+        you.textContent = "أنت";
+        cell.appendChild(you);
+      }
+      var total = document.createElement("span");
+      total.className = "leaderboard-podium-total";
+      total.textContent = leaderboardNum(entry.totalIstighfar);
+      cell.appendChild(total);
+      var block = document.createElement("span");
+      block.className = "leaderboard-podium-block";
+      block.textContent = leaderboardNum(rank);
+      cell.appendChild(block);
+      grid.appendChild(cell);
+    });
+    podium.appendChild(grid);
+    podium.hidden = false;
+  }
   var shown = entries.slice(0, 50);
   var mineShown = shown.some(function(entry){
     return entry.uid === myUid;
@@ -31045,14 +31204,29 @@ renderSheikhPage();
   /* جرس الترويسة يجمع: رسائل جديدة + إعلان الأدمن +
      تذكير ورد اليوم إن لم يكتمل، والعدد مجموعهم، والضغط
      يفتح قائمة صغيرة وكل سطر يدخل على مكانه */
+  /* مصدر واحد لعدد الجرس وقائمته: حالة واحدة تُحسب منها
+     الشارة والقائمة معاً، وأي نسخة مكررة من الجرس أو
+     القائمة تُحذف عند البدء فلا تظهر القائمة مرتين */
+  ["headerBell", "headerBellMenu"].forEach(function(id){
+    var nodes = document.querySelectorAll("#" + id);
+    for (var i = 1; i < nodes.length; i++) nodes[i].remove();
+  });
   var bellFetchedForUid = "";
   var bellFetchedAt = 0;
   var bellMessageCount = 0;
+  var bellMenuOpen = false;
+  function bellDismissedAnnouncement(){
+    try {
+      return window.localStorage.getItem(
+        "istighfar-announcement-dismissed") || "";
+    } catch(e){ return ""; }
+  }
   function bellAnnouncementActive(){
     var box = el("siteAnnouncement");
     return !!(typeof siteAnnouncementState !== "undefined" &&
       siteAnnouncementState.on && siteAnnouncementState.text &&
-      !(box && box.dataset.dismissed));
+      !(box && box.dataset.dismissed) &&
+      bellDismissedAnnouncement() !== siteAnnouncementState.text);
   }
   function bellWirdPending(){
     if (!prefs.wirdReminder) return false;
@@ -31065,6 +31239,17 @@ renderSheikhPage();
     var ann = bellAnnouncementActive() ? 1 : 0;
     var wird = bellWirdPending() ? 1 : 0;
     var total = bellMessageCount + ann + wird;
+    /* 1.0.7: كل سطر يظهر بس إذا جديده موجود — رسالة
+       جديدة، إعلان جديد ما شافه، ورد ما كمّله — والعدد
+       مجموع الجداد بس، وبلا جديد سطر «لا إشعارات جديدة» */
+    var item = el("bellItemMessages");
+    if (item) item.hidden = !(bellMessageCount > 0);
+    item = el("bellItemAnnouncement");
+    if (item) item.hidden = !ann;
+    item = el("bellItemWird");
+    if (item) item.hidden = !wird;
+    item = el("bellEmpty");
+    if (item) item.hidden = total > 0;
     var badge = el("headerBellBadge");
     if (badge){
       badge.hidden = !(total > 0);
@@ -31105,16 +31290,21 @@ renderSheikhPage();
     if (count) count.hidden = !wird;
   }
   window.__refreshHeaderBell = refreshBell;
+  function countNewReplies(items, fromRepliesDoc){
+    var seen = typeof seenReplyAt === "function" ? seenReplyAt() : 0;
+    var n = 0;
+    (items || []).forEach(function(item){
+      if (!item || item.welcome) return;
+      if (!fromRepliesDoc && !item.fromAdmin) return;
+      if ((Number(item.at) || 0) > seen) n++;
+    });
+    return n;
+  }
   function bellCountFromMessages(){
     if (!participantUser || !myMessages){
       bellMessageCount = 0; refreshBell(); return;
     }
-    var seen = typeof seenReplyAt === "function" ? seenReplyAt() : 0;
-    var n = 0;
-    myMessages.forEach(function(item){
-      if (item.fromAdmin && (Number(item.at) || 0) > seen) n++;
-    });
-    bellMessageCount = n;
+    bellMessageCount = countNewReplies(myMessages, false);
     refreshBell();
   }
   function fetchBellCount(){
@@ -31136,31 +31326,29 @@ renderSheikhPage();
       var items = doc && doc.exists &&
         Array.isArray((doc.data() || {}).items)
         ? doc.data().items : [];
-      var seen = typeof seenReplyAt === "function"
-        ? seenReplyAt() : 0;
-      var n = 0;
-      items.forEach(function(item){
-        if (item && (Number(item.at) || 0) > seen) n++;
-      });
-      bellMessageCount = n;
+      bellMessageCount = countNewReplies(items, true);
       refreshBell();
     }).catch(function(){ refreshBell(); });
   }
-  function closeBellMenu(){
+  function renderBellMenu(){
     var menu = el("headerBellMenu");
-    if (menu) menu.hidden = true;
+    if (menu) menu.hidden = !bellMenuOpen;
     var bell = el("headerBell");
-    if (bell) bell.setAttribute("aria-expanded", "false");
+    if (bell) bell.setAttribute("aria-expanded",
+      bellMenuOpen ? "true" : "false");
   }
-  el("headerBell").addEventListener("click", function(){
-    var menu = el("headerBellMenu");
-    if (!menu) return;
-    var willOpen = menu.hidden;
-    refreshBell();
-    fetchBellCount();
-    menu.hidden = !willOpen;
-    el("headerBell").setAttribute("aria-expanded",
-      willOpen ? "true" : "false");
+  function closeBellMenu(){
+    bellMenuOpen = false;
+    renderBellMenu();
+  }
+  el("headerBell").addEventListener("click", function(e){
+    e.stopPropagation();
+    bellMenuOpen = !bellMenuOpen;
+    if (bellMenuOpen){ refreshBell(); fetchBellCount(); }
+    renderBellMenu();
+  });
+  el("headerBellMenu").addEventListener("click", function(e){
+    e.stopPropagation();
   });
   el("bellItemMessages").addEventListener("click", function(){
     closeBellMenu();
@@ -31172,6 +31360,13 @@ renderSheikhPage();
     if (box && typeof siteAnnouncementState !== "undefined" &&
         siteAnnouncementState.on && siteAnnouncementState.text){
       delete box.dataset.dismissed;
+      /* فتحه من الجرس يعني شافه: يُحفظ كنص مشاهَد فلا
+         يرجع محسوباً جديداً، ويبقى ظاهراً على الرئيسية */
+      try {
+        window.localStorage.setItem(
+          "istighfar-announcement-dismissed",
+          siteAnnouncementState.text);
+      } catch(e){}
       box.hidden = false;
       var text = el("siteAnnouncementText");
       if (text) text.textContent = siteAnnouncementState.text;
@@ -31189,16 +31384,27 @@ renderSheikhPage();
     if (typeof openDay === "function")
       openDay(DAY_KEYS[new Date().getDay()]);
   });
+  var annClose = el("siteAnnouncementClose");
+  if (annClose) annClose.addEventListener("click", function(){
+    try {
+      if (typeof siteAnnouncementState !== "undefined" &&
+          siteAnnouncementState.text)
+        window.localStorage.setItem(
+          "istighfar-announcement-dismissed",
+          siteAnnouncementState.text);
+    } catch(e){}
+    refreshBell();
+  });
   document.addEventListener("click", function(e){
     var menu = el("headerBellMenu");
-    if (!menu || menu.hidden) return;
+    if (!menu || !bellMenuOpen) return;
     if (e.target && e.target.closest &&
         e.target.closest("#headerBellMenu, #headerBell")) return;
     closeBellMenu();
   });
   document.addEventListener("keydown", function(e){
     var menu = el("headerBellMenu");
-    if (e.key === "Escape" && menu && !menu.hidden){
+    if (e.key === "Escape" && menu && bellMenuOpen){
       closeBellMenu();
       el("headerBell").focus();
     }
@@ -31210,7 +31416,7 @@ renderSheikhPage();
       bellCountFromMessages();
     };
   }
-  setInterval(function(){ fetchBellCount(); refreshBell(); }, 20000);
+  setInterval(function(){ fetchBellCount(); }, 20000);
 
   /* قيم الأكورديون تتبع أي تغيير داخل الإعدادات */
   if (settingsView)
