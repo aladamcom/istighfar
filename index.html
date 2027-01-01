@@ -38,7 +38,7 @@ try {
   } else if (savedColor === "night" || savedColor === "sand"){
     document.querySelector('meta[name="theme-color"]')
       .setAttribute("content",
-        savedColor === "night" ? "#0e3a5f" : "#0b5a43");
+        savedColor === "night" ? "#0e3a5f" : "#2F6B3A");
   }
   if (savedDevice && isFinite(savedDevice.bodySize))
     document.documentElement.style.setProperty("--body-size",
@@ -4935,7 +4935,7 @@ try {
   }
   .color-swatch.green{background:linear-gradient(135deg,#0b5a43 55%,#c19a4b 55%)}
   .color-swatch.night{background:linear-gradient(135deg,#0e3a5f 55%,#7db8dd 55%)}
-  .color-swatch.sand{background:linear-gradient(135deg,#0b5a43 55%,#e8c97a 55%)}
+  .color-swatch.sand{background:linear-gradient(135deg,#2F6B3A 38%,#B59A6A 38% 68%,#F5EFE0 68%)}
   .color-swatch.dark{background:linear-gradient(135deg,#101b15 55%,#2ea36f 55%)}
   .color-option[aria-pressed="true"]{
     border-color:var(--green);background:#f2f9f4;
@@ -14785,19 +14785,18 @@ try {
   }
   .undo-wird-btn[hidden]{display:none!important}
   html[data-theme="dark"] .undo-wird-btn{color:#a9e6c4}
-  /* زر البطاقات للبطاقات وحدها؛ بالقائمة الكاملة زر آخر الورد */
-  #view-day:not(.deck-cards) #undoWirdBtnCards{display:none!important}
-  /* 1.0.8: زر التراجع تحت زر العدّ مباشرة بترتيب الورقة
-     المرنة (كان بلا ترتيب فصعد فوق العنوان وضاع)، ظاهر
-     وقابل للضغط فوق أي طبقة */
-  #view-day.deck-cards #undoWirdBtnCards{
-    order:6;flex:none;position:relative;z-index:5;
+  /* 1.0.9: زر التراجع واحد بالأعلى تحت شريط الأدوات
+     مباشرة بالوردين وبوضعيهما (احمد: «التراجع زر
+     بالاعلى افضل بمكان مناسب»)، بلا زر مكرر تحت عند
+     زر العدّ حيث كان يُقصّ بأسفل الشاشة فلا يستجيب.
+     بترتيب صريح بورقة البطاقات المرنة حتى لا يصعد فوق
+     العنوان: العنوان 1، الدوائر 2، الشريط 3، وهو بعده
+     بنفس الدرجة وبترتيب موضعه، والبطاقة 4 */
+  .undo-wird-btn.undo-top{
+    margin:8px auto 4px;flex:none;position:relative;z-index:5;
     pointer-events:auto;
   }
-  #view-adhkar:not(.deck-cards) #undoAdhkarBtnCards{display:none!important}
-  #view-adhkar.deck-cards #undoAdhkarBtnCards{
-    flex:none;position:relative;z-index:5;pointer-events:auto;
-  }
+  #view-day.deck-cards #undoWirdBtnTop{order:3}
   .wird-reminder{
     display:flex;align-items:center;gap:9px;min-width:0;
     margin:0 0 9px;padding:8px 12px;border-radius:14px;
@@ -14844,6 +14843,437 @@ try {
   }
   .acc-switch-row .setting-text{flex:1;min-width:0}
   html[data-theme="dark"] .acc-chevron{color:#7fd6a8}
+
+
+  /* ---------- 1.1.0: ألوان صورة احمد بدل رملي ----------
+     أخضر #2F6B3A وذهبي #B59A6A على كريمي #F5EFE0.
+     العناوين أخضر، والمميز ذهبي (بدرجة أغمق للنص الصغير
+     حتى يُقرأ على الكريمي)، والعادي غامق، والثانوي أخضر
+     رمادي، والأزرار الأساسية خضراء بخط كريمي. القيمة
+     الداخلية sand باقية لحفظ اختيار المشارك، والاسم
+     الظاهر صار «كريمي وأخضر». الليلي من اللوحة نفسها:
+     كريمي النص وذهبي اللمسة على أخضر ليلي عميق. */
+  html[data-color="sand"]:not([data-theme="dark"]){
+    --green:#2F6B3A;--green-deep:#234F2C;--green-bright:#3E7D49;
+    --ink:#243126;--muted:#5F7163;--line:#DDD2B8;
+    --gold:#B59A6A;--gold-soft:#E8DCC2;--gold-text:#85683E;
+    --on-green:#F5EFE0;
+    --blue:#EFE5CF;--blue-deep:#2F6B3A;
+    --mint:#E7EBD8;--mint-deep:#2F6B3A;
+    --peach:#F1E3C8;--peach-deep:#85683E;
+    --sand:#EFE3C8;--sand-deep:#85683E;
+    --lavender:#EFE8D8;--lavender-deep:#6B5A3E;
+    --rose:#F3E7D3;--rose-deep:#85683E;
+    --page-bg:#F5EFE0;--sheet-bg:#FBF7EC;--card-bg:#FFFDF7;
+    --card:#FFFDF7;
+    --tint:#EFE5CF;--tint-border:#D8C7A4;
+    --hero-1:#3A7745;--hero-glow:rgba(181,154,106,.38);
+    --bar-bg:rgba(245,239,224,.97);
+  }
+  html[data-color="sand"][data-theme="dark"]{
+    --green:#8FCB9B;--green-deep:#D8C39A;--green-bright:#A9D8B4;
+    --ink:#F5EFE0;--muted:#B9C4B4;--line:#3A4A3C;
+    --gold:#CBB27F;--gold-soft:#E8DCC2;--gold-text:#D8C39A;
+    --on-green:#F5EFE0;
+    --blue:#243529;--blue-deep:#A9D8B4;
+    --mint:#243529;--mint-deep:#A9D8B4;
+    --peach:#3A3122;--peach-deep:#E8C97A;
+    --sand:#3A3122;--sand-deep:#E8C97A;
+    --lavender:#2B332A;--lavender-deep:#D8C39A;
+    --rose:#332E24;--rose-deep:#E8C97A;
+    --page-bg:#142017;--sheet-bg:#18251B;--card-bg:#1D2B20;
+    --card:#1D2B20;
+    --tint:#243529;--tint-border:#46543F;
+    --hero-1:#2F6B3A;--hero-glow:rgba(181,154,106,.30);
+    --bar-bg:rgba(24,37,27,.97);
+    color-scheme:dark;
+  }
+
+  /* الأسطح والخطوط حسب مكانها */
+  html[data-color="sand"] body{background:var(--page-bg);color:var(--ink)}
+  html[data-color="sand"] .sheet,
+  html[data-color="sand"] footer{background:var(--sheet-bg);color:var(--ink)}
+  html[data-color="sand"] h1,
+  html[data-color="sand"] h2,
+  html[data-color="sand"] h3,
+  html[data-color="sand"] .page-head h2,
+  html[data-color="sand"] .setting-text strong,
+  html[data-color="sand"] .font-card-label,
+  html[data-color="sand"] .profile-head-text strong,
+  html[data-color="sand"] .profile-group-title,
+  html[data-color="sand"] .message-head strong,
+  html[data-color="sand"] .message-bubble-title,
+  html[data-color="sand"] .message-bubble-sender,
+  html[data-color="sand"] #view-stats .s2-card h3,
+  html[data-color="sand"] #view-stats .s2-panel h3{color:var(--green)}
+  html[data-color="sand"][data-theme="dark"] h1,
+  html[data-color="sand"][data-theme="dark"] h2,
+  html[data-color="sand"][data-theme="dark"] h3{color:var(--green)}
+  html[data-color="sand"] .acc-value,
+  html[data-color="sand"] .settings-version bdi,
+  html[data-color="sand"] .profile-field label small,
+  html[data-color="sand"] #view-stats .s2-state .rest,
+  html[data-color="sand"] .date-note,
+  html[data-color="sand"] .choice-text small{color:var(--gold-text)}
+  html[data-color="sand"] small,
+  html[data-color="sand"] .acc-note,
+  html[data-color="sand"] .setting-text small,
+  html[data-color="sand"] .profile-head-text small,
+  html[data-color="sand"] .message-head small,
+  html[data-color="sand"] .message-bubble-meta{color:var(--muted)}
+
+  /* الترويسة: أخضر الصورة، والعنوان كريمي والمميز ذهبي فاتح */
+  html[data-color="sand"]:not([data-theme="dark"]) .hero,
+  html[data-color="sand"]:not([data-theme="dark"]) .app-header,
+  html[data-color="sand"]:not([data-theme="dark"]) #view-adhkar .adhkar-head,
+  html[data-color="sand"]:not([data-theme="dark"]) .message-thread-head,
+  html[data-color="sand"]:not([data-theme="dark"]) #view-stats .s2-total{
+    background:
+      radial-gradient(420px 240px at 92% -70px,rgba(181,154,106,.34),transparent 62%),
+      radial-gradient(520px 320px at 4% 115%,rgba(245,239,224,.16),transparent 64%),
+      linear-gradient(160deg,#3A7745 0%,#2F6B3A 54%,#234F2C 100%);
+    color:#F5EFE0;
+  }
+  html[data-color="sand"][data-theme="dark"] .hero,
+  html[data-color="sand"][data-theme="dark"] .app-header,
+  html[data-color="sand"][data-theme="dark"] #view-adhkar .adhkar-head,
+  html[data-color="sand"][data-theme="dark"] .message-thread-head,
+  html[data-color="sand"][data-theme="dark"] #view-stats .s2-total{
+    background:
+      radial-gradient(420px 240px at 92% -70px,rgba(181,154,106,.28),transparent 62%),
+      radial-gradient(520px 320px at 4% 115%,rgba(47,107,58,.42),transparent 64%),
+      linear-gradient(160deg,#234F2C 0%,#1D3D24 54%,#142A19 100%);
+    color:#F5EFE0;
+  }
+  html[data-color="sand"] .hero h1,
+  html[data-color="sand"] .hero .app-header-title,
+  html[data-color="sand"] .hero .soon-title,
+  html[data-color="sand"] #view-adhkar .adhkar-head h2,
+  html[data-color="sand"] .message-thread-head .message-detail-title,
+  html[data-color="sand"] #view-stats .s2-total-label,
+  html[data-color="sand"] #view-stats .s2-total-num{color:#F5EFE0}
+  html[data-color="sand"] .hero-subtitle,
+  html[data-color="sand"] .app-header-subtitle,
+  html[data-color="sand"] #view-stats .s2-total-icon{color:#E3D0AA}
+  html[data-color="sand"] .bismillah,
+  html[data-color="sand"] .hero-wasiyya,
+  html[data-color="sand"] #view-adhkar .adhkar-head p,
+  html[data-color="sand"] .message-thread-head-meta{color:rgba(245,239,224,.92)}
+  html[data-color="sand"] .header-bell{
+    border-color:rgba(227,208,170,.65);
+    background:rgba(245,239,224,.14);color:#F5EFE0;
+  }
+
+  /* كل البطاقات على كريمي/أخضر ليلي بحدود ذهبية هادئة */
+  html[data-color="sand"] .card,
+  html[data-color="sand"] .day-card:not(.today),
+  html[data-color="sand"] .calendar-card,
+  html[data-color="sand"] .prayer-card,
+  html[data-color="sand"] .sheikh-word,
+  html[data-color="sand"] .hadith,
+  html[data-color="sand"] .date-card,
+  html[data-color="sand"] .home-choices,
+  html[data-color="sand"] .setting-card,
+  html[data-color="sand"] .font-card,
+  html[data-color="sand"] .color-option,
+  html[data-color="sand"] .profile-head-card,
+  html[data-color="sand"] .profile-group-card,
+  html[data-color="sand"] .profile-sessions-card,
+  html[data-color="sand"] .profile-session,
+  html[data-color="sand"] .message-card,
+  html[data-color="sand"] .message-form-box,
+  html[data-color="sand"] .messages-gate,
+  html[data-color="sand"] .message-thread,
+  html[data-color="sand"] .message-bubble,
+  html[data-color="sand"] .article-card,
+  html[data-color="sand"] .article-reader,
+  html[data-color="sand"] .sheikh-word-box,
+  html[data-color="sand"] .site-announcement,
+  html[data-color="sand"] .signin-strip,
+  html[data-color="sand"] .leaderboard-mine,
+  html[data-color="sand"] .leaderboard-entry,
+  html[data-color="sand"] .leaderboard-rank-box,
+  html[data-color="sand"] .leaderboard-list,
+  html[data-color="sand"] .stats-new-card,
+  html[data-color="sand"] .stats-total-periods>span,
+  html[data-color="sand"] #view-stats .s2-card,
+  html[data-color="sand"] #view-stats .s2-panel,
+  html[data-color="sand"] .dhikr-row,
+  html[data-color="sand"] .city-panel,
+  html[data-color="sand"] .city-item,
+  html[data-color="sand"] .custom-dhikr,
+  html[data-color="sand"] .links a,
+  html[data-color="sand"] .deck-bar,
+  html[data-color="sand"] .day-settings-panel,
+  html[data-color="sand"] .dhikr-sheet-panel,
+  html[data-color="sand"] .header-bell-menu,
+  html[data-color="sand"] .fab-menu{
+    background:var(--card-bg);border-color:var(--line);color:var(--ink);
+  }
+  html[data-color="sand"] .calendar-card,
+  html[data-color="sand"] .sheikh-word,
+  html[data-color="sand"] .site-announcement,
+  html[data-color="sand"] .signin-strip,
+  html[data-color="sand"] .leaderboard-entry,
+  html[data-color="sand"] .sheikh-word-box{
+    background:linear-gradient(180deg,var(--tint) 0%,var(--card-bg) 100%);
+    border-color:var(--tint-border);
+  }
+  html[data-color="sand"] .card.read,
+  html[data-color="sand"] .adhkar-card.done,
+  html[data-color="sand"] .dhikr-row.selected,
+  html[data-color="sand"] .message-bubble.is-mine,
+  html[data-color="sand"] .leaderboard-row.is-me{
+    background:linear-gradient(180deg,var(--tint),var(--card-bg) 65%);
+    border-color:var(--gold);
+  }
+  html[data-color="sand"] .message-card.is-unread,
+  html[data-color="sand"] .message-inbox-row.is-unread{
+    background:color-mix(in srgb,var(--gold-soft) 42%,var(--card-bg));
+    border-color:var(--gold);
+  }
+  html[data-color="sand"] .day-card{--day-bg:var(--tint);--day-deep:var(--green);--day-line:var(--tint-border)}
+  html[data-color="sand"] .day-card[data-day="monday"],
+  html[data-color="sand"] .day-card[data-day="wednesday"],
+  html[data-color="sand"] .day-card[data-day="friday"]{
+    --day-bg:var(--gold-soft);--day-deep:var(--gold-text);--day-line:var(--gold);
+  }
+  html[data-color="sand"]:not([data-theme="dark"]) .day-card.today{
+    background:
+      radial-gradient(420px 220px at 92% -60px,rgba(181,154,106,.36),transparent 62%),
+      linear-gradient(155deg,#3A7745 0%,#2F6B3A 55%,#234F2C 100%);
+    border-color:var(--gold);color:#F5EFE0;
+  }
+  html[data-color="sand"][data-theme="dark"] .day-card.today{
+    background:
+      radial-gradient(420px 220px at 92% -60px,rgba(181,154,106,.28),transparent 62%),
+      linear-gradient(155deg,#234F2C 0%,#1D3D24 55%,#142A19 100%);
+    border-color:var(--gold);color:#F5EFE0;
+  }
+  html[data-color="sand"] .day-card.today .day-name,
+  html[data-color="sand"] .day-card.today .day-kicker{color:#F5EFE0}
+  html[data-color="sand"] .day-card.today .day-status{
+    background:var(--gold-soft);border-color:var(--gold);color:#234F2C;
+  }
+  html[data-color="sand"] .day-badge,
+  html[data-color="sand"] .hijri-icon,
+  html[data-color="sand"] .leaderboard-entry-icon,
+  html[data-color="sand"] .profile-head-avatar,
+  html[data-color="sand"] .bottom-tab-profile .bottom-profile-avatar{
+    background:var(--tint);border-color:var(--gold);color:var(--green);
+  }
+  html[data-color="sand"] .day-kicker{color:var(--gold-text)}
+  html[data-color="sand"] .day-name{color:var(--green)}
+  html[data-color="sand"] .day-status{
+    background:var(--card-bg);border-color:var(--tint-border);color:var(--ink);
+  }
+
+  /* بلاطات الرئيسية الصغيرة من اللوحة نفسها */
+  html[data-color="sand"] #view-home .home-slot[data-size="icon"]{
+    --acc:var(--green);--acc-soft:var(--tint);--acc-dark:var(--gold-text);
+  }
+  html[data-color="sand"] #view-home .home-slot[data-size="icon"] .home-icon-face,
+  html[data-color="sand"] #view-home.home-editing .home-slot[data-size="icon"] .home-icon-face{
+    background:var(--card-bg);border-color:var(--line);color:var(--ink);
+  }
+  html[data-color="sand"] #view-home .home-slot[data-size="icon"] .home-icon-glyph{color:var(--green)}
+  html[data-color="sand"] #view-home .home-slot[data-size="icon"] .home-icon-label{color:var(--ink)}
+  html[data-color="sand"] .home-choice:hover,
+  html[data-color="sand"] .home-choice:active,
+  html[data-color="sand"] .share-option:hover,
+  html[data-color="sand"] .share-option:active,
+  html[data-color="sand"] .article-card:hover,
+  html[data-color="sand"] .article-card:active,
+  html[data-color="sand"] .header-bell-item:hover,
+  html[data-color="sand"] .header-bell-item:active{background:var(--tint)}
+  html[data-color="sand"] .header-bell-item-icon{background:var(--tint);color:var(--green)}
+  html[data-color="sand"] .header-bell-item-text strong{color:var(--green)}
+  html[data-color="sand"] .header-bell-item-text small,
+  html[data-color="sand"] .header-bell-empty{color:var(--muted)}
+
+  /* الأزرار الأساسية خضراء بخط كريمي، والثانوية كريمية بخط أخضر */
+  html[data-color="sand"] .cta,
+  html[data-color="sand"] .tool-btn:not(.share-btn),
+  html[data-color="sand"] .primary-btn,
+  html[data-color="sand"] .stats-cta:not(.ghost),
+  html[data-color="sand"] .chip[aria-pressed="true"],
+  html[data-color="sand"] .segmented button[aria-pressed="true"],
+  html[data-color="sand"] .setting-action[aria-expanded="true"],
+  html[data-color="sand"] .wird-reminder button,
+  html[data-color="sand"] .custom-goal-save,
+  html[data-color="sand"] .prayer-detail-btn.is-primary,
+  html[data-color="sand"] .card.read .btn-read,
+  html[data-color="sand"] .home-choice.is-todo .wird-pill,
+  html[data-color="sand"] #adhkarCountBtn:not(.is-complete){
+    background:#2F6B3A;border-color:#2F6B3A;color:#F5EFE0;
+  }
+  html[data-color="sand"] .cta:hover,
+  html[data-color="sand"] .cta:active,
+  html[data-color="sand"] .tool-btn:not(.share-btn):hover,
+  html[data-color="sand"] .tool-btn:not(.share-btn):active,
+  html[data-color="sand"] .primary-btn:hover,
+  html[data-color="sand"] .primary-btn:active,
+  html[data-color="sand"] .stats-cta:not(.ghost):hover,
+  html[data-color="sand"] .stats-cta:not(.ghost):active{
+    background:#234F2C;border-color:#234F2C;color:#F5EFE0;
+  }
+  html[data-color="sand"] .tool-btn.share-btn,
+  html[data-color="sand"] .stats-cta.ghost,
+  html[data-color="sand"] .setting-action,
+  html[data-color="sand"] .btn-read,
+  html[data-color="sand"] .locate-btn,
+  html[data-color="sand"] .mini-btn,
+  html[data-color="sand"] .icon-btn,
+  html[data-color="sand"] .circle-btn,
+  html[data-color="sand"] .chip,
+  html[data-color="sand"] .dhikr-add-btn,
+  html[data-color="sand"] .message-attach-btn,
+  html[data-color="sand"] .sheikh-refresh,
+  html[data-color="sand"] .undo-wird-btn,
+  html[data-color="sand"] .google-btn,
+  html[data-color="sand"] .fab-item,
+  html[data-color="sand"] .profile-session-actions button{
+    background:var(--card-bg);border-color:var(--tint-border);color:var(--green);
+  }
+  html[data-color="sand"] .tool-btn.share-btn:hover,
+  html[data-color="sand"] .stats-cta.ghost:hover,
+  html[data-color="sand"] .setting-action:hover,
+  html[data-color="sand"] .btn-read:hover,
+  html[data-color="sand"] .locate-btn:hover,
+  html[data-color="sand"] .mini-btn:hover,
+  html[data-color="sand"] .icon-btn:hover,
+  html[data-color="sand"] .circle-btn:hover,
+  html[data-color="sand"] .chip:hover,
+  html[data-color="sand"] .dhikr-add-btn:hover,
+  html[data-color="sand"] .message-attach-btn:hover,
+  html[data-color="sand"] .sheikh-refresh:hover,
+  html[data-color="sand"] .undo-wird-btn:hover,
+  html[data-color="sand"] .google-btn:hover,
+  html[data-color="sand"] .fab-item:hover{background:var(--tint);border-color:var(--gold);color:var(--green)}
+  html[data-color="sand"] .segmented,
+  html[data-color="sand"] .stepper,
+  html[data-color="sand"] .font-ctl,
+  html[data-color="sand"] .days-layout{
+    background:var(--card-bg);border-color:var(--line);color:var(--ink);
+  }
+  html[data-color="sand"] .segmented button,
+  html[data-color="sand"] .stepper button,
+  html[data-color="sand"] .font-ctl button,
+  html[data-color="sand"] .days-layout-btn{
+    background:transparent;color:var(--muted);
+  }
+  html[data-color="sand"] .days-layout-btn[aria-pressed="true"],
+  html[data-color="sand"] .deck-toggle button[aria-pressed="true"]{
+    background:var(--tint);border-color:var(--gold);color:var(--green);
+  }
+  html[data-color="sand"] .color-option[aria-pressed="true"]{
+    background:var(--tint);border-color:var(--green);
+    box-shadow:inset 0 0 0 1px var(--green);color:var(--ink);
+  }
+  html[data-color="sand"] input,
+  html[data-color="sand"] textarea,
+  html[data-color="sand"] select{
+    background:var(--card-bg);border-color:var(--tint-border);color:var(--ink);
+  }
+  html[data-color="sand"] input::placeholder,
+  html[data-color="sand"] textarea::placeholder{color:var(--muted)}
+  html[data-color="sand"] :focus-visible{outline-color:var(--gold)}
+
+  /* الشريط السفلي والزر العائم */
+  html[data-color="sand"] .bottom-bar{
+    background:var(--bar-bg);border-color:var(--tint-border);
+    box-shadow:0 8px 22px rgba(35,79,44,.20),0 1px 5px rgba(36,49,38,.08);
+  }
+  html[data-color="sand"] .bottom-tab,
+  html[data-color="sand"] .bottom-back{color:var(--muted)}
+  html[data-color="sand"] .bottom-tab[aria-current="page"]{
+    background:#2F6B3A;color:#F5EFE0;
+  }
+  html[data-color="sand"] .bottom-tab[aria-current="page"] .bottom-profile-avatar{
+    background:rgba(245,239,224,.18);border-color:#E3D0AA;color:#F5EFE0;
+  }
+  html[data-color="sand"] .fab-btn{
+    background:var(--card-bg);border-color:var(--gold);color:var(--green);
+  }
+  html[data-color="sand"] .toast span{background:#2F6B3A;color:#F5EFE0}
+
+  /* الإحصائيات والمسبحة والتقدم بالذهبي والأخضر */
+  html[data-color="sand"] #view-stats .s2-card.weakest,
+  html[data-color="sand"] .stats-new-card.weakest{
+    background:var(--peach);border-color:var(--gold);
+  }
+  html[data-color="sand"] #view-stats .s2-badge,
+  html[data-color="sand"] .stats-new-badge{
+    background:var(--peach-deep);color:var(--page-bg);
+  }
+  html[data-color="sand"][data-theme="dark"] #view-stats .s2-badge,
+  html[data-color="sand"][data-theme="dark"] .stats-new-badge{color:#243126}
+  html[data-color="sand"] #view-stats .s2-icon{
+    background:var(--card-bg);color:var(--green);
+  }
+  html[data-color="sand"] #view-stats .s2-card.weakest .s2-icon,
+  html[data-color="sand"] #view-stats .s2-card.weakest .s2-count b,
+  html[data-color="sand"] .stats-new-remaining{color:var(--gold-text)}
+  html[data-color="sand"] #view-stats .s2-state{color:var(--green)}
+  html[data-color="sand"] #view-stats .s2-count b,
+  html[data-color="sand"] .stats-new-total-num,
+  html[data-color="sand"] .stats-total-periods b{color:var(--green)}
+  html[data-color="sand"] #view-stats .s2-track,
+  html[data-color="sand"] #view-stats .s2-private-track,
+  html[data-color="sand"] .stats-private-track,
+  html[data-color="sand"] .reading-track,
+  html[data-color="sand"] .deck-track{background:var(--line)}
+  html[data-color="sand"] #view-stats .s2-fill,
+  html[data-color="sand"] #view-stats .s2-private-fill,
+  html[data-color="sand"] .stats-private-fill,
+  html[data-color="sand"] .reading-fill{background:#2F6B3A}
+  html[data-color="sand"] #view-stats .s2-fill.gold,
+  html[data-color="sand"] #view-stats .s2-bar.gold{background:var(--gold)}
+  html[data-color="sand"] #view-stats .s2-bar{background:#2F6B3A}
+  html[data-color="sand"] #view-stats .s2-bar.zero{background:var(--line)}
+  html[data-color="sand"] .tasbih-star .grad-1{stop-color:var(--card-bg)}
+  html[data-color="sand"] .tasbih-star .grad-2{stop-color:var(--gold-soft)}
+  html[data-color="sand"] .tasbih-star .grad-3{stop-color:var(--tint)}
+  html[data-color="sand"] .tasbih-dhikr,
+  html[data-color="sand"] .tasbih-count{color:var(--green)}
+  html[data-color="sand"] .tasbih-meta,
+  html[data-color="sand"] .tasbih-target p{color:var(--muted)}
+  html[data-color="sand"] #adhkarCountBtn.is-complete{
+    background:linear-gradient(160deg,var(--card-bg),var(--gold-soft));
+    border-color:var(--gold);color:var(--green);
+  }
+  html[data-color="sand"] .official-link.contact{
+    background:var(--tint);border-color:var(--tint-border);color:var(--green);
+  }
+
+
+  /* أسطح ثابتة البياض سابقاً تتبع اللوحة أيضاً */
+  html[data-color="sand"] .deck-tool-pop,
+  html[data-color="sand"] .completion-next,
+  html[data-color="sand"] .prayer-detail-card,
+  html[data-color="sand"] .prayer-detail-settings,
+  html[data-color="sand"] .share-link-row,
+  html[data-color="sand"] .wird-share-option{
+    background:var(--card-bg);border-color:var(--line);color:var(--ink);
+  }
+  html[data-color="sand"] .adhkar-toggle button[aria-pressed="true"],
+  html[data-color="sand"] .deck-bar .adhkar-toggle button[aria-pressed="true"],
+  html[data-color="sand"] .adhkar-count,
+  html[data-color="sand"] .home-preset-btn,
+  html[data-color="sand"] #view-home.home-editing .home-preset-btn,
+  html[data-color="sand"] #view-home.home-editing .home-resize,
+  html[data-color="sand"] .deck-dot,
+  html[data-color="sand"] .prayer-custom-close,
+  html[data-color="sand"] .signin-strip-icon,
+  html[data-color="sand"] .share-wird-btn{
+    background:var(--card-bg);border-color:var(--tint-border);color:var(--green);
+  }
+  html[data-color="sand"] #view-home.home-editing .home-preset-btn[aria-pressed="true"]{
+    background:var(--tint);border-color:var(--green);color:var(--green);
+    box-shadow:inset 0 0 0 1px var(--green);
+  }
+  html[data-color="sand"] .share-card-title{color:var(--green)}
+  html[data-color="sand"] .share-card-sub{color:var(--muted)}
 
 </style>
 </head>
@@ -15360,6 +15790,12 @@ try {
     </div>
     <span class="deck-track" aria-hidden="true"><i id="wirdDeckFill"></i></span>
   </div>
+  <!-- تراجع عن إكمال ورد اليوم: واحد بالأعلى تحت شريط
+       الأدوات، يظهر عند إكمال ورد اليوم بوضع البطاقات
+       والقائمة الكاملة معاً، بلا زر مكرر تحت -->
+  <button type="button" class="undo-wird-btn undo-top" id="undoWirdBtnTop" hidden>
+    تراجع عن إكمال ورد اليوم
+  </button>
 
 <section class="hadith" aria-label="حديث في فضل الاستغفار">
     <p>قالَ رَسُولُ اللَّهِ صلى الله عليه وسلم منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ
@@ -15395,12 +15831,6 @@ try {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
     </button>
   </div>
-  <!-- تراجع عن الإكمال بوضع البطاقات أيضاً، تحت زر العدّ
-       مباشرة حتى لا يضيع بآخر الورد -->
-  <button type="button" class="undo-wird-btn" id="undoWirdBtnCards" hidden>
-    تراجع عن إكمال ورد اليوم
-  </button>
-
   <!-- The gentle finish: one tap at the very end marks the whole
        wird read, for whoever read it through without tapping each
        card. Once complete it rests as «أتممته» (see updateComplete) -->
@@ -15412,9 +15842,6 @@ try {
     <button type="button" class="read-all-btn" id="readAllBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4.5 12"/></svg>
       <span id="readAllLabel">قرأته كله</span>
-    </button>
-    <button type="button" class="undo-wird-btn" id="undoWirdBtn" hidden>
-      تراجع عن إكمال ورد اليوم
     </button>
   </div>
 
@@ -15848,6 +16275,13 @@ try {
           </div>
           <span class="deck-track" aria-hidden="true"><i id="adhkarDeckFill"></i></span>
         </div>
+      <!-- تراجع عن الإكمال واحد بالأعلى تحت شريط الأدوات
+           مثل ورد اليوم: بالبطاقات عن الذكر الحالي،
+           وبالقائمة عن إكمال الورد اللطيف كله، بلا زر
+           مكرر تحت عند زر العدّ -->
+      <button type="button" class="undo-wird-btn undo-top" id="undoAdhkarBtnTop" hidden>
+        تراجع عن إكمال هذا الذكر
+      </button>
       <div class="adhkar-progress" id="adhkarProgress" hidden>
         <span id="adhkarProgressText"></span>
         <span class="reading-track" aria-hidden="true"><i class="reading-fill" id="adhkarProgressFill"></i></span>
@@ -15868,11 +16302,6 @@ try {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
         </button>
       </div>
-      <!-- تراجع عن إكمال الذكر الحالي بوضع البطاقات، تحت
-           زر العدّ مباشرة مثل ورد اليوم -->
-      <button type="button" class="undo-wird-btn" id="undoAdhkarBtnCards" hidden>
-        تراجع عن إكمال هذا الذكر
-      </button>
       <!-- «قرأته كله» بآخر الورد اللطيف مثل ورد الاستغفار
            اليومي: ضغطة واحدة تحسبه تاماً لمن قرأه كاملاً -->
       <div class="read-all adhkar-read-all" id="adhkarReadAll" aria-live="polite">
@@ -16022,7 +16451,7 @@ try {
                 <span class="color-swatch night" aria-hidden="true"></span>أزرق ليلي
               </button>
               <button type="button" class="color-option" data-color-option="sand" aria-pressed="false">
-                <span class="color-swatch sand" aria-hidden="true"></span>رملي دافئ
+                <span class="color-swatch sand" aria-hidden="true"></span>كريمي وأخضر
               </button>
               <button type="button" class="color-option" data-color-option="dark" aria-pressed="false">
                 <span class="color-swatch dark" aria-hidden="true"></span>داكن
@@ -16165,9 +16594,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.0.8 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.1.0 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.0.8</bdi>
+          نسخة الصفحة <bdi>1.1.0</bdi>
         </p>
       </div>
     </div>
@@ -17315,10 +17744,8 @@ function updateComplete(){
     document.getElementById("readAllLabel").textContent =
       allRead ? "أتممته" : "قرأته كله";
     var undoShow = allRead && currentDay === todayDayKey();
-    ["undoWirdBtn", "undoWirdBtnCards"].forEach(function(id){
-      var b = document.getElementById(id);
-      if (b) b.hidden = !undoShow;
-    });
+    var undoTop = document.getElementById("undoWirdBtnTop");
+    if (undoTop) undoTop.hidden = !undoShow;
     document.getElementById("readAllText").innerHTML = allRead
       ? "بارك الله فيك، أتممت ورد يوم " + DAY_NAMES[currentDay] +
         "<small>تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، " +
@@ -17806,10 +18233,9 @@ function paintDeckExtras(kind, cards, index, on, noun){
       ? "اكتملت — اضغط للانتقال إلى التالية"
       : "اضغط للعدّ — باقي " + left + " من " + times);
   }
-  if (kind === "adhkar"){
-    var undoAdhkar = document.getElementById("undoAdhkarBtnCards");
-    if (undoAdhkar) undoAdhkar.hidden = !(on && left <= 0);
-  }
+  if (kind === "adhkar" &&
+      typeof updateAdhkarUndoTop === "function")
+    updateAdhkarUndoTop();
   document.getElementById(kind + "CountPrev").disabled = index <= 0;
   document.getElementById(kind + "CountNext").disabled =
     index >= total - 1;
@@ -17984,7 +18410,12 @@ function countAdhkarCard(pos, delay, opts){
       fresh[entry.index] = 0;
       saveAdhkarState(period, fresh);
       renderAdhkar();
-      renderAdhkarEntry();
+      /* التراجع يُزامَن فوراً ولو لم يكن الورد كله مكتملاً،
+         فلا تعيد السحابة الذكر مكتملاً بدمج الأكبر،
+         والعدد وإشارة الإكمال ينقصان فوراً بكل مكان:
+         الرئيسية والإحصائيات والجرس */
+      requestImmediateParticipantSync();
+      refreshCompletionSurfaces();
       return true;
     }
     var nextDone = -1;
@@ -18527,7 +18958,7 @@ function syncThemeUI(){
   if (meta) meta.setAttribute("content",
     dark ? "#0e1913" :
     color === "night" ? "#0e3a5f" :
-    color === "sand" ? "#0b5a43" : "#ffffff");
+    color === "sand" ? "#2F6B3A" : "#ffffff");
   /* The colour picker: داكن shows pressed while dark is on,
      otherwise the chosen colour does */
   document.querySelectorAll("[data-color-option]").forEach(function(btn){
@@ -19070,6 +19501,7 @@ function renderDay(key){
       updateComplete();
       updateReadingBar();
       applyWirdDeck();
+      refreshCompletionSurfaces();
     });
     var copyBtn = document.createElement("button");
     copyBtn.type = "button";
@@ -19142,6 +19574,18 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
 /* تراجع عن إكمال ورد اليوم: آخر فقرة وحدها ترجع غير
    مقروءة فيرجع الورد غير مكتمل ويظهر تذكيره، بلا مساس
    بعدّ المسبحة ولا بباقي الإحصائيات */
+/* بعد أي تراجع عن إكمال: العدد ينقص وإشارة الإكمال
+   تختفي فوراً بكل مكان — بطاقتا الرئيسية، الإحصائيات،
+   والجرس بتذكيره — بلا انتظار فتح الصفحة من جديد */
+function refreshCompletionSurfaces(){
+  if (typeof renderHomeWird === "function") renderHomeWird();
+  if (typeof renderAdhkarEntry === "function") renderAdhkarEntry();
+  if (typeof renderStats === "function") renderStats();
+  if (typeof renderHomeStats === "function") renderHomeStats();
+  if (typeof renderDailyIstighfar === "function")
+    renderDailyIstighfar();
+  if (window.__refreshHeaderBell) window.__refreshHeaderBell();
+}
 function undoWirdCompletion(){
   var key = todayDayKey();
   if (currentDay !== key || !readState[key] ||
@@ -19154,22 +19598,53 @@ function undoWirdCompletion(){
   saveDeviceState();
   requestImmediateParticipantSync();
   renderDay(key);
-  if (typeof renderHomeWird === "function") renderHomeWird();
-  if (typeof renderStats === "function") renderStats();
-  if (window.__refreshHeaderBell) window.__refreshHeaderBell();
+  refreshCompletionSurfaces();
   showToast("رجع ورد اليوم غير مكتمل");
 }
-["undoWirdBtn", "undoWirdBtnCards"].forEach(function(id){
-  var b = document.getElementById(id);
-  if (b) b.addEventListener("click", undoWirdCompletion);
-});
-var undoAdhkarBtnCards = document.getElementById("undoAdhkarBtnCards");
-if (undoAdhkarBtnCards)
-  undoAdhkarBtnCards.addEventListener("click", function(){
-    /* نفس إعادة البدء التي بزر القائمة: عدّ الذكر الحالي
-       يرجع صفراً ويُحفظ بوقته فلا تعيده المزامنة مكتملاً */
-    countAdhkarCard(adhkarDeckIndex, 420, {fromButton: true});
-    showToast("رجع هذا الذكر غير مكتمل");
+var undoWirdBtnTop = document.getElementById("undoWirdBtnTop");
+if (undoWirdBtnTop)
+  undoWirdBtnTop.addEventListener("click", undoWirdCompletion);
+/* زر تراجع اللطيف بالأعلى: بالبطاقات عن الذكر الحالي
+   إن اكتمل، وبالقائمة الكاملة عن إكمال الورد كله
+   (يرجع آخر ذكر صفراً) — واحد بلا تكرار تحت */
+function updateAdhkarUndoTop(){
+  var btn = document.getElementById("undoAdhkarBtnTop");
+  if (!btn || typeof adhkarItems !== "function" ||
+      typeof adhkarViewPeriod === "undefined") return;
+  var period = adhkarViewPeriod;
+  var items = adhkarItems(period);
+  var counts = adhkarState(period);
+  var done = 0;
+  items.forEach(function(entry){
+    if ((counts[entry.index] || 0) >= entry.item.repeat) done++;
+  });
+  if (typeof readMode !== "undefined" && readMode === "cards"){
+    var pos = Math.max(0, Math.min(items.length - 1,
+      adhkarDeckIndex));
+    var entry = items[pos];
+    var complete = !!entry &&
+      (counts[entry.index] || 0) >= entry.item.repeat;
+    btn.hidden = !complete;
+    btn.dataset.pos = String(pos);
+    btn.textContent = "تراجع عن إكمال هذا الذكر";
+  } else {
+    btn.hidden = !(items.length && done === items.length);
+    btn.dataset.pos = String(items.length - 1);
+    btn.textContent = "تراجع عن إكمال الورد اللطيف";
+  }
+}
+var undoAdhkarBtnTop = document.getElementById("undoAdhkarBtnTop");
+if (undoAdhkarBtnTop)
+  undoAdhkarBtnTop.addEventListener("click", function(){
+    /* نفس إعادة البدء التي بزر القائمة: عدّ الذكر يرجع
+       صفراً ويُحفظ بوقته ويُزامَن فوراً فلا تعيده
+       السحابة مكتملاً */
+    var pos = Math.floor(Number(this.dataset.pos));
+    if (!isFinite(pos)) pos = adhkarDeckIndex;
+    if (countAdhkarCard(pos, 420, {fromButton: true}))
+      showToast(readMode === "cards"
+        ? "رجع هذا الذكر غير مكتمل"
+        : "رجع الورد اللطيف غير مكتمل");
   });
 
 /* نصوص الورد للمشاركة حرفياً كما سلّمها احمد في
@@ -22781,15 +23256,29 @@ Object.keys(wirdHistory).forEach(function(key){
 function wirdProgressFor(date){
   var dayName = DAY_KEYS[date.getDay()];
   var total = WIRDS[dayName].length;
-  var entry = wirdHistory[readingDateKey(date) + "|" + dayName];
+  var dateKey = readingDateKey(date);
+  /* علامة التراجع الأحدث من سجل الإكمال أو علاماته
+     تنقص العدد فوراً هنا، مصدر الرئيسية والجرس
+     والإحصائيات معاً، فلا يبقى «أتممت الكل» ولا إشارة
+     إكمال بعد التراجع ولو رجع سجل قديم من السحابة */
+  var undoMs = (typeof wirdUndoAt !== "undefined" &&
+    wirdUndoAt[dateKey]) || 0;
+  var entry = wirdHistory[dateKey + "|" + dayName];
   if (entry && isFinite(entry.read)){
     var read = Math.max(0, Math.min(total, Math.floor(entry.read)));
+    if (undoMs && undoMs >= (entry.updatedAt || 0) &&
+        read === total)
+      read = Math.max(0, total - 1);
     return {day: dayName, read: read, total: total,
       done: read === total, recorded: true};
   }
-  if (readingDateKey(date) === readingDateKey(new Date())){
+  if (dateKey === readingDateKey(new Date())){
     var marks = readState[dayName] || freshReading(total);
     var todayRead = marks.filter(Boolean).length;
+    if (undoMs && todayRead === total &&
+        undoMs >= ((typeof readStateUpdatedAt !== "undefined" &&
+          readStateUpdatedAt[dayName]) || 0))
+      todayRead = Math.max(0, total - 1);
     return {day: dayName, read: todayRead, total: total,
       done: todayRead === total, recorded: todayRead > 0};
   }
@@ -23055,8 +23544,12 @@ function renderStats(){
 
   /* الورد اليومي: أنجزه أو باقي، وخطه على فقراته */
   var wp = wirdProgressToday();
+  /* تاريخ إكمال قديم لا يغطي على تراجع أحدث منه:
+     الإشارة والخط ينقصان مع العدد فوراً */
   var dailyDone = wp.done ||
-    dailyWirdDoneDates.indexOf(todayIso) !== -1;
+    (dailyWirdDoneDates.indexOf(todayIso) !== -1 &&
+     !(typeof wirdUndoAt !== "undefined" &&
+       wirdUndoAt[readingDateKey(now)]));
   var dailyState = document.getElementById("s2DailyState");
   dailyState.textContent = "";
   if (dailyDone) dailyState.textContent = "✓";
@@ -23074,8 +23567,13 @@ function renderStats(){
    ["evening", "مساءً", latifEveningDates]].forEach(function(branch){
     var periodIso = normalizeIsoDateKey(adhkarDateKey(branch[0]));
     var progress = adhkarDoneCount(branch[0]);
+    /* عدّ هذا الوقت المحفوظ لليوم هو الحكم: تاريخ إكمال
+       قديم لا يبقي الإشارة بعد تراجع ذكر منه */
+    var savedPeriod = storedObject("wirdLatif")[branch[0]];
+    var liveToday = savedPeriod &&
+      savedPeriod.date === adhkarDateKey(branch[0]);
     var done = (progress.total > 0 && progress.done >= progress.total) ||
-      branch[2].indexOf(periodIso) !== -1;
+      (!liveToday && branch[2].indexOf(periodIso) !== -1);
     latifPct += done ? 50
       : progress.total ? progress.done / progress.total * 50 : 0;
     latifParts.push({label: branch[1], done: done});
