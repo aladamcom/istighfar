@@ -15451,6 +15451,24 @@ try {
     #view-stats .s2-state .latif-part{font-size:.72rem;padding:1px 6px}
   }
 
+  /* 1.2.6: عنوان «أتممت» و«إجمالي ذكر اليوم» كريميان
+     واضحان على الأخضر؛ قواعد الثيم العامة للعناوين
+     وsmall كانت تغمّقهما فلا يُقرآن */
+  .completion-screen .completion-panel h2,
+  html[data-color="sand"] .completion-screen .completion-panel h2,
+  html[data-color="sand"][data-theme="dark"]
+    .completion-screen .completion-panel h2{
+    color:#fff8e8;
+    text-shadow:0 2px 14px rgba(0,0,0,.28);
+  }
+  .daily-istighfar .daily-istighfar-text small,
+  html[data-color="sand"]
+    .daily-istighfar .daily-istighfar-text small,
+  html[data-color="sand"][data-theme="dark"]
+    .daily-istighfar .daily-istighfar-text small{
+    color:#fff8e8;opacity:1;
+  }
+
 </style>
 </head>
 <body>
@@ -16743,9 +16761,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.5 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.6 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.2.5</bdi>
+          نسخة الصفحة <bdi>1.2.6</bdi>
         </p>
       </div>
     </div>
@@ -17975,6 +17993,47 @@ var completionShownAt = 0;
    قديم فلا تطلع «أتممت» عند دخول ورد مكتمل ولا ترجع
    لحالها بعد إغلاقها */
 var completionVisit = 0;
+/* 1.2.6: شاشة «أتممت» مرة واحدة عند لحظة الإتمام
+   وحدها — الورد اليومي مثل اللطيف تماماً. بعد عرضها
+   لا ترجع عند دخول الورد المكتمل ولا لحالها بعد
+   إغلاقها؛ ولا تُنسى إلا إذا صار الورد غير مكتمل
+   من جديد فاكتمل مرة أخرى */
+var completionShownKeys = {};
+function completionKey(context){
+  if (!context) return "";
+  if (context.kind === "wird")
+    return "wird|" + context.day + "|" +
+      ((typeof readStateDates !== "undefined" &&
+        readStateDates[context.day]) ||
+       readingDateKey(new Date()));
+  return "adhkar|" + context.period + "|" +
+    (typeof adhkarDateKey === "function"
+      ? adhkarDateKey(context.period)
+      : readingDateKey(new Date()));
+}
+function forgetCompletionShown(kind, id){
+  var prefix = kind + "|" + id + "|";
+  Object.keys(completionShownKeys).forEach(function(key){
+    if (key.indexOf(prefix) === 0)
+      delete completionShownKeys[key];
+  });
+}
+function pruneCompletionShown(){
+  Object.keys(completionShownKeys).forEach(function(key){
+    var parts = key.split("|");
+    if (parts[0] === "wird"){
+      var marks = (typeof readState !== "undefined" &&
+        readState[parts[1]]) || [];
+      if (!marks.length || !marks.every(Boolean))
+        delete completionShownKeys[key];
+    } else if (parts[0] === "adhkar" &&
+        typeof adhkarDoneCount === "function"){
+      var progress = adhkarDoneCount(parts[1]);
+      if (!progress.total || progress.done !== progress.total)
+        delete completionShownKeys[key];
+    }
+  });
+}
 function cancelCompletionSchedule(){
   clearTimeout(completionTimer);
   completionTimer = null;
@@ -18023,6 +18082,7 @@ function completionNextFor(kind){
   };
 }
 function closeCompletionUI(clearHistoryState){
+  completionVisit++;
   cancelCompletionSchedule();
   clearTimeout(showCompletion.againTimer);
   var screen = document.getElementById("completionScreen");
@@ -18052,8 +18112,11 @@ function showCompletion(context){
   if (completionOpen || !context) return;
   if (context.visit !== undefined &&
       context.visit !== completionVisit) return;
+  var shownKey = completionKey(context);
+  if (completionShownKeys[shownKey]) return;
   var screen = document.getElementById("completionScreen");
   if (!screen) return;
+  completionShownKeys[shownKey] = true;
   if (typeof stopDeckAuto === "function") stopDeckAuto();
   completionContext = context;
   if (context.kind === "wird"){
@@ -18136,11 +18199,18 @@ function scheduleCompletion(context, delay){
   /* 1.2.4: شاشة «أتممت» لحظة الإتمام وحدها؛ الدخول
      على ورد مكتمل يعرض الورد نفسه لا الشاشة */
   if (context.opening) return;
+  if (completionShownKeys[completionKey(context)]) return;
+  if (context.kind === "wird" &&
+      !(readState[context.day] || []).every(Boolean)) return;
+  if (context.kind === "adhkar" &&
+      adhkarDoneCount(context.period).done !== context.total)
+    return;
   cancelCompletionSchedule();
   context.visit = completionVisit;
   completionTimer = setTimeout(function(){
     completionTimer = null;
     if (context.visit !== completionVisit) return;
+    if (completionShownKeys[completionKey(context)]) return;
     if (context.kind === "wird"){
       if (currentView !== "day" || currentDay !== context.day) return;
       if (!(readState[context.day] || []).every(Boolean)) return;
@@ -18641,6 +18711,7 @@ function unmarkWirdCard(i){
   if (typeof completionOpen !== "undefined" && completionOpen &&
       typeof closeCompletionUI === "function") closeCompletionUI(true);
   readState[key][i] = false;
+  forgetCompletionShown("wird", key);
   readStateDates[key] = readingDateKey(new Date());
   touchReadState(key);
   if (key === todayDayKey()) markWirdUndo();
@@ -19892,6 +19963,7 @@ function resetWirdDay(key){
     wirdUndoAt[dateKey] = stamp;
   }
   readState[key] = freshReading(WIRDS[key].length);
+  forgetCompletionShown("wird", key);
   readStateDates[key] = dateKey;
   readStateUpdatedAt[key] = stamp;
   if (typeof wirdHistory !== "undefined" && wirdHistory)
@@ -19928,6 +20000,7 @@ function resetLatifPeriod(period){
     (latifResetAt[dateKey + "|" + period] || 0) + 1,
     (Math.floor(Number(prev.updatedAt)) || 0) + 1);
   latifResetAt[dateKey + "|" + period] = stamp;
+  forgetCompletionShown("adhkar", period);
   saved[period] = {date: dateKey, counts: {}, updatedAt: stamp};
   deviceState.wirdLatif = saved;
   markDoneDate(period === "morning"
@@ -19966,6 +20039,7 @@ function repeatCurrentAdhkarCard(){
   if (!entry) return;
   var counts = adhkarState(period);
   counts[entry.index] = 0;
+  forgetCompletionShown("adhkar", period);
   saveAdhkarState(period, counts);
   var beforeCard = document.getElementById("adhkarList")
     .children[adhkarDeckIndex];
@@ -27216,6 +27290,8 @@ function zeroLocalCounters(){
   tasbihState.daily = {date: "", counts: {}};
   deckBookmarks = {wird: [], adhkar: []};
   deviceState.deckBookmarks = deckBookmarks;
+  if (typeof completionShownKeys !== "undefined")
+    completionShownKeys = {};
   delete deviceState.cloudRestoreNotice;
 }
 function renderAfterCountersReset(){
@@ -29464,6 +29540,8 @@ function participantApplyData(data){
   tasbihState.customLog = data.customLog || [];
   deckBookmarks = data.deckBookmarks;
   deviceState.deckBookmarks = data.deckBookmarks;
+  if (typeof pruneCompletionShown === "function")
+    pruneCompletionShown();
   /* 1.2.2: بيانات المزامنة تُرسم على الشاشة المفتوحة
      فوراً بمكان القارئ نفسه، فلا تبقى بطاقة قديمة أو
      فاضية فوق حالة جديدة، والرئيسية والإحصائيات
