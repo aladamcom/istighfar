@@ -15251,6 +15251,17 @@ try {
     #view-day.deck-cards .day-title-shape h2{font-size:1rem}
   }
 
+  /* 1.2.2: البطاقة الحالية ظاهرة دائماً (لا شاشة فاضية
+     عند 10/10)، وإعادة نفس البطاقة لها وميض واضح حتى
+     لو كانت لسا ما انقرأت فلا تبدو كبسة بلا أثر */
+  .deck-on > .deck-current{display:flex!important}
+  @keyframes deckRepeatFlash{
+    0%{box-shadow:0 0 0 0 rgba(193,154,75,.0)}
+    35%{box-shadow:0 0 0 4px rgba(193,154,75,.55)}
+    100%{box-shadow:0 0 0 0 rgba(193,154,75,.0)}
+  }
+  .deck-repeat-flash{animation:deckRepeatFlash .55s ease}
+
 </style>
 </head>
 <body>
@@ -16548,9 +16559,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.1 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.2 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.2.1</bdi>
+          نسخة الصفحة <bdi>1.2.2</bdi>
         </p>
       </div>
     </div>
@@ -17752,7 +17763,6 @@ function updateComplete(){
   /* Part read, part remaining: a gentle notice that the wird is not
      complete yet, however many are left — even one */
   if (window.__refreshHeaderBell) window.__refreshHeaderBell();
-  paintWirdNotRead();
   var incomplete = document.getElementById("incomplete");
   if (incomplete){
     var left = duas.length - read;
@@ -17818,12 +17828,20 @@ function completionNextFor(kind){
     icon: '<svg aria-hidden="true"><use href="#icon-tasbih"/></svg>'
   };
 }
-function closeCompletionUI(){
+function closeCompletionUI(clearHistoryState){
   var screen = document.getElementById("completionScreen");
   if (screen) screen.hidden = true;
   completionOpen = false;
   completionHistory = false;
   document.body.classList.remove("sheet-open");
+  /* إغلاقها بزر (لا بزر الهاتف) يمسح خطوتها من السجل،
+     فالرجوع بعدها لا يهبط على شاشة إتمام مغلقة */
+  if (clearHistoryState && history.state &&
+      history.state.completion){
+    try {
+      history.replaceState({view: currentView, day: currentDay}, "");
+    } catch(e){}
+  }
 }
 function closeCompletion(){
   if (!completionOpen) return;
@@ -17831,7 +17849,7 @@ function closeCompletion(){
     completionHistory = false;
     history.back(); /* popstate closes the screen, staying put */
   } else {
-    closeCompletionUI();
+    closeCompletionUI(true);
   }
 }
 function showCompletion(context){
@@ -17903,6 +17921,7 @@ function showCompletion(context){
 }
 function scheduleCompletion(context, delay){
   setTimeout(function(){
+    if (context.opening && readMode !== "cards") return;
     if (context.kind === "wird"){
       if (currentView !== "day" || currentDay !== context.day) return;
       if (!(readState[context.day] || []).every(Boolean)) return;
@@ -17918,7 +17937,7 @@ document.getElementById("completionStart")
   .addEventListener("click", function(){
     var context = completionContext;
     if (!context) return;
-    closeCompletionUI();
+    closeCompletionUI(true);
     if (context.nextType === "adhkar") pushView("adhkar");
     else if (context.nextType === "wird" &&
         typeof todayDayKey === "function") openDay(todayDayKey());
@@ -17928,7 +17947,7 @@ document.getElementById("completionSecondStart")
   .addEventListener("click", function(){
     var context = completionContext;
     if (!context) return;
-    closeCompletionUI();
+    closeCompletionUI(true);
     pushView(context.secondType === "stats" ? "stats" : "tasbih");
   });
 document.getElementById("completionClose")
@@ -17937,7 +17956,7 @@ document.getElementById("completionReturn")
   .addEventListener("click", function(){
     var context = completionContext;
     if (!context) return;
-    closeCompletionUI();
+    closeCompletionUI(true);
     if (context.kind === "wird") pushView("istighfar");
     else pushView("home");
   });
@@ -17945,7 +17964,7 @@ document.getElementById("completionAgain")
   .addEventListener("click", function(){
     var context = completionContext;
     if (!context) return;
-    closeCompletionUI();
+    closeCompletionUI(true);
     /* 1.2.0: «اقرأه مرة أخرى» بالأسفل يصفّر الورد من
        أوله كأنه ما قرأه، لا يرجع لأول بطاقة بس */
     if (context.kind === "wird"){
@@ -18152,8 +18171,13 @@ function paintDeck(listId, barId, countId, fillId, prevId, nextId,
     cards[i].style.transform = "";
     cards[i].style.transition = "";
     cards[i].style.opacity = "";
-    if (current && anim)
-      cards[i].classList.add(anim > 0 ? "deck-from-next" : "deck-from-prev");
+    if (current && anim){
+      var animCard = cards[i];
+      animCard.classList.add(anim > 0 ? "deck-from-next" : "deck-from-prev");
+      setTimeout(function(){
+        animCard.classList.remove("deck-from-next", "deck-from-prev");
+      }, 400);
+    }
     if (on){
       cards[i].setAttribute("aria-hidden", current ? "false" : "true");
       cards[i].tabIndex = current ? 0 : -1;
@@ -18357,7 +18381,7 @@ function completeWirdCard(i, delay, opts){
   saveDeviceState();
   updateComplete();
   updateReadingBar();
-  if (typeof renderDailyIstighfar === "function") renderDailyIstighfar();
+  refreshCompletionSurfaces();
   if (readState[key].every(Boolean))
     scheduleCompletion({kind: "wird", day: key, total: duas.length},
       Math.max(420, delay || 0));
@@ -18378,8 +18402,6 @@ function completeWirdCard(i, delay, opts){
     if (readState[key].every(Boolean)){
       stopDeckAuto();
       applyWirdDeck();
-      document.getElementById("readAll")
-        .scrollIntoView({behavior: "smooth", block: "center"});
       return;
     }
     var next = -1;
@@ -18406,7 +18428,7 @@ function unmarkWirdCard(i){
   clearTimeout(deckAdvanceTimers.wird);
   stopDeckAuto();
   if (typeof completionOpen !== "undefined" && completionOpen &&
-      typeof closeCompletionUI === "function") closeCompletionUI();
+      typeof closeCompletionUI === "function") closeCompletionUI(true);
   readState[key][i] = false;
   readStateDates[key] = readingDateKey(new Date());
   touchReadState(key);
@@ -18488,6 +18510,7 @@ function countAdhkarCard(pos, delay, opts){
   var completed = fresh[entry.index] >= entry.item.repeat;
   renderAdhkar();
   renderAdhkarEntry();
+  if (completed) refreshCompletionSurfaces();
   var card = document.getElementById("adhkarList").children[pos];
   if (card && completed){
     card.classList.add("deck-complete-flash");
@@ -18519,8 +18542,6 @@ function countAdhkarCard(pos, delay, opts){
     if (adhkarDoneCount(period).done === items.length){
       stopDeckAuto();
       applyAdhkarDeck();
-      document.getElementById("adhkarReadAll")
-        .scrollIntoView({behavior: "smooth", block: "center"});
       return;
     }
     var counts = adhkarState(period);
@@ -18601,16 +18622,34 @@ function syncVisibleDeckIndex(kind){
   if (readMode === "cards") return;
   var list = document.getElementById(deckListId(kind));
   if (!list || !list.children.length) return;
-  var center = window.innerHeight / 2, best = -1, bestDist = Infinity;
+  var bar = document.getElementById(kind + "DeckBar");
+  var barBottom = bar ? bar.getBoundingClientRect().bottom : 0;
+  var best = -1, bestScore = Infinity;
   for (var i = 0; i < list.children.length; i++){
     var r = list.children[i].getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight) continue;
-    var dist = Math.abs((r.top + r.bottom) / 2 - center);
-    if (dist < bestDist){ bestDist = dist; best = i; }
+    if (r.bottom <= barBottom + 8 || r.top >= window.innerHeight)
+      continue;
+    /* البطاقة اللي فاتحها بالقائمة هي اللي تحت الشريط
+       اللاصق مباشرة، لا الأقرب لوسط الشاشة فقد تكون
+       اللي بعدها */
+    var score = (r.top <= barBottom + 8)
+      ? 0 : r.top - barBottom;
+    if (score < bestScore){ bestScore = score; best = i; }
   }
   if (best < 0) return;
   if (kind === "wird") wirdDeckIndex = best;
   else adhkarDeckIndex = best;
+}
+function flashDeckCard(kind, index){
+  var list = document.getElementById(deckListId(kind));
+  var card = list && list.children[index];
+  if (!card) return;
+  card.classList.remove("deck-repeat-flash");
+  void card.offsetWidth;
+  card.classList.add("deck-repeat-flash");
+  setTimeout(function(){
+    card.classList.remove("deck-repeat-flash");
+  }, 600);
 }
 function deckShareCurrent(kind){
   syncVisibleDeckIndex(kind);
@@ -18619,7 +18658,8 @@ function deckShareCurrent(kind){
     if (!dua) return;
     shareText("استغفار من ورد يوم " + DAY_NAMES[currentDay],
       dua + "\n\n— من استغفارات سيدي حسن البصري، ورد يوم " +
-      DAY_NAMES[currentDay]);
+      DAY_NAMES[currentDay],
+      typeof SITE_URL !== "undefined" ? SITE_URL : "");
     return;
   }
   var period = adhkarViewPeriod;
@@ -18633,7 +18673,8 @@ function deckShareCurrent(kind){
     lines.push("تُقال " + item.repeat + " مرات");
   lines.push("— من الورد اللطيف للإمام الحداد، من كتاب الخلاصة (" +
     (period === "morning" ? "صباحاً" : "مساءً") + ")");
-  shareText("من الورد اللطيف للإمام الحداد", lines.join("\n\n"));
+  shareText("من الورد اللطيف للإمام الحداد", lines.join("\n\n"),
+    typeof SITE_URL !== "undefined" ? SITE_URL : "");
 }
 function openDeckPop(kind, tool, btn){
   var bar = deckToolbar(kind);
@@ -18727,6 +18768,10 @@ if ("IntersectionObserver" in window){
    from above, following the finger the whole way. A short
    still tap counts instead. The page-wide swipe-back leaves
    the deck alone (see its exclusions) */
+function applyDeckAfterDrag(kind){
+  if (kind === "wird") applyWirdDeck();
+  else applyAdhkarDeck();
+}
 function deckVerticalSwipe(listId, kind){
   var list = document.getElementById(listId);
   if (!list) return;
@@ -18862,6 +18907,13 @@ function deckVerticalSwipe(listId, kind){
   }
   list.addEventListener("pointerup", function(e){ endDrag(e, false); });
   list.addEventListener("pointercancel", function(e){ endDrag(e, true); });
+  list.addEventListener("lostpointercapture", function(){
+    if (!drag) return;
+    var d = drag;
+    drag = null;
+    clearDrag(d);
+    if (d.dragging) applyDeckAfterDrag(kind);
+  });
   list.addEventListener("keydown", function(e){
     if (readMode !== "cards") return;
     if (e.target && e.target.closest &&
@@ -19591,7 +19643,7 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
   saveDeviceState();
   updateComplete();
   updateReadingBar();
-  if (typeof renderDailyIstighfar === "function") renderDailyIstighfar();
+  refreshCompletionSurfaces();
   applyWirdDeck();
   document.getElementById("readAll")
     .scrollIntoView({behavior: "smooth", block: "center"});
@@ -19621,7 +19673,7 @@ function resetWirdDay(key){
   clearTimeout(deckAdvanceTimers.wird);
   stopDeckAuto();
   if (typeof completionOpen !== "undefined" && completionOpen &&
-      typeof closeCompletionUI === "function") closeCompletionUI();
+      typeof closeCompletionUI === "function") closeCompletionUI(true);
   var dateKey = readingDateKey(new Date());
   var entry = (typeof wirdHistory !== "undefined" && wirdHistory)
     ? wirdHistory[dateKey + "|" + key] : null;
@@ -19652,8 +19704,42 @@ function resetWirdDay(key){
   }
   refreshCompletionSurfaces();
 }
+/* 1.2.2: تصفير الورد اللطيف كله من أوله — «اقرأه مرة
+   أخرى» بشاشة «أتممت». كانت الدالة مفقودة فالكبسة
+   تخطئ ولا تصفّر شيئاً. علامة مؤرّخة أحدث من أي عدّ
+   قديم تُحفظ وتُزامَن فوراً، والعدّ بعدها أحدث منها
+   فيُقبل كما هو */
+function resetLatifPeriod(period){
+  if (period !== "morning" && period !== "evening") return;
+  clearTimeout(deckAdvanceTimers.adhkar);
+  stopDeckAuto();
+  if (typeof completionOpen !== "undefined" && completionOpen &&
+      typeof closeCompletionUI === "function") closeCompletionUI(true);
+  var dateKey = adhkarDateKey(period);
+  var saved = storedObject("wirdLatif");
+  var prev = (saved[period] && typeof saved[period] === "object")
+    ? saved[period] : {};
+  var stamp = Math.max(Date.now(),
+    (latifResetAt[dateKey + "|" + period] || 0) + 1,
+    (Math.floor(Number(prev.updatedAt)) || 0) + 1);
+  latifResetAt[dateKey + "|" + period] = stamp;
+  saved[period] = {date: dateKey, counts: {}, updatedAt: stamp};
+  deviceState.wirdLatif = saved;
+  markDoneDate(period === "morning"
+    ? latifMorningDates : latifEveningDates, dateKey, false);
+  adhkarDeckIndex = 0;
+  saveDeviceState();
+  requestImmediateParticipantSync();
+  if (typeof adhkarViewPeriod !== "undefined" &&
+      adhkarViewPeriod === period &&
+      typeof renderAdhkar === "function") renderAdhkar();
+  if (typeof renderAdhkarEntry === "function") renderAdhkarEntry();
+  refreshCompletionSurfaces();
+}
 /* 1.2.0: إعادة نفس البطاقة من فوق — تصفّر عدّها وحدها
-   وتبقى عليها، فلا تبديل على كبسة «قرأته» نفسها */
+   وتبقى عليها، فلا تبديل على كبسة «قرأته» نفسها.
+   1.2.2: وميض واضح ورجوع النص لأوله حتى لو كانت لسا
+   ما انقرأت، فلا تبدو الكبسة بلا أثر */
 function repeatCurrentWirdCard(){
   syncVisibleDeckIndex("wird");
   clearTimeout(deckAdvanceTimers.wird);
@@ -19664,6 +19750,7 @@ function repeatCurrentWirdCard(){
   var dua = card && card.querySelector(".dua");
   if (dua) dua.scrollTop = 0;
   applyWirdDeck();
+  flashDeckCard("wird", i);
 }
 function repeatCurrentAdhkarCard(){
   syncVisibleDeckIndex("adhkar");
@@ -19692,6 +19779,7 @@ function repeatCurrentAdhkarCard(){
     .children[adhkarDeckIndex];
   var dua = card && card.querySelector(".dua");
   if (dua) dua.scrollTop = 0;
+  flashDeckCard("adhkar", adhkarDeckIndex);
 }
 document.getElementById("repeatWirdTop")
   .addEventListener("click", repeatCurrentWirdCard);
@@ -19974,7 +20062,7 @@ var VIEW_SECTION = {
 function showView(view, opts){
   opts = opts || {};
   if (typeof completionOpen !== "undefined" && completionOpen)
-    closeCompletionUI();
+    closeCompletionUI(true);
   if (typeof fabOpen !== "undefined" && fabOpen){ closeFabUI(); fabHistory = false; }
   /* Auto-counting belongs to the card on screen; leaving the
      wird always stops it */
@@ -20014,6 +20102,29 @@ function showView(view, opts){
     var deckList = view === "day" ? "grid" : "adhkarList";
     requestAnimationFrame(function(){ ensureDeckVisible(deckList); });
   }
+  /* 1.2.2: فتح ورد مكتمل أصلاً بوضع البطاقات يعرض شاشة
+     «أتممت» (منها «اقرأه مرة أخرى» يصفّر من أوله)، لا
+     بطاقة أخيرة صامتة. الفتح الطازج وحده، فالرجوع بزر
+     الهاتف بعد إغلاقها لا يعيدها بحلقة */
+  if (opts.openCompletion && typeof readMode !== "undefined" &&
+      readMode === "cards" &&
+      typeof scheduleCompletion === "function"){
+    if (view === "day" && WIRDS[currentDay] &&
+        (readState[currentDay] || []).length ===
+          WIRDS[currentDay].length &&
+        (readState[currentDay] || []).every(Boolean))
+      scheduleCompletion({kind: "wird", day: currentDay,
+        total: WIRDS[currentDay].length, opening: true}, 350);
+    else if (view === "adhkar" &&
+        typeof adhkarDoneCount === "function"){
+      var latifProgress = adhkarDoneCount(adhkarViewPeriod);
+      if (latifProgress.total > 0 &&
+          latifProgress.done === latifProgress.total)
+        scheduleCompletion({kind: "adhkar",
+          period: adhkarViewPeriod, total: latifProgress.total,
+          opening: true}, 350);
+    }
+  }
   if (typeof updateScrollCue === "function") updateScrollCue();
 }
 
@@ -20038,7 +20149,7 @@ function openSection(section){
 }
 
 function openDay(key){
-  pushView("day", {day: key});
+  pushView("day", {day: key, openCompletion: true});
 }
 
 function goBackOneStep(){
@@ -23788,7 +23899,7 @@ function renderStats(){
       setTimeout(function(){ ensureDeckVisible("grid"); }, 60);
     }
   });
-  bindStatCard("s2LatifCard", function(){ pushView("adhkar"); });
+  bindStatCard("s2LatifCard", function(){ pushView("adhkar", {openCompletion: true}); });
   bindStatCard("s2TasbihCard", function(){ pushView("tasbih"); });
   bindStatCard("s2CustomCard", function(){
     pushView("tasbih");
@@ -24341,7 +24452,7 @@ function renderAdhkar(resetDeck){
   applyAdhkarDeck();
 }
 document.getElementById("adhkarEntry").addEventListener("click", function(){
-  pushView("adhkar");
+  pushView("adhkar", {openCompletion: true});
 });
 document.getElementById("adhkarMorningBtn")
   .addEventListener("click", function(){
@@ -24465,6 +24576,7 @@ document.getElementById("adhkarReadAllBtn")
     saveAdhkarState(period, counts);
     renderAdhkar();
     renderAdhkarEntry();
+    refreshCompletionSurfaces();
     var items = adhkarItems(period);
     scheduleCompletion({
       kind: "adhkar", period: period, total: items.length,
@@ -26928,8 +27040,11 @@ function zeroLocalCounters(){
   delete deviceState.cloudRestoreNotice;
 }
 function renderAfterCountersReset(){
+  if (typeof completionOpen !== "undefined" && completionOpen &&
+      typeof closeCompletionUI === "function") closeCompletionUI(true);
   if (typeof renderDay === "function" &&
       typeof currentDay !== "undefined") renderDay(currentDay);
+  if (typeof renderAdhkar === "function") renderAdhkar(true);
   if (typeof renderHomeWird === "function") renderHomeWird();
   if (typeof renderHomeStats === "function") renderHomeStats();
   if (typeof renderTasbih === "function") renderTasbih();
@@ -26938,6 +27053,8 @@ function renderAfterCountersReset(){
   if (typeof renderCustomSessions === "function")
     renderCustomSessions();
   if (typeof renderAccount === "function") renderAccount();
+  if (typeof refreshCompletionSurfaces === "function")
+    refreshCompletionSurfaces();
 }
 /* نسخة تطبيق التصفير: البناء السابق وسَم العلامة مطبَّقة
    على الجهاز وكتبها بالسحابة، ثم دمج أرقام ما قبلها فوق
@@ -27063,8 +27180,16 @@ function loadSiteContent(){
         });
         if (awradChanged){
           if (typeof renderDay === "function" &&
-              typeof currentDay !== "undefined")
+              typeof currentDay !== "undefined"){
+            var keepWirdIndex = (typeof wirdDeckIndex !== "undefined")
+              ? wirdDeckIndex : 0;
             renderDay(currentDay);
+            if (typeof wirdDeckIndex !== "undefined"){
+              wirdDeckIndex = Math.max(0, Math.min(
+                (WIRDS[currentDay] || []).length - 1, keepWirdIndex));
+              if (typeof applyWirdDeck === "function") applyWirdDeck();
+            }
+          }
           if (typeof renderHomeWird === "function")
             renderHomeWird();
         }
@@ -29160,6 +29285,35 @@ function participantApplyData(data){
   tasbihState.customLog = data.customLog || [];
   deckBookmarks = data.deckBookmarks;
   deviceState.deckBookmarks = data.deckBookmarks;
+  /* 1.2.2: بيانات المزامنة تُرسم على الشاشة المفتوحة
+     فوراً بمكان القارئ نفسه، فلا تبقى بطاقة قديمة أو
+     فاضية فوق حالة جديدة، والرئيسية والإحصائيات
+     والجرس يتفقون معها */
+  if (typeof completionOpen !== "undefined" && completionOpen &&
+      typeof closeCompletionUI === "function") closeCompletionUI(true);
+  var keepScrollY = window.scrollY;
+  var keepWirdIndex = (typeof wirdDeckIndex !== "undefined")
+    ? wirdDeckIndex : 0;
+  var keepAdhkarIndex = (typeof adhkarDeckIndex !== "undefined")
+    ? adhkarDeckIndex : 0;
+  if (typeof renderDay === "function" &&
+      typeof currentDay !== "undefined" && WIRDS[currentDay]){
+    renderDay(currentDay);
+    wirdDeckIndex = Math.max(0, Math.min(
+      WIRDS[currentDay].length - 1, keepWirdIndex));
+    if (typeof applyWirdDeck === "function") applyWirdDeck();
+  }
+  if (typeof renderAdhkar === "function"){
+    renderAdhkar(false);
+    adhkarDeckIndex = Math.max(0, Math.min(
+      document.getElementById("adhkarList").children.length - 1,
+      keepAdhkarIndex));
+    if (typeof applyAdhkarDeck === "function") applyAdhkarDeck();
+  }
+  if (typeof refreshCompletionSurfaces === "function")
+    refreshCompletionSurfaces();
+  if (typeof readMode !== "undefined" && readMode === "list")
+    window.scrollTo(0, keepScrollY);
 }
 function participantSettingsPayload(){
   var device = {};
@@ -29248,6 +29402,31 @@ function participantApplySettings(values){
   Object.keys(values.tasbih).forEach(function(key){
     tasbihState[key] = values.tasbih[key];
   });
+  /* إعدادات سحابية للورد تُطبَّق على الشاشة فوراً، لا
+     تبقى طريقة القراءة والخط والثيم على القديم حتى
+     إعادة الفتح */
+  if ((values.device.readMode === "cards" ||
+       values.device.readMode === "list") &&
+      typeof readMode !== "undefined" &&
+      readMode !== values.device.readMode){
+    readMode = values.device.readMode;
+    if (typeof applyWirdDeck === "function") applyWirdDeck();
+    if (typeof applyAdhkarDeck === "function") applyAdhkarDeck();
+  }
+  if (typeof bodySize === "number" && isFinite(bodySize))
+    document.documentElement.style.setProperty(
+      "--body-size", bodySize.toFixed(2) + "rem");
+  if (values.device.theme === "dark")
+    document.documentElement.setAttribute("data-theme", "dark");
+  else if (values.device.theme === "light")
+    document.documentElement.removeAttribute("data-theme");
+  if (values.device.color === "night" ||
+      values.device.color === "sand")
+    document.documentElement.setAttribute(
+      "data-color", values.device.color);
+  else if (values.device.color)
+    document.documentElement.removeAttribute("data-color");
+  if (typeof syncThemeUI === "function") syncThemeUI();
   return participantStableJson(participantSettingsPayload()) !==
     before;
 }
