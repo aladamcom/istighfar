@@ -15583,6 +15583,137 @@ try {
     .install-popup-card{animation:none}
   }
 
+  /* 1.2.8: التاريخ والورد اليومي بطاقتان منفصلتان،
+     كل وحدة بثلاثة أشكال وجماليتها وشغلها. التاريخ
+     بأشكاله الثلاثة زي بعض: إطار ذهبي خفيف لطيف
+     حواليها كلها، والتاريخ الثاني («2 يناير 2027»)
+     بنفس حبّته المرسومة بالثلاثة — كبيرة ووسط وأيقونة */
+  #view-home .home-slot[data-home-slot="date"] .date-card{
+    position:relative;overflow:hidden;box-sizing:border-box;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:2px;text-align:center;
+    padding:7px 12px;border-radius:20px;
+    background:linear-gradient(165deg,#fdf8ea,#f4e8c8);
+    border:1.5px solid #e7d9b4;color:var(--ink);
+  }
+  #view-home .home-slot[data-home-slot="date"] .date-card::after{
+    content:"";position:absolute;inset:6px;border-radius:14px;
+    border:1px solid rgba(193,154,75,.38);pointer-events:none;
+  }
+  #view-home .home-slot[data-home-slot="date"] .date-main{
+    position:relative;z-index:1;display:flex;flex-wrap:wrap;
+    align-items:baseline;justify-content:center;gap:0 9px;
+    min-width:0;max-width:100%;
+  }
+  #view-home .home-slot[data-home-slot="date"] .day-weekday{
+    font-size:.95rem;font-weight:900;line-height:1.45;color:#8a6414;
+  }
+  #view-home .home-slot[data-home-slot="date"] .day-num{
+    font-size:1.95rem;font-weight:900;line-height:1.15;
+    color:var(--green-deep);font-variant-numeric:tabular-nums;
+  }
+  #view-home .home-slot[data-home-slot="date"] .day-hijri{
+    font-size:.92rem;font-weight:800;line-height:1.45;
+  }
+  #view-home .home-slot[data-home-slot="date"] .day-note{
+    padding:0 10px;border-radius:999px;
+    background:rgba(193,154,75,.22);color:#8a6414;
+    font-size:.68rem;font-weight:800;line-height:1.65;
+  }
+  #view-home .home-slot[data-home-slot="date"] .day-note:empty{
+    display:none;
+  }
+  /* حبّة التاريخ الثاني نفسها بالأشكال الثلاثة */
+  #view-home .home-slot[data-home-slot="date"] .day-greg-pill{
+    position:relative;z-index:1;display:inline-flex;
+    align-items:center;gap:6px;margin-top:2px;
+    padding:1px 12px;border-radius:999px;
+    border:1.5px solid rgba(193,154,75,.6);
+    background:rgba(255,255,255,.45);color:#8a6414;
+    font-size:.78rem;font-weight:800;line-height:1.6;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+    max-width:calc(100% - 16px);box-sizing:border-box;
+  }
+  #view-home .home-slot[data-home-slot="date"] .day-greg-pill svg{
+    width:14px;height:14px;flex:none;
+  }
+  /* الوسط المربعة: التاريخ عموداً بوسطها */
+  #view-home .home-slot[data-home-slot="date"][data-w="2"] .date-card{
+    padding:10px 12px;
+  }
+  #view-home .home-slot[data-home-slot="date"][data-w="2"] .date-main{
+    flex-direction:column;align-items:center;gap:0;
+  }
+  #view-home .home-slot[data-home-slot="date"][data-w="2"] .day-num{
+    font-size:2.7rem;
+  }
+  #view-home .home-slot[data-home-slot="date"][data-w="2"] .day-greg-pill{
+    margin-top:7px;white-space:normal;text-align:center;
+  }
+  /* الصغيرة أيقونة: نفس الإطار الخفيف ونفس الحبّة */
+  #view-home .home-slot[data-home-slot="date"][data-size="icon"]
+    .home-icon-face{
+    border-radius:18px;padding:6px 4px 5px;gap:3px;
+    background:linear-gradient(165deg,#fdf8ea,#f4e8c8);
+    border:1.5px solid #e7d9b4;
+    box-shadow:inset 0 0 0 5px rgba(253,248,234,.65),
+      inset 0 0 0 6px rgba(193,154,75,.38);
+  }
+  #view-home .home-slot[data-home-slot="date"][data-size="icon"]
+    .home-icon-value{
+    font-size:1.02rem;line-height:1.3;white-space:nowrap;
+  }
+  #view-home .home-slot[data-home-slot="date"][data-size="icon"]
+    .home-icon-label{
+    width:auto;max-width:calc(100% - 4px);box-sizing:border-box;
+    padding:1px 7px;border-radius:999px;
+    border:1.5px solid rgba(193,154,75,.6);
+    background:rgba(255,255,255,.45);color:#8a6414;
+    font-size:.58rem;font-weight:800;line-height:1.45;
+    white-space:normal;text-wrap:balance;
+    font-variant-numeric:tabular-nums;
+  }
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="date"] .date-card,
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="date"][data-size="icon"]
+    .home-icon-face{
+    background:linear-gradient(165deg,#241d10,#1b160b);
+    border-color:#3a2f16;color:#dcefe2;
+  }
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="date"] .day-weekday,
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="date"] .day-greg-pill,
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="date"][data-size="icon"]
+    .home-icon-label{color:#e8c97a}
+  html[data-theme="dark"]
+    #view-home .home-slot[data-home-slot="date"] .day-num{
+    color:#7fd6a8;
+  }
+  /* بطاقة الورد اليومي لحالها: نداؤها وحالته وشريطها */
+  #view-home .home-slot[data-home-slot="wird"] .home-choice{
+    min-height:0;overflow:hidden;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-wird-main{
+    flex:1;min-width:0;min-height:0;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:3px;padding:10px 12px;
+    text-align:center;
+  }
+  @media (max-width:380px){
+    #view-home .home-slot[data-home-slot="date"] .day-num{
+      font-size:1.7rem;
+    }
+    #view-home .home-slot[data-home-slot="date"][data-w="2"] .day-num{
+      font-size:2.35rem;
+    }
+    #view-home .home-slot[data-home-slot="date"] .day-greg-pill{
+      font-size:.72rem;padding-inline:10px;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -15739,21 +15870,28 @@ try {
         </div>
       </div>
       <div class="home-board" id="homeBoard" aria-label="بطاقات الرئيسية"></div>
-      <!-- اليوم والورد بطاقة واحدة (احمد: «في تكرار. اليوم مع
-           تاريخ هجري وميلادي وتدمجه مع التذكير بالورد»):
-           ورقة تاريخ ذهبية فيها اليوم والتاريخان مرة واحدة،
-           وبجانبها تذكير الورد بحالته، وضغطة البطاقة تفتح
-           ورد اليوم نفسه -->
-      <div class="home-choices day-wird" data-home-card="wird" data-home-label="اليوم والورد">
+      <!-- 1.2.8: التاريخ بطاقة لحال والورد اليومي بطاقة
+           لحال (احمد: «افصل التاريخ عن الورد اليومي اخلي
+           كل وحدة بطاقة لحال، وكل واحدة تكون الها جمالية
+           والها شغلها»)، وكل وحدة بثلاثة أشكال: كبيرة
+           ووسط مربعة وصغيرة أيقونة بمعلومة حية -->
+      <div class="date-card" id="calendarCard" data-home-card="date"
+           data-home-label="التاريخ" role="img"
+           aria-label="تاريخ اليوم">
+        <span class="date-main" aria-hidden="true">
+          <span class="day-weekday" id="dateWeekday">اليوم</span>
+          <span class="day-num" id="dateDay">–</span>
+          <span class="day-hijri"><span id="dateMonth"></span> <span id="dateYear"></span></span>
+          <span class="day-note" id="dateNote"></span>
+        </span>
+        <span class="day-greg-pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5v3.2M16.5 3.5v3.2"/><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16"/></svg>
+          <span id="gregDate"></span>
+        </span>
+      </div>
+      <div class="home-choices day-wird" data-home-card="wird" data-home-label="ورد اليوم">
           <button type="button" class="home-choice is-todo" id="startToday"
                   aria-label="ورد اليوم — ابدأ وردك">
-            <span class="day-date" id="calendarCard" aria-hidden="true">
-              <span class="day-weekday" id="dateWeekday">اليوم</span>
-              <span class="day-num" id="dateDay">–</span>
-              <span class="day-hijri"><span id="dateMonth"></span> <span id="dateYear"></span></span>
-              <span class="day-note" id="dateNote"></span>
-              <span class="day-greg" id="gregDate"></span>
-            </span>
             <span class="day-wird-main">
               <span class="choice-icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.8-1.6-4.2-2.2-7-2v13c2.8-.2 5.2.4 7 2 1.8-1.6 4.2-2.2 7-2V4c-2.8-.2-5.2.4-7 2Z"/><path d="M12 6v13"/></svg><span class="wird-check" aria-hidden="true">✓</span></span>
               <span class="choice-text">
@@ -16875,9 +17013,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.7 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.8 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.2.7</bdi>
+          نسخة الصفحة <bdi>1.2.8</bdi>
         </p>
       </div>
     </div>
@@ -18131,6 +18269,10 @@ var completionHistory = false;
 var completionContext = null;
 var completionTimer = null;
 var completionShownAt = 0;
+/* 1.2.8: إتمام طازج بانتظار شاشته؛ المزامنة الواصلة
+   بين كبسة الإتمام والشاشة لا تبذره «انعرضت» ولا
+   تغلق شاشته، فتطلع بخياراتها ولا يوديه عالرئيسية */
+var completionPendingKey = "";
 /* 1.2.5: رقم زيارة الشاشة؛ أي تنقّل يبطّل مؤقّت إتمام
    قديم فلا تطلع «أتممت» عند دخول ورد مكتمل ولا ترجع
    لحالها بعد إغلاقها */
@@ -18168,7 +18310,8 @@ function seedCompletionShown(){
       if (marks.length === WIRDS[day].length &&
           marks.length && marks.every(Boolean)){
         var key = completionKey({kind: "wird", day: day});
-        if (!completionShownKeys[key]){
+        if (key !== completionPendingKey &&
+            !completionShownKeys[key]){
           completionShownKeys[key] = true; changed = true;
         }
       }
@@ -18181,7 +18324,8 @@ function seedCompletionShown(){
         if (progress.total && progress.done === progress.total){
           var key = completionKey(
             {kind: "adhkar", period: period});
-          if (!completionShownKeys[key]){
+          if (key !== completionPendingKey &&
+              !completionShownKeys[key]){
             completionShownKeys[key] = true; changed = true;
           }
         }
@@ -18232,6 +18376,7 @@ seedCompletionShown();
 function cancelCompletionSchedule(){
   clearTimeout(completionTimer);
   completionTimer = null;
+  completionPendingKey = "";
 }
 function completionNextFor(kind){
   if (kind === "wird" && typeof adhkarDoneCount === "function" &&
@@ -18311,6 +18456,7 @@ function showCompletion(context){
   if (completionShownKeys[shownKey]) return;
   var screen = document.getElementById("completionScreen");
   if (!screen) return;
+  completionPendingKey = "";
   completionShownKeys[shownKey] = true;
   saveCompletionShown();
   if (typeof stopDeckAuto === "function") stopDeckAuto();
@@ -18371,17 +18517,25 @@ function showCompletion(context){
   /* 1.2.4: «اقرأه مرة أخرى» فوق بعيداً عن مكان ضغطة
      العدّ تحت، ومقفول 1.6 ثانية كاملة حتى لا تلتقطه
      كبسة زائدة من إتمام آخر بطاقة؛ والحارس نفسه داخل
-     معالج الكبسة فلا يكفي تجاوز الزر المعطّل */
-  var againBtn = document.getElementById("completionAgain");
-  if (againBtn){
-    againBtn.disabled = true;
-    againBtn.setAttribute("aria-disabled", "true");
-    clearTimeout(showCompletion.againTimer);
-    showCompletion.againTimer = setTimeout(function(){
-      againBtn.disabled = false;
-      againBtn.removeAttribute("aria-disabled");
-    }, 1600);
-  }
+     معالج الكبسة فلا يكفي تجاوز الزر المعطّل.
+     1.2.8: وكل خيارات الشاشة مقفولة نفس المدة،
+     فكبسة عدّ زائدة بمكان «العودة إلى الرئيسية»
+     تحت لا توديه عالرئيسية قبل ما يشوف خياراته */
+  var guardBtns = ["completionAgain", "completionStart",
+    "completionSecondStart", "completionReturn"]
+    .map(function(id){ return document.getElementById(id); })
+    .filter(Boolean);
+  guardBtns.forEach(function(btn){
+    btn.disabled = true;
+    btn.setAttribute("aria-disabled", "true");
+  });
+  clearTimeout(showCompletion.againTimer);
+  showCompletion.againTimer = setTimeout(function(){
+    guardBtns.forEach(function(btn){
+      btn.disabled = false;
+      btn.removeAttribute("aria-disabled");
+    });
+  }, 1600);
   completionOpen = true;
   document.body.classList.add("sheet-open");
   try {
@@ -18405,9 +18559,14 @@ function scheduleCompletion(context, delay){
       adhkarDoneCount(context.period).done !== context.total)
     return;
   cancelCompletionSchedule();
+  completionPendingKey = completionKey(context);
   context.visit = completionVisit;
   completionTimer = setTimeout(function(){
     completionTimer = null;
+    /* الشاشة تطلع بخياراتها ولو وصلت مزامنة قبلها:
+       علامة «انعرضت» لا تسبق عرضها الفعلي هنا */
+    if (completionPendingKey === completionKey(context))
+      delete completionShownKeys[completionPendingKey];
     if (context.visit !== completionVisit) return;
     if (completionShownKeys[completionKey(context)]) return;
     if (context.kind === "wird"){
@@ -18425,7 +18584,7 @@ document.getElementById("completionStart")
   .addEventListener("click", function(){
     var context = completionContext;
     if (!context) return;
-    if (Date.now() - completionShownAt < 500) return;
+    if (Date.now() - completionShownAt < 1600) return;
     closeCompletionUI(true);
     if (context.nextType === "adhkar") pushView("adhkar");
     else if (context.nextType === "wird" &&
@@ -18436,7 +18595,7 @@ document.getElementById("completionSecondStart")
   .addEventListener("click", function(){
     var context = completionContext;
     if (!context) return;
-    if (Date.now() - completionShownAt < 500) return;
+    if (Date.now() - completionShownAt < 1600) return;
     closeCompletionUI(true);
     pushView(context.secondType === "stats" ? "stats" : "tasbih");
   });
@@ -18445,7 +18604,7 @@ document.getElementById("completionClose")
 document.getElementById("completionReturn")
   .addEventListener("click", function(){
     if (!completionContext) return;
-    if (Date.now() - completionShownAt < 500) return;
+    if (Date.now() - completionShownAt < 1600) return;
     completionContext = null;
     closeCompletionUI(false);
     /* 1.2.4: الرئيسية تحلّ محل خطوة «أتممت» في السجل
@@ -25205,7 +25364,7 @@ var HOME_ALLOWED_SHAPES = {
    التخصيص، بترتيب أشكالها نفسه: كبير، وسط، صغير */
 var HOME_SHAPE_LABELS = {
   date:    ["شريط التاريخ", "التاريخ مربعاً", "تاريخ اليوم"],
-  wird:    ["اليوم والورد كبيراً", "اليوم والورد مربعاً", "أيقونة اليوم والورد"],
+  wird:    ["ورد اليوم كبيراً", "ورد اليوم مربعاً", "أيقونة ورد اليوم"],
   ramadan: ["عدّاد رمضان كبيراً", "رمضان مربعاً", "أيام لرمضان"],
   friday:  ["بطاقة الجمعة كبيرة", "الجمعة مربعة", "الجمعة"],
   prayer:  ["الصلاة كبيرة", "الصلاة القادمة مربعاً", "أيقونة الصلاة"],
@@ -25322,11 +25481,11 @@ function cleanupHomeBoardChrome(){
   var hint = document.querySelector(".home-drop-hint");
   if (hint) hint.remove();
 }
-var HOME_DEFAULT_ORDER = ["wird", "ramadan", "friday",
+var HOME_DEFAULT_ORDER = ["date", "wird", "ramadan", "friday",
   "prayer", "adhkar", "daily", "stats", "verse", "sheikh"];
-var HOME_DEFAULT_SPANS = {wird: 2, ramadan: 2, friday: 2,
+var HOME_DEFAULT_SPANS = {date: 2, wird: 2, ramadan: 2, friday: 2,
   prayer: 2, adhkar: 1, daily: 1, stats: 2, verse: 2, sheikh: 1};
-var HOME_DEFAULT_WIDTHS = {wird: 4, ramadan: 4, friday: 4,
+var HOME_DEFAULT_WIDTHS = {date: 4, wird: 4, ramadan: 4, friday: 4,
   prayer: 4, adhkar: 2, daily: 2, stats: 4, verse: 4, sheikh: 2};
 /* فسيفساء مدروسة لا صفوف مكدّسة: كل شكل جاهز له أماكن
    دقيقة بالخانات، فلا حفرة بجانب بطاقة ولا بطاقة تتمدد
@@ -25338,54 +25497,55 @@ var HOME_DEFAULT_WIDTHS = {wird: 4, ramadan: 4, friday: 4,
 var HOME_PRESETS = {
   daily: {order: HOME_DEFAULT_ORDER, hidden: [],
     widths: Object.assign({}, HOME_DEFAULT_WIDTHS, {sheikh: 4}),
-    sizes: {sheikh: "small"},
-    positions: {wird: {r: 0, c: 0},
-      ramadan: {r: 2, c: 0}, friday: {r: 3, c: 0},
-      prayer: {r: 4, c: 0}, adhkar: {r: 6, c: 0},
-      daily: {r: 6, c: 2}, stats: {r: 8, c: 0},
-      verse: {r: 10, c: 0}, sheikh: {r: 13, c: 0}},
+    sizes: {sheikh: "small", date: "small"},
+    positions: {date: {r: 0, c: 0}, wird: {r: 1, c: 0},
+      ramadan: {r: 3, c: 0}, friday: {r: 4, c: 0},
+      prayer: {r: 5, c: 0}, adhkar: {r: 7, c: 0},
+      daily: {r: 7, c: 2}, stats: {r: 9, c: 0},
+      verse: {r: 11, c: 0}, sheikh: {r: 14, c: 0}},
     toast: "شكل «يومي» — اضغط «حفظ» لتثبيته"},
-  light: {order: ["wird", "friday", "prayer", "adhkar",
+  light: {order: ["date", "wird", "friday", "prayer", "adhkar",
       "daily", "ramadan", "stats", "verse", "sheikh"],
     hidden: ["ramadan", "stats", "verse", "sheikh"],
     widths: Object.assign({}, HOME_DEFAULT_WIDTHS, {sheikh: 4}),
-    sizes: {sheikh: "small"},
-    positions: {wird: {r: 0, c: 0},
-      friday: {r: 2, c: 0}, prayer: {r: 3, c: 0},
-      adhkar: {r: 5, c: 0}, daily: {r: 5, c: 2},
-      ramadan: {r: 7, c: 0}, stats: {r: 8, c: 0},
-      verse: {r: 10, c: 0}, sheikh: {r: 13, c: 0}},
+    sizes: {sheikh: "small", date: "small"},
+    positions: {date: {r: 0, c: 0}, wird: {r: 1, c: 0},
+      friday: {r: 3, c: 0}, prayer: {r: 4, c: 0},
+      adhkar: {r: 6, c: 0}, daily: {r: 6, c: 2},
+      ramadan: {r: 8, c: 0}, stats: {r: 9, c: 0},
+      verse: {r: 11, c: 0}, sheikh: {r: 14, c: 0}},
     toast: "شكل «خفيف» — اضغط «حفظ» لتثبيته"},
   /* «مداومتي» بالأشكال الثلاثة: الإجمالي كبيراً
      بعرض الشاشة، والإحصائية واللطيف مربعين جنباً،
      والورد كبيراً، ورمضان وكلمة الشيخ مربعين،
      والصلاة والآية والجمعة كباراً */
-  streak: {order: ["daily", "stats", "adhkar", "wird",
+  streak: {order: ["daily", "stats", "adhkar", "date", "wird",
       "ramadan", "sheikh", "prayer", "verse", "friday"],
     hidden: [],
-    widths: {daily: 4, stats: 2, adhkar: 2, wird: 4,
+    widths: {daily: 4, stats: 2, adhkar: 2, date: 4, wird: 4,
       ramadan: 2, sheikh: 2, prayer: 4, verse: 4, friday: 4},
-    sizes: {daily: "large", stats: "small"},
+    sizes: {daily: "large", stats: "small", date: "small"},
     positions: {daily: {r: 0, c: 0},
       stats: {r: 2, c: 0}, adhkar: {r: 2, c: 2},
-      wird: {r: 4, c: 0},
-      ramadan: {r: 6, c: 0}, sheikh: {r: 6, c: 2},
-      prayer: {r: 8, c: 0}, verse: {r: 10, c: 0},
-      friday: {r: 13, c: 0}},
+      date: {r: 4, c: 0}, wird: {r: 5, c: 0},
+      ramadan: {r: 7, c: 0}, sheikh: {r: 7, c: 2},
+      prayer: {r: 9, c: 0}, verse: {r: 11, c: 0},
+      friday: {r: 14, c: 0}},
     toast: "شكل «مداومتي» — اضغط «حفظ» لتثبيته"},
   /* «كامل» بالكبير لكل بطاقة إلا كلمة الشيخ ورمضان
      مربعين جنباً فوق، فلا حفرة بجانب واحدة منهما */
-  full: {order: ["sheikh", "ramadan", "wird", "friday",
+  full: {order: ["sheikh", "ramadan", "date", "wird", "friday",
       "prayer", "adhkar", "daily", "stats", "verse"],
     hidden: [],
-    widths: {sheikh: 2, ramadan: 2, wird: 4, friday: 4,
+    widths: {sheikh: 2, ramadan: 2, date: 4, wird: 4, friday: 4,
       prayer: 4, adhkar: 4, daily: 4, stats: 4, verse: 4},
-    sizes: {daily: "large"},
+    sizes: {daily: "large", date: "small"},
     positions: {sheikh: {r: 0, c: 0}, ramadan: {r: 0, c: 2},
-      wird: {r: 2, c: 0}, friday: {r: 4, c: 0},
-      prayer: {r: 5, c: 0}, adhkar: {r: 7, c: 0},
-      daily: {r: 8, c: 0}, stats: {r: 10, c: 0},
-      verse: {r: 12, c: 0}},
+      date: {r: 2, c: 0}, wird: {r: 3, c: 0},
+      friday: {r: 5, c: 0},
+      prayer: {r: 6, c: 0}, adhkar: {r: 8, c: 0},
+      daily: {r: 9, c: 0}, stats: {r: 11, c: 0},
+      verse: {r: 13, c: 0}},
     toast: "شكل «كامل» — اضغط «حفظ» لتثبيته"},
   /* «أيقونات مفيدة»: كلهم أيقونات بخانة واحدة، وكل
      أيقونة بمعلومتها الحية لا باسمها: اليوم والورد
@@ -25395,20 +25555,20 @@ var HOME_PRESETS = {
      الصف فلا تترك حفرة في غير يومها. ضغطة الأيقونة
      بعد «تم» تفتح صفحتها إن كان لها صفحة، ولا تغيّر
      شكلها أبداً */
-  icons: {order: ["wird", "prayer", "daily", "adhkar",
+  icons: {order: ["date", "wird", "prayer", "daily", "adhkar",
       "stats", "ramadan", "verse", "sheikh", "friday"],
     hidden: [],
-    widths: {wird: 1, prayer: 1, daily: 1, adhkar: 1,
+    widths: {date: 1, wird: 1, prayer: 1, daily: 1, adhkar: 1,
       stats: 1, ramadan: 1, verse: 1, sheikh: 1, friday: 1},
-    sizes: {wird: "icon", prayer: "icon", daily: "icon",
-      adhkar: "icon", stats: "icon",
+    sizes: {date: "icon", wird: "icon", prayer: "icon",
+      daily: "icon", adhkar: "icon", stats: "icon",
       ramadan: "icon", verse: "icon", sheikh: "icon",
       friday: "icon"},
-    positions: {wird: {r: 0, c: 0}, prayer: {r: 0, c: 1},
-      daily: {r: 0, c: 2}, adhkar: {r: 0, c: 3},
-      stats: {r: 1, c: 0}, ramadan: {r: 1, c: 1},
-      verse: {r: 1, c: 2}, sheikh: {r: 1, c: 3},
-      friday: {r: 2, c: 0}},
+    positions: {date: {r: 0, c: 0}, wird: {r: 0, c: 1},
+      prayer: {r: 0, c: 2}, daily: {r: 0, c: 3},
+      adhkar: {r: 1, c: 0}, stats: {r: 1, c: 1},
+      ramadan: {r: 1, c: 2}, verse: {r: 1, c: 3},
+      sheikh: {r: 2, c: 0}, friday: {r: 2, c: 1}},
     toast: "أيقونات مفيدة — اضغط «حفظ» لتثبيتها"}
 }
 function homeBuzz(ms){
@@ -25418,10 +25578,12 @@ function homeBuzz(ms){
 function expandHomeIds(list){
   var out = [];
   (list || []).forEach(function(id){
-    /* «duo» القديمة وبطاقة التاريخ المنفصلة صارتا
-       بطاقة «اليوم والورد» الواحدة */
-    if (id === "duo"){ out.push("wird"); }
-    else if (id !== "date") out.push(id);
+    /* 1.2.8: «duo» القديمة ترجع بطاقتين منفصلتين،
+       التاريخ والورد اليومي، وبلا تكرار */
+    if (id === "duo"){
+      if (out.indexOf("date") === -1) out.push("date");
+      if (out.indexOf("wird") === -1) out.push("wird");
+    } else if (out.indexOf(id) === -1) out.push(id);
   });
   return out;
 }
@@ -25430,26 +25592,32 @@ function homeLayoutState(){
   var sizes = (saved.sizes && typeof saved.sizes === "object")
     ? saved.sizes : {};
   if (sizes.duo && !sizes.wird) sizes.wird = sizes.duo;
-  /* من كان عنده التاريخ والورد بطاقتين نصفين، تأخذ
-     البطاقة المدمجة مكانهما بعرضها الكامل */
   var savedWidths = (saved.widths &&
     typeof saved.widths === "object") ? saved.widths : {};
-  if (Array.isArray(saved.order) &&
-      saved.order.indexOf("date") !== -1 &&
-      savedWidths.wird === 2 &&
-      sizes.wird !== "icon" && sizes.wird !== "small")
-    savedWidths.wird = 4;
+  var orderIds = expandHomeIds(
+    Array.isArray(saved.order) ? saved.order : []);
   var hiddenIds = expandHomeIds(
     Array.isArray(saved.hidden) ? saved.hidden : []);
-  /* بطاقة اليوم والورد المدمجة لا تغيب بسبب إخفاء
-     التاريخ أو الثنائية القديمة قبل الدمج */
-  if (Array.isArray(saved.hidden) &&
-      (saved.hidden.indexOf("date") !== -1 ||
-       saved.hidden.indexOf("duo") !== -1) &&
-      saved.hidden.indexOf("wird") === -1)
-    hiddenIds = hiddenIds.filter(function(id){ return id !== "wird"; });
+  /* 1.2.8: ترتيب محفوظ من زمن البطاقة المدمجة بلا
+     تاريخ: التاريخ يدخل قبل الورد بشكله المقابل
+     لشكل المدمجة، فلا يقفز ترتيب صاحبه ولا يرجع
+     تاريخ أخفاه معها. أماكنه المحفوظة بلا خانة
+     للتاريخ فتُرصّ اللوحة بترتيبها مرة، وبعدها
+     أماكنها كلها محفوظة كالعادة */
+  if (orderIds.length && orderIds.indexOf("date") === -1){
+    var wirdAt = orderIds.indexOf("wird");
+    orderIds.splice(wirdAt === -1 ? 0 : wirdAt, 0, "date");
+    var wirdW = Number(savedWidths.wird) ||
+      HOME_DEFAULT_WIDTHS.wird;
+    savedWidths.date = wirdW;
+    sizes.date = sizes.wird === "icon" ? "icon"
+      : wirdW <= 2 ? "normal" : "small";
+    if (hiddenIds.indexOf("wird") !== -1 &&
+        hiddenIds.indexOf("date") === -1)
+      hiddenIds.push("date");
+  }
   return {
-    order: expandHomeIds(Array.isArray(saved.order) ? saved.order : []),
+    order: orderIds,
     hidden: hiddenIds,
     sizes: sizes,
     spans: (saved.spans && typeof saved.spans === "object")
@@ -26386,13 +26554,15 @@ function syncHomeIconFaces(){
     var value = "", label = HOME_ICON_LABELS[id] || "";
     var meter = null;
     if (id === "date"){
-      value = textOf("dateDay");
-      label = textOf("dateMonth");
+      /* 1.2.8: أيقونة التاريخ بنفس إطارها وحبّتها:
+         اليوم وشهره فوق، والتاريخ الثاني بالحبّة تحت */
+      value = (textOf("dateDay") + " " +
+        textOf("dateMonth")).trim();
+      label = textOf("gregDate");
     } else if (id === "wird"){
       var bar = document.getElementById("startTodayBar");
       var pct = bar ? parseInt(bar.style.width, 10) : 0;
-      value = pct >= 100 ? "✓" : pct > 0 ? pct + "٪"
-        : textOf("dateDay");
+      value = pct >= 100 ? "✓" : pct + "٪";
       meter = isFinite(pct) ? pct : 0;
       label = textOf("startTodayPill").replace(" ←", "");
     } else if (id === "ramadan"){
@@ -29833,8 +30003,8 @@ function participantApplyData(data){
      فوراً بمكان القارئ نفسه، فلا تبقى بطاقة قديمة أو
      فاضية فوق حالة جديدة، والرئيسية والإحصائيات
      والجرس يتفقون معها */
-  if (typeof completionOpen !== "undefined" && completionOpen &&
-      typeof closeCompletionUI === "function") closeCompletionUI(true);
+  /* 1.2.8: المزامنة لا تغلق شاشة «أتممت» المفتوحة؛
+     تبقى بخياراتها حتى يختار صاحبها بنفسه */
   var keepScrollY = window.scrollY;
   var keepWirdIndex = (typeof wirdDeckIndex !== "undefined")
     ? wirdDeckIndex : 0;
