@@ -15356,6 +15356,101 @@ try {
   html,body{background:var(--page-bg)}
   html[data-theme="dark"],html[data-theme="dark"] body{background:#0c1410}
 
+
+  /* 1.2.5: لون إتمام العدّ رجع لطيفاً خفيفاً بموشن حلو:
+     امتلاء ذهبي شفاف يتقدّم مع كل عدّة، وعند التمام
+     يهدأ على كريمي ذهبي خفيف لا لون صارخ */
+  #wirdCountBtn,#adhkarCountBtn{
+    position:relative;overflow:hidden;isolation:isolate;
+    transition:background .35s ease,color .35s ease,
+      border-color .35s ease,box-shadow .35s ease,transform .15s ease;
+  }
+  #wirdCountBtn::before,#adhkarCountBtn::before{
+    content:""!important;display:block!important;
+    position:absolute;inset-block:0;inset-inline-start:0;
+    width:calc(var(--count-pct,0)*1%);z-index:0;
+    border-radius:inherit;pointer-events:none;
+    background:linear-gradient(90deg,rgba(255,233,184,.08),
+      rgba(255,233,184,.34));
+    transition:width .38s cubic-bezier(.22,.8,.32,1),
+      background .35s ease;
+  }
+  #wirdCountBtn .dcb-num,#adhkarCountBtn .dcb-num,
+  #wirdCountBtn .dcb-label,#adhkarCountBtn .dcb-label{
+    position:relative;z-index:1;
+  }
+  #wirdCountBtn .dcb-num,#adhkarCountBtn .dcb-num,
+  .adhkar-count .count-num,.btn-read .count-num{
+    direction:ltr;unicode-bidi:isolate;
+  }
+  #wirdCountBtn.is-complete,#adhkarCountBtn.is-complete,
+  html[data-color] #wirdCountBtn.is-complete,
+  html[data-color] #adhkarCountBtn.is-complete{
+    color:var(--green-deep)!important;
+    background:linear-gradient(160deg,#fffdf6,#ffefc4)!important;
+    border-color:var(--gold)!important;
+    box-shadow:0 12px 26px rgba(138,100,20,.20)!important;
+  }
+  #wirdCountBtn.is-complete::before,
+  #adhkarCountBtn.is-complete::before{
+    background:linear-gradient(90deg,rgba(193,154,75,.10),
+      rgba(193,154,75,.22));
+  }
+  #wirdCountBtn.is-complete .dcb-num,
+  #adhkarCountBtn.is-complete .dcb-num{
+    color:#fff;background:var(--green);border-color:var(--green);
+  }
+  html[data-theme="dark"] #wirdCountBtn.is-complete,
+  html[data-theme="dark"] #adhkarCountBtn.is-complete{
+    color:#ffe9b8!important;background:#2a2110!important;
+    border-color:var(--gold)!important;box-shadow:none!important;
+  }
+  @media (prefers-reduced-motion:reduce){
+    #wirdCountBtn,#adhkarCountBtn,
+    #wirdCountBtn::before,#adhkarCountBtn::before{transition:none}
+  }
+
+  /* 1.2.5: بطاقة الورد اللطيف أوضح — صباحاً ومساءً
+     حبّتان جنباً، المنجز أخضر بصحّ، والباقي ذهبي هادئ،
+     ووقت الآن محاط بحلقة خفيفة */
+  #adhkarEntry .choice-text{display:flex;flex-direction:column;gap:3px}
+  #adhkarEntrySub.latif-parts{
+    display:flex;flex-wrap:wrap;gap:5px;align-items:center;
+    margin-top:2px;
+  }
+  .latif-part{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:2px 9px;border-radius:999px;
+    font-size:.8rem;font-weight:900;line-height:1.55;
+    border:1.5px solid var(--line);color:var(--muted);
+    background:rgba(255,255,255,.55);white-space:nowrap;
+  }
+  .latif-part .latif-part-state{font-weight:900}
+  .latif-part.is-done{
+    color:var(--green-deep);border-color:rgba(47,107,58,.35);
+    background:#e7f4ec;
+  }
+  .latif-part.is-rest{
+    color:#8a6414;border-color:rgba(193,154,75,.45);
+    background:#fdf6e3;
+  }
+  .latif-part.is-now{box-shadow:0 0 0 2px rgba(193,154,75,.35)}
+  html[data-theme="dark"] .latif-part{background:rgba(255,255,255,.06)}
+  html[data-theme="dark"] .latif-part.is-done{
+    color:#a9e6c4;border-color:#2ea36f;background:#173327;
+  }
+  html[data-theme="dark"] .latif-part.is-rest{
+    color:#e8c97a;border-color:#5c4a1e;background:#2a2110;
+  }
+  #view-stats .s2-state.latif-parts{
+    display:flex;flex-wrap:wrap;gap:5px;justify-content:center;
+  }
+  #view-stats .s2-state .latif-part{font-size:.78rem;padding:1px 8px}
+  @media (max-width:380px){
+    .latif-part{font-size:.74rem;padding:1px 7px}
+    #view-stats .s2-state .latif-part{font-size:.72rem;padding:1px 6px}
+  }
+
 </style>
 </head>
 <body>
@@ -15885,7 +15980,7 @@ try {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </button>
     <button type="button" class="deck-count-btn" id="wirdCountBtn" aria-label="قرأته — الانتقال إلى الفقرة التالية">
-      <span class="dcb-num" id="wirdCountNum" aria-hidden="true">0 من 1</span>
+      <span class="dcb-num" id="wirdCountNum" aria-hidden="true">0/1</span>
       <span class="dcb-label" id="wirdCountLabel">قرأته</span>
     </button>
     <button type="button" class="deck-side" id="wirdCountNext" aria-label="الفقرة التالية" title="الفقرة التالية">
@@ -16349,7 +16444,7 @@ try {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
         </button>
         <button type="button" class="deck-count-btn" id="adhkarCountBtn" aria-label="اضغط للعدّ">
-          <span class="dcb-num" id="adhkarCountNum">0 من 1</span>
+          <span class="dcb-num" id="adhkarCountNum">0/1</span>
           <span class="dcb-label" id="adhkarCountLabel">اضغط للعدّ</span>
         </button>
         <button type="button" class="deck-side" id="adhkarCountNext" aria-label="الذكر التالي" title="الذكر التالي">
@@ -16648,9 +16743,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.4 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.5 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.2.4</bdi>
+          نسخة الصفحة <bdi>1.2.5</bdi>
         </p>
       </div>
     </div>
@@ -17876,6 +17971,10 @@ var completionHistory = false;
 var completionContext = null;
 var completionTimer = null;
 var completionShownAt = 0;
+/* 1.2.5: رقم زيارة الشاشة؛ أي تنقّل يبطّل مؤقّت إتمام
+   قديم فلا تطلع «أتممت» عند دخول ورد مكتمل ولا ترجع
+   لحالها بعد إغلاقها */
+var completionVisit = 0;
 function cancelCompletionSchedule(){
   clearTimeout(completionTimer);
   completionTimer = null;
@@ -17951,6 +18050,8 @@ function closeCompletion(){
 }
 function showCompletion(context){
   if (completionOpen || !context) return;
+  if (context.visit !== undefined &&
+      context.visit !== completionVisit) return;
   var screen = document.getElementById("completionScreen");
   if (!screen) return;
   if (typeof stopDeckAuto === "function") stopDeckAuto();
@@ -18036,8 +18137,10 @@ function scheduleCompletion(context, delay){
      على ورد مكتمل يعرض الورد نفسه لا الشاشة */
   if (context.opening) return;
   cancelCompletionSchedule();
+  context.visit = completionVisit;
   completionTimer = setTimeout(function(){
     completionTimer = null;
+    if (context.visit !== completionVisit) return;
     if (context.kind === "wird"){
       if (currentView !== "day" || currentDay !== context.day) return;
       if (!(readState[context.day] || []).every(Boolean)) return;
@@ -18339,10 +18442,12 @@ function paintDeckExtras(kind, cards, index, on, noun){
   var times = Math.max(1, Number(card.dataset.repeat || 1));
   var done = Math.max(0, Math.min(times, times - left));
   btn.classList.toggle("is-complete", left <= 0);
+  btn.style.setProperty("--count-pct",
+    String(Math.round(done / times * 100)));
   btn.setAttribute("aria-pressed", left <= 0 ? "true" : "false");
-  /* 1.2.3: العدّ هنا وحده — 1 من 3، 2 من 3، 3 من 3، تم */
+  /* 1.2.5: العدّ هنا وحده بشرطة — 1/3، 2/3، 3/3، تم */
   document.getElementById(kind + "CountNum").textContent =
-    done + " من " + times;
+    done + "/" + times;
   if (kind === "wird"){
     document.getElementById(kind + "CountLabel").textContent =
       left <= 0 ? "تم ✓" : "قرأته";
@@ -18479,7 +18584,7 @@ function completeWirdCard(i, delay, opts){
       var btnLabel = btn.querySelector(".btn-read-label");
       if (btnLabel) btnLabel.textContent = "تم ✓";
       var btnNum = btn.querySelector(".count-num");
-      if (btnNum) btnNum.textContent = "1 من 1";
+      if (btnNum) btnNum.textContent = "1/1";
     }
     setTimeout(function(){ card.classList.remove("deck-complete-flash"); }, 520);
   }
@@ -18551,7 +18656,7 @@ function unmarkWirdCard(i){
       var btnLabel = btn.querySelector(".btn-read-label");
       if (btnLabel) btnLabel.textContent = "قرأته";
       var btnNum = btn.querySelector(".count-num");
-      if (btnNum) btnNum.textContent = "0 من 1";
+      if (btnNum) btnNum.textContent = "0/1";
     }
   }
   if (typeof recordWirdHistory === "function") recordWirdHistory(key);
@@ -19676,7 +19781,7 @@ function renderDay(key){
     readBtn.innerHTML = '<span class="read-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4.5 12"/></svg></span><span class="btn-read-label">' +
       (readState[key][i] ? "تم ✓" : "قرأته") +
       '</span><span class="count-num" aria-hidden="true">' +
-      (readState[key][i] ? "1 من 1" : "0 من 1") + '</span>';
+      (readState[key][i] ? "1/1" : "0/1") + '</span>';
     readBtn.setAttribute("aria-label", readState[key][i]
       ? "تم — أتممت 1 من 1"
       : "قرأته — أتممت 0 من 1");
@@ -19736,7 +19841,7 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
       var btnLabel = btn.querySelector(".btn-read-label");
       if (btnLabel) btnLabel.textContent = "تم ✓";
       var btnNum = btn.querySelector(".count-num");
-      if (btnNum) btnNum.textContent = "1 من 1";
+      if (btnNum) btnNum.textContent = "1/1";
     }
   });
   if (typeof recordWirdHistory === "function") recordWirdHistory(key);
@@ -20161,8 +20266,10 @@ var VIEW_SECTION = {
 
 function showView(view, opts){
   opts = opts || {};
-  if (view !== "day" && view !== "adhkar" &&
-      typeof cancelCompletionSchedule === "function")
+  /* 1.2.5: كل تنقّل — حتى دخول الورد نفسه — يلغي أي
+     مؤقّت إتمام سابق؛ الشاشة لحظة الإتمام وحدها */
+  if (typeof completionVisit !== "undefined") completionVisit++;
+  if (typeof cancelCompletionSchedule === "function")
     cancelCompletionSchedule();
   if (typeof completionOpen !== "undefined" && completionOpen)
     closeCompletionUI(true);
@@ -23866,16 +23973,18 @@ function renderStats(){
     latifParts.push({label: branch[1], done: done});
   });
   var latifState = document.getElementById("s2LatifState");
+  latifState.className = "s2-state latif-parts";
   latifState.textContent = "";
-  latifParts.forEach(function(part, i){
-    if (i) latifState.appendChild(document.createTextNode(" • "));
-    latifState.appendChild(document.createTextNode(part.label + " "));
-    if (part.done) latifState.appendChild(document.createTextNode("✓"));
-    else {
-      var rest = document.createElement("span");
-      rest.className = "rest"; rest.textContent = "باقي";
-      latifState.appendChild(rest);
-    }
+  latifParts.forEach(function(part){
+    var pill = document.createElement("span");
+    pill.className = "latif-part " +
+      (part.done ? "is-done" : "is-rest");
+    pill.textContent = part.label + " ";
+    var st = document.createElement("span");
+    st.className = "latif-part-state";
+    st.textContent = part.done ? "✓" : "باقي";
+    pill.appendChild(st);
+    latifState.appendChild(pill);
   });
   document.getElementById("s2LatifFill").style.width = latifPct + "%";
 
@@ -24413,17 +24522,31 @@ function renderAdhkarEntry(){
   icon.innerHTML = morning ? ADHKAR_SUN_SVG : ADHKAR_MOON_SVG;
   document.getElementById("adhkarEntryLabel").textContent =
     "الورد اللطيف";
-  document.getElementById("adhkarEntrySub").textContent =
-    progress.done === progress.total
-      ? "أتممتها ✓ تقبّل الله منكم"
-      : progress.done > 0
-        ? "أتممت " + progress.done + " من " + progress.total
-        : morning ? "للإمام الحداد — صباحاً" : "للإمام الحداد — مساءً";
+  /* 1.2.5: صباحاً ومساءً معاً بحبّتين واضحتين، ووقت
+     الآن محاط بحلقة؛ لا حالة وقت واحد تخفي الثاني */
+  var sub = document.getElementById("adhkarEntrySub");
+  sub.className = "choice-sub latif-parts";
+  sub.textContent = "";
+  var ariaParts = [];
+  [["morning", "صباحاً"], ["evening", "مساءً"]].forEach(function(br){
+    var pr = adhkarDoneCount(br[0]);
+    var done = pr.total > 0 && pr.done >= pr.total;
+    var pill = document.createElement("span");
+    pill.className = "latif-part " + (done ? "is-done" : "is-rest") +
+      (br[0] === period ? " is-now" : "");
+    pill.textContent = br[1] + " ";
+    var st = document.createElement("span");
+    st.className = "latif-part-state";
+    st.textContent = done ? "✓" : "باقي";
+    pill.appendChild(st);
+    sub.appendChild(pill);
+    ariaParts.push(br[1] + (done ? " أتممته" : " باقي"));
+  });
+  entry.dataset.done = String(progress.done);
+  entry.dataset.total = String(progress.total);
   entry.setAttribute("aria-label",
-    "الورد اللطيف للإمام الحداد " +
-    (morning ? "صباحاً" : "مساءً") +
-    " حسب وقتك الآن — أتممت " + progress.done +
-    " من " + progress.total);
+    "الورد اللطيف للإمام الحداد — " + ariaParts.join("، ") +
+    " — اضغط لفتحه");
 }
 function renderAdhkar(resetDeck){
   var period = adhkarViewPeriod;
@@ -24486,7 +24609,7 @@ function renderAdhkar(resetDeck){
     label.textContent = complete ? "تم ✓" : "اضغط للعدّ";
     var num = document.createElement("span");
     num.className = "count-num";
-    num.textContent = done + " من " + item.repeat;
+    num.textContent = done + "/" + item.repeat;
     countBtn.appendChild(label);
     countBtn.appendChild(num);
     countBtn.addEventListener("click", function(){
@@ -24514,6 +24637,7 @@ document.getElementById("adhkarEntry").addEventListener("click", function(){
 document.getElementById("adhkarMorningBtn")
   .addEventListener("click", function(){
     stopDeckAuto();
+    cancelCompletionSchedule();
     adhkarViewPeriod = "morning";
     renderAdhkar(true);
     ensureDeckVisible("adhkarList");
@@ -24521,6 +24645,7 @@ document.getElementById("adhkarMorningBtn")
 document.getElementById("adhkarEveningBtn")
   .addEventListener("click", function(){
     stopDeckAuto();
+    cancelCompletionSchedule();
     adhkarViewPeriod = "evening";
     renderAdhkar(true);
     ensureDeckVisible("adhkarList");
@@ -25943,14 +26068,13 @@ function syncHomeIconFaces(){
         glyph.innerHTML = period === "morning"
           ? ADHKAR_SUN_SVG : ADHKAR_MOON_SVG;
       }
-      var doneMatch = sub.match(/(\d+)\s+من\s+(\d+)/);
-      value = sub.indexOf("أتممتها") !== -1 ? "✓"
-        : doneMatch ? doneMatch[1] + "/" + doneMatch[2]
+      var entryEl = document.getElementById("adhkarEntry");
+      var doneNow = entryEl ? Number(entryEl.dataset.done) || 0 : 0;
+      var totalNow = entryEl ? Number(entryEl.dataset.total) || 0 : 0;
+      value = totalNow > 0 && doneNow >= totalNow ? "✓"
+        : doneNow > 0 ? doneNow + "/" + totalNow
         : period === "evening" ? "مساءً" : "صباحاً";
-      meter = sub.indexOf("أتممتها") !== -1 ? 100
-        : doneMatch && Number(doneMatch[2]) > 0
-          ? Number(doneMatch[1]) / Number(doneMatch[2]) * 100
-          : 0;
+      meter = totalNow > 0 ? doneNow / totalNow * 100 : 0;
       label = textOf("adhkarEntryLabel") || label;
     } else if (id === "daily"){
       value = textOf("dailyIstighfarNum");
