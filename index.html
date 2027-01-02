@@ -15262,6 +15262,92 @@ try {
   }
   .deck-repeat-flash{animation:deckRepeatFlash .55s ease}
 
+  /* 1.2.3: شريط تذكير الرئيسية انشال، بطاقة «أكمل وردك»
+     مضغوطة على قدر خانتها فلا تُقصّ، العدّ من الزر تحت
+     وحده بلون أخضر ثابت من الثيم (لا ذهبي يمتلئ ويتغيّر)،
+     و«اقرأه مرة أخرى» فوق بعيداً عن مكان ضغطة العدّ */
+  html{background:var(--page-bg)}
+  html[data-theme="dark"]{background:#0c1410}
+  .wird-reminder,.deck-repeat-chip,.adhkar-all,
+  .daily-istighfar-sub{display:none!important}
+  #view-adhkar .deck-on .adhkar-foot{display:none!important}
+  #view-home .home-slot[data-home-slot="wird"] .home-choice{
+    min-height:0;overflow:hidden;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-date{
+    min-height:0;padding:7px 6px;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .day-wird-main{
+    min-height:0;gap:2px;padding:7px 9px;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .choice-icon{
+    width:32px;height:32px;border-radius:10px;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .choice-text{
+    min-width:0;max-width:100%;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .choice-text small,
+  #view-home .home-slot[data-home-slot="wird"] .choice-sub{
+    font-size:.76rem;line-height:1.45;white-space:normal;
+    overflow-wrap:break-word;text-wrap:balance;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .choice-text strong{
+    font-size:1.08rem;line-height:1.4;white-space:normal;
+    overflow-wrap:break-word;text-wrap:balance;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .wird-foot{
+    margin-top:4px;padding-top:5px;min-width:0;
+  }
+  #view-home .home-slot[data-home-slot="wird"] .wird-pill{
+    padding:2px 10px;font-size:.76rem;line-height:1.5;
+    white-space:normal;text-wrap:balance;
+  }
+  #wirdCountBtn,#adhkarCountBtn,
+  html[data-color] #wirdCountBtn,html[data-color] #adhkarCountBtn{
+    color:#fff!important;
+    background:linear-gradient(160deg,var(--hero-1) 0%,
+      var(--green) 55%,var(--green-deep) 100%)!important;
+    border-color:var(--green-deep)!important;
+  }
+  #wirdCountBtn::before,#adhkarCountBtn::before{
+    display:none!important;content:none!important;
+  }
+  #wirdCountBtn.is-complete,#adhkarCountBtn.is-complete,
+  html[data-color] #wirdCountBtn.is-complete,
+  html[data-color] #adhkarCountBtn.is-complete,
+  html[data-theme="dark"] #wirdCountBtn.is-complete,
+  html[data-theme="dark"] #adhkarCountBtn.is-complete{
+    color:#fff!important;background:var(--green-deep)!important;
+    border-color:var(--green-deep)!important;box-shadow:none;
+  }
+  #wirdCountBtn .dcb-num,#adhkarCountBtn .dcb-num{
+    width:auto;min-width:58px;height:34px;padding:0 10px;
+    border-radius:999px;font-size:.98rem;font-weight:900;
+    white-space:nowrap;color:#fff;background:rgba(255,255,255,.16);
+    border:1.5px solid rgba(255,255,255,.55);
+  }
+  #wirdCountBtn.is-complete .dcb-num,
+  #adhkarCountBtn.is-complete .dcb-num{
+    color:var(--green-deep);background:#fff;border-color:#fff;
+  }
+  .adhkar-count .count-num,.btn-read .count-num{
+    min-width:58px;height:34px;padding:0 10px;border-radius:999px;
+    display:inline-grid;place-items:center;flex:none;
+    font-size:.98rem;font-weight:900;line-height:1;white-space:nowrap;
+    background:var(--green);color:#fff;
+  }
+  .card.read .btn-read .count-num,
+  .adhkar-card.done .adhkar-count .count-num{
+    background:#fff;color:var(--green-deep);
+  }
+  .completion-hero .completion-again{
+    width:fit-content;max-width:100%;margin:12px auto 0;padding:8px 18px;
+    border:1.5px solid rgba(255,248,232,.55);border-radius:999px;
+    background:rgba(255,255,255,.12);color:#fff8e8;
+  }
+  .completion-again[disabled]{opacity:.55;pointer-events:none}
+  body.repainting main{transform:translateZ(0)}
+
 </style>
 </head>
 <body>
@@ -15423,10 +15509,6 @@ try {
            ورقة تاريخ ذهبية فيها اليوم والتاريخان مرة واحدة،
            وبجانبها تذكير الورد بحالته، وضغطة البطاقة تفتح
            ورد اليوم نفسه -->
-      <div class="wird-reminder" id="wirdReminder" hidden>
-        <span id="wirdReminderText">ورد اليوم لم يكتمل بعد</span>
-        <button type="button" id="wirdReminderBtn">ابدأ وردك</button>
-      </div>
       <div class="home-choices day-wird" data-home-card="wird" data-home-label="اليوم والورد">
           <button type="button" class="home-choice is-todo" id="startToday"
                   aria-label="ورد اليوم — ابدأ وردك">
@@ -15577,7 +15659,6 @@ try {
         <span class="daily-istighfar-text">
           <small>إجمالي ذكر اليوم</small>
           <span class="daily-istighfar-num" id="dailyIstighfarNum">0</span>
-          <span class="daily-istighfar-sub" id="dailyIstighfarSub">المسبحة + الورد الخاص</span>
         </span>
         <span class="daily-istighfar-arrow" aria-hidden="true">←</span>
       </button>
@@ -15796,7 +15877,7 @@ try {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </button>
     <button type="button" class="deck-count-btn" id="wirdCountBtn" aria-label="قرأته — الانتقال إلى الفقرة التالية">
-      <span class="dcb-num" id="wirdCountNum" aria-hidden="true">✓</span>
+      <span class="dcb-num" id="wirdCountNum" aria-hidden="true">0 من 1</span>
       <span class="dcb-label" id="wirdCountLabel">قرأته</span>
     </button>
     <button type="button" class="deck-side" id="wirdCountNext" aria-label="الفقرة التالية" title="الفقرة التالية">
@@ -16260,7 +16341,7 @@ try {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
         </button>
         <button type="button" class="deck-count-btn" id="adhkarCountBtn" aria-label="اضغط للعدّ">
-          <span class="dcb-num" id="adhkarCountNum">1</span>
+          <span class="dcb-num" id="adhkarCountNum">0 من 1</span>
           <span class="dcb-label" id="adhkarCountLabel">اضغط للعدّ</span>
         </button>
         <button type="button" class="deck-side" id="adhkarCountNext" aria-label="الذكر التالي" title="الذكر التالي">
@@ -16499,7 +16580,7 @@ try {
               <span class="setting-text"><strong>تذكير داخل الصفحة</strong></span>
               <button type="button" class="auto-enable-switch" id="prefWirdReminder" role="switch" aria-checked="false" aria-label="تذكير داخل الصفحة"><i></i></button>
             </div>
-            <p class="acc-note">شريط على الرئيسية إذا ورد اليوم لم يكتمل، بلا إشعارات هاتف.</p>
+            <p class="acc-note">في جرس الترويسة إذا ورد اليوم لم يكتمل، بلا إشعارات هاتف.</p>
           </div>
         </div>
         <div class="acc-item" data-acc="calendar">
@@ -16559,9 +16640,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.2 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.3 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.2.2</bdi>
+          نسخة الصفحة <bdi>1.2.3</bdi>
         </p>
       </div>
     </div>
@@ -17160,6 +17241,15 @@ try {
       </div>
       <h2 id="completionTitle">أتممت وردك</h2>
       <p class="completion-sub" id="completionSub">تقبّل الله منك</p>
+      <button type="button" class="completion-again"
+              id="completionAgain">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round"
+             stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/>
+        </svg>
+        اقرأه مرة أخرى
+      </button>
     </div>
     <div class="completion-sheet">
       <h3 class="completion-next-head">التالي لك</h3>
@@ -17185,15 +17275,6 @@ try {
       </div>
       <button type="button" class="completion-return"
               id="completionReturn">العودة</button>
-      <button type="button" class="completion-again"
-              id="completionAgain">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2.2" stroke-linecap="round"
-             stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/>
-        </svg>
-        اقرأه مرة أخرى
-      </button>
     </div>
   </div>
 </div>
@@ -17866,7 +17947,7 @@ function showCompletion(context){
     document.getElementById("completionSub").textContent =
       "تقبّل الله منك، وجعل لك من كلِّ ضيقٍ مخرجاً";
     document.getElementById("completionReturn").textContent =
-      "العودة إلى الاستغفارات";
+      "العودة إلى الرئيسية";
   } else {
     document.getElementById("completionTopTitle").textContent =
       "الورد اللطيف " +
@@ -17910,6 +17991,16 @@ function showCompletion(context){
     second.button + " " + second.title);
   screen.hidden = false;
   screen.scrollTop = 0;
+  /* 1.2.3: «اقرأه مرة أخرى» فوق وبعيد عن ضغطة العدّ،
+     ويتأخر تفعيله لحظة حتى لا تلتقطه كبسة زائدة */
+  var againBtn = document.getElementById("completionAgain");
+  if (againBtn){
+    againBtn.disabled = true;
+    clearTimeout(showCompletion.againTimer);
+    showCompletion.againTimer = setTimeout(function(){
+      againBtn.disabled = false;
+    }, 900);
+  }
   completionOpen = true;
   document.body.classList.add("sheet-open");
   try {
@@ -17957,8 +18048,7 @@ document.getElementById("completionReturn")
     var context = completionContext;
     if (!context) return;
     closeCompletionUI(true);
-    if (context.kind === "wird") pushView("istighfar");
-    else pushView("home");
+    pushView("home");
   });
 document.getElementById("completionAgain")
   .addEventListener("click", function(){
@@ -18047,26 +18137,9 @@ function syncDeckBookmarks(kind){
       deckIsBookmarked(kind, i));
 }
 function paintDeckChip(card){
+  /* 1.2.3: لا شارة عدّ على البطاقة؛ العدّ من الزر تحت وحده */
   var chip = card.querySelector(".deck-repeat-chip");
-  if (!chip) return;
-  var remaining = Number(card.dataset.remaining || 0);
-  var repeat = Number(card.dataset.repeat || 1);
-  chip.classList.toggle("is-complete", remaining <= 0);
-  /* Ahmad, 2026-12-27: «الاستغفارات ما تحتاج "مرة واحدة"
-     لانه ورد الاستغفار اليومي كل بطاقة واحدة فقط مش مثل
-     الورد اللطيف» — a daily-wird card is read once by its
-     nature, so its chip stays hidden until «اكتملت ✓»; the
-     الورد اللطيف keeps «مرة واحدة» beside its repeated
-     adhkar, where the count is real information */
-  var dailyWird = !!(card.closest && card.closest("#grid"));
-  /* 1.0.8: «اكتملت» مرة واحدة بس — زر العدّ تحت البطاقة
-     يقولها، فشارة البطاقة تختفي عند الإكمال ولا تكررها */
-  chip.hidden = remaining <= 0 || (dailyWird && remaining > 0);
-  chip.textContent = remaining <= 0 ? "اكتملت ✓"
-    : repeat <= 1 ? "مرة واحدة"
-    : remaining === 1 ? "باقي مرة واحدة"
-    : remaining === 2 ? "باقي مرتين"
-    : "باقي " + remaining + " مرات";
+  if (chip) chip.hidden = true;
 }
 function closeDeckPop(kind){
   var bar = deckToolbar(kind);
@@ -18229,29 +18302,27 @@ function paintDeckExtras(kind, cards, index, on, noun){
   var card = cards[index];
   if (!card) return;
   var left = Number(card.dataset.remaining || 0);
-  var times = Number(card.dataset.repeat || 1);
-  var pct = times > 0
-    ? Math.round((times - Math.max(0, left)) / times * 100) : 0;
-  btn.style.setProperty("--pct", String(pct));
+  var times = Math.max(1, Number(card.dataset.repeat || 1));
+  var done = Math.max(0, Math.min(times, times - left));
   btn.classList.toggle("is-complete", left <= 0);
   btn.setAttribute("aria-pressed", left <= 0 ? "true" : "false");
+  /* 1.2.3: العدّ هنا وحده — 1 من 3، 2 من 3، 3 من 3، تم */
+  document.getElementById(kind + "CountNum").textContent =
+    done + " من " + times;
   if (kind === "wird"){
-    /* «قرأته» العريضة تحت: كل فقرة مرة واحدة، فلا عدد
-       عليها — صحّ بحلقة ذهبية، وبعدها «اكتملت» */
-    document.getElementById(kind + "CountNum").textContent = "✓";
     document.getElementById(kind + "CountLabel").textContent =
-      left <= 0 ? "قرأته ✓" : "قرأته";
+      left <= 0 ? "تم ✓" : "قرأته";
     btn.setAttribute("aria-label", left <= 0
-      ? "قرأته ✓ — اضغط للانتقال إلى الفقرة التالية"
-      : "قرأته — اضغط ليُحسب مقروءاً وتمشي للي بعدها");
+      ? "تم — أتممت " + done + " من " + times +
+        "، اضغط للانتقال إلى الفقرة التالية"
+      : "قرأته — أتممت " + done + " من " + times);
   } else {
-    document.getElementById(kind + "CountNum").textContent =
-      left <= 0 ? "✓" : String(left);
     document.getElementById(kind + "CountLabel").textContent =
-      left <= 0 ? "قرأته ✓" : "اضغط للعدّ";
+      left <= 0 ? "تم ✓" : "اضغط للعدّ";
     btn.setAttribute("aria-label", left <= 0
-      ? "قرأته ✓ — اضغط للانتقال إلى الذكر التالي"
-      : "اضغط للعدّ — باقي " + left + " من " + times);
+      ? "تم — أتممت " + done + " من " + times +
+        "، اضغط للانتقال إلى الذكر التالي"
+      : "اضغط للعدّ — أتممت " + done + " من " + times);
   }
   document.getElementById(kind + "CountPrev").disabled = index <= 0;
   document.getElementById(kind + "CountNext").disabled =
@@ -18370,10 +18441,11 @@ function completeWirdCard(i, delay, opts){
     var btn = card.querySelector(".btn-read");
     if (btn){
       btn.setAttribute("aria-pressed", "true");
-      btn.setAttribute("aria-label",
-        "قرأته ✓");
+      btn.setAttribute("aria-label", "تم — أتممت 1 من 1");
       var btnLabel = btn.querySelector(".btn-read-label");
-      if (btnLabel) btnLabel.textContent = "قرأته ✓";
+      if (btnLabel) btnLabel.textContent = "تم ✓";
+      var btnNum = btn.querySelector(".count-num");
+      if (btnNum) btnNum.textContent = "1 من 1";
     }
     setTimeout(function(){ card.classList.remove("deck-complete-flash"); }, 520);
   }
@@ -18441,10 +18513,11 @@ function unmarkWirdCard(i){
     var btn = card.querySelector(".btn-read");
     if (btn){
       btn.setAttribute("aria-pressed", "false");
-      btn.setAttribute("aria-label",
-        "قرأته — اضغط ليُحسب مقروءاً");
+      btn.setAttribute("aria-label", "قرأته — أتممت 0 من 1");
       var btnLabel = btn.querySelector(".btn-read-label");
       if (btnLabel) btnLabel.textContent = "قرأته";
+      var btnNum = btn.querySelector(".count-num");
+      if (btnNum) btnNum.textContent = "0 من 1";
     }
   }
   if (typeof recordWirdHistory === "function") recordWirdHistory(key);
@@ -18469,7 +18542,7 @@ function countAdhkarCard(pos, delay, opts){
   if (!entry) return false;
   var fresh = adhkarState(period);
   var current = Math.min(entry.item.repeat, fresh[entry.index] || 0);
-  if (current >= entry.item.repeat && !opts.all){
+  if (current >= entry.item.repeat){
     /* 1.2.0: ذكر مكتمل لا يتبدّل على نفس الكبسة؛
        بالبطاقات يمشي للي بعده، وبالقائمة يرتاح
        «قرأته ✓» وإعادته من زر الإعادة فوق */
@@ -18505,7 +18578,7 @@ function countAdhkarCard(pos, delay, opts){
     }
     return false;
   }
-  fresh[entry.index] = opts.all ? entry.item.repeat : current + 1;
+  fresh[entry.index] = current + 1;
   saveAdhkarState(period, fresh);
   var completed = fresh[entry.index] >= entry.item.repeat;
   renderAdhkar();
@@ -19560,12 +19633,9 @@ function renderDay(key){
     card.className = "card" + (readState[key][i] ? " read" : "");
     card.dataset.repeat = "1";
     card.dataset.remaining = readState[key][i] ? "0" : "1";
-    var chip = document.createElement("span");
-    chip.className = "deck-repeat-chip";
-    chip.setAttribute("aria-live", "polite");
     var head = document.createElement("div");
     head.className = "card-head";
-    head.innerHTML = '<span class="diamond" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-tasbih"/></svg></span><span class="done-mark">تمّت قراءته ✓</span>';
+    head.innerHTML = '<span class="diamond" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-tasbih"/></svg></span>';
     var p = document.createElement("p");
     p.className = "dua";
     p.textContent = dua;
@@ -19576,10 +19646,12 @@ function renderDay(key){
     readBtn.className = "btn-read";
     readBtn.setAttribute("aria-pressed", readState[key][i] ? "true" : "false");
     readBtn.innerHTML = '<span class="read-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4.5 12"/></svg></span><span class="btn-read-label">' +
-      (readState[key][i] ? "قرأته ✓" : "قرأته") + '</span>';
+      (readState[key][i] ? "تم ✓" : "قرأته") +
+      '</span><span class="count-num" aria-hidden="true">' +
+      (readState[key][i] ? "1 من 1" : "0 من 1") + '</span>';
     readBtn.setAttribute("aria-label", readState[key][i]
-      ? "قرأته ✓"
-      : "قرأته — اضغط ليُحسب مقروءاً");
+      ? "تم — أتممت 1 من 1"
+      : "قرأته — أتممت 0 من 1");
     readBtn.addEventListener("click", function(){
       /* 1.2.0: مقروءة ترتاح «قرأته ✓» ولا تتبدّل على
          نفس الكبسة؛ إعادتها من زر الإعادة فوق */
@@ -19587,7 +19659,6 @@ function renderDay(key){
       completeWirdCard(i, 420);
     });
     foot.appendChild(readBtn);
-    card.appendChild(chip);
     card.appendChild(head);
     card.appendChild(p);
     card.appendChild(foot);
@@ -19633,10 +19704,11 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
     var btn = card.querySelector(".btn-read");
     if (btn){
       btn.setAttribute("aria-pressed", "true");
-      btn.setAttribute("aria-label",
-        "قرأته ✓");
+      btn.setAttribute("aria-label", "تم — أتممت 1 من 1");
       var btnLabel = btn.querySelector(".btn-read-label");
-      if (btnLabel) btnLabel.textContent = "قرأته ✓";
+      if (btnLabel) btnLabel.textContent = "تم ✓";
+      var btnNum = btn.querySelector(".count-num");
+      if (btnNum) btnNum.textContent = "1 من 1";
     }
   });
   if (typeof recordWirdHistory === "function") recordWirdHistory(key);
@@ -23543,9 +23615,7 @@ function renderHomeWird(){
   /* اليوم مكتوب في ورقة التاريخ بجانبه، فلا يتكرر في
      كلام الورد: حالة، ونداء، وزر — كلٌّ مرة واحدة */
   document.getElementById("startTodayKicker").textContent =
-    state === "done" ? "ورد اليوم اكتمل ✓"
-    : state === "doing" ? "ورد اليوم لم يكتمل بعد"
-    : "ورد اليوم";
+    state === "done" ? "ورد اليوم اكتمل ✓" : "ورد اليوم";
   label.textContent =
     state === "done" ? "بارك الله فيك"
     : state === "doing" ? "أكمل وردك"
@@ -24383,27 +24453,16 @@ function renderAdhkar(resetDeck){
     card.className = "adhkar-card" + (complete ? " done" : "");
     card.dataset.repeat = String(item.repeat);
     card.dataset.remaining = String(Math.max(0, item.repeat - done));
-    var chip = document.createElement("span");
-    chip.className = "deck-repeat-chip";
-    chip.setAttribute("aria-live", "polite");
-    card.appendChild(chip);
     if (item.title){
       var head = document.createElement("p");
       head.className = "adhkar-item-title";
-      head.textContent = item.title +
-        (item.repeat > 1 ? " (" + item.repeat + " مرات)" : "");
+      head.textContent = item.title;
       card.appendChild(head);
     }
     var p = document.createElement("p");
     p.className = "dua";
     p.textContent = item[period] || item.text;
     card.appendChild(p);
-    if (item.repeat > 1 && !item.title){
-      var src = document.createElement("p");
-      src.className = "adhkar-src";
-      src.textContent = "تُقال " + item.repeat + " مرات";
-      card.appendChild(src);
-    }
     var foot = document.createElement("div");
     foot.className = "adhkar-foot";
     var countBtn = document.createElement("button");
@@ -24411,13 +24470,13 @@ function renderAdhkar(resetDeck){
     countBtn.className = "adhkar-count";
     countBtn.setAttribute("aria-pressed", complete ? "true" : "false");
     countBtn.setAttribute("aria-label", complete
-      ? "قرأته ✓"
-      : "قرأته — باقي " + (item.repeat - done) + " من " + item.repeat);
+      ? "تم — أتممت " + done + " من " + item.repeat
+      : "اضغط للعدّ — أتممت " + done + " من " + item.repeat);
     var label = document.createElement("span");
-    label.textContent = complete ? "قرأته ✓" : "قرأته";
+    label.textContent = complete ? "تم ✓" : "اضغط للعدّ";
     var num = document.createElement("span");
     num.className = "count-num";
-    num.textContent = complete ? "✓" : String(item.repeat - done);
+    num.textContent = done + " من " + item.repeat;
     countBtn.appendChild(label);
     countBtn.appendChild(num);
     countBtn.addEventListener("click", function(){
@@ -24426,18 +24485,6 @@ function renderAdhkar(resetDeck){
       countAdhkarCard(pos, 420, {list: readMode !== "cards"});
     });
     foot.appendChild(countBtn);
-    if (item.repeat > 3 && !complete){
-      var allBtn = document.createElement("button");
-      allBtn.type = "button";
-      allBtn.className = "adhkar-all";
-      allBtn.textContent = "أتممته كله";
-      allBtn.setAttribute("aria-label",
-        "أتممت هذا الذكر كله، " + item.repeat + " مرات");
-      allBtn.addEventListener("click", function(){
-        countAdhkarCard(pos, 420, {all: true});
-      });
-      foot.appendChild(allBtn);
-    }
     card.appendChild(foot);
     list.appendChild(card);
   });
@@ -24536,12 +24583,10 @@ function renderDailyIstighfar(){
       typeof statsCalendarSums === "function")
     total = statsCalendarSums(statsSplitByDate()).total.today;
   num.textContent = homeStatNumber(total);
-  document.getElementById("dailyIstighfarSub").textContent =
-    "المسبحة + الورد الخاص";
   document.getElementById("dailyIstighfar")
     .setAttribute("aria-label",
       "إجمالي ذكر اليوم " + total +
-      "، المسبحة والورد الخاص — اضغط لفتح المسبحة");
+      " — اضغط لفتح المسبحة");
 }
 document.getElementById("dailyIstighfar")
   .addEventListener("click", function(){ pushView("tasbih"); });
@@ -32324,27 +32369,14 @@ renderSheikhPage();
     if (prefs.clickSound) window.__tasbihClickSound();
   });
 
-  /* تذكير بالورد داخل الصفحة بس: شريط على الرئيسية */
+  /* 1.2.3: شريط الرئيسية انشال نهائياً؛ التذكير بالورد
+     باقٍ في جرس الترويسة وحده */
   function updateWirdReminder(){
-    var strip = el("wirdReminder");
-    if (!strip) return;
-    var done = false;
-    try {
-      done = typeof wirdProgressToday === "function" &&
-        wirdProgressToday().done;
-    } catch(e){}
-    strip.hidden = !prefs.wirdReminder || done;
-    var text = el("wirdReminderText");
-    if (text) text.textContent = "ورد اليوم لم يكتمل بعد";
     if (typeof refreshBell === "function") refreshBell();
   }
   el("prefWirdReminder").addEventListener("click", function(){
     prefs.wirdReminder = !prefs.wirdReminder;
     savePrefs(); syncPrefControls(); updateWirdReminder();
-  });
-  el("wirdReminderBtn").addEventListener("click", function(){
-    var start = el("startToday");
-    if (start) start.click();
   });
   if (typeof renderHomeWird === "function"){
     var originalRenderHomeWird = renderHomeWird;
@@ -32684,6 +32716,40 @@ renderSheikhPage();
   refreshBell();
 })();
 
+</script>
+<script>
+/* 1.2.3: الشاشة السوداء عند الرجوع من تطبيق ثاني — عند
+   العودة للصفحة تُفرض إعادة رسم نظيفة، وأي قفل تمرير
+   باقٍ من لوحة أُغلقت أثناء الغياب يُرفع، فلا تبقى
+   الصفحة سوداء أو مقفلة */
+(function(){
+  var repaintTimer = null;
+  function repaintPage(){
+    if (document.hidden) return;
+    clearTimeout(repaintTimer);
+    repaintTimer = setTimeout(function(){
+      if (document.hidden) return;
+      var openSheet = document.querySelector(
+        ".completion-screen:not([hidden])," +
+        ".dhikr-sheet:not([hidden])," +
+        ".share-sheet:not([hidden])");
+      if (!openSheet) document.body.classList.remove("sheet-open");
+      document.body.classList.add("repainting");
+      void document.body.offsetHeight;
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          document.body.classList.remove("repainting");
+          void document.body.offsetHeight;
+        });
+      });
+    }, 60);
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) repaintPage();
+  });
+  window.addEventListener("pageshow", repaintPage);
+  window.addEventListener("focus", repaintPage);
+})();
 </script>
 </body>
 </html>
