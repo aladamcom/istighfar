@@ -1287,58 +1287,8 @@ try {
   html[data-theme="dark"] .reading-text{color:#a9e6c4}
   html[data-theme="dark"] .reading-track{background:#26382e}
   html[data-theme="dark"] .reading-resume{background:#0e6b4f}
-  /* 1.1.4: «لم أقرأه» زر خفيف ولطيف يظهر بس إذا في قراءة
-     محسوبة اليوم، بالبطاقة والقائمة، فيصفّرها كلها */
-  .not-read-row{
-    display:flex;justify-content:center;flex:none;
-    max-width:720px;margin:2px auto 0;width:100%;
-    box-sizing:border-box;
-  }
-  .not-read-row[hidden]{display:none!important}
-  .not-read-btn{
-    min-height:36px;padding:4px 18px;border-radius:999px;
-    border:1.5px solid #d9c48a;background:rgba(253,250,241,.72);
-    color:#8a6414;font:inherit;font-size:.88rem;font-weight:800;
-    line-height:1.6;cursor:pointer;touch-action:manipulation;
-    -webkit-tap-highlight-color:rgba(193,154,75,.22);
-  }
-  .not-read-btn:hover,.not-read-btn:active{background:#f7efdb}
-  .not-read-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  #view-day.deck-cards .not-read-row{order:4;margin-top:0}
-  html[data-theme="dark"] .not-read-btn{
-    background:#1d2a1c;border-color:#5c4a1e;color:#e8c97a;
-  }
-  html[data-theme="dark"] .not-read-btn:active{background:#2a2110}
-  /* 1.2.0: فوق بطاقة الورد اللطيف نسخ ومشاركة وإعادة
-     لنفس البطاقة، حبّات خفيفة بلا زحمة؛ بوضع البطاقة بس
-     فالبطاقة الحالية معلومة، وبالقائمة ترتاح */
-  .adhkar-top-tools{display:none}
-  #view-adhkar.deck-cards .adhkar-top-tools{
-    display:flex;justify-content:center;gap:8px;flex:none;
-    width:100%;max-width:720px;margin:4px auto 0;
-    box-sizing:border-box;
-  }
-  .adhkar-top-btn{
-    min-height:38px;padding:4px 16px;border-radius:999px;
-    border:1.5px solid #d9c48a;background:rgba(253,250,241,.85);
-    color:#7d5514;font:inherit;font-size:.9rem;font-weight:800;
-    line-height:1.6;cursor:pointer;
-    display:inline-flex;align-items:center;gap:7px;
-    touch-action:manipulation;
-    -webkit-tap-highlight-color:rgba(193,154,75,.22);
-  }
-  .adhkar-top-btn svg{width:17px;height:17px;flex:none}
-  .adhkar-top-btn:hover,.adhkar-top-btn:active{background:#f7efdb}
-  .adhkar-top-btn.copied{background:var(--green);border-color:var(--green);color:#fff}
-  .adhkar-top-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  html[data-theme="dark"] .adhkar-top-btn{
-    background:#1d2a1c;border-color:#5c4a1e;color:#e8c97a;
-  }
-  html[data-theme="dark"] .adhkar-top-btn:active{background:#2a2110}
   @media (max-width:380px){
-    .adhkar-top-btn{padding-inline:12px;font-size:.86rem}
-    /* ثلاث أدوات فوق ورد اليوم: شارة «اليوم» ترتاح
-       بالضيق حتى لا يُقصّ العنوان ولا الأدوات */
+    /* بلا أدوات بجانب العنوان يبقى العنوان كاملاً بالضيق */
     #view-day.deck-cards .day-today-badge{display:none}
   }
 
@@ -1373,20 +1323,8 @@ try {
   }
   .card-foot svg{width:16px;height:16px;flex:none}
   /* «قرأته»: the wide pill of each istighfar card — an empty ring
-     waiting, filled green with a white tick once read. Beside it a
-     quiet «نسخ» pill copies this one text alone, for a participant
-     who wants a single paragraph, not the whole wird */
+     waiting, filled green with a white tick once read */
   .card-foot .btn-read{flex:1;min-height:50px;font-size:1.06rem}
-  .card-foot .btn-copy{
-    flex:none;min-height:50px;padding-inline:20px;
-    border:1.5px solid #d9c48a;background:#fdfaf1;color:#8a6414;
-    touch-action:manipulation;-webkit-tap-highlight-color:rgba(193,154,75,.22);
-  }
-  .card-foot .btn-copy:hover,.card-foot .btn-copy:active{background:#f7efdb;border-color:var(--gold)}
-  .card-foot .btn-copy.copied{background:var(--green);border-color:var(--green);color:#fff}
-  html[data-theme="dark"] .card-foot .btn-copy{background:#1d2a1c;border-color:#5c4a1e;color:#e8c97a}
-  html[data-theme="dark"] .card-foot .btn-copy:hover,html[data-theme="dark"] .card-foot .btn-copy:active{background:#2a2110;border-color:#c19a4b}
-  html[data-theme="dark"] .card-foot .btn-copy.copied{background:#0e6b4f;border-color:#2ea36f;color:#fff}
   /* «قرأته كله»: one gentle finishing touch at the end of the wird —
      a slim soft panel, a gold-ringed green pill, and once the wird
      is complete it rests as a quiet «أتممته» instead of a button */
@@ -10572,11 +10510,11 @@ try {
     margin-top:8px;margin-bottom:auto;text-align:center;
   }
   .deck-on .dua:has(+ .adhkar-src){margin-bottom:0}
-  /* نسخ / أتممته كله: صغير بأسفل البطاقة، لا يأخذ من النص */
+  /* أتممته كله: صغير بأسفل البطاقة، لا يأخذ من النص */
   .deck-on .card-foot,.deck-on .adhkar-foot{
     margin-top:12px;padding-top:0;justify-content:flex-start;
   }
-  .deck-on .card-foot .btn-copy,.deck-on .adhkar-all{
+  .deck-on .adhkar-all{
     min-height:42px;padding:6px 16px;font-size:.92rem;
   }
   /* زر العدّ كاملاً تحت البطاقة، والسابق/التالي بجانبيه */
@@ -10734,7 +10672,6 @@ try {
      بوضع القائمة، والصوت و«قرأته كله» بمكانيهما،
      والضغط على البطاقة والسحب كما هما */
   .day-title-main{display:contents}
-  .wird-top-tools{display:none}
   #view-day.deck-cards .day-title-shape{
     display:grid;align-items:center;gap:8px;
     grid-template-columns:38px minmax(0,1fr) auto;
@@ -10751,38 +10688,11 @@ try {
   #view-day.deck-cards .day-today-badge{
     margin:0;padding:0 10px;font-size:.76rem;flex:none;
   }
-  #view-day.deck-cards .wird-top-tools{
-    display:flex;gap:6px;justify-self:end;
-  }
-  .wird-top-btn{
-    width:38px;height:38px;min-height:38px;padding:0;
-    border-radius:50%;cursor:pointer;color:#fff;
-    display:grid;place-items:center;
-    background:rgba(255,255,255,.16);
-    border:1.5px solid rgba(255,233,184,.65);
-    touch-action:manipulation;
-    -webkit-tap-highlight-color:rgba(193,154,75,.25);
-  }
-  .wird-top-btn svg{width:19px;height:19px;display:block}
-  .wird-top-btn .btn-copy-label{
-    position:absolute;width:1px;height:1px;overflow:hidden;
-    clip:rect(0 0 0 0);white-space:nowrap;
-  }
-  .wird-top-btn:active{background:rgba(255,255,255,.3)}
-  .wird-top-btn.copied{
-    background:var(--gold-soft);color:var(--green-deep);
-    border-color:var(--gold-soft);
-  }
-  .wird-top-btn:focus-visible{
-    outline:2px solid var(--gold);outline-offset:2px;
-  }
   /* دوائر الأرقام تحت العنوان مباشرة، والشريط الثانوي
      تحتها: طريقة القراءة والخط والعدّاد وحدهما — المشاركة
      صعدت فوق والسابق/التالي نزلا عند اليد، فلا تكرار */
   #view-day.deck-cards .deck-dots{order:2}
   #view-day.deck-cards .deck-bar{order:3}
-  #view-day.deck-cards #shareWird,
-  #view-day.deck-cards #wirdDeckBar .wird-tools .sep,
   #view-day.deck-cards #wirdDeckBar .deck-arrow{display:none}
   #view-day.deck-cards .page-head,
   #view-day.deck-cards .deck-dots,
@@ -10839,8 +10749,7 @@ try {
       grid-template-columns:36px minmax(0,1fr) auto;
       gap:6px;padding-inline:8px;
     }
-    #view-day.deck-cards .deck-home-btn,
-    .wird-top-btn{width:36px;height:36px;min-height:36px}
+    #view-day.deck-cards .deck-home-btn{width:36px;height:36px;min-height:36px}
     #view-day.deck-cards .day-title-shape h2{font-size:1.02rem}
     #view-day.deck-cards .day-today-badge{padding:0 7px}
     #wirdCountBtn{height:54px;min-height:54px}
@@ -11825,8 +11734,7 @@ try {
   .share-preview p{max-height:104px;overflow-y:auto}
   .share-option{min-height:60px;padding-block:10px}
   .share-option.copy .share-option-icon{background:#8a6414}
-  .wird-top-btn{width:42px;height:42px;min-height:42px}
-  #shareWird,#shareWirdImage,#shareAdhkar{min-width:44px;min-height:44px}
+  #shareWirdImage,#shareAdhkar{min-width:44px;min-height:44px}
   /* بطاقة بطاقة: كل شيء داخل إطار الشاشة بالضبط —
      العنوان والأرقام والأدوات مرفوعة لفوق، البطاقة
      تأخذ الباقي، و«قرأته» والسابق/التالي فوق الحافة
@@ -15304,18 +15212,40 @@ try {
   html[data-color="sand"] .share-card-title{color:var(--green)}
   html[data-color="sand"] .share-card-sub{color:var(--muted)}
 
-  /* 1.2.0: ثلاث أدوات فوق ورد اليوم (نسخ/مشاركة/إعادة)
-     بمقاس واحد لا يقصّ العنوان عند 320 */
-  #view-day.deck-cards .wird-top-tools{gap:5px}
-  #view-day.deck-cards .wird-top-btn{
-    width:36px;height:36px;min-height:36px;
+  /* 1.2.1: مشاركة وإعادة أيقونتان بس مكان الخط فوق،
+     بثيم الصفحة، والبطاقة أكبر؛ وبالقائمة الشريط لاصق
+     فوق حتى تشارك/تعيد البطاقة اللي قدامك */
+  #view-day.deck-cards .day-title-shape{
+    grid-template-columns:38px minmax(0,1fr) 38px;
+  }
+  .deck-bar .wird-tools button{color:var(--green)}
+  .deck-bar .wird-tools button svg{width:20px;height:20px}
+  #view-day .deck-bar.list-mode,
+  #view-adhkar .deck-bar.list-mode{
+    position:sticky;top:calc(8px + env(safe-area-inset-top,0px));
+    z-index:45;
+  }
+  #view-day.deck-cards .sheet,
+  #view-adhkar.deck-cards .sheet{padding-inline:10px}
+  #view-day.deck-cards .deck-dots,
+  #view-adhkar.deck-cards .deck-dots{padding-block:2px}
+  .deck-dot{width:29px;height:29px;min-height:29px}
+  #view-day.deck-cards .deck-bar,
+  #view-adhkar.deck-cards .deck-bar{margin-block:2px 4px}
+  .grid.deck-on .card,.adhkar-list.deck-on .adhkar-card{
+    padding-inline:14px;
+  }
+  #view-day.deck-cards .deck-count-row,
+  #view-adhkar.deck-cards .deck-count-row{margin-top:6px}
+  @media (max-width:559px){
+    #adhkarDeckBar{grid-template-columns:1.25fr 1.35fr 1.55fr 2.35fr}
+    #adhkarDeckBar.list-mode{grid-template-columns:1.25fr 1.35fr 1.55fr}
   }
   @media (max-width:380px){
     #view-day.deck-cards .day-title-shape{
-      grid-template-columns:34px minmax(0,1fr) auto;gap:5px;
+      grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;
     }
-    #view-day.deck-cards .deck-home-btn,
-    #view-day.deck-cards .wird-top-btn{
+    #view-day.deck-cards .deck-home-btn{
       width:34px;height:34px;min-height:34px;
     }
     #view-day.deck-cards .day-title-shape h2{font-size:1rem}
@@ -15796,20 +15726,11 @@ try {
           <h2 id="dayTitle">ورد يوم الأحد</h2>
           <span class="day-today-badge" id="dayTodayBadge" hidden>اليوم</span>
         </span>
-        <!-- بكامل الشاشة: الرئيسية والنسخ والمشاركة فوق بجانب
-             العنوان (نسخ الفقرة الحالية وحدها، ومشاركة الورد
-             كله) — وبوضع القائمة يبقى النسخ على كل بطاقة
-             والمشاركة في الشريط كما كانا -->
-        <span class="wird-top-tools">
-          <button type="button" class="wird-top-btn" id="copyWirdTop" aria-label="نسخ هذه الفقرة وحدها" title="نسخ هذه الفقرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span class="btn-copy-label">نسخ</span></button>
-          <button type="button" class="wird-top-btn" id="shareWirdTop" aria-label="مشاركة الورد" title="مشاركة الورد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button>
-          <button type="button" class="wird-top-btn" id="repeatWirdTop" aria-label="إعادة هذه الفقرة من أولها" title="إعادة هذه الفقرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg></button>
-        </span>
       </div>
     </div>
   <!-- شريط واحد مدمج بأعلى الورد (طلب احمد: «ادمج الاشرطة …
        عشان ما يوخذ طول اكثر لتحت»): طريقة القراءة أيقونتين،
-       وبجانبها أدوات الخط والمشاركة، والسابق/التالي سهمان
+       وبجانبها مشاركة وإعادة هذه الفقرة أيقونتين، والسابق/التالي سهمان
        والعدد بينهما، وشريط التقدّم الرفيع بأسفله. اختيار
        القارئ محفوظ على جهازه ويخدم الوردين معاً، وفي وضع
        البطاقات «قرأته» تنقل للفقرة التالية مباشرة -->
@@ -15818,12 +15739,12 @@ try {
       <button type="button" id="wirdModeCards" aria-pressed="true" aria-label="بطاقة بطاقة" title="بطاقة بطاقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
       <button type="button" id="wirdModeList" aria-pressed="false" aria-label="قائمة كاملة" title="قائمة كاملة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4.6 6h.01M4.6 12h.01M4.6 18h.01" stroke-width="3.2"/></svg></button>
     </div>
-    <div class="wird-tools" role="group" aria-label="أدوات الورد: تكبير الخط وتصغيره والمشاركة">
-      <button type="button" id="fontUp" aria-label="تكبير الخط" title="تكبير الخط">أ+</button>
-      <button type="button" id="fontDown" aria-label="تصغير الخط" title="تصغير الخط">أ−</button>
-      <span class="sep" aria-hidden="true"></span>
-      <button type="button" id="shareWird" aria-label="مشاركة الورد" title="مشاركة الورد">
+    <div class="wird-tools" role="group" aria-label="أدوات هذه الفقرة: مشاركة وإعادة">
+      <button type="button" id="shareWird" aria-label="مشاركة هذه الفقرة وحدها" title="مشاركة هذه الفقرة">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
+      </button>
+      <button type="button" id="repeatWirdTop" aria-label="إعادة هذه الفقرة من أولها" title="إعادة هذه الفقرة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg>
       </button>
     </div>
     <div class="deck-nav">
@@ -15836,10 +15757,6 @@ try {
       </button>
     </div>
     <span class="deck-track" aria-hidden="true"><i id="wirdDeckFill"></i></span>
-  </div>
-  <div class="not-read-row" id="wirdNotReadRow" hidden>
-    <button type="button" class="not-read-btn" id="wirdNotReadBtn"
-      aria-label="لم أقرأه — تصفير قراءة ورد اليوم">لم أقرأه</button>
   </div>
 <section class="hadith" aria-label="حديث في فضل الاستغفار">
     <p>قالَ رَسُولُ اللَّهِ صلى الله عليه وسلم منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ
@@ -16295,8 +16212,8 @@ try {
         </div>
       </div>
       <!-- شريط الأدوات مثل ورد اليوم تماماً بثلاث مجموعات:
-           طريقة القراءة أيقونتين، وأدوات الخط أ+ أ− بنفس حجم
-           خط الورد اليومي المحفوظ، والسابق/التالي والعدد،
+           طريقة القراءة أيقونتين، ومشاركة وإعادة هذا الذكر
+           أيقونتين، والسابق/التالي والعدد،
            وشريط التقدّم الرفيع بأسفله — صباحاً/مساءً صعدت
            للترويسة فوق فلا تزحم السطر -->
       <div class="deck-bar" id="adhkarDeckBar">
@@ -16304,9 +16221,9 @@ try {
             <button type="button" id="adhkarModeCards" aria-pressed="true" aria-label="بطاقة بطاقة" title="بطاقة بطاقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
             <button type="button" id="adhkarModeList" aria-pressed="false" aria-label="قائمة كاملة" title="قائمة كاملة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4.6 6h.01M4.6 12h.01M4.6 18h.01" stroke-width="3.2"/></svg></button>
           </div>
-          <div class="wird-tools" role="group" aria-label="أدوات خط الورد اللطيف: تكبير الخط وتصغيره">
-            <button type="button" id="adhkarFontUp" aria-label="تكبير خط الورد اللطيف" title="تكبير الخط">أ+</button>
-            <button type="button" id="adhkarFontDown" aria-label="تصغير خط الورد اللطيف" title="تصغير الخط">أ−</button>
+          <div class="wird-tools" role="group" aria-label="أدوات هذا الذكر: مشاركة وإعادة">
+            <button type="button" id="shareAdhkarTop" aria-label="مشاركة هذا الذكر وحده" title="مشاركة هذا الذكر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button>
+            <button type="button" id="repeatAdhkarTop" aria-label="إعادة هذا الذكر من أوله" title="إعادة هذا الذكر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg></button>
           </div>
           <div class="deck-nav">
             <button type="button" class="deck-arrow" id="adhkarDeckPrev" aria-label="الذكر السابق" title="الذكر السابق">
@@ -16319,15 +16236,6 @@ try {
           </div>
           <span class="deck-track" aria-hidden="true"><i id="adhkarDeckFill"></i></span>
         </div>
-      <div class="adhkar-top-tools" role="group" aria-label="أدوات هذا الذكر: نسخ ومشاركة وإعادة">
-        <button type="button" class="adhkar-top-btn" id="copyAdhkarTop" aria-label="نسخ هذا الذكر وحده"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span class="btn-copy-label">نسخ</span></button>
-        <button type="button" class="adhkar-top-btn" id="shareAdhkarTop" aria-label="مشاركة هذا الذكر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg><span>مشاركة</span></button>
-        <button type="button" class="adhkar-top-btn" id="repeatAdhkarTop" aria-label="إعادة هذا الذكر من أوله"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg><span>إعادة</span></button>
-      </div>
-      <div class="not-read-row" id="adhkarNotReadRow" hidden>
-        <button type="button" class="not-read-btn" id="adhkarNotReadBtn"
-          aria-label="لم أقرأه — تصفير قراءة الورد اللطيف اليوم">لم أقرأه</button>
-      </div>
       <div class="adhkar-progress" id="adhkarProgress" hidden>
         <span id="adhkarProgressText"></span>
         <span class="reading-track" aria-hidden="true"><i class="reading-fill" id="adhkarProgressFill"></i></span>
@@ -16640,9 +16548,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.0 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.1 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.2.0</bdi>
+          نسخة الصفحة <bdi>1.2.1</bdi>
         </p>
       </div>
     </div>
@@ -17751,42 +17659,6 @@ function todayWeekdayKey(){
   return ["sunday","monday","tuesday","wednesday","thursday",
     "friday","saturday"][new Date().getDay()];
 }
-function paintWirdNotRead(){
-  var row = document.getElementById("wirdNotReadRow");
-  if (!row) return;
-  var read = (typeof currentDay !== "undefined" &&
-    currentDay === todayWeekdayKey())
-    ? (readState[currentDay] || []).filter(Boolean).length : 0;
-  /* الرقم الشبح قد يكون بالسجل وحده والعلامات صفراً،
-     فيظهر الزر على أكبرهما ليقدر يصفّره */
-  if (read <= 0 && typeof currentDay !== "undefined" &&
-      currentDay === todayWeekdayKey() &&
-      typeof wirdProgressToday === "function" &&
-      typeof wirdHistory !== "undefined" && wirdHistory)
-    read = wirdProgressToday().read;
-  row.hidden = read <= 0;
-}
-function paintAdhkarNotRead(){
-  var row = document.getElementById("adhkarNotReadRow");
-  if (!row) return;
-  var done = 0;
-  if (typeof adhkarDoneCount === "function" &&
-      typeof adhkarViewPeriod !== "undefined" && adhkarViewPeriod)
-    done = adhkarDoneCount(adhkarViewPeriod).done;
-  /* عدّ ذكر لم يكتمل بعد قراءة محسوبة أيضاً، فيظهر الزر */
-  if (done <= 0 && typeof adhkarState === "function" &&
-      typeof adhkarViewPeriod !== "undefined" && adhkarViewPeriod){
-    var counts = adhkarState(adhkarViewPeriod);
-    done = Object.keys(counts).reduce(function(sum, k){
-      return sum + (counts[k] || 0);
-    }, 0);
-  }
-  row.hidden = done <= 0;
-}
-function paintNotReadButtons(){
-  paintWirdNotRead();
-  paintAdhkarNotRead();
-}
 var readState = (function(){
   var saved = storedObject("readState");
   var savedDates = storedObject("readStateDates");
@@ -17855,47 +17727,6 @@ function showToast(msg){
 }
 
 var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-
-/* Copy one istighfar's text alone (the «نسخ» pill on each wird
-   card): the clipboard API where the browser allows it, a hidden
-   textarea where it does not (in-app browsers) */
-function copyDuaText(text, btn, msg){
-  function done(){
-    if (btn){
-      var label = btn.querySelector(".btn-copy-label");
-      btn.classList.add("copied");
-      if (label) label.textContent = "نُسخ ✓";
-      setTimeout(function(){
-        btn.classList.remove("copied");
-        if (label) label.textContent = "نسخ";
-      }, 1700);
-    }
-    showToast(msg || "نُسخ هذا الاستغفار، الصقه أين تحب");
-  }
-  function fallback(){
-    try {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      var ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      if (ok) done();
-      else showToast("تعذّر النسخ هنا — حدّد النص وانسخه يدوياً");
-    } catch(e){
-      showToast("تعذّر النسخ هنا — حدّد النص وانسخه يدوياً");
-    }
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done).catch(fallback);
-  } else {
-    fallback();
-  }
-}
 
 function updateComplete(){
   var duas = WIRDS[currentDay];
@@ -18223,7 +18054,7 @@ function closeDeckPop(kind){
   if (!bar) return;
   var pop = bar.querySelector("[data-deck-pop]");
   if (pop){ pop.hidden = true; pop.removeAttribute("data-open-tool"); }
-  bar.querySelectorAll('[data-deck-tool="font"],[data-deck-tool="source"]')
+  bar.querySelectorAll('[data-deck-tool="source"]')
     .forEach(function(btn){ btn.setAttribute("aria-expanded", "false"); });
 }
 function syncDeckToolbar(kind){
@@ -18764,7 +18595,25 @@ function deckSourceText(kind){
   return "المصدر: الورد اللطيف للإمام الحداد — من كتاب الخلاصة (" +
     (adhkarViewPeriod === "morning" ? "صباحاً" : "مساءً") + ")";
 }
+/* 1.2.1: بالقائمة البطاقة اللي فاتحها هي الأقرب لوسط
+   الشاشة تحت الشريط اللاصق، فالمشاركة والإعادة عليها */
+function syncVisibleDeckIndex(kind){
+  if (readMode === "cards") return;
+  var list = document.getElementById(deckListId(kind));
+  if (!list || !list.children.length) return;
+  var center = window.innerHeight / 2, best = -1, bestDist = Infinity;
+  for (var i = 0; i < list.children.length; i++){
+    var r = list.children[i].getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) continue;
+    var dist = Math.abs((r.top + r.bottom) / 2 - center);
+    if (dist < bestDist){ bestDist = dist; best = i; }
+  }
+  if (best < 0) return;
+  if (kind === "wird") wirdDeckIndex = best;
+  else adhkarDeckIndex = best;
+}
 function deckShareCurrent(kind){
+  syncVisibleDeckIndex(kind);
   if (kind === "wird"){
     var dua = (WIRDS[currentDay] || [])[wirdDeckIndex];
     if (!dua) return;
@@ -18796,31 +18645,8 @@ function openDeckPop(kind, tool, btn){
   closeDeckPop(kind);
   pop.setAttribute("data-open-tool", tool);
   btn.setAttribute("aria-expanded", "true");
-  if (tool === "source"){
-    pop.textContent = deckSourceText(kind);
-  } else {
-    pop.innerHTML = '<div class="deck-font-ctl">' +
-      '<button type="button" data-font-step="-1" aria-label="تصغير الخط">أ−</button>' +
-      '<span class="deck-font-value" data-font-value></span>' +
-      '<button type="button" data-font-step="1" aria-label="تكبير الخط">أ+</button>' +
-      "</div>";
-    var value = pop.querySelector("[data-font-value]");
-    function paintValue(){
-      var settings = document.getElementById("settingsFontValue");
-      value.textContent = settings ? settings.textContent : "";
-    }
-    paintValue();
-    pop.querySelectorAll("[data-font-step]").forEach(function(stepBtn){
-      stepBtn.addEventListener("click", function(){
-        var up = stepBtn.getAttribute("data-font-step") === "1";
-        var target = document.getElementById(kind === "wird"
-          ? (up ? "fontUp" : "fontDown")
-          : (up ? "adhkarFontUp" : "adhkarFontDown"));
-        if (target) target.click();
-        paintValue();
-      });
-    });
-  }
+  if (tool !== "source") return;
+  pop.textContent = deckSourceText(kind);
   pop.hidden = false;
 }
 document.querySelectorAll("[data-deck-tools]").forEach(function(bar){
@@ -18839,7 +18665,7 @@ document.querySelectorAll("[data-deck-tools]").forEach(function(bar){
           scheduleDeckAuto();
           showToast("بدأ التلقائي — يُحسب كل ذكر بعد وقت قراءته");
         }
-      } else if (tool === "font" || tool === "source"){
+      } else if (tool === "source"){
         openDeckPop(kind, tool, btn);
       } else if (tool === "save"){
         var index = deckIndexOf(kind);
@@ -18868,10 +18694,6 @@ document.querySelectorAll("[data-deck-tools]").forEach(function(bar){
 document.addEventListener("click", function(e){
   if (e.target && e.target.closest &&
       e.target.closest("[data-deck-tools]")) return;
-  /* The font popover drives the top bar's own أ+ / أ− buttons,
-     whose synthetic click must not close the popover */
-  if (e.target && ["fontUp", "fontDown", "adhkarFontUp",
-      "adhkarFontDown"].indexOf(e.target.id) !== -1) return;
   closeDeckPop("wird");
   closeDeckPop("adhkar");
 });
@@ -19712,16 +19534,7 @@ function renderDay(key){
       if (readState[key][i]) return;
       completeWirdCard(i, 420);
     });
-    var copyBtn = document.createElement("button");
-    copyBtn.type = "button";
-    copyBtn.className = "btn-copy";
-    copyBtn.setAttribute("aria-label", "نسخ هذا الاستغفار وحده");
-    copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span class="btn-copy-label">نسخ</span>';
-    copyBtn.addEventListener("click", function(){
-      copyDuaText(dua, copyBtn);
-    });
     foot.appendChild(readBtn);
-    foot.appendChild(copyBtn);
     card.appendChild(chip);
     card.appendChild(head);
     card.appendChild(p);
@@ -19798,7 +19611,6 @@ function refreshCompletionSurfaces(){
   if (typeof renderDailyIstighfar === "function")
     renderDailyIstighfar();
   if (window.__refreshHeaderBell) window.__refreshHeaderBell();
-  paintNotReadButtons();
 }
 /* 1.2.0: تصفير الورد كله من أوله — «لم أقرأه» خفيف
    لقراءة اليوم، و«اقرأه مرة أخرى» بشاشة «أتممت».
@@ -19840,44 +19652,10 @@ function resetWirdDay(key){
   }
   refreshCompletionSurfaces();
 }
-function resetTodayWird(){
-  if (typeof currentDay === "undefined" ||
-      currentDay !== todayWeekdayKey()) return;
-  resetWirdDay(currentDay);
-}
-function resetLatifPeriod(period){
-  if (period !== "morning" && period !== "evening") return;
-  clearTimeout(deckAdvanceTimers.adhkar);
-  stopDeckAuto();
-  if (typeof completionOpen !== "undefined" && completionOpen &&
-      typeof closeCompletionUI === "function") closeCompletionUI();
-  var dateKey = adhkarDateKey(period);
-  var saved = storedObject("wirdLatif");
-  var prev = (saved[period] &&
-    Math.floor(Number(saved[period].updatedAt))) || 0;
-  var stamp = Math.max(Date.now(),
-    (latifResetAt[dateKey + "|" + period] || 0) + 1, prev + 1);
-  latifResetAt[dateKey + "|" + period] = stamp;
-  saved[period] = {date: dateKey, counts: {}, updatedAt: stamp};
-  deviceState.wirdLatif = saved;
-  markDoneDate(period === "morning"
-    ? latifMorningDates : latifEveningDates, dateKey, false);
-  adhkarDeckIndex = 0;
-  saveDeviceState();
-  requestImmediateParticipantSync();
-  if (typeof adhkarViewPeriod !== "undefined" &&
-      adhkarViewPeriod === period) renderAdhkar(true);
-  renderAdhkarEntry();
-  refreshCompletionSurfaces();
-}
-function resetTodayLatif(){ resetLatifPeriod(adhkarViewPeriod); }
-document.getElementById("wirdNotReadBtn")
-  .addEventListener("click", resetTodayWird);
-document.getElementById("adhkarNotReadBtn")
-  .addEventListener("click", resetTodayLatif);
 /* 1.2.0: إعادة نفس البطاقة من فوق — تصفّر عدّها وحدها
    وتبقى عليها، فلا تبديل على كبسة «قرأته» نفسها */
 function repeatCurrentWirdCard(){
+  syncVisibleDeckIndex("wird");
   clearTimeout(deckAdvanceTimers.wird);
   stopDeckAuto();
   var i = wirdDeckIndex;
@@ -19888,6 +19666,7 @@ function repeatCurrentWirdCard(){
   applyWirdDeck();
 }
 function repeatCurrentAdhkarCard(){
+  syncVisibleDeckIndex("adhkar");
   clearTimeout(deckAdvanceTimers.adhkar);
   stopDeckAuto();
   var period = adhkarViewPeriod;
@@ -19896,7 +19675,16 @@ function repeatCurrentAdhkarCard(){
   var counts = adhkarState(period);
   counts[entry.index] = 0;
   saveAdhkarState(period, counts);
+  var beforeCard = document.getElementById("adhkarList")
+    .children[adhkarDeckIndex];
+  var beforeTop = beforeCard
+    ? beforeCard.getBoundingClientRect().top : null;
   renderAdhkar();
+  var afterCard = document.getElementById("adhkarList")
+    .children[adhkarDeckIndex];
+  if (beforeTop !== null && afterCard && readMode !== "cards")
+    window.scrollBy(0,
+      afterCard.getBoundingClientRect().top - beforeTop);
   renderAdhkarEntry();
   requestImmediateParticipantSync();
   refreshCompletionSurfaces();
@@ -19909,13 +19697,6 @@ document.getElementById("repeatWirdTop")
   .addEventListener("click", repeatCurrentWirdCard);
 document.getElementById("repeatAdhkarTop")
   .addEventListener("click", repeatCurrentAdhkarCard);
-document.getElementById("copyAdhkarTop")
-  .addEventListener("click", function(){
-    var entry = adhkarItems(adhkarViewPeriod)[adhkarDeckIndex];
-    if (!entry) return;
-    var text = entry.item[adhkarViewPeriod] || entry.item.text;
-    if (text) copyDuaText(text, this, "نُسخ هذا الذكر، الصقه أين تحب");
-  });
 document.getElementById("shareAdhkarTop")
   .addEventListener("click", function(){
     stopDeckAuto();
@@ -19932,10 +19713,13 @@ function wirdText(dayKey){
    وQR والرابط، ومعها نص الورد حرفياً إن دعم الجهاز
    مشاركة ملف ونص معاً، وإلا الصورة وحدها. بلا قائمة
    وبلا نسخ/لصق وبلا أزرار تطبيقات */
+/* 1.2.1: مشاركة فوق تشارك بس البطاقة اللي فاتحها،
+   لا الورد كاملاً (صورة الورد كاملاً من الإعدادات) */
 document.getElementById("shareWird")
-  .addEventListener("click", function(){ shareWirdImageFile(this); });
-document.getElementById("shareWirdTop")
-  .addEventListener("click", function(){ shareWirdImageFile(this); });
+  .addEventListener("click", function(){
+    stopDeckAuto();
+    deckShareCurrent("wird");
+  });
 
 /* مشاركة الورد صورة (أعيد تصميمها بطلب احمد: «الصورة مش
    مناسبة بدها اعادة تصميم وبنفس الخط ويكون الرابط برضو
@@ -20133,11 +19917,6 @@ if ("serviceWorker" in navigator &&
   });
 }
 
-document.getElementById("copyWirdTop").addEventListener("click", function(){
-  var dua = (WIRDS[currentDay] || [])[wirdDeckIndex];
-  if (dua) copyDuaText(dua, this);
-});
-
 /* Font size for both wirds (the daily wird and الورد اللطيف share
    one size), saved on the device and adjustable from either wird's
    bar and from settings alike */
@@ -20155,10 +19934,6 @@ setBodySize(bodySize);
 /* The wird tools strip under the day name: zoom and share icons
    act directly, with no panel taking space. The same size lives
    under «المظهر» in settings, with its percentage shown */
-document.getElementById("fontUp").addEventListener("click", function(){ setBodySize(bodySize + 0.09); });
-document.getElementById("fontDown").addEventListener("click", function(){ setBodySize(bodySize - 0.09); });
-document.getElementById("adhkarFontUp").addEventListener("click", function(){ setBodySize(bodySize + 0.09); });
-document.getElementById("adhkarFontDown").addEventListener("click", function(){ setBodySize(bodySize - 0.09); });
 document.getElementById("settingsFontUp").addEventListener("click", function(){ setBodySize(bodySize + 0.09); });
 document.getElementById("settingsFontDown").addEventListener("click", function(){ setBodySize(bodySize - 0.09); });
 
@@ -24563,7 +24338,6 @@ function renderAdhkar(resetDeck){
     Math.round(doneCards / items.length * 100) + "%";
   if (typeof renderAdhkarReadAll === "function")
     renderAdhkarReadAll(doneCards, items.length, period);
-  paintAdhkarNotRead();
   applyAdhkarDeck();
 }
 document.getElementById("adhkarEntry").addEventListener("click", function(){
