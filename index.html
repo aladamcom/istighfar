@@ -14775,10 +14775,11 @@ try {
   .font-card .font-ctl button{min-width:34px;padding-inline:6px}
   .font-card .font-ctl .font-value{min-width:36px}
   .undo-wird-btn{
-    display:block;width:min(330px,100%);min-height:42px;
-    margin:9px auto 0;padding:7px 18px;border-radius:999px;
-    border:1.5px solid var(--green);background:transparent;
-    color:var(--green-deep);font:inherit;font-size:.92rem;
+    display:block;width:min(340px,100%);min-height:46px;
+    margin:9px auto 0;padding:8px 18px;border-radius:999px;
+    border:2px solid var(--green);background:var(--tint);
+    box-shadow:0 8px 22px rgba(11,90,67,.18);
+    color:var(--green-deep);font:inherit;font-size:.95rem;
     font-weight:900;line-height:1.6;cursor:pointer;
     touch-action:manipulation;
     -webkit-tap-highlight-color:transparent;
@@ -14792,11 +14793,16 @@ try {
      بترتيب صريح بورقة البطاقات المرنة حتى لا يصعد فوق
      العنوان: العنوان 1، الدوائر 2، الشريط 3، وهو بعده
      بنفس الدرجة وبترتيب موضعه، والبطاقة 4 */
+  /* 1.1.1: زر التراجع واضح بالأعلى ولاصق به في القائمة
+     الكاملة فلا يضيع فوق عند آخر الورد، وفي البطاقات
+     داخل شاشتها الثابتة تحت شريط الأدوات مباشرة */
   .undo-wird-btn.undo-top{
-    margin:8px auto 4px;flex:none;position:relative;z-index:5;
+    margin:8px auto 6px;flex:none;position:sticky;
+    top:calc(8px + env(safe-area-inset-top,0px));z-index:40;
     pointer-events:auto;
   }
-  #view-day.deck-cards #undoWirdBtnTop{order:3}
+  #view-day.deck-cards #undoWirdBtnTop{order:3;position:relative;top:auto}
+  #view-adhkar.deck-cards #undoAdhkarBtnTop{position:relative;top:auto}
   .wird-reminder{
     display:flex;align-items:center;gap:9px;min-width:0;
     margin:0 0 9px;padding:8px 12px;border-radius:14px;
@@ -16594,9 +16600,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.1.0 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.1.1 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.1.0</bdi>
+          نسخة الصفحة <bdi>1.1.1</bdi>
         </p>
       </div>
     </div>
@@ -17622,7 +17628,12 @@ var readStateUpdatedAt = (function(){
   });
   return clean;
 })();
-function touchReadState(day){ readStateUpdatedAt[day] = Date.now(); }
+function touchReadState(day){
+  /* وقت متزايد دائماً: تراجعٌ في نفس الميلي ثانية بعد
+     الإكمال يبقى أحدث منه عند دمج المزامنة */
+  readStateUpdatedAt[day] =
+    Math.max(Date.now(), (readStateUpdatedAt[day] || 0) + 1);
+}
 /* 1.0.8: علامة تراجع مؤرّخة لكل تاريخ ورد (مفتاح القراءة
    نفسه): التراجع عن الإكمال يثبت بعد تحديث الصفحة
    والمزامنة، فلا تعيده السحابة مكتملاً بدمج الأكبر أو
@@ -17638,7 +17649,12 @@ var wirdUndoAt = (function(){
   return clean;
 })();
 function markWirdUndo(){
-  wirdUndoAt[readingDateKey(new Date())] = Date.now();
+  var key = readingDateKey(new Date());
+  wirdUndoAt[key] = Math.max(Date.now(),
+    (wirdUndoAt[key] || 0) + 1,
+    ((typeof readStateUpdatedAt !== "undefined" &&
+      typeof todayDayKey === "function" &&
+      readStateUpdatedAt[todayDayKey()]) || 0) + 1);
 }
 var readState = (function(){
   var saved = storedObject("readState");
@@ -17743,9 +17759,16 @@ function updateComplete(){
     document.getElementById("readAllBtn").disabled = allRead;
     document.getElementById("readAllLabel").textContent =
       allRead ? "أتممته" : "قرأته كله";
-    var undoShow = allRead && currentDay === todayDayKey();
+    /* 1.1.1: التراجع ظاهر من أول فقرة مقروءة، لا عند
+       إكمال الورد كله وحده — بالبطاقات تنتقل البطاقة
+       للتالية فوراً فكان الزر لا يظهر أبداً أثناء القراءة */
     var undoTop = document.getElementById("undoWirdBtnTop");
-    if (undoTop) undoTop.hidden = !undoShow;
+    if (undoTop){
+      undoTop.hidden = !(read > 0 && currentDay === todayDayKey());
+      undoTop.textContent = allRead
+        ? "تراجع عن إكمال ورد اليوم"
+        : "تراجع عن آخر فقرة مقروءة";
+    }
     document.getElementById("readAllText").innerHTML = allRead
       ? "بارك الله فيك، أتممت ورد يوم " + DAY_NAMES[currentDay] +
         "<small>تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، " +
@@ -19588,9 +19611,19 @@ function refreshCompletionSurfaces(){
 }
 function undoWirdCompletion(){
   var key = todayDayKey();
-  if (currentDay !== key || !readState[key] ||
-      !readState[key].every(Boolean)) return;
-  readState[key][readState[key].length - 1] = false;
+  if (currentDay !== key || !readState[key]) return;
+  var target = -1;
+  for (var i = readState[key].length - 1; i >= 0; i--)
+    if (readState[key][i]){ target = i; break; }
+  if (target === -1) return;
+  var wasComplete = readState[key].every(Boolean);
+  /* لا انتقال مجدول ولا عدّ تلقائي يعيدان ما تراجع عنه */
+  if (typeof deckAdvanceTimers !== "undefined")
+    clearTimeout(deckAdvanceTimers.wird);
+  if (typeof stopDeckAuto === "function") stopDeckAuto();
+  if (typeof completionOpen !== "undefined" && completionOpen &&
+      typeof closeCompletionUI === "function") closeCompletionUI();
+  readState[key][target] = false;
   readStateDates[key] = readingDateKey(new Date());
   touchReadState(key);
   markWirdUndo();
@@ -19598,15 +19631,26 @@ function undoWirdCompletion(){
   saveDeviceState();
   requestImmediateParticipantSync();
   renderDay(key);
+  if (typeof readMode !== "undefined" && readMode === "cards"){
+    /* البطاقة المتراجع عنها نفسها أمام القارئ */
+    wirdDeckIndex = target;
+    applyWirdDeck();
+    ensureDeckVisible("grid");
+  }
   refreshCompletionSurfaces();
-  showToast("رجع ورد اليوم غير مكتمل");
+  showToast(wasComplete
+    ? "رجع ورد اليوم غير مكتمل"
+    : "رجعت آخر فقرة غير مقروءة");
 }
 var undoWirdBtnTop = document.getElementById("undoWirdBtnTop");
 if (undoWirdBtnTop)
   undoWirdBtnTop.addEventListener("click", undoWirdCompletion);
-/* زر تراجع اللطيف بالأعلى: بالبطاقات عن الذكر الحالي
-   إن اكتمل، وبالقائمة الكاملة عن إكمال الورد كله
-   (يرجع آخر ذكر صفراً) — واحد بلا تكرار تحت */
+/* زر تراجع اللطيف بالأعلى: ظاهر من أول ذكر مكتمل
+   بالبطاقات والقائمة الكاملة معاً (1.1.1: كان لا يظهر
+   إلا بإكمال الورد كله، وبالبطاقات تنتقل البطاقة
+   للتالية فوراً فلا يراه القارئ). بالبطاقات عن الذكر
+   الحالي إن اكتمل وإلا عن آخر ذكر مكتمل، وبالقائمة
+   عن آخر ذكر مكتمل — واحد بلا تكرار تحت */
 function updateAdhkarUndoTop(){
   var btn = document.getElementById("undoAdhkarBtnTop");
   if (!btn || typeof adhkarItems !== "function" ||
@@ -19614,39 +19658,74 @@ function updateAdhkarUndoTop(){
   var period = adhkarViewPeriod;
   var items = adhkarItems(period);
   var counts = adhkarState(period);
-  var done = 0;
-  items.forEach(function(entry){
-    if ((counts[entry.index] || 0) >= entry.item.repeat) done++;
+  var done = 0, lastDone = -1;
+  items.forEach(function(entry, pos){
+    if ((counts[entry.index] || 0) >= entry.item.repeat){
+      done++; lastDone = pos;
+    }
   });
+  if (!items.length || lastDone === -1){
+    btn.hidden = true;
+    return;
+  }
+  var allDone = done === items.length;
+  var target = lastDone, label = "تراجع عن آخر ذكر مكتمل";
   if (typeof readMode !== "undefined" && readMode === "cards"){
     var pos = Math.max(0, Math.min(items.length - 1,
       adhkarDeckIndex));
     var entry = items[pos];
-    var complete = !!entry &&
-      (counts[entry.index] || 0) >= entry.item.repeat;
-    btn.hidden = !complete;
-    btn.dataset.pos = String(pos);
-    btn.textContent = "تراجع عن إكمال هذا الذكر";
-  } else {
-    btn.hidden = !(items.length && done === items.length);
-    btn.dataset.pos = String(items.length - 1);
-    btn.textContent = "تراجع عن إكمال الورد اللطيف";
+    if (entry && (counts[entry.index] || 0) >= entry.item.repeat){
+      target = pos;
+      label = "تراجع عن إكمال هذا الذكر";
+    }
   }
+  if (allDone) label = "تراجع عن إكمال الورد اللطيف";
+  btn.hidden = false;
+  btn.dataset.pos = String(target);
+  btn.textContent = label;
 }
 var undoAdhkarBtnTop = document.getElementById("undoAdhkarBtnTop");
 if (undoAdhkarBtnTop)
   undoAdhkarBtnTop.addEventListener("click", function(){
-    /* نفس إعادة البدء التي بزر القائمة: عدّ الذكر يرجع
-       صفراً ويُحفظ بوقته ويُزامَن فوراً فلا تعيده
-       السحابة مكتملاً */
+    var period = adhkarViewPeriod;
+    var items = adhkarItems(period);
     var pos = Math.floor(Number(this.dataset.pos));
-    if (!isFinite(pos)) pos = adhkarDeckIndex;
-    if (countAdhkarCard(pos, 420, {fromButton: true}))
-      showToast(readMode === "cards"
-        ? "رجع هذا الذكر غير مكتمل"
-        : "رجع الورد اللطيف غير مكتمل");
+    if (!isFinite(pos) || !items[pos]) pos = adhkarDeckIndex;
+    var entry = items[pos];
+    if (!entry) return;
+    var counts = adhkarState(period);
+    if ((counts[entry.index] || 0) < entry.item.repeat){
+      /* تغيّر العدّ بعد رسم الزر: أعد حساب الهدف */
+      updateAdhkarUndoTop();
+      pos = Math.floor(Number(this.dataset.pos));
+      entry = items[pos];
+      if (!entry) return;
+      counts = adhkarState(period);
+      if ((counts[entry.index] || 0) < entry.item.repeat) return;
+    }
+    var wasComplete = adhkarDoneCount(period).done === items.length;
+    if (typeof deckAdvanceTimers !== "undefined")
+      clearTimeout(deckAdvanceTimers.adhkar);
+    if (typeof stopDeckAuto === "function") stopDeckAuto();
+    if (typeof completionOpen !== "undefined" && completionOpen &&
+        typeof closeCompletionUI === "function") closeCompletionUI();
+    counts[entry.index] = 0;
+    /* يُحفظ بوقت متزايد ويُزامَن فوراً فلا تعيده
+       السحابة مكتملاً بدمج الأكبر، والعدد وإشارة
+       الإكمال ينقصان فوراً بكل مكان */
+    saveAdhkarState(period, counts);
+    if (typeof readMode !== "undefined" && readMode === "cards")
+      adhkarDeckIndex = pos;
+    renderAdhkar();
+    renderAdhkarEntry();
+    if (typeof readMode !== "undefined" && readMode === "cards")
+      ensureDeckVisible("adhkarList");
+    requestImmediateParticipantSync();
+    refreshCompletionSurfaces();
+    showToast(wasComplete
+      ? "رجع الورد اللطيف غير مكتمل"
+      : "رجع هذا الذكر غير مكتمل");
   });
-
 /* نصوص الورد للمشاركة حرفياً كما سلّمها احمد في
    wird-texts/{saturday..friday}.txt، برابط الموقع بآخرها،
    مضمّنة كما هي دون تغيير حرف */
@@ -23217,9 +23296,11 @@ function recordWirdHistory(dayName){
   var total = WIRDS[dayName].length;
   var read = (readState[dayName] || []).filter(Boolean).length;
   var dateKey = readingDateKey(new Date());
+  var prevEntry = wirdHistory[dateKey + "|" + dayName];
   wirdHistory[dateKey + "|" + dayName] =
     {read: read, total: total, done: read === total,
-     updatedAt: Date.now()};
+     updatedAt: Math.max(Date.now(),
+       ((prevEntry && prevEntry.updatedAt) || 0) + 1)};
   /* إكمال جديد بعد تراجع يلغي علامته */
   if (read === total) delete wirdUndoAt[dateKey];
   var anyDone = Object.keys(wirdHistory).some(function(key){
@@ -24075,8 +24156,10 @@ function saveAdhkarState(period, counts){
   var saved = storedObject("wirdLatif");
   /* وقت آخر تغيير: التراجع عن إكمال ذكر أحدث من إكماله،
      فدمج المزامنة يأخذ الأحدث ولا يعيده بالأكبر */
+  var prevAt = (saved[period] &&
+    Math.floor(Number(saved[period].updatedAt))) || 0;
   saved[period] = {date: adhkarDateKey(period), counts: counts,
-    updatedAt: Date.now()};
+    updatedAt: Math.max(Date.now(), prevAt + 1)};
   deviceState.wirdLatif = saved;
   var complete = adhkarItems(period).every(function(entry){
     return (counts[entry.index] || 0) >= entry.item.repeat;
