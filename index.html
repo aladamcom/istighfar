@@ -15346,7 +15346,15 @@ try {
     background:rgba(255,255,255,.12);color:#fff8e8;
   }
   .completion-again[disabled]{opacity:.55;pointer-events:none}
-  body.repainting main{transform:translateZ(0)}
+  /* 1.2.4: إعادة رسم بلا طبقة GPU جديدة (translateZ كانت
+     تترك شاشة سوداء عند بعض أندرويد)؛ يُطفأ ضباب الخلفية
+     لحظة إعادة الرسم فتُرسم الصفحة من جديد */
+  body.repainting *,body.repainting *::before,body.repainting *::after{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    animation-play-state:paused!important;
+  }
+  html,body{background:var(--page-bg)}
+  html[data-theme="dark"],html[data-theme="dark"] body{background:#0c1410}
 
 </style>
 </head>
@@ -16640,9 +16648,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.3 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.4 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.2.3</bdi>
+          نسخة الصفحة <bdi>1.2.4</bdi>
         </p>
       </div>
     </div>
@@ -17866,6 +17874,12 @@ function updateComplete(){
 var completionOpen = false;
 var completionHistory = false;
 var completionContext = null;
+var completionTimer = null;
+var completionShownAt = 0;
+function cancelCompletionSchedule(){
+  clearTimeout(completionTimer);
+  completionTimer = null;
+}
 function completionNextFor(kind){
   if (kind === "wird" && typeof adhkarDoneCount === "function" &&
       typeof adhkarPeriodNow === "function"){
@@ -17910,6 +17924,8 @@ function completionNextFor(kind){
   };
 }
 function closeCompletionUI(clearHistoryState){
+  cancelCompletionSchedule();
+  clearTimeout(showCompletion.againTimer);
   var screen = document.getElementById("completionScreen");
   if (screen) screen.hidden = true;
   completionOpen = false;
@@ -17991,15 +18007,20 @@ function showCompletion(context){
     second.button + " " + second.title);
   screen.hidden = false;
   screen.scrollTop = 0;
-  /* 1.2.3: «اقرأه مرة أخرى» فوق وبعيد عن ضغطة العدّ،
-     ويتأخر تفعيله لحظة حتى لا تلتقطه كبسة زائدة */
+  completionShownAt = Date.now();
+  /* 1.2.4: «اقرأه مرة أخرى» فوق بعيداً عن مكان ضغطة
+     العدّ تحت، ومقفول 1.6 ثانية كاملة حتى لا تلتقطه
+     كبسة زائدة من إتمام آخر بطاقة؛ والحارس نفسه داخل
+     معالج الكبسة فلا يكفي تجاوز الزر المعطّل */
   var againBtn = document.getElementById("completionAgain");
   if (againBtn){
     againBtn.disabled = true;
+    againBtn.setAttribute("aria-disabled", "true");
     clearTimeout(showCompletion.againTimer);
     showCompletion.againTimer = setTimeout(function(){
       againBtn.disabled = false;
-    }, 900);
+      againBtn.removeAttribute("aria-disabled");
+    }, 1600);
   }
   completionOpen = true;
   document.body.classList.add("sheet-open");
@@ -18011,8 +18032,12 @@ function showCompletion(context){
   document.getElementById("completionStart").focus();
 }
 function scheduleCompletion(context, delay){
-  setTimeout(function(){
-    if (context.opening && readMode !== "cards") return;
+  /* 1.2.4: شاشة «أتممت» لحظة الإتمام وحدها؛ الدخول
+     على ورد مكتمل يعرض الورد نفسه لا الشاشة */
+  if (context.opening) return;
+  cancelCompletionSchedule();
+  completionTimer = setTimeout(function(){
+    completionTimer = null;
     if (context.kind === "wird"){
       if (currentView !== "day" || currentDay !== context.day) return;
       if (!(readState[context.day] || []).every(Boolean)) return;
@@ -18028,6 +18053,7 @@ document.getElementById("completionStart")
   .addEventListener("click", function(){
     var context = completionContext;
     if (!context) return;
+    if (Date.now() - completionShownAt < 500) return;
     closeCompletionUI(true);
     if (context.nextType === "adhkar") pushView("adhkar");
     else if (context.nextType === "wird" &&
@@ -18038,6 +18064,7 @@ document.getElementById("completionSecondStart")
   .addEventListener("click", function(){
     var context = completionContext;
     if (!context) return;
+    if (Date.now() - completionShownAt < 500) return;
     closeCompletionUI(true);
     pushView(context.secondType === "stats" ? "stats" : "tasbih");
   });
@@ -18045,15 +18072,22 @@ document.getElementById("completionClose")
   .addEventListener("click", function(){ closeCompletion(); });
 document.getElementById("completionReturn")
   .addEventListener("click", function(){
-    var context = completionContext;
-    if (!context) return;
-    closeCompletionUI(true);
-    pushView("home");
+    if (!completionContext) return;
+    if (Date.now() - completionShownAt < 500) return;
+    completionContext = null;
+    closeCompletionUI(false);
+    /* 1.2.4: الرئيسية تحلّ محل خطوة «أتممت» في السجل
+       نفسه، فلا يرجع زر الهاتف ولا أي كبسة لشاشة
+       الإتمام بعدها */
+    showView("home");
+    try { history.replaceState({view: "home", day: null}, ""); }
+    catch(e){}
   });
 document.getElementById("completionAgain")
   .addEventListener("click", function(){
     var context = completionContext;
     if (!context) return;
+    if (Date.now() - completionShownAt < 1600) return;
     closeCompletionUI(true);
     /* 1.2.0: «اقرأه مرة أخرى» بالأسفل يصفّر الورد من
        أوله كأنه ما قرأه، لا يرجع لأول بطاقة بس */
@@ -18566,15 +18600,10 @@ function countAdhkarCard(pos, delay, opts){
       adhkarDeckGo(pos + 1, 1, !!opts.auto);
       ensureDeckVisible("adhkarList");
     } else {
-      /* آخر بطاقة في إعادة قراءة ورد مكتمل: شاشة الإتمام
-         نفسها، لا رسالة صغيرة (طلب احمد 2026-12-27) */
+      /* 1.2.4: آخر بطاقة في إعادة قراءة ورد مكتمل تبقى
+         على البطاقة؛ شاشة «أتممت» لحظة الإتمام وحدها */
       stopDeckAuto();
-      showCompletion({
-        kind: "adhkar", period: period, total: items.length,
-        repeats: items.reduce(function(sum, e){
-          return sum + e.item.repeat;
-        }, 0), reread: true
-      });
+      applyAdhkarDeck();
     }
     return false;
   }
@@ -18670,11 +18699,10 @@ function deckTapCount(kind, opts){
     wirdDeckGo(i + 1, 1, !!opts.auto);
     ensureDeckVisible("grid");
   } else {
-    /* آخر بطاقة في إعادة قراءة ورد مكتمل: شاشة الإتمام
-       نفسها، لا رسالة صغيرة (طلب احمد 2026-12-27) */
+    /* 1.2.4: آخر بطاقة في إعادة قراءة ورد مكتمل تبقى
+       على البطاقة؛ شاشة «أتممت» لحظة الإتمام وحدها */
     stopDeckAuto();
-    showCompletion({kind: "wird", day: currentDay,
-      total: duas.length, reread: true});
+    applyWirdDeck();
   }
 }
 
@@ -20133,6 +20161,9 @@ var VIEW_SECTION = {
 
 function showView(view, opts){
   opts = opts || {};
+  if (view !== "day" && view !== "adhkar" &&
+      typeof cancelCompletionSchedule === "function")
+    cancelCompletionSchedule();
   if (typeof completionOpen !== "undefined" && completionOpen)
     closeCompletionUI(true);
   if (typeof fabOpen !== "undefined" && fabOpen){ closeFabUI(); fabHistory = false; }
@@ -20174,29 +20205,8 @@ function showView(view, opts){
     var deckList = view === "day" ? "grid" : "adhkarList";
     requestAnimationFrame(function(){ ensureDeckVisible(deckList); });
   }
-  /* 1.2.2: فتح ورد مكتمل أصلاً بوضع البطاقات يعرض شاشة
-     «أتممت» (منها «اقرأه مرة أخرى» يصفّر من أوله)، لا
-     بطاقة أخيرة صامتة. الفتح الطازج وحده، فالرجوع بزر
-     الهاتف بعد إغلاقها لا يعيدها بحلقة */
-  if (opts.openCompletion && typeof readMode !== "undefined" &&
-      readMode === "cards" &&
-      typeof scheduleCompletion === "function"){
-    if (view === "day" && WIRDS[currentDay] &&
-        (readState[currentDay] || []).length ===
-          WIRDS[currentDay].length &&
-        (readState[currentDay] || []).every(Boolean))
-      scheduleCompletion({kind: "wird", day: currentDay,
-        total: WIRDS[currentDay].length, opening: true}, 350);
-    else if (view === "adhkar" &&
-        typeof adhkarDoneCount === "function"){
-      var latifProgress = adhkarDoneCount(adhkarViewPeriod);
-      if (latifProgress.total > 0 &&
-          latifProgress.done === latifProgress.total)
-        scheduleCompletion({kind: "adhkar",
-          period: adhkarViewPeriod, total: latifProgress.total,
-          opening: true}, 350);
-    }
-  }
+  /* 1.2.4: الدخول على ورد مكتمل يعرض الورد نفسه
+     ليشيّك ويقرأ؛ شاشة «أتممت» لحظة الإتمام وحدها */
   if (typeof updateScrollCue === "function") updateScrollCue();
 }
 
@@ -20221,7 +20231,7 @@ function openSection(section){
 }
 
 function openDay(key){
-  pushView("day", {day: key, openCompletion: true});
+  pushView("day", {day: key});
 }
 
 function goBackOneStep(){
@@ -23969,7 +23979,7 @@ function renderStats(){
       setTimeout(function(){ ensureDeckVisible("grid"); }, 60);
     }
   });
-  bindStatCard("s2LatifCard", function(){ pushView("adhkar", {openCompletion: true}); });
+  bindStatCard("s2LatifCard", function(){ pushView("adhkar"); });
   bindStatCard("s2TasbihCard", function(){ pushView("tasbih"); });
   bindStatCard("s2CustomCard", function(){
     pushView("tasbih");
@@ -24499,7 +24509,7 @@ function renderAdhkar(resetDeck){
   applyAdhkarDeck();
 }
 document.getElementById("adhkarEntry").addEventListener("click", function(){
-  pushView("adhkar", {openCompletion: true});
+  pushView("adhkar");
 });
 document.getElementById("adhkarMorningBtn")
   .addEventListener("click", function(){
@@ -32718,34 +32728,60 @@ renderSheikhPage();
 
 </script>
 <script>
-/* 1.2.3: الشاشة السوداء عند الرجوع من تطبيق ثاني — عند
-   العودة للصفحة تُفرض إعادة رسم نظيفة، وأي قفل تمرير
-   باقٍ من لوحة أُغلقت أثناء الغياب يُرفع، فلا تبقى
-   الصفحة سوداء أو مقفلة */
+/* 1.2.4: الشاشة السوداء عند الرجوع من تطبيق ثاني —
+   إعادة رسم أقوى من 1.2.3: تُرفع أقفال التمرير العالقة،
+   يُطفأ ضباب الخلفية لحظة، تُفرض خلفية الثيم على html
+   وbody، ويُجبر المتصفح على إعادة التخطيط والرسم على
+   دفعات (فوراً وبعد 120 و400ms) لأن كبسة الرجوع الأولى
+   قد تسبق استيقاظ طبقة الرسم في أندرويد. بلا translateZ
+   وبلا تغيير مكان القارئ أو تمريره */
 (function(){
-  var repaintTimer = null;
+  var timers = [];
+  function clearTimers(){
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+  function forcePaint(){
+    if (document.hidden || !document.body) return;
+    var openSheet = document.querySelector(
+      ".completion-screen:not([hidden])," +
+      ".dhikr-sheet:not([hidden])," +
+      ".share-sheet:not([hidden])," +
+      ".wird-share-menu:not([hidden])");
+    if (!openSheet) document.body.classList.remove("sheet-open");
+    var dark = document.documentElement
+      .getAttribute("data-theme") === "dark";
+    var bg = dark ? "#0c1410" : "";
+    document.documentElement.style.background = bg;
+    document.body.style.background = bg;
+    document.body.classList.add("repainting");
+    void document.documentElement.offsetHeight;
+    void document.body.offsetHeight;
+    var main = document.querySelector("main");
+    if (main) void main.offsetHeight;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        document.body.classList.remove("repainting");
+        void document.body.offsetHeight;
+      });
+    });
+    /* إن لم يصل إطار الرسم (طبقة نائمة) لا يبقى الضباب
+       مطفأً ولا الخلفية مفروضة */
+    setTimeout(function(){
+      if (document.body)
+        document.body.classList.remove("repainting");
+    }, 600);
+  }
   function repaintPage(){
     if (document.hidden) return;
-    clearTimeout(repaintTimer);
-    repaintTimer = setTimeout(function(){
-      if (document.hidden) return;
-      var openSheet = document.querySelector(
-        ".completion-screen:not([hidden])," +
-        ".dhikr-sheet:not([hidden])," +
-        ".share-sheet:not([hidden])");
-      if (!openSheet) document.body.classList.remove("sheet-open");
-      document.body.classList.add("repainting");
-      void document.body.offsetHeight;
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){
-          document.body.classList.remove("repainting");
-          void document.body.offsetHeight;
-        });
-      });
-    }, 60);
+    clearTimers();
+    [0, 120, 400].forEach(function(delay){
+      timers.push(setTimeout(forcePaint, delay));
+    });
   }
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden) repaintPage();
+    else clearTimers();
   });
   window.addEventListener("pageshow", repaintPage);
   window.addEventListener("focus", repaintPage);
