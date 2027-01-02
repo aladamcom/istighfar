@@ -1287,6 +1287,28 @@ try {
   html[data-theme="dark"] .reading-text{color:#a9e6c4}
   html[data-theme="dark"] .reading-track{background:#26382e}
   html[data-theme="dark"] .reading-resume{background:#0e6b4f}
+  /* 1.1.4: «لم أقرأه» زر خفيف ولطيف يظهر بس إذا في قراءة
+     محسوبة اليوم، بالبطاقة والقائمة، فيصفّرها كلها */
+  .not-read-row{
+    display:flex;justify-content:center;flex:none;
+    max-width:720px;margin:2px auto 0;width:100%;
+    box-sizing:border-box;
+  }
+  .not-read-row[hidden]{display:none!important}
+  .not-read-btn{
+    min-height:36px;padding:4px 18px;border-radius:999px;
+    border:1.5px solid #d9c48a;background:rgba(253,250,241,.72);
+    color:#8a6414;font:inherit;font-size:.88rem;font-weight:800;
+    line-height:1.6;cursor:pointer;touch-action:manipulation;
+    -webkit-tap-highlight-color:rgba(193,154,75,.22);
+  }
+  .not-read-btn:hover,.not-read-btn:active{background:#f7efdb}
+  .not-read-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  #view-day.deck-cards .not-read-row{order:4;margin-top:0}
+  html[data-theme="dark"] .not-read-btn{
+    background:#1d2a1c;border-color:#5c4a1e;color:#e8c97a;
+  }
+  html[data-theme="dark"] .not-read-btn:active{background:#2a2110}
 
   .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:19px}
   @media (min-width:880px){.grid{grid-template-columns:1fr 1fr;gap:24px}}
@@ -15765,6 +15787,10 @@ try {
     </div>
     <span class="deck-track" aria-hidden="true"><i id="wirdDeckFill"></i></span>
   </div>
+  <div class="not-read-row" id="wirdNotReadRow" hidden>
+    <button type="button" class="not-read-btn" id="wirdNotReadBtn"
+      aria-label="لم أقرأه — تصفير قراءة ورد اليوم">لم أقرأه</button>
+  </div>
 <section class="hadith" aria-label="حديث في فضل الاستغفار">
     <p>قالَ رَسُولُ اللَّهِ صلى الله عليه وسلم منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ
       <span class="src">رواه أبو داود</span>
@@ -16243,6 +16269,10 @@ try {
           </div>
           <span class="deck-track" aria-hidden="true"><i id="adhkarDeckFill"></i></span>
         </div>
+      <div class="not-read-row" id="adhkarNotReadRow" hidden>
+        <button type="button" class="not-read-btn" id="adhkarNotReadBtn"
+          aria-label="لم أقرأه — تصفير قراءة الورد اللطيف اليوم">لم أقرأه</button>
+      </div>
       <div class="adhkar-progress" id="adhkarProgress" hidden>
         <span id="adhkarProgressText"></span>
         <span class="reading-track" aria-hidden="true"><i class="reading-fill" id="adhkarProgressFill"></i></span>
@@ -16555,9 +16585,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.1.3 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.1.4 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.1.3</bdi>
+          نسخة الصفحة <bdi>1.1.4</bdi>
         </p>
       </div>
     </div>
@@ -17315,7 +17345,8 @@ delete deviceState.hijriOffset;
    وهو زائر يبقى له وحده ولا ينتقل لأي حساب */
 var ACCOUNT_GUEST_OWNER = "guest";
 var ACCOUNT_STATE_KEYS = ["readState", "readStateDates",
-  "readStateUpdatedAt", "wirdUndoAt",
+  "readStateUpdatedAt", "wirdUndoAt", "wirdResetAt",
+  "latifResetAt",
   "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
   "latifEveningDates", "tasbihState", "wirdLatif",
   "deckBookmarks", "cloudSettings", "cloudRestoreNotice",
@@ -17367,7 +17398,8 @@ var activeAccountOwner =
 /* إحصائيات وتقدّم نسخة الزائر؛ إعدادات الشكل والصلاة
    ليست إحصائية فلا تُمسّ بالتصفير */
 var GUEST_STAT_KEYS = ["readState", "readStateDates",
-  "readStateUpdatedAt", "wirdUndoAt",
+  "readStateUpdatedAt", "wirdUndoAt", "wirdResetAt",
+  "latifResetAt",
   "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
   "latifEveningDates", "tasbihState", "wirdLatif",
   "deckBookmarks", "cloudSettings", "cloudRestoreNotice",
@@ -17465,6 +17497,10 @@ function saveDeviceState(skipGlobalCapture){
         snapshot.readStateUpdatedAt = readStateUpdatedAt;
       if (typeof wirdUndoAt !== "undefined" && wirdUndoAt)
         snapshot.wirdUndoAt = wirdUndoAt;
+      if (typeof wirdResetAt !== "undefined" && wirdResetAt)
+        snapshot.wirdResetAt = wirdResetAt;
+      if (typeof latifResetAt !== "undefined" && latifResetAt)
+        snapshot.latifResetAt = latifResetAt;
       if (typeof wirdHistory !== "undefined" && wirdHistory)
         snapshot.wirdHistory = wirdHistory;
       if (typeof dailyWirdDoneDates !== "undefined")
@@ -17611,6 +17647,70 @@ function markWirdUndo(){
       typeof todayDayKey === "function" &&
       readStateUpdatedAt[todayDayKey()]) || 0) + 1);
 }
+/* 1.1.4: «لم أقرأه» تصفير صريح مؤرّخ لقراءة اليوم كلها،
+   لا تراجع فقرة واحدة: علامته تُحفظ على الجهاز وتُزامَن،
+   فلا تعيد السحابة أعداداً قديمة (9 اليومي و39 اللطيف)
+   فوق صفره، وقراءة حقيقية بعده بوقت أحدث تبقى كما هي */
+function cleanResetAtMap(name, latif){
+  var saved = storedObject(name);
+  var clean = {};
+  Object.keys(saved).forEach(function(key){
+    var ms = Math.floor(Number(saved[key]));
+    var ok = latif
+      ? /^\d{4}-\d{1,2}-\d{1,2}\|(morning|evening)$/.test(key)
+      : /^\d{4}-\d{1,2}-\d{1,2}$/.test(key);
+    if (ok && isFinite(ms) && ms > 0) clean[key] = ms;
+  });
+  return clean;
+}
+var wirdResetAt = cleanResetAtMap("wirdResetAt", false);
+var latifResetAt = cleanResetAtMap("latifResetAt", true);
+function dateKeyStartMs(key){
+  var parts = String(key || "").split("-");
+  if (parts.length !== 3) return 0;
+  var d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+  return isNaN(d.getTime()) ? 0 : d.getTime();
+}
+function todayWeekdayKey(){
+  return ["sunday","monday","tuesday","wednesday","thursday",
+    "friday","saturday"][new Date().getDay()];
+}
+function paintWirdNotRead(){
+  var row = document.getElementById("wirdNotReadRow");
+  if (!row) return;
+  var read = (typeof currentDay !== "undefined" &&
+    currentDay === todayWeekdayKey())
+    ? (readState[currentDay] || []).filter(Boolean).length : 0;
+  /* الرقم الشبح قد يكون بالسجل وحده والعلامات صفراً،
+     فيظهر الزر على أكبرهما ليقدر يصفّره */
+  if (read <= 0 && typeof currentDay !== "undefined" &&
+      currentDay === todayWeekdayKey() &&
+      typeof wirdProgressToday === "function" &&
+      typeof wirdHistory !== "undefined" && wirdHistory)
+    read = wirdProgressToday().read;
+  row.hidden = read <= 0;
+}
+function paintAdhkarNotRead(){
+  var row = document.getElementById("adhkarNotReadRow");
+  if (!row) return;
+  var done = 0;
+  if (typeof adhkarDoneCount === "function" &&
+      typeof adhkarViewPeriod !== "undefined" && adhkarViewPeriod)
+    done = adhkarDoneCount(adhkarViewPeriod).done;
+  /* عدّ ذكر لم يكتمل بعد قراءة محسوبة أيضاً، فيظهر الزر */
+  if (done <= 0 && typeof adhkarState === "function" &&
+      typeof adhkarViewPeriod !== "undefined" && adhkarViewPeriod){
+    var counts = adhkarState(adhkarViewPeriod);
+    done = Object.keys(counts).reduce(function(sum, k){
+      return sum + (counts[k] || 0);
+    }, 0);
+  }
+  row.hidden = done <= 0;
+}
+function paintNotReadButtons(){
+  paintWirdNotRead();
+  paintAdhkarNotRead();
+}
 var readState = (function(){
   var saved = storedObject("readState");
   var savedDates = storedObject("readStateDates");
@@ -17630,6 +17730,20 @@ var readState = (function(){
     if (day === ["sunday","monday","tuesday","wednesday",
         "thursday","friday","saturday"][today.getDay()] &&
         ageDays !== 0) return;
+    var updatedMs = readStateUpdatedAt[day] || 0;
+    var resetMs = wirdResetAt[savedDates[day]] || 0;
+    if (resetMs && resetMs >= updatedMs){
+      clean[day] = WIRDS[day].map(function(){ return false; });
+      readStateDates[day] = savedDates[day];
+      readStateUpdatedAt[day] = resetMs;
+      return;
+    }
+    /* 1.1.4: علامات بتاريخ اليوم لكن وقت تغييرها قبل
+       منتصف ليله (أو بلا وقت) بقايا قديمة لا قراءة اليوم،
+       فاليوم يبدأ من صفر ولا يقول «قرأته» وهو ما قرأ */
+    if (day === ["sunday","monday","tuesday","wednesday",
+        "thursday","friday","saturday"][today.getDay()] &&
+        updatedMs < today.getTime()) return;
     clean[day] = WIRDS[day].map(function(_, i){ return marks[i] === true; });
     readStateDates[day] = savedDates[day];
   });
@@ -17731,6 +17845,7 @@ function updateComplete(){
   /* Part read, part remaining: a gentle notice that the wird is not
      complete yet, however many are left — even one */
   if (window.__refreshHeaderBell) window.__refreshHeaderBell();
+  paintWirdNotRead();
   var incomplete = document.getElementById("incomplete");
   if (incomplete){
     var left = duas.length - read;
@@ -19495,10 +19610,19 @@ function renderDay(key){
   var duas = WIRDS[key];
   /* 1.1.3: فتح ورد اليوم بعلامات من تاريخ قبل اليوم
      (الصفحة مفتوحة من أمس أو قراءة مسبقة) يبدأ من صفر */
-  if (key === todayDayKey() &&
-      readStateDates[key] !== readingDateKey(new Date())){
-    readState[key] = freshReading(duas.length);
-    delete readStateDates[key];
+  if (key === todayDayKey()){
+    var todayKey114 = readingDateKey(new Date());
+    var resetMs114 = wirdResetAt[todayKey114] || 0;
+    var updatedMs114 = readStateUpdatedAt[key] || 0;
+    if (resetMs114 && resetMs114 >= updatedMs114){
+      readState[key] = freshReading(duas.length);
+      readStateDates[key] = todayKey114;
+      readStateUpdatedAt[key] = resetMs114;
+    } else if (readStateDates[key] !== todayKey114 ||
+        updatedMs114 < dateKeyStartMs(todayKey114)){
+      readState[key] = freshReading(duas.length);
+      delete readStateDates[key];
+    }
   }
   if (!readState[key]) readState[key] = freshReading(duas.length);
   document.getElementById("dayTitle").textContent = "ورد يوم " + DAY_NAMES[key];
@@ -19650,7 +19774,73 @@ function refreshCompletionSurfaces(){
   if (typeof renderDailyIstighfar === "function")
     renderDailyIstighfar();
   if (window.__refreshHeaderBell) window.__refreshHeaderBell();
+  paintNotReadButtons();
 }
+/* 1.1.4: «لم أقرأه» بالوردين وبوضع البطاقة والقائمة:
+   يصفّر قراءة اليوم كلها بعلامة مؤرّخة أحدث من أي عدد
+   قديم، تُحفظ وتُزامَن فوراً فتثبت بعد التحديث والمزامنة */
+function resetTodayWird(){
+  var key = todayWeekdayKey();
+  if (typeof currentDay === "undefined" || currentDay !== key)
+    return;
+  clearTimeout(deckAdvanceTimers.wird);
+  stopDeckAuto();
+  if (typeof completionOpen !== "undefined" && completionOpen &&
+      typeof closeCompletionUI === "function") closeCompletionUI();
+  var dateKey = readingDateKey(new Date());
+  var entry = (typeof wirdHistory !== "undefined" && wirdHistory)
+    ? wirdHistory[dateKey + "|" + key] : null;
+  var stamp = Math.max(Date.now(),
+    (wirdResetAt[dateKey] || 0) + 1,
+    (wirdUndoAt[dateKey] || 0) + 1,
+    (readStateUpdatedAt[key] || 0) + 1,
+    ((entry && entry.updatedAt) || 0) + 1);
+  wirdResetAt[dateKey] = stamp;
+  wirdUndoAt[dateKey] = stamp;
+  readState[key] = freshReading(WIRDS[key].length);
+  readStateDates[key] = dateKey;
+  readStateUpdatedAt[key] = stamp;
+  if (typeof wirdHistory !== "undefined" && wirdHistory)
+    wirdHistory[dateKey + "|" + key] =
+      {read: 0, total: WIRDS[key].length, done: false,
+       updatedAt: stamp};
+  markDoneDate(dailyWirdDoneDates, dateKey, false);
+  wirdDeckIndex = 0;
+  saveDeviceState();
+  requestImmediateParticipantSync();
+  renderDay(key);
+  updateReadingBar();
+  refreshCompletionSurfaces();
+}
+function resetTodayLatif(){
+  var period = adhkarViewPeriod;
+  if (period !== "morning" && period !== "evening") return;
+  clearTimeout(deckAdvanceTimers.adhkar);
+  stopDeckAuto();
+  if (typeof completionOpen !== "undefined" && completionOpen &&
+      typeof closeCompletionUI === "function") closeCompletionUI();
+  var dateKey = adhkarDateKey(period);
+  var saved = storedObject("wirdLatif");
+  var prev = (saved[period] &&
+    Math.floor(Number(saved[period].updatedAt))) || 0;
+  var stamp = Math.max(Date.now(),
+    (latifResetAt[dateKey + "|" + period] || 0) + 1, prev + 1);
+  latifResetAt[dateKey + "|" + period] = stamp;
+  saved[period] = {date: dateKey, counts: {}, updatedAt: stamp};
+  deviceState.wirdLatif = saved;
+  markDoneDate(period === "morning"
+    ? latifMorningDates : latifEveningDates, dateKey, false);
+  adhkarDeckIndex = 0;
+  saveDeviceState();
+  requestImmediateParticipantSync();
+  renderAdhkar(true);
+  renderAdhkarEntry();
+  refreshCompletionSurfaces();
+}
+document.getElementById("wirdNotReadBtn")
+  .addEventListener("click", resetTodayWird);
+document.getElementById("adhkarNotReadBtn")
+  .addEventListener("click", resetTodayLatif);
 /* نصوص الورد للمشاركة حرفياً كما سلّمها احمد في
    wird-texts/{saturday..friday}.txt، برابط الموقع بآخرها،
    مضمّنة كما هي دون تغيير حرف */
@@ -23242,6 +23432,20 @@ function recordWirdHistory(dayName){
    يرجع الورد مكتملاً بعد تحديث الصفحة */
 Object.keys(wirdHistory).forEach(function(key){
   var entry = wirdHistory[key];
+  var resetMs = wirdResetAt[key.split("|")[0]] || 0;
+  if (resetMs && resetMs >= (entry.updatedAt || 0)){
+    entry.read = 0;
+    entry.done = false;
+    entry.updatedAt = resetMs;
+    var resetDay = key.split("|")[1];
+    if (readState[resetDay] &&
+        readStateDates[resetDay] === key.split("|")[0]){
+      readState[resetDay] = freshReading(entry.total);
+      readStateUpdatedAt[resetDay] = resetMs;
+    }
+    markDoneDate(dailyWirdDoneDates, key.split("|")[0], false);
+    return;
+  }
   var undoMs = wirdUndoAt[key.split("|")[0]] || 0;
   if (undoMs && undoMs >= (entry.updatedAt || 0) && entry.done){
     entry.read = Math.max(0, entry.total - 1);
@@ -23276,10 +23480,18 @@ function wirdProgressFor(date){
      إكمال بعد التراجع ولو رجع سجل قديم من السحابة */
   var undoMs = (typeof wirdUndoAt !== "undefined" &&
     wirdUndoAt[dateKey]) || 0;
+  var resetMs = (typeof wirdResetAt !== "undefined" &&
+    wirdResetAt[dateKey]) || 0;
   var entry = wirdHistory[dateKey + "|" + dayName];
   if (entry && isFinite(entry.read)){
     var read = Math.max(0, Math.min(total, Math.floor(entry.read)));
-    if (undoMs && undoMs >= (entry.updatedAt || 0) &&
+    /* 1.1.4: تصفير «لم أقرأه» الأحدث يصفّر، وسجل بتاريخ
+       اليوم ووقته قبل منتصف ليله بقايا قديمة لا قراءة
+       اليوم — فلا 9 من 10 وهو ما قرأ شيئاً */
+    if (resetMs && resetMs >= (entry.updatedAt || 0)) read = 0;
+    else if (dateKey === readingDateKey(new Date()) &&
+        (entry.updatedAt || 0) < dateKeyStartMs(dateKey)) read = 0;
+    else if (undoMs && undoMs >= (entry.updatedAt || 0) &&
         read === total)
       read = Math.max(0, total - 1);
     return {day: dayName, read: read, total: total,
@@ -23292,7 +23504,13 @@ function wirdProgressFor(date){
       ? (readState[dayName] || freshReading(total))
       : freshReading(total);
     var todayRead = marks.filter(Boolean).length;
-    if (undoMs && todayRead === total &&
+    if (resetMs && resetMs >=
+        ((typeof readStateUpdatedAt !== "undefined" &&
+          readStateUpdatedAt[dayName]) || 0)) todayRead = 0;
+    else if (((typeof readStateUpdatedAt !== "undefined" &&
+          readStateUpdatedAt[dayName]) || 0) <
+        dateKeyStartMs(dateKey)) todayRead = 0;
+    else if (undoMs && todayRead === total &&
         undoMs >= ((typeof readStateUpdatedAt !== "undefined" &&
           readStateUpdatedAt[dayName]) || 0))
       todayRead = Math.max(0, total - 1);
@@ -23588,8 +23806,15 @@ function renderStats(){
     var savedPeriod = storedObject("wirdLatif")[branch[0]];
     var liveToday = savedPeriod &&
       savedPeriod.date === adhkarDateKey(branch[0]);
+    var resetMs = latifResetAt[
+      adhkarDateKey(branch[0]) + "|" + branch[0]] || 0;
+    var savedMs = savedPeriod
+      ? Math.floor(Number(savedPeriod.updatedAt)) || 0 : 0;
     var done = (progress.total > 0 && progress.done >= progress.total) ||
-      (!liveToday && branch[2].indexOf(periodIso) !== -1);
+      (!liveToday && savedMs >=
+        dateKeyStartMs(adhkarDateKey(branch[0])) &&
+       !(resetMs && resetMs >= savedMs) &&
+       branch[2].indexOf(periodIso) !== -1);
     latifPct += done ? 50
       : progress.total ? progress.done / progress.total * 50 : 0;
     latifParts.push({label: branch[1], done: done});
@@ -24078,8 +24303,17 @@ function adhkarState(period){
   var mine = (saved[period] && typeof saved[period] === "object")
     ? saved[period] : {};
   var counts = {};
-  if (mine.date === adhkarDateKey(period) && mine.counts &&
-      typeof mine.counts === "object"){
+  var dateKey = adhkarDateKey(period);
+  var updatedMs = Math.floor(Number(mine.updatedAt)) || 0;
+  var resetMs = (typeof latifResetAt !== "undefined" &&
+    latifResetAt[dateKey + "|" + period]) || 0;
+  /* 1.1.4: تصفير «لم أقرأه» الأحدث يصفّر، وعدّ بتاريخ
+     اليوم ووقته قبل بدايته بقايا قديمة لا قراءة اليوم —
+     فلا 39 من 40 وهو ما قرأ شيئاً */
+  if (mine.date === dateKey && mine.counts &&
+      typeof mine.counts === "object" &&
+      !(resetMs && resetMs >= updatedMs) &&
+      updatedMs >= dateKeyStartMs(dateKey)){
     Object.keys(mine.counts).forEach(function(key){
       var n = Math.floor(Number(mine.counts[key]));
       if (isFinite(n) && n > 0) counts[key] = n;
@@ -24249,6 +24483,7 @@ function renderAdhkar(resetDeck){
     Math.round(doneCards / items.length * 100) + "%";
   if (typeof renderAdhkarReadAll === "function")
     renderAdhkarReadAll(doneCards, items.length, period);
+  paintAdhkarNotRead();
   applyAdhkarDeck();
 }
 document.getElementById("adhkarEntry").addEventListener("click", function(){
@@ -24311,7 +24546,13 @@ function dailyIstighfarTotals(){
     "thursday", "friday", "saturday"];
   var todayDay = dayKeys[new Date().getDay()];
   var wird = 0;
-  if (readStateDates[todayDay] === readingDateKey(new Date()))
+  var todayDateKey = readingDateKey(new Date());
+  if (readStateDates[todayDay] === todayDateKey &&
+      (readStateUpdatedAt[todayDay] || 0) >=
+        dateKeyStartMs(todayDateKey) &&
+      !((wirdResetAt[todayDateKey] || 0) >=
+        (readStateUpdatedAt[todayDay] || 0) &&
+        wirdResetAt[todayDateKey]))
     wird = (readState[todayDay] || []).filter(Boolean).length;
   return {tasbih: tasbih, wird: wird, total: tasbih};
 }
@@ -26813,6 +27054,9 @@ function zeroLocalCounters(){
   readState = {};
   readStateDates = {};
   readStateUpdatedAt = {};
+  wirdUndoAt = {};
+  wirdResetAt = {};
+  latifResetAt = {};
   wirdHistory = {};
   dailyWirdDoneDates = [];
   latifMorningDates = [];
@@ -28270,6 +28514,12 @@ function participantCleanWirdHistory(raw){
     var read = Math.min(total,
       participantCleanCount(entry.read, 1000));
     var updatedAt = Math.floor(Number(entry.updatedAt));
+    /* 1.1.4: سجل ورد اليوم بوقت قبل منتصف ليله بقايا
+       قديمة لا قراءة اليوم، فيُصفَّر عند التنظيف */
+    if (parts[0] === readingDateKey(new Date()) &&
+        parts[1] === todayWeekdayKey() &&
+        !(isFinite(updatedAt) &&
+          updatedAt >= dateKeyStartMs(parts[0]))) read = 0;
     if (read > 0 || (isFinite(updatedAt) && updatedAt > 0)){
       clean[key] = {read: read, total: total, done: read === total};
       if (isFinite(updatedAt) && updatedAt > 0)
@@ -28278,7 +28528,7 @@ function participantCleanWirdHistory(raw){
   });
   return clean;
 }
-function participantCleanReadState(rawState, rawDates){
+function participantCleanReadState(rawState, rawDates, rawUpdatedAt, rawResetAt){
   var state = {}, dates = {};
   if (!participantIsPlainObject(rawState) ||
       typeof WIRDS === "undefined")
@@ -28298,14 +28548,25 @@ function participantCleanReadState(rawState, rawDates){
        اليوم من تاريخ قبل اليوم لا ترجع مقروءة اليوم */
     if (day === DAY_KEYS[today.getDay()] && ageDays !== 0)
       return;
-    state[day] = WIRDS[day].map(function(_, i){
-      return marks[i] === true;
-    });
+    var updatedMs = participantIsPlainObject(rawUpdatedAt)
+      ? Math.floor(Number(rawUpdatedAt[day])) || 0 : 0;
+    var resetMs = participantIsPlainObject(rawResetAt)
+      ? Math.floor(Number(rawResetAt[when])) || 0 : 0;
+    /* 1.1.4: تصفير «لم أقرأه» الأحدث يصفّر العلامات،
+       وعلامات اليوم بوقت قبل منتصف ليله بقايا قديمة */
+    if ((resetMs && resetMs >= updatedMs) ||
+        (day === DAY_KEYS[today.getDay()] &&
+         updatedMs < today.getTime()))
+      state[day] = WIRDS[day].map(function(){ return false; });
+    else
+      state[day] = WIRDS[day].map(function(_, i){
+        return marks[i] === true;
+      });
     dates[day] = when;
   });
   return {readState: state, readStateDates: dates};
 }
-function participantCleanWirdLatif(raw){
+function participantCleanWirdLatif(raw, rawResetAt){
   var clean = {};
   if (!participantIsPlainObject(raw)) return clean;
   ["morning", "evening"].forEach(function(period){
@@ -28324,6 +28585,18 @@ function participantCleanWirdLatif(raw){
         if (n > 0) counts[key.slice(0, 20)] = n;
       });
     var updatedAt = Math.floor(Number(mine.updatedAt));
+    var resetMs = participantIsPlainObject(rawResetAt)
+      ? Math.floor(Number(
+          rawResetAt[String(mine.date) + "|" + period])) || 0 : 0;
+    /* 1.1.4: تصفير «لم أقرأه» الأحدث يصفّر العدّ، وعدّ
+       اليوم بوقت قبل بدايته بقايا قديمة لا قراءة اليوم */
+    if ((resetMs && resetMs >= (updatedAt || 0)) ||
+        (typeof adhkarDateKey === "function" &&
+         String(mine.date) === adhkarDateKey(period) &&
+         !(isFinite(updatedAt) &&
+           updatedAt >= dateKeyStartMs(String(mine.date)))))
+      counts = {};
+    if (resetMs > (updatedAt || 0)) updatedAt = resetMs;
     if (Object.keys(counts).length ||
         (isFinite(updatedAt) && updatedAt > 0)){
       clean[period] = {date: String(mine.date), counts: counts};
@@ -28459,6 +28732,10 @@ function participantStatsFields(existing, includeLocal){
         (wirdHistory || {})[iso + "|" + dayName];
       var undoMs = (typeof wirdUndoAt !== "undefined" &&
         wirdUndoAt[iso.replace(/-0/g, "-")]) || 0;
+      var resetMs = (typeof wirdResetAt !== "undefined" &&
+        wirdResetAt[iso.replace(/-0/g, "-")]) || 0;
+      if (resetMs && (!entry || resetMs >= (entry.updatedAt || 0)))
+        return false;
       if (undoMs && (!entry || undoMs >= (entry.updatedAt || 0)))
         return false;
       return !(entry && !entry.done && entry.updatedAt);
@@ -28561,6 +28838,18 @@ function participantStatsFields(existing, includeLocal){
       }))
   };
 }
+function participantCleanResetMap(raw, latif){
+  var clean = {};
+  if (!participantIsPlainObject(raw)) return clean;
+  Object.keys(raw).sort().slice(-120).forEach(function(key){
+    var ms = Math.floor(Number(raw[key]));
+    var ok = latif
+      ? /^\d{4}-\d{1,2}-\d{1,2}\|(morning|evening)$/.test(key)
+      : /^\d{4}-\d{1,2}-\d{1,2}$/.test(key);
+    if (ok && isFinite(ms) && ms > 0) clean[key] = ms;
+  });
+  return clean;
+}
 function participantCleanData(raw){
   raw = participantIsPlainObject(raw) ? raw : {};
   var custom = participantCleanCustom(raw.custom);
@@ -28576,8 +28865,13 @@ function participantCleanData(raw){
       participantDateValue(raw.daily.date))
     daily = {date: String(raw.daily.date),
       counts: participantCleanCountMap(raw.daily.counts, 80)};
+  var cleanWirdResetAt = participantCleanResetMap(
+    raw.wirdResetAt, false);
+  var cleanLatifResetAt = participantCleanResetMap(
+    raw.latifResetAt, true);
   var read = participantCleanReadState(
-    raw.readState, raw.readStateDates);
+    raw.readState, raw.readStateDates,
+    raw.readStateUpdatedAt, cleanWirdResetAt);
   var rawTargets = participantCleanCountMap(
     raw.customTargets, 60, true);
   var rawTargetTimes = participantCleanTimestampMap(
@@ -28603,7 +28897,10 @@ function participantCleanData(raw){
     readStateUpdatedAt: participantCleanTimestampMap(
       raw.readStateUpdatedAt),
     wirdUndoAt: participantCleanTimestampMap(raw.wirdUndoAt),
-    wirdLatif: participantCleanWirdLatif(raw.wirdLatif),
+    wirdResetAt: cleanWirdResetAt,
+    latifResetAt: cleanLatifResetAt,
+    wirdLatif: participantCleanWirdLatif(
+      raw.wirdLatif, cleanLatifResetAt),
     dailyWirdDoneDates: participantCleanDoneDates(raw.dailyWirdDoneDates),
     latifMorningDates: participantCleanDoneDates(raw.latifMorningDates),
     latifEveningDates: participantCleanDoneDates(raw.latifEveningDates),
@@ -28627,6 +28924,8 @@ function participantDataPayload(){
     readStateDates: readStateDates,
     readStateUpdatedAt: readStateUpdatedAt,
     wirdUndoAt: (typeof wirdUndoAt !== "undefined" ? wirdUndoAt : {}),
+    wirdResetAt: (typeof wirdResetAt !== "undefined" ? wirdResetAt : {}),
+    latifResetAt: (typeof latifResetAt !== "undefined" ? latifResetAt : {}),
     wirdLatif: deviceState.wirdLatif,
     dailyWirdDoneDates: dailyWirdDoneDates,
     latifMorningDates: latifMorningDates,
@@ -28680,7 +28979,7 @@ function participantMergeData(cloudRaw, local){
       var newer = !old ||
         (map[key].updatedAt || 0) > (old.updatedAt || 0) ||
         ((map[key].updatedAt || 0) === (old.updatedAt || 0) &&
-         map[key].read > old.read);
+         map[key].read < old.read);
       if (newer) wirdHist[key] = map[key];
     });
   });
@@ -28716,10 +29015,12 @@ function participantMergeData(cloudRaw, local){
         mergedRead.readStateDates[day] =
           local.readStateDates[day];
       } else {
+        /* 1.1.4: عند تعادل الوقت لا تُجمع العلامات بالأكبر
+           فترجع قراءة قديمة فوق صفر؛ المشترك وحده يبقى */
         mergedRead.readState[day] = WIRDS[day].map(
           function(_, i){
             return !!(cloud.readState[day] &&
-              cloud.readState[day][i]) ||
+              cloud.readState[day][i]) &&
               !!(local.readState[day] &&
                 local.readState[day][i]);
           });
@@ -28737,9 +29038,19 @@ function participantMergeData(cloudRaw, local){
          (بيانات قديمة) يبقى دمج الأكبر كما كان */
       var cMs = c.updatedAt || 0, lMs = l.updatedAt || 0;
       if (cMs !== lMs) latif[period] = cMs > lMs ? c : l;
-      else latif[period] = {date: l.date,
-        counts: participantMergeCountMaps(c.counts, l.counts),
-        updatedAt: Math.max(cMs, lMs) || undefined};
+      else {
+        /* 1.1.4: عند تعادل الوقت الأصغر يفوز، فلا يرجع
+           عدّ قديم فوق تصفير بنفس الوقت */
+        var minCounts = {};
+        Object.keys(c.counts || {}).concat(
+          Object.keys(l.counts || {})).forEach(function(k){
+          var n = Math.min((c.counts || {})[k] || 0,
+            (l.counts || {})[k] || 0);
+          if (n > 0) minCounts[k] = n;
+        });
+        latif[period] = {date: l.date, counts: minCounts,
+          updatedAt: Math.max(cMs, lMs) || undefined};
+      }
     }
     else if (c && (!l || participantDateValue(c.date) >
         participantDateValue(l.date)))
@@ -28779,6 +29090,59 @@ function participantMergeData(cloudRaw, local){
         mergedRead.readState[dayName].length - 1] = false;
       mergedRead.readStateUpdatedAt[dayName] = undoMs;
     }
+  });
+  /* 1.1.4: علامتا «لم أقرأه» تندمجان بالأحدث وتُطبَّقان
+     على السجل والعلامات واللطيف وتواريخ الإكمال، فلا
+     ترجع السحابة بـ9 أو 39 فوق صفر أحدث منهما */
+  var mergedWirdReset = {};
+  [cloud.wirdResetAt, local.wirdResetAt].forEach(function(map){
+    Object.keys(map || {}).forEach(function(key){
+      mergedWirdReset[key] = Math.max(
+        mergedWirdReset[key] || 0, map[key] || 0);
+    });
+  });
+  var mergedLatifReset = {};
+  [cloud.latifResetAt, local.latifResetAt].forEach(function(map){
+    Object.keys(map || {}).forEach(function(key){
+      mergedLatifReset[key] = Math.max(
+        mergedLatifReset[key] || 0, map[key] || 0);
+    });
+  });
+  Object.keys(mergedWirdReset).forEach(function(dateKey){
+    var resetMs = mergedWirdReset[dateKey];
+    Object.keys(wirdHist).forEach(function(key){
+      if (key.split("|")[0] !== dateKey) return;
+      var entry = wirdHist[key];
+      if (resetMs >= (entry.updatedAt || 0)){
+        entry.read = 0;
+        entry.done = false;
+        entry.updatedAt = resetMs;
+      }
+    });
+    var rParts = dateKey.split("-");
+    var rDay = DAY_KEYS[new Date(+rParts[0], +rParts[1] - 1,
+      +rParts[2]).getDay()];
+    if (mergedRead.readState[rDay] &&
+        mergedRead.readStateDates[rDay] === dateKey &&
+        resetMs >= ((mergedRead.readStateUpdatedAt || {})[rDay] || 0)){
+      mergedRead.readState[rDay] =
+        WIRDS[rDay].map(function(){ return false; });
+      mergedRead.readStateUpdatedAt[rDay] = resetMs;
+    }
+  });
+  Object.keys(mergedLatifReset).forEach(function(key){
+    var resetMs = mergedLatifReset[key];
+    var bits = key.split("|");
+    var period = bits[1];
+    var mine = latif[period];
+    if (mine && mine.date === bits[0] &&
+        resetMs >= (mine.updatedAt || 0))
+      latif[period] = {date: bits[0], counts: {},
+        updatedAt: resetMs};
+    else if (!mine && typeof adhkarDateKey === "function" &&
+        bits[0] === adhkarDateKey(period))
+      latif[period] = {date: bits[0], counts: {},
+        updatedAt: resetMs};
   });
   function latifDatesAfterUndo(period, dates){
     var mine = latif[period];
@@ -28835,6 +29199,8 @@ function participantMergeData(cloudRaw, local){
     readStateUpdatedAt: mergedRead.readStateUpdatedAt,
     wirdLatif: latif,
     wirdUndoAt: mergedUndo,
+    wirdResetAt: mergedWirdReset,
+    latifResetAt: mergedLatifReset,
     dailyWirdDoneDates: participantMergeDoneDates(
       cloud.dailyWirdDoneDates, local.dailyWirdDoneDates)
       .filter(function(iso){
@@ -28844,6 +29210,10 @@ function participantMergeData(cloudRaw, local){
         var entry = wirdHist[iso.replace(/-0/g, "-") + "|" + dayName] ||
           wirdHist[iso + "|" + dayName];
         var undoMs = mergedUndo[iso.replace(/-0/g, "-")] || 0;
+        var resetMs = mergedWirdReset[
+          iso.replace(/-0/g, "-")] || 0;
+        if (resetMs && (!entry || resetMs >= (entry.updatedAt || 0)))
+          return false;
         if (undoMs && (!entry || undoMs >= (entry.updatedAt || 0)))
           return false;
         return !(entry && !entry.done && entry.updatedAt);
@@ -28873,6 +29243,8 @@ function participantZeroData(data){
   zeroed.readStateDates = {};
   zeroed.readStateUpdatedAt = {};
   zeroed.wirdUndoAt = {};
+  zeroed.wirdResetAt = {};
+  zeroed.latifResetAt = {};
   zeroed.wirdLatif = {};
   zeroed.dailyWirdDoneDates = [];
   zeroed.latifMorningDates = [];
@@ -28896,6 +29268,8 @@ function participantApplyData(data){
   readStateDates = data.readStateDates;
   readStateUpdatedAt = data.readStateUpdatedAt || {};
   wirdUndoAt = data.wirdUndoAt || {};
+  wirdResetAt = data.wirdResetAt || {};
+  latifResetAt = data.latifResetAt || {};
   deviceState.wirdLatif = data.wirdLatif;
   dailyWirdDoneDates = data.dailyWirdDoneDates || [];
   latifMorningDates = data.latifMorningDates || [];
@@ -29172,6 +29546,15 @@ function syncParticipantStats(force){
        كاملاً بدمج الأكبر مع سجل السحابة */
     var undoTodayMs = (typeof wirdUndoAt !== "undefined" &&
       wirdUndoAt[readingDateKey(new Date())]) || 0;
+    var resetTodayMs = (typeof wirdResetAt !== "undefined" &&
+      wirdResetAt[readingDateKey(new Date())]) || 0;
+    if (resetTodayMs && merged[participantIsoDate(new Date())]){
+      var resetEntry = (wirdHistory || {})[
+        readingDateKey(new Date()) + "|" + todayDayKey()];
+      if (!resetEntry ||
+          resetTodayMs >= (resetEntry.updatedAt || 0))
+        merged[participantIsoDate(new Date())].wird = 0;
+    }
     if (undoTodayMs && merged[participantIsoDate(new Date())]){
       var todayEntry = (wirdHistory || {})[
         readingDateKey(new Date()) + "|" + todayDayKey()];
