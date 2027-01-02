@@ -1309,6 +1309,38 @@ try {
     background:#1d2a1c;border-color:#5c4a1e;color:#e8c97a;
   }
   html[data-theme="dark"] .not-read-btn:active{background:#2a2110}
+  /* 1.2.0: فوق بطاقة الورد اللطيف نسخ ومشاركة وإعادة
+     لنفس البطاقة، حبّات خفيفة بلا زحمة؛ بوضع البطاقة بس
+     فالبطاقة الحالية معلومة، وبالقائمة ترتاح */
+  .adhkar-top-tools{display:none}
+  #view-adhkar.deck-cards .adhkar-top-tools{
+    display:flex;justify-content:center;gap:8px;flex:none;
+    width:100%;max-width:720px;margin:4px auto 0;
+    box-sizing:border-box;
+  }
+  .adhkar-top-btn{
+    min-height:38px;padding:4px 16px;border-radius:999px;
+    border:1.5px solid #d9c48a;background:rgba(253,250,241,.85);
+    color:#7d5514;font:inherit;font-size:.9rem;font-weight:800;
+    line-height:1.6;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:rgba(193,154,75,.22);
+  }
+  .adhkar-top-btn svg{width:17px;height:17px;flex:none}
+  .adhkar-top-btn:hover,.adhkar-top-btn:active{background:#f7efdb}
+  .adhkar-top-btn.copied{background:var(--green);border-color:var(--green);color:#fff}
+  .adhkar-top-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  html[data-theme="dark"] .adhkar-top-btn{
+    background:#1d2a1c;border-color:#5c4a1e;color:#e8c97a;
+  }
+  html[data-theme="dark"] .adhkar-top-btn:active{background:#2a2110}
+  @media (max-width:380px){
+    .adhkar-top-btn{padding-inline:12px;font-size:.86rem}
+    /* ثلاث أدوات فوق ورد اليوم: شارة «اليوم» ترتاح
+       بالضيق حتى لا يُقصّ العنوان ولا الأدوات */
+    #view-day.deck-cards .day-today-badge{display:none}
+  }
 
   .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:19px}
   @media (min-width:880px){.grid{grid-template-columns:1fr 1fr;gap:24px}}
@@ -15272,6 +15304,23 @@ try {
   html[data-color="sand"] .share-card-title{color:var(--green)}
   html[data-color="sand"] .share-card-sub{color:var(--muted)}
 
+  /* 1.2.0: ثلاث أدوات فوق ورد اليوم (نسخ/مشاركة/إعادة)
+     بمقاس واحد لا يقصّ العنوان عند 320 */
+  #view-day.deck-cards .wird-top-tools{gap:5px}
+  #view-day.deck-cards .wird-top-btn{
+    width:36px;height:36px;min-height:36px;
+  }
+  @media (max-width:380px){
+    #view-day.deck-cards .day-title-shape{
+      grid-template-columns:34px minmax(0,1fr) auto;gap:5px;
+    }
+    #view-day.deck-cards .deck-home-btn,
+    #view-day.deck-cards .wird-top-btn{
+      width:34px;height:34px;min-height:34px;
+    }
+    #view-day.deck-cards .day-title-shape h2{font-size:1rem}
+  }
+
 </style>
 </head>
 <body>
@@ -15754,6 +15803,7 @@ try {
         <span class="wird-top-tools">
           <button type="button" class="wird-top-btn" id="copyWirdTop" aria-label="نسخ هذه الفقرة وحدها" title="نسخ هذه الفقرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span class="btn-copy-label">نسخ</span></button>
           <button type="button" class="wird-top-btn" id="shareWirdTop" aria-label="مشاركة الورد" title="مشاركة الورد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button>
+          <button type="button" class="wird-top-btn" id="repeatWirdTop" aria-label="إعادة هذه الفقرة من أولها" title="إعادة هذه الفقرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg></button>
         </span>
       </div>
     </div>
@@ -16269,6 +16319,11 @@ try {
           </div>
           <span class="deck-track" aria-hidden="true"><i id="adhkarDeckFill"></i></span>
         </div>
+      <div class="adhkar-top-tools" role="group" aria-label="أدوات هذا الذكر: نسخ ومشاركة وإعادة">
+        <button type="button" class="adhkar-top-btn" id="copyAdhkarTop" aria-label="نسخ هذا الذكر وحده"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span class="btn-copy-label">نسخ</span></button>
+        <button type="button" class="adhkar-top-btn" id="shareAdhkarTop" aria-label="مشاركة هذا الذكر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg><span>مشاركة</span></button>
+        <button type="button" class="adhkar-top-btn" id="repeatAdhkarTop" aria-label="إعادة هذا الذكر من أوله"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg><span>إعادة</span></button>
+      </div>
       <div class="not-read-row" id="adhkarNotReadRow" hidden>
         <button type="button" class="not-read-btn" id="adhkarNotReadBtn"
           aria-label="لم أقرأه — تصفير قراءة الورد اللطيف اليوم">لم أقرأه</button>
@@ -16585,9 +16640,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.1.4 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.0 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.1.4</bdi>
+          نسخة الصفحة <bdi>1.2.0</bdi>
         </p>
       </div>
     </div>
@@ -17344,7 +17399,7 @@ delete deviceState.hijriOffset;
    الموسومة مرة واحدة وتُوسم، فما يعمله الزائر بعدها
    وهو زائر يبقى له وحده ولا ينتقل لأي حساب */
 var ACCOUNT_GUEST_OWNER = "guest";
-var ACCOUNT_STATE_KEYS = ["readState", "readStateDates",
+var ACCOUNT_STATE_KEYS = ["wirdDataV", "readState", "readStateDates",
   "readStateUpdatedAt", "wirdUndoAt", "wirdResetAt",
   "latifResetAt",
   "wirdHistory", "dailyWirdDoneDates", "latifMorningDates",
@@ -17432,6 +17487,24 @@ if (!accountStates[ACCOUNT_GUEST_OWNER])
    غير موسومة المالك على الجهاز */
 if (!accountStates[activeAccountOwner])
   accountStates[activeAccountOwner] = {};
+/* 1.2.0 حل جذري: إعادة صياغة الورد اليومي واللطيف
+   وتنظيف قواعدهما. أي نسخة مالك بلا وسم wirdDataV=2
+   بياناتها الخربانة (علامات وسجل وتواريخ إكمال وعدّ
+   لطيف وعلامات تراجع/تصفير) تُمسح مرة واحدة ويبدأ
+   الوردان من صفر اليوم؛ المسبحة والإعدادات والأذكار
+   الخاصة والمحفوظات لا تُمسّ. الوسم نفسه يُزامَن،
+   فالسحابة القديمة بلا وسم لا ترجع فوق الصفر */
+var WIRD_DATA_V = 2;
+var WIRD_DATA_KEYS = ["readState", "readStateDates",
+  "readStateUpdatedAt", "wirdUndoAt", "wirdResetAt",
+  "latifResetAt", "wirdHistory", "dailyWirdDoneDates",
+  "latifMorningDates", "latifEveningDates", "wirdLatif"];
+Object.keys(accountStates).forEach(function(owner){
+  var snap = accountStates[owner];
+  if (Number(snap.wirdDataV) >= WIRD_DATA_V) return;
+  WIRD_DATA_KEYS.forEach(function(key){ delete snap[key]; });
+  snap.wirdDataV = WIRD_DATA_V;
+});
 ACCOUNT_STATE_KEYS.forEach(function(key){
   delete deviceState[key];
   if (accountStates[activeAccountOwner][key] !== undefined)
@@ -17554,6 +17627,9 @@ function saveDeviceState(skipGlobalCapture){
       window.__scheduleParticipantSync)
     window.__scheduleParticipantSync();
 }
+/* تنظيف 1.2.0 يُكتب على الجهاز فوراً، فلا يبقى أثر
+   للبيانات الخربانة لو أُغلقت الصفحة قبل أي حفظ آخر */
+saveDeviceState();
 window.addEventListener("pagehide", saveDeviceState);
 document.addEventListener("visibilitychange", function(){
   if (document.hidden) saveDeviceState();
@@ -18039,19 +18115,18 @@ document.getElementById("completionAgain")
     var context = completionContext;
     if (!context) return;
     closeCompletionUI();
+    /* 1.2.0: «اقرأه مرة أخرى» بالأسفل يصفّر الورد من
+       أوله كأنه ما قرأه، لا يرجع لأول بطاقة بس */
     if (context.kind === "wird"){
-      if (readMode === "cards"){
-        wirdDeckGo(0, -1);
-        ensureDeckVisible("grid");
-      } else {
-        document.getElementById("grid")
-          .scrollIntoView({behavior: "smooth", block: "start"});
-      }
-    } else if (readMode === "cards"){
-      adhkarDeckGo(0, -1);
-      ensureDeckVisible("adhkarList");
+      resetWirdDay(context.day);
+      if (readMode === "cards") ensureDeckVisible("grid");
+      else document.getElementById("grid")
+        .scrollIntoView({behavior: "smooth", block: "start"});
     } else {
-      document.getElementById("adhkarList")
+      adhkarViewPeriod = context.period;
+      resetLatifPeriod(context.period);
+      if (readMode === "cards") ensureDeckVisible("adhkarList");
+      else document.getElementById("adhkarList")
         .scrollIntoView({behavior: "smooth", block: "start"});
     }
   });
@@ -18312,15 +18387,15 @@ function paintDeckExtras(kind, cards, index, on, noun){
     document.getElementById(kind + "CountLabel").textContent =
       left <= 0 ? "قرأته ✓" : "قرأته";
     btn.setAttribute("aria-label", left <= 0
-      ? "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته"
-      : "قرأته — اضغط ليُحسب مقروءاً");
+      ? "قرأته ✓ — اضغط للانتقال إلى الفقرة التالية"
+      : "قرأته — اضغط ليُحسب مقروءاً وتمشي للي بعدها");
   } else {
     document.getElementById(kind + "CountNum").textContent =
       left <= 0 ? "✓" : String(left);
     document.getElementById(kind + "CountLabel").textContent =
       left <= 0 ? "قرأته ✓" : "اضغط للعدّ";
     btn.setAttribute("aria-label", left <= 0
-      ? "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته"
+      ? "قرأته ✓ — اضغط للانتقال إلى الذكر التالي"
       : "اضغط للعدّ — باقي " + left + " من " + times);
   }
   document.getElementById(kind + "CountPrev").disabled = index <= 0;
@@ -18441,7 +18516,7 @@ function completeWirdCard(i, delay, opts){
     if (btn){
       btn.setAttribute("aria-pressed", "true");
       btn.setAttribute("aria-label",
-        "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته");
+        "قرأته ✓");
       var btnLabel = btn.querySelector(".btn-read-label");
       if (btnLabel) btnLabel.textContent = "قرأته ✓";
     }
@@ -18462,14 +18537,9 @@ function completeWirdCard(i, delay, opts){
         .scrollIntoView({behavior: "smooth", block: "center"});
     return true;
   }
-  /* 1.1.2: زر «قرأته» يبدّل ويبقى على نفس الفقرة،
-     فضغطة ثانية عليه ترجعها كأنها ما قُرئت؛ الانتقال
-     للتالية بالسهم أو السحب أو ضغط البطاقة نفسها */
-  if (opts.fromButton){
-    clearTimeout(deckAdvanceTimers.wird);
-    applyWirdDeck();
-    return true;
-  }
+  /* 1.2.0: البطاقة اللي يقرأها تمشي للي بعدها، بزر
+     «قرأته» أو بضغط البطاقة نفسها سواء؛ لا تبديل يبقى
+     على نفسها فيقول قرأت/لم تقرأ على نفس الكبسة */
   clearTimeout(deckAdvanceTimers.wird);
   deckAdvanceTimers.wird = setTimeout(function(){
     if (readMode !== "cards" || currentDay !== key ||
@@ -18547,25 +18617,10 @@ function countAdhkarCard(pos, delay, opts){
   var fresh = adhkarState(period);
   var current = Math.min(entry.item.repeat, fresh[entry.index] || 0);
   if (current >= entry.item.repeat && !opts.all){
-    if (opts.fromButton){
-      /* 1.1.2: الضغطة الثانية على «قرأته» ترجع الذكر
-         كأنه ما قُرئ، بلا رسالة تغطي النص */
-      clearTimeout(deckAdvanceTimers.adhkar);
-      stopDeckAuto();
-      if (typeof completionOpen !== "undefined" && completionOpen &&
-          typeof closeCompletionUI === "function")
-        closeCompletionUI();
-      fresh[entry.index] = 0;
-      saveAdhkarState(period, fresh);
-      renderAdhkar();
-      /* التراجع يُزامَن فوراً ولو لم يكن الورد كله مكتملاً،
-         فلا تعيد السحابة الذكر مكتملاً بدمج الأكبر،
-         والعدد وإشارة الإكمال ينقصان فوراً بكل مكان:
-         الرئيسية والإحصائيات والجرس */
-      requestImmediateParticipantSync();
-      refreshCompletionSurfaces();
-      return true;
-    }
+    /* 1.2.0: ذكر مكتمل لا يتبدّل على نفس الكبسة؛
+       بالبطاقات يمشي للي بعده، وبالقائمة يرتاح
+       «قرأته ✓» وإعادته من زر الإعادة فوق */
+    if (opts.list) return false;
     var nextDone = -1;
     for (var j = pos + 1; j < items.length; j++)
       if ((fresh[items[j].index] || 0) < items[j].item.repeat){
@@ -18619,13 +18674,7 @@ function countAdhkarCard(pos, delay, opts){
     }, Math.max(420, delay || 0));
   }
   if (!completed) return true;
-  /* 1.1.2: زر «قرأته» يبقى على نفس الذكر بعد إكماله،
-     فضغطة ثانية عليه ترجعه كأنه ما قُرئ */
-  if (opts.fromButton && readMode === "cards"){
-    clearTimeout(deckAdvanceTimers.adhkar);
-    applyAdhkarDeck();
-    return true;
-  }
+  /* 1.2.0: اكتمل الذكر فتمشي البطاقة للي بعدها */
   if (readMode !== "cards"){
     if (adhkarDoneCount(period).done === items.length)
       document.getElementById("adhkarReadAll")
@@ -18678,12 +18727,8 @@ function deckTapCount(kind, opts){
     completeWirdCard(i, 420, opts);
     return;
   }
-  /* 1.1.2: «قرأته» على فقرة مقروءة يرجعها غير مقروءة؛
-     ضغط البطاقة نفسها أو التلقائي ينتقلان كما كانا */
-  if (opts.fromButton){
-    unmarkWirdCard(i);
-    return;
-  }
+  /* 1.2.0: فقرة مقروءة لا تتبدّل؛ الكبسة تمشي للي
+     بعدها، وإعادتها من زر الإعادة فوق وحدها */
   var duas = WIRDS[currentDay] || [];
   var next = -1;
   for (var j = i + 1; j < duas.length; j++)
@@ -19659,34 +19704,13 @@ function renderDay(key){
     readBtn.innerHTML = '<span class="read-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4.5 12"/></svg></span><span class="btn-read-label">' +
       (readState[key][i] ? "قرأته ✓" : "قرأته") + '</span>';
     readBtn.setAttribute("aria-label", readState[key][i]
-      ? "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته"
+      ? "قرأته ✓"
       : "قرأته — اضغط ليُحسب مقروءاً");
     readBtn.addEventListener("click", function(){
-      if (!readState[key][i]){
-        /* Same completion as tapping the card itself: «اكتمل»
-           flashes, then the next unread paragraph arrives */
-        completeWirdCard(i, 420);
-        return;
-      }
-      readState[key][i] = false;
-      readStateDates[key] = readingDateKey(new Date());
-      touchReadState(key);
-      if (key === todayDayKey()) markWirdUndo();
-      card.classList.remove("read");
-      card.dataset.remaining = "1";
-      paintDeckChip(card);
-      readBtn.setAttribute("aria-pressed", "false");
-      readBtn.setAttribute("aria-label",
-        "قرأته — اضغط ليُحسب مقروءاً");
-      var readLabel = readBtn.querySelector(".btn-read-label");
-      if (readLabel) readLabel.textContent = "قرأته";
-      if (typeof recordWirdHistory === "function") recordWirdHistory(key);
-      saveDeviceState();
-      if (key === todayDayKey()) requestImmediateParticipantSync();
-      updateComplete();
-      updateReadingBar();
-      applyWirdDeck();
-      refreshCompletionSurfaces();
+      /* 1.2.0: مقروءة ترتاح «قرأته ✓» ولا تتبدّل على
+         نفس الكبسة؛ إعادتها من زر الإعادة فوق */
+      if (readState[key][i]) return;
+      completeWirdCard(i, 420);
     });
     var copyBtn = document.createElement("button");
     copyBtn.type = "button";
@@ -19745,7 +19769,7 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
     if (btn){
       btn.setAttribute("aria-pressed", "true");
       btn.setAttribute("aria-label",
-        "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته");
+        "قرأته ✓");
       var btnLabel = btn.querySelector(".btn-read-label");
       if (btnLabel) btnLabel.textContent = "قرأته ✓";
     }
@@ -19776,13 +19800,12 @@ function refreshCompletionSurfaces(){
   if (window.__refreshHeaderBell) window.__refreshHeaderBell();
   paintNotReadButtons();
 }
-/* 1.1.4: «لم أقرأه» بالوردين وبوضع البطاقة والقائمة:
-   يصفّر قراءة اليوم كلها بعلامة مؤرّخة أحدث من أي عدد
-   قديم، تُحفظ وتُزامَن فوراً فتثبت بعد التحديث والمزامنة */
-function resetTodayWird(){
-  var key = todayWeekdayKey();
-  if (typeof currentDay === "undefined" || currentDay !== key)
-    return;
+/* 1.2.0: تصفير الورد كله من أوله — «لم أقرأه» خفيف
+   لقراءة اليوم، و«اقرأه مرة أخرى» بشاشة «أتممت».
+   علامة مؤرّخة أحدث من أي عدد قديم، تُحفظ وتُزامَن
+   فوراً فتثبت بعد التحديث والمزامنة */
+function resetWirdDay(key){
+  if (!WIRDS[key]) return;
   clearTimeout(deckAdvanceTimers.wird);
   stopDeckAuto();
   if (typeof completionOpen !== "undefined" && completionOpen &&
@@ -19795,8 +19818,10 @@ function resetTodayWird(){
     (wirdUndoAt[dateKey] || 0) + 1,
     (readStateUpdatedAt[key] || 0) + 1,
     ((entry && entry.updatedAt) || 0) + 1);
-  wirdResetAt[dateKey] = stamp;
-  wirdUndoAt[dateKey] = stamp;
+  if (key === todayWeekdayKey()){
+    wirdResetAt[dateKey] = stamp;
+    wirdUndoAt[dateKey] = stamp;
+  }
   readState[key] = freshReading(WIRDS[key].length);
   readStateDates[key] = dateKey;
   readStateUpdatedAt[key] = stamp;
@@ -19804,16 +19829,23 @@ function resetTodayWird(){
     wirdHistory[dateKey + "|" + key] =
       {read: 0, total: WIRDS[key].length, done: false,
        updatedAt: stamp};
-  markDoneDate(dailyWirdDoneDates, dateKey, false);
+  if (key === todayWeekdayKey())
+    markDoneDate(dailyWirdDoneDates, dateKey, false);
   wirdDeckIndex = 0;
   saveDeviceState();
   requestImmediateParticipantSync();
-  renderDay(key);
-  updateReadingBar();
+  if (typeof currentDay !== "undefined" && currentDay === key){
+    renderDay(key);
+    updateReadingBar();
+  }
   refreshCompletionSurfaces();
 }
-function resetTodayLatif(){
-  var period = adhkarViewPeriod;
+function resetTodayWird(){
+  if (typeof currentDay === "undefined" ||
+      currentDay !== todayWeekdayKey()) return;
+  resetWirdDay(currentDay);
+}
+function resetLatifPeriod(period){
   if (period !== "morning" && period !== "evening") return;
   clearTimeout(deckAdvanceTimers.adhkar);
   stopDeckAuto();
@@ -19833,14 +19865,62 @@ function resetTodayLatif(){
   adhkarDeckIndex = 0;
   saveDeviceState();
   requestImmediateParticipantSync();
-  renderAdhkar(true);
+  if (typeof adhkarViewPeriod !== "undefined" &&
+      adhkarViewPeriod === period) renderAdhkar(true);
   renderAdhkarEntry();
   refreshCompletionSurfaces();
 }
+function resetTodayLatif(){ resetLatifPeriod(adhkarViewPeriod); }
 document.getElementById("wirdNotReadBtn")
   .addEventListener("click", resetTodayWird);
 document.getElementById("adhkarNotReadBtn")
   .addEventListener("click", resetTodayLatif);
+/* 1.2.0: إعادة نفس البطاقة من فوق — تصفّر عدّها وحدها
+   وتبقى عليها، فلا تبديل على كبسة «قرأته» نفسها */
+function repeatCurrentWirdCard(){
+  clearTimeout(deckAdvanceTimers.wird);
+  stopDeckAuto();
+  var i = wirdDeckIndex;
+  if ((readState[currentDay] || [])[i]) unmarkWirdCard(i);
+  var card = document.getElementById("grid").children[i];
+  var dua = card && card.querySelector(".dua");
+  if (dua) dua.scrollTop = 0;
+  applyWirdDeck();
+}
+function repeatCurrentAdhkarCard(){
+  clearTimeout(deckAdvanceTimers.adhkar);
+  stopDeckAuto();
+  var period = adhkarViewPeriod;
+  var entry = adhkarItems(period)[adhkarDeckIndex];
+  if (!entry) return;
+  var counts = adhkarState(period);
+  counts[entry.index] = 0;
+  saveAdhkarState(period, counts);
+  renderAdhkar();
+  renderAdhkarEntry();
+  requestImmediateParticipantSync();
+  refreshCompletionSurfaces();
+  var card = document.getElementById("adhkarList")
+    .children[adhkarDeckIndex];
+  var dua = card && card.querySelector(".dua");
+  if (dua) dua.scrollTop = 0;
+}
+document.getElementById("repeatWirdTop")
+  .addEventListener("click", repeatCurrentWirdCard);
+document.getElementById("repeatAdhkarTop")
+  .addEventListener("click", repeatCurrentAdhkarCard);
+document.getElementById("copyAdhkarTop")
+  .addEventListener("click", function(){
+    var entry = adhkarItems(adhkarViewPeriod)[adhkarDeckIndex];
+    if (!entry) return;
+    var text = entry.item[adhkarViewPeriod] || entry.item.text;
+    if (text) copyDuaText(text, this, "نُسخ هذا الذكر، الصقه أين تحب");
+  });
+document.getElementById("shareAdhkarTop")
+  .addEventListener("click", function(){
+    stopDeckAuto();
+    deckShareCurrent("adhkar");
+  });
 /* نصوص الورد للمشاركة حرفياً كما سلّمها احمد في
    wird-texts/{saturday..friday}.txt، برابط الموقع بآخرها،
    مضمّنة كما هي دون تغيير حرف */
@@ -24445,7 +24525,7 @@ function renderAdhkar(resetDeck){
     countBtn.className = "adhkar-count";
     countBtn.setAttribute("aria-pressed", complete ? "true" : "false");
     countBtn.setAttribute("aria-label", complete
-      ? "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته"
+      ? "قرأته ✓"
       : "قرأته — باقي " + (item.repeat - done) + " من " + item.repeat);
     var label = document.createElement("span");
     label.textContent = complete ? "قرأته ✓" : "قرأته";
@@ -24455,9 +24535,9 @@ function renderAdhkar(resetDeck){
     countBtn.appendChild(label);
     countBtn.appendChild(num);
     countBtn.addEventListener("click", function(){
-      /* Same counting as tapping the card itself; the list's
-         button alone still resets a finished dhikr */
-      countAdhkarCard(pos, 420, {fromButton: true});
+      /* Same counting as tapping the card itself; a finished
+         dhikr rests in the list — إعادة فوق وحدها تصفّره */
+      countAdhkarCard(pos, 420, {list: readMode !== "cards"});
     });
     foot.appendChild(countBtn);
     if (item.repeat > 3 && !complete){
@@ -28680,9 +28760,18 @@ function participantMergeSplitHistory(a, b){
    منفصلين، وسجل جلسات الورد الخاص */
 function participantStatsFields(existing, includeLocal){
   existing = participantIsPlainObject(existing) ? existing : {};
-  var dailyDates = participantCleanDoneDates(existing.dailyWirdDoneDates);
-  var morningDates = participantCleanDoneDates(existing.latifMorningDates);
-  var eveningDates = participantCleanDoneDates(existing.latifEveningDates);
+  /* 1.2.0: تواريخ إكمال سحابة بلا وسم wirdDataV=2 من
+     البيانات الخربانة، فلا ترجع فوق تنظيف الجهاز */
+  var wirdStale = includeLocal &&
+    Number(existing.wirdDataV) < 2 &&
+    !(participantIsPlainObject(existing.dataBackup) &&
+      Number(existing.dataBackup.wirdDataV) >= 2);
+  var dailyDates = wirdStale ? [] :
+    participantCleanDoneDates(existing.dailyWirdDoneDates);
+  var morningDates = wirdStale ? [] :
+    participantCleanDoneDates(existing.latifMorningDates);
+  var eveningDates = wirdStale ? [] :
+    participantCleanDoneDates(existing.latifEveningDates);
   var split = {};
   ["tasbih", "custom"].forEach(function(kind){
     var map = existing[kind + "CountsByDate"];
@@ -28883,6 +28972,7 @@ function participantCleanData(raw){
     if (rawTargetTimes[name]) targetTimes[name] = rawTargetTimes[name];
   });
   return {
+    wirdDataV: participantCleanCount(raw.wirdDataV, 999),
     custom: custom,
     customTargets: targets,
     customTargetUpdatedAt: targetTimes,
@@ -28911,6 +29001,7 @@ function participantCleanData(raw){
 }
 function participantDataPayload(){
   return participantCleanData({
+    wirdDataV: 2,
     custom: tasbihState.custom,
     customTargets: tasbihState.customTargets,
     customTargetUpdatedAt: tasbihState.customTargetUpdatedAt,
@@ -28946,6 +29037,21 @@ function participantMergeCountMaps(a, b){
 }
 function participantMergeData(cloudRaw, local){
   var cloud = participantCleanData(cloudRaw);
+  /* 1.2.0: سحابة بلا وسم التنظيف لا تدمج وردها أبداً
+     فوق صفر الجهاز المنظّف؛ المسبحة والخاص كما هما */
+  if (cloud.wirdDataV < 2 && local.wirdDataV >= 2){
+    cloud.wirdHistory = {};
+    cloud.readState = {};
+    cloud.readStateDates = {};
+    cloud.readStateUpdatedAt = {};
+    cloud.wirdUndoAt = {};
+    cloud.wirdResetAt = {};
+    cloud.latifResetAt = {};
+    cloud.wirdLatif = {};
+    cloud.dailyWirdDoneDates = [];
+    cloud.latifMorningDates = [];
+    cloud.latifEveningDates = [];
+  }
   var custom = local.custom.slice();
   cloud.custom.forEach(function(name){
     if (custom.indexOf(name) === -1 && custom.length < 30)
@@ -29184,6 +29290,7 @@ function participantMergeData(cloudRaw, local){
     if (ms) mergedTargetTimes[name] = ms;
   });
   return participantCleanData({
+    wirdDataV: Math.max(cloud.wirdDataV || 0, local.wirdDataV || 0, 2),
     custom: custom,
     customTargets: mergedTargets,
     customTargetUpdatedAt: mergedTargetTimes,
@@ -29255,6 +29362,7 @@ function participantZeroData(data){
   return zeroed;
 }
 function participantApplyData(data){
+  deviceState.wirdDataV = Math.max(2, data.wirdDataV || 0);
   tasbihState.custom = data.custom;
   tasbihState.customTargets = data.customTargets;
   tasbihState.customTargetUpdatedAt = data.customTargetUpdatedAt || {};
@@ -29539,9 +29647,23 @@ function syncParticipantStats(force){
       existing, uid, cloudResetPending);
     localDaily = participantLocalDaily();
     wp = wirdProgressToday();
+    /* 1.2.0: عدّ ورد سجل سحابة بلا وسم التنظيف يُصفَّر
+       قبل الدمج، وعدّ المسبحة فيه يبقى كما هو */
+    var cloudDaily = existing.daily;
+    if (Number(existing.wirdDataV) < 2 &&
+        !(participantIsPlainObject(existing.dataBackup) &&
+          Number(existing.dataBackup.wirdDataV) >= 2) &&
+        participantIsPlainObject(cloudDaily)){
+      cloudDaily = {};
+      Object.keys(existing.daily).forEach(function(key){
+        var e = existing.daily[key] || {};
+        cloudDaily[key] = {tasbih: e.tasbih, wird: 0,
+          total: e.total, dhikrAll: e.dhikrAll};
+      });
+    }
     var merged = cloudResetPending
       ? participantMergeDaily({}, localDaily)
-      : participantMergeDaily(existing.daily, localDaily);
+      : participantMergeDaily(cloudDaily, localDaily);
     /* تراجع اليوم: عدّ فقرات الورد بالسجل اليومي لا يرجع
        كاملاً بدمج الأكبر مع سجل السحابة */
     var undoTodayMs = (typeof wirdUndoAt !== "undefined" &&
@@ -29623,6 +29745,7 @@ function syncParticipantStats(force){
       cloudResetPending ? {} : existing, true);
     var data = {
       schemaVersion: 1,
+      wirdDataV: 2,
       displayName: displayName,
       email: email,
       country: country,
@@ -29662,6 +29785,7 @@ function syncParticipantStats(force){
         firebase.firestore.FieldValue.serverTimestamp();
     var comparable = JSON.stringify({
       schemaVersion: data.schemaVersion,
+      wirdDataV: data.wirdDataV,
       displayName: data.displayName,
       email: data.email,
       country: data.country,
@@ -29686,6 +29810,7 @@ function syncParticipantStats(force){
     });
     var existingComparable = JSON.stringify({
       schemaVersion: existing.schemaVersion,
+      wirdDataV: Number(existing.wirdDataV) || 0,
       displayName: existing.displayName || "",
       email: existing.email || "",
       country: typeof existing.country === "string"
