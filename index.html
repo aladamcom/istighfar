@@ -15469,6 +15469,120 @@ try {
     color:#fff8e8;opacity:1;
   }
 
+  /* 1.2.7: لون «قرأته» باليومي عند الضغط مثل زر
+     اللطيف تماماً — امتلاء ذهبي خفيف بموشن ناعم
+     يهدأ على كريمي ذهبي عند التمام، بالبطاقة والقائمة */
+  .btn-read{
+    position:relative;overflow:hidden;isolation:isolate;
+    transition:background .38s ease,color .38s ease,
+      border-color .38s ease,box-shadow .38s ease,transform .15s ease;
+  }
+  .card.read .btn-read,
+  html[data-color="sand"] .card.read .btn-read{
+    color:var(--green-deep);
+    background:linear-gradient(160deg,#fffdf6,#ffefc4);
+    border-color:var(--gold);
+    box-shadow:0 10px 22px rgba(138,100,20,.18);
+  }
+  .card.read .btn-read .read-ring{
+    background:var(--green);border-color:var(--green);color:#fff;
+  }
+  .card.read .btn-read .count-num{
+    background:var(--green);color:#fff;
+  }
+  html[data-theme="dark"] .card.read .btn-read{
+    color:#ffe9b8;background:#2a2110;border-color:var(--gold);
+    box-shadow:none;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn-read{transition:none}
+  }
+
+  /* 1.2.7: popup تثبيت الصفحة كتطبيق أول مرة بس،
+     بطاقة خفيفة تحت بثيم الصفحة، وبعدها ما ترجع */
+  .install-popup{
+    position:fixed;z-index:94;inset-inline:0;
+    bottom:calc(var(--bar-h,82px) + 14px +
+      max(env(safe-area-inset-bottom,0px),0px));
+    display:flex;justify-content:center;pointer-events:none;
+    padding-inline:12px;box-sizing:border-box;
+  }
+  .install-popup[hidden]{display:none!important}
+  .install-popup-card{
+    pointer-events:auto;position:relative;box-sizing:border-box;
+    width:min(430px,100%);max-width:calc(100vw - 24px);
+    display:flex;gap:12px;align-items:flex-start;
+    padding:16px 16px 14px;border-radius:22px;
+    background:var(--card-bg,#fffdf6);color:var(--ink);
+    border:1.5px solid rgba(193,154,75,.55);
+    box-shadow:0 18px 44px rgba(11,60,40,.28);
+    animation:installPopupIn .38s cubic-bezier(.22,.8,.32,1);
+  }
+  @keyframes installPopupIn{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .install-popup-icon{
+    flex:none;width:52px;height:52px;border-radius:15px;
+    object-fit:cover;border:1.5px solid rgba(193,154,75,.5);
+  }
+  .install-popup-body{flex:1;min-width:0}
+  .install-popup-body strong{
+    display:block;font-size:1.02rem;line-height:1.55;
+    color:var(--green-deep);overflow-wrap:break-word;
+  }
+  .install-popup-body p{
+    margin:3px 0 0;font-size:.9rem;line-height:1.65;
+    color:var(--muted);overflow-wrap:break-word;
+  }
+  .install-popup-help{
+    margin-top:8px;padding-top:8px;
+    border-top:1px solid var(--line);
+  }
+  .install-popup-help[hidden]{display:none!important}
+  .install-popup-actions{
+    display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;
+  }
+  .install-popup-install,.install-popup-later{
+    flex:1 1 120px;min-height:48px;padding:10px 16px;
+    border-radius:999px;font:inherit;font-weight:900;
+    font-size:.98rem;cursor:pointer;
+  }
+  .install-popup-install{
+    color:#fff8e8;border:1.5px solid var(--green-deep);
+    background:linear-gradient(160deg,var(--hero-1,var(--green)) 0%,
+      var(--green) 55%,var(--green-deep) 100%);
+  }
+  .install-popup-later{
+    color:var(--green-deep);background:transparent;
+    border:1.5px solid var(--line);
+  }
+  .install-popup-close{
+    position:absolute;top:8px;inset-inline-end:8px;
+    width:36px;height:36px;border:0;border-radius:50%;
+    background:transparent;color:var(--muted);
+    font-size:1.15rem;line-height:1;cursor:pointer;
+  }
+  html[data-theme="dark"] .install-popup-card{
+    background:#14231b;border-color:#5c4a1e;
+    box-shadow:0 18px 44px rgba(0,0,0,.5);
+  }
+  html[data-theme="dark"] .install-popup-body strong{color:#a9e6c4}
+  html[data-theme="dark"] .install-popup-later{
+    color:#a9e6c4;border-color:#26382e;
+  }
+  @media (max-width:380px){
+    .install-popup-card{gap:10px;padding:14px 13px 12px}
+    .install-popup-icon{width:44px;height:44px;border-radius:13px}
+    .install-popup-body strong{font-size:.96rem}
+    .install-popup-install,.install-popup-later{
+      flex-basis:104px;min-height:46px;padding:9px 12px;
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .install-popup-card{animation:none}
+  }
+
 </style>
 </head>
 <body>
@@ -16761,9 +16875,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.6 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.2.7 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.2.6</bdi>
+          نسخة الصفحة <bdi>1.2.7</bdi>
         </p>
       </div>
     </div>
@@ -17426,6 +17540,34 @@ try {
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
+<!-- 1.2.7: popup التثبيت أول مرة بس؛ إغلاقه أو تثبيته
+     يحفظ علامة على الجهاز فما يرجع يزعج المشارك -->
+<div class="install-popup" id="installPopup" hidden>
+  <div class="install-popup-card" role="dialog" aria-modal="false"
+       aria-labelledby="installPopupTitle">
+    <button type="button" class="install-popup-close"
+            id="installPopupClose" aria-label="إغلاق">✕</button>
+    <img class="install-popup-icon" src="icon-192.png" alt=""
+         width="52" height="52">
+    <div class="install-popup-body">
+      <strong id="installPopupTitle">ثبّت الصفحة كتطبيق</strong>
+      <p>خلي «استغفارات سيدي حسن البصري» على شاشتك الرئيسية،
+         وتفتحها بضغطة واحدة مثل أي تطبيق.</p>
+      <div class="install-popup-help" id="installPopupHelp" hidden>
+        <p><strong>أندرويد (كروم):</strong> اضغط ⋮ أعلى المتصفح،
+           ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+        <p><strong>آيفون (سفاري):</strong> اضغط زر المشاركة،
+           ثم «إضافة إلى الشاشة الرئيسية».</p>
+      </div>
+      <div class="install-popup-actions">
+        <button type="button" class="install-popup-install"
+                id="installPopupInstall">ثبّت التطبيق</button>
+        <button type="button" class="install-popup-later"
+                id="installPopupLater">لاحقاً</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- سياسة الخصوصية كاملة: يوافق عليها المشارك عند
      الاشتراك، وتبقى متوفرة يفتحها متى أراد -->
@@ -17998,7 +18140,55 @@ var completionVisit = 0;
    لا ترجع عند دخول الورد المكتمل ولا لحالها بعد
    إغلاقها؛ ولا تُنسى إلا إذا صار الورد غير مكتمل
    من جديد فاكتمل مرة أخرى */
-var completionShownKeys = {};
+/* 1.2.7: علامة «انعرضت أتممت» محفوظة على الجهاز لا
+   بالذاكرة بس، فما تضيع مع تحديث الصفحة أو رابط نسخة
+   جديد؛ والمكتمل أصلاً عند الفتح يُبذَر معروضاً، فالدخول
+   عليه يعرض الورد نفسه — اليومي مثل اللطيف الممتاز */
+var COMPLETION_SHOWN_KEY = "istighfarCompletionShownV1";
+var completionShownKeys = (function(){
+  try {
+    var parsed = JSON.parse(
+      window.localStorage.getItem(COMPLETION_SHOWN_KEY) || "{}");
+    return (parsed && typeof parsed === "object" &&
+      !Array.isArray(parsed)) ? parsed : {};
+  } catch(e){ return {}; }
+})();
+function saveCompletionShown(){
+  try {
+    window.localStorage.setItem(COMPLETION_SHOWN_KEY,
+      JSON.stringify(completionShownKeys));
+  } catch(e){}
+}
+function seedCompletionShown(){
+  var changed = false;
+  if (typeof WIRDS !== "undefined" &&
+      typeof readState !== "undefined")
+    Object.keys(WIRDS).forEach(function(day){
+      var marks = readState[day] || [];
+      if (marks.length === WIRDS[day].length &&
+          marks.length && marks.every(Boolean)){
+        var key = completionKey({kind: "wird", day: day});
+        if (!completionShownKeys[key]){
+          completionShownKeys[key] = true; changed = true;
+        }
+      }
+    });
+  if (typeof adhkarDoneCount === "function" &&
+      typeof ADHKAR !== "undefined")
+    ["morning", "evening"].forEach(function(period){
+      try {
+        var progress = adhkarDoneCount(period);
+        if (progress.total && progress.done === progress.total){
+          var key = completionKey(
+            {kind: "adhkar", period: period});
+          if (!completionShownKeys[key]){
+            completionShownKeys[key] = true; changed = true;
+          }
+        }
+      } catch(e){}
+    });
+  if (changed) saveCompletionShown();
+}
 function completionKey(context){
   if (!context) return "";
   if (context.kind === "wird")
@@ -18013,10 +18203,13 @@ function completionKey(context){
 }
 function forgetCompletionShown(kind, id){
   var prefix = kind + "|" + id + "|";
+  var changed = false;
   Object.keys(completionShownKeys).forEach(function(key){
-    if (key.indexOf(prefix) === 0)
-      delete completionShownKeys[key];
+    if (key.indexOf(prefix) === 0){
+      delete completionShownKeys[key]; changed = true;
+    }
   });
+  if (changed) saveCompletionShown();
 }
 function pruneCompletionShown(){
   Object.keys(completionShownKeys).forEach(function(key){
@@ -18033,7 +18226,9 @@ function pruneCompletionShown(){
         delete completionShownKeys[key];
     }
   });
+  saveCompletionShown();
 }
+seedCompletionShown();
 function cancelCompletionSchedule(){
   clearTimeout(completionTimer);
   completionTimer = null;
@@ -18117,6 +18312,7 @@ function showCompletion(context){
   var screen = document.getElementById("completionScreen");
   if (!screen) return;
   completionShownKeys[shownKey] = true;
+  saveCompletionShown();
   if (typeof stopDeckAuto === "function") stopDeckAuto();
   completionContext = context;
   if (context.kind === "wird"){
@@ -18197,8 +18393,11 @@ function showCompletion(context){
 }
 function scheduleCompletion(context, delay){
   /* 1.2.4: شاشة «أتممت» لحظة الإتمام وحدها؛ الدخول
-     على ورد مكتمل يعرض الورد نفسه لا الشاشة */
-  if (context.opening) return;
+     على ورد مكتمل يعرض الورد نفسه لا الشاشة.
+     1.2.7: ولا تُجدوَل إلا بانتقال طازج من غير مكتمل
+     لمكتمل بنفس الكبسة (fresh)، فلا دخول ولا مزامنة
+     ولا رجوع بزر الهاتف يرجّعها لحالها */
+  if (context.opening || !context.fresh) return;
   if (completionShownKeys[completionKey(context)]) return;
   if (context.kind === "wird" &&
       !(readState[context.day] || []).every(Boolean)) return;
@@ -18658,13 +18857,28 @@ function completeWirdCard(i, delay, opts){
     }
     setTimeout(function(){ card.classList.remove("deck-complete-flash"); }, 520);
   }
+  /* 1.2.7: زر «قرأته» تحت يتلوّن لحظة الضغط مثل زر
+     اللطيف — امتلاء ذهبي خفيف بموشن ناعم يهدأ على
+     كريمي ذهبي — لا يستنى الانتقال للبطاقة اللي بعدها */
+  if (readMode === "cards" && wirdDeckIndex === i &&
+      typeof paintDeckExtras === "function"){
+    paintDeckExtras("wird",
+      document.getElementById("grid").children, i, true, "الفقرة");
+    var countBtn127 = document.getElementById("wirdCountBtn");
+    if (countBtn127){
+      countBtn127.classList.remove("dcb-pulse");
+      void countBtn127.offsetWidth;
+      countBtn127.classList.add("dcb-pulse");
+    }
+  }
   if (typeof recordWirdHistory === "function") recordWirdHistory(key);
   saveDeviceState();
   updateComplete();
   updateReadingBar();
   refreshCompletionSurfaces();
   if (readState[key].every(Boolean))
-    scheduleCompletion({kind: "wird", day: key, total: duas.length},
+    scheduleCompletion({kind: "wird", day: key,
+        total: duas.length, fresh: true},
       Math.max(420, delay || 0));
   if (readMode !== "cards"){
     applyWirdDeck();
@@ -18800,6 +19014,7 @@ function countAdhkarCard(pos, delay, opts){
   if (completed && adhkarDoneCount(period).done === items.length){
     scheduleCompletion({
       kind: "adhkar", period: period, total: items.length,
+      fresh: true,
       repeats: items.reduce(function(sum, e){
         return sum + e.item.repeat;
       }, 0)
@@ -19924,7 +20139,7 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
   document.getElementById("readAll")
     .scrollIntoView({behavior: "smooth", block: "center"});
   scheduleCompletion({kind: "wird", day: key,
-    total: WIRDS[key].length}, 420);
+    total: WIRDS[key].length, fresh: true}, 420);
 });
 
 /* 1.1.2: بعد أي رجوع بزر «قرأته» نفسه: العدد ينقص
@@ -24271,17 +24486,40 @@ viewHooks.settings = function(opts){
 };
 
 /* Add to the home screen, from settings: the browser's own install
-   prompt when it offers one, plain steps when it does not */
+   prompt when it offers one, plain steps when it does not.
+   1.2.7: وpopup خفيف أول مرة يفتح الموقع بس — علامة على
+   الجهاز عند عرضه فما يرجع يزعج المشارك بعدها أبداً،
+   والتثبيت من الإعدادات يبقى متاحاً متى أراد */
 (function(){
   var deferredPrompt = null;
   var btn = document.getElementById("installBtn");
   var help = document.getElementById("installHelp");
   var note = document.getElementById("installNote");
   if (!btn || !help || !note) return;
+  var popup = document.getElementById("installPopup");
+  var popupInstall = document.getElementById("installPopupInstall");
+  var popupLater = document.getElementById("installPopupLater");
+  var popupClose = document.getElementById("installPopupClose");
+  var popupHelp = document.getElementById("installPopupHelp");
+  var POPUP_SEEN_KEY = "istighfarInstallPopupSeenV1";
+  function popupSeen(){
+    try {
+      return window.localStorage.getItem(POPUP_SEEN_KEY) === "1";
+    } catch(e){ return true; }
+  }
+  function markPopupSeen(){
+    try { window.localStorage.setItem(POPUP_SEEN_KEY, "1"); }
+    catch(e){}
+  }
+  function hidePopup(){
+    if (popup) popup.hidden = true;
+    markPopupSeen();
+  }
   var standalone = (window.matchMedia &&
       window.matchMedia("(display-mode: standalone)").matches) ||
     window.navigator.standalone === true;
   if (standalone){
+    markPopupSeen();
     note.textContent = "مضافة إلى شاشتك الرئيسية أصلاً";
     btn.disabled = true;
     btn.textContent = "مضافة ✓";
@@ -24293,11 +24531,55 @@ viewHooks.settings = function(opts){
   });
   window.addEventListener("appinstalled", function(){
     deferredPrompt = null;
+    hidePopup();
     help.hidden = true;
     note.textContent = "مضافة إلى شاشتك الرئيسية أصلاً";
     btn.disabled = true;
     btn.textContent = "مضافة ✓";
   });
+  if (popup && popupInstall && popupLater && !popupSeen()){
+    var popupTries = 0;
+    var showPopup = function(){
+      if (popupSeen() || !popup.hidden) return;
+      /* ما يغطي شاشة «أتممت» ولا يطلع والصفحة مخفية؛
+         يستنى شوي ويرجع مرة بلا إزعاج */
+      if ((document.hidden ||
+          (typeof completionOpen !== "undefined" &&
+            completionOpen)) && popupTries < 6){
+        popupTries++;
+        setTimeout(showPopup, 3000);
+        return;
+      }
+      if (document.hidden) return;
+      markPopupSeen();
+      popup.hidden = false;
+      try { popupInstall.focus({preventScroll: true}); }
+      catch(e){}
+    };
+    setTimeout(showPopup, 1400);
+    popupLater.addEventListener("click", hidePopup);
+    if (popupClose) popupClose.addEventListener("click", hidePopup);
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && popup && !popup.hidden) hidePopup();
+    });
+    popupInstall.addEventListener("click", function(){
+      if (deferredPrompt){
+        var promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        hidePopup();
+        try { promptEvent.prompt(); } catch(e){}
+        return;
+      }
+      /* المتصفح ما عرض التثبيت المباشر: خطوات بسيطة
+         بنفس البطاقة، والزر يصير إغلاقاً واضحاً */
+      if (popupHelp && popupHelp.hidden){
+        popupHelp.hidden = false;
+        popupInstall.textContent = "فهمت";
+        return;
+      }
+      hidePopup();
+    });
+  }
   btn.addEventListener("click", function(){
     if (deferredPrompt){
       var promptEvent = deferredPrompt;
@@ -24834,6 +25116,7 @@ document.getElementById("adhkarReadAllBtn")
     var items = adhkarItems(period);
     scheduleCompletion({
       kind: "adhkar", period: period, total: items.length,
+      fresh: true,
       repeats: items.reduce(function(sum, entry){
         return sum + entry.item.repeat;
       }, 0)
@@ -29542,6 +29825,10 @@ function participantApplyData(data){
   deviceState.deckBookmarks = data.deckBookmarks;
   if (typeof pruneCompletionShown === "function")
     pruneCompletionShown();
+  /* 1.2.7: مكتمل وصل بالمزامنة يُبذَر معروضاً، فلا
+     تطلع «أتممت» عند دخوله ولا ترجع لحالها */
+  if (typeof seedCompletionShown === "function")
+    seedCompletionShown();
   /* 1.2.2: بيانات المزامنة تُرسم على الشاشة المفتوحة
      فوراً بمكان القارئ نفسه، فلا تبقى بطاقة قديمة أو
      فاضية فوق حالة جديدة، والرئيسية والإحصائيات
