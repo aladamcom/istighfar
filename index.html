@@ -14774,35 +14774,6 @@ try {
   .font-card .font-ctl{max-width:100%}
   .font-card .font-ctl button{min-width:34px;padding-inline:6px}
   .font-card .font-ctl .font-value{min-width:36px}
-  .undo-wird-btn{
-    display:block;width:min(340px,100%);min-height:46px;
-    margin:9px auto 0;padding:8px 18px;border-radius:999px;
-    border:2px solid var(--green);background:var(--tint);
-    box-shadow:0 8px 22px rgba(11,90,67,.18);
-    color:var(--green-deep);font:inherit;font-size:.95rem;
-    font-weight:900;line-height:1.6;cursor:pointer;
-    touch-action:manipulation;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .undo-wird-btn[hidden]{display:none!important}
-  html[data-theme="dark"] .undo-wird-btn{color:#a9e6c4}
-  /* 1.0.9: زر التراجع واحد بالأعلى تحت شريط الأدوات
-     مباشرة بالوردين وبوضعيهما (احمد: «التراجع زر
-     بالاعلى افضل بمكان مناسب»)، بلا زر مكرر تحت عند
-     زر العدّ حيث كان يُقصّ بأسفل الشاشة فلا يستجيب.
-     بترتيب صريح بورقة البطاقات المرنة حتى لا يصعد فوق
-     العنوان: العنوان 1، الدوائر 2، الشريط 3، وهو بعده
-     بنفس الدرجة وبترتيب موضعه، والبطاقة 4 */
-  /* 1.1.1: زر التراجع واضح بالأعلى ولاصق به في القائمة
-     الكاملة فلا يضيع فوق عند آخر الورد، وفي البطاقات
-     داخل شاشتها الثابتة تحت شريط الأدوات مباشرة */
-  .undo-wird-btn.undo-top{
-    margin:8px auto 6px;flex:none;position:sticky;
-    top:calc(8px + env(safe-area-inset-top,0px));z-index:40;
-    pointer-events:auto;
-  }
-  #view-day.deck-cards #undoWirdBtnTop{order:3;position:relative;top:auto}
-  #view-adhkar.deck-cards #undoAdhkarBtnTop{position:relative;top:auto}
   .wird-reminder{
     display:flex;align-items:center;gap:9px;min-width:0;
     margin:0 0 9px;padding:8px 12px;border-radius:14px;
@@ -15135,7 +15106,6 @@ try {
   html[data-color="sand"] .dhikr-add-btn,
   html[data-color="sand"] .message-attach-btn,
   html[data-color="sand"] .sheikh-refresh,
-  html[data-color="sand"] .undo-wird-btn,
   html[data-color="sand"] .google-btn,
   html[data-color="sand"] .fab-item,
   html[data-color="sand"] .profile-session-actions button{
@@ -15153,7 +15123,6 @@ try {
   html[data-color="sand"] .dhikr-add-btn:hover,
   html[data-color="sand"] .message-attach-btn:hover,
   html[data-color="sand"] .sheikh-refresh:hover,
-  html[data-color="sand"] .undo-wird-btn:hover,
   html[data-color="sand"] .google-btn:hover,
   html[data-color="sand"] .fab-item:hover{background:var(--tint);border-color:var(--gold);color:var(--green)}
   html[data-color="sand"] .segmented,
@@ -15796,13 +15765,6 @@ try {
     </div>
     <span class="deck-track" aria-hidden="true"><i id="wirdDeckFill"></i></span>
   </div>
-  <!-- تراجع عن إكمال ورد اليوم: واحد بالأعلى تحت شريط
-       الأدوات، يظهر عند إكمال ورد اليوم بوضع البطاقات
-       والقائمة الكاملة معاً، بلا زر مكرر تحت -->
-  <button type="button" class="undo-wird-btn undo-top" id="undoWirdBtnTop" hidden>
-    تراجع عن إكمال ورد اليوم
-  </button>
-
 <section class="hadith" aria-label="حديث في فضل الاستغفار">
     <p>قالَ رَسُولُ اللَّهِ صلى الله عليه وسلم منْ لَزِم الاسْتِغْفَار، جَعَلَ اللَّه لَهُ مِنْ كُلِّ ضِيقٍ مخْرجًا، ومنْ كُلِّ هَمٍّ فَرجًا، وَرَزَقَهُ مِنْ حيْثُ لاَ يَحْتَسِبُ
       <span class="src">رواه أبو داود</span>
@@ -16281,13 +16243,6 @@ try {
           </div>
           <span class="deck-track" aria-hidden="true"><i id="adhkarDeckFill"></i></span>
         </div>
-      <!-- تراجع عن الإكمال واحد بالأعلى تحت شريط الأدوات
-           مثل ورد اليوم: بالبطاقات عن الذكر الحالي،
-           وبالقائمة عن إكمال الورد اللطيف كله، بلا زر
-           مكرر تحت عند زر العدّ -->
-      <button type="button" class="undo-wird-btn undo-top" id="undoAdhkarBtnTop" hidden>
-        تراجع عن إكمال هذا الذكر
-      </button>
       <div class="adhkar-progress" id="adhkarProgress" hidden>
         <span id="adhkarProgressText"></span>
         <span class="reading-track" aria-hidden="true"><i class="reading-fill" id="adhkarProgressFill"></i></span>
@@ -16600,9 +16555,9 @@ try {
           </span>
           <p class="about-text">ورد الاستغفار اليومي لأيام الأسبوع، بوصية سيدي الشيخ عون القدومي. تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، ومن كلِّ همٍّ فرجاً، ورزقكم من حيث لا تحتسبون.</p>
         </div>
-        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.1.1 -->
+        <!-- رقم النسخة: يبدأ 1.0.0 ويُرفع مع كل تعديل لاحق؛ الحالي 1.1.2 -->
         <p class="settings-version" id="settingsVersion">
-          نسخة الصفحة <bdi>1.1.1</bdi>
+          نسخة الصفحة <bdi>1.1.2</bdi>
         </p>
       </div>
     </div>
@@ -17759,16 +17714,6 @@ function updateComplete(){
     document.getElementById("readAllBtn").disabled = allRead;
     document.getElementById("readAllLabel").textContent =
       allRead ? "أتممته" : "قرأته كله";
-    /* 1.1.1: التراجع ظاهر من أول فقرة مقروءة، لا عند
-       إكمال الورد كله وحده — بالبطاقات تنتقل البطاقة
-       للتالية فوراً فكان الزر لا يظهر أبداً أثناء القراءة */
-    var undoTop = document.getElementById("undoWirdBtnTop");
-    if (undoTop){
-      undoTop.hidden = !(read > 0 && currentDay === todayDayKey());
-      undoTop.textContent = allRead
-        ? "تراجع عن إكمال ورد اليوم"
-        : "تراجع عن آخر فقرة مقروءة";
-    }
     document.getElementById("readAllText").innerHTML = allRead
       ? "بارك الله فيك، أتممت ورد يوم " + DAY_NAMES[currentDay] +
         "<small>تقبّل الله منكم، وجعل لكم من كلِّ ضيقٍ مخرجاً، " +
@@ -18238,27 +18183,25 @@ function paintDeckExtras(kind, cards, index, on, noun){
     ? Math.round((times - Math.max(0, left)) / times * 100) : 0;
   btn.style.setProperty("--pct", String(pct));
   btn.classList.toggle("is-complete", left <= 0);
+  btn.setAttribute("aria-pressed", left <= 0 ? "true" : "false");
   if (kind === "wird"){
     /* «قرأته» العريضة تحت: كل فقرة مرة واحدة، فلا عدد
        عليها — صحّ بحلقة ذهبية، وبعدها «اكتملت» */
     document.getElementById(kind + "CountNum").textContent = "✓";
     document.getElementById(kind + "CountLabel").textContent =
-      left <= 0 ? "اكتملت — التالية" : "قرأته";
+      left <= 0 ? "قرأته ✓" : "قرأته";
     btn.setAttribute("aria-label", left <= 0
-      ? "اكتملت — اضغط للانتقال إلى الفقرة التالية"
-      : "قرأته — الانتقال إلى الفقرة التالية");
+      ? "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته"
+      : "قرأته — اضغط ليُحسب مقروءاً");
   } else {
     document.getElementById(kind + "CountNum").textContent =
       left <= 0 ? "✓" : String(left);
     document.getElementById(kind + "CountLabel").textContent =
-      left <= 0 ? "اكتملت" : "اضغط للعدّ";
+      left <= 0 ? "قرأته ✓" : "اضغط للعدّ";
     btn.setAttribute("aria-label", left <= 0
-      ? "اكتملت — اضغط للانتقال إلى التالية"
+      ? "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته"
       : "اضغط للعدّ — باقي " + left + " من " + times);
   }
-  if (kind === "adhkar" &&
-      typeof updateAdhkarUndoTop === "function")
-    updateAdhkarUndoTop();
   document.getElementById(kind + "CountPrev").disabled = index <= 0;
   document.getElementById(kind + "CountNext").disabled =
     index >= total - 1;
@@ -18360,7 +18303,8 @@ function adhkarDeckGo(index, anim, keepAuto){
    «اكتمل» shows for a breath, then the next unread card slides
    in. Tapping an already-read card steps to the next unread
    one and never un-reads anything */
-function completeWirdCard(i, delay){
+function completeWirdCard(i, delay, opts){
+  opts = opts || {};
   var key = currentDay;
   var duas = WIRDS[key];
   if (!duas || !readState[key] || readState[key][i]) return false;
@@ -18373,7 +18317,13 @@ function completeWirdCard(i, delay){
     card.dataset.remaining = "0";
     paintDeckChip(card);
     var btn = card.querySelector(".btn-read");
-    if (btn) btn.setAttribute("aria-pressed", "true");
+    if (btn){
+      btn.setAttribute("aria-pressed", "true");
+      btn.setAttribute("aria-label",
+        "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته");
+      var btnLabel = btn.querySelector(".btn-read-label");
+      if (btnLabel) btnLabel.textContent = "قرأته ✓";
+    }
     setTimeout(function(){ card.classList.remove("deck-complete-flash"); }, 520);
   }
   if (typeof recordWirdHistory === "function") recordWirdHistory(key);
@@ -18389,6 +18339,14 @@ function completeWirdCard(i, delay){
     if (readState[key].every(Boolean))
       document.getElementById("readAll")
         .scrollIntoView({behavior: "smooth", block: "center"});
+    return true;
+  }
+  /* 1.1.2: زر «قرأته» يبدّل ويبقى على نفس الفقرة،
+     فضغطة ثانية عليه ترجعها كأنها ما قُرئت؛ الانتقال
+     للتالية بالسهم أو السحب أو ضغط البطاقة نفسها */
+  if (opts.fromButton){
+    clearTimeout(deckAdvanceTimers.wird);
+    applyWirdDeck();
     return true;
   }
   clearTimeout(deckAdvanceTimers.wird);
@@ -18416,6 +18374,45 @@ function completeWirdCard(i, delay){
   return true;
 }
 
+/* 1.1.2: الضغطة الثانية على «قرأته» نفسها ترجع الفقرة
+   غير مقروءة فينقص العدد وتختفي إشارة الإكمال فوراً
+   بكل مكان، وتثبت بعد التحديث والمزامنة بعلامة التراجع
+   المؤرّخة — بلا زر تراجع منفصل وبلا رسالة تغطي النص */
+function unmarkWirdCard(i){
+  var key = currentDay;
+  if (!readState[key] || !readState[key][i]) return false;
+  clearTimeout(deckAdvanceTimers.wird);
+  stopDeckAuto();
+  if (typeof completionOpen !== "undefined" && completionOpen &&
+      typeof closeCompletionUI === "function") closeCompletionUI();
+  readState[key][i] = false;
+  readStateDates[key] = readingDateKey(new Date());
+  touchReadState(key);
+  if (key === todayDayKey()) markWirdUndo();
+  var card = document.getElementById("grid").children[i];
+  if (card){
+    card.classList.remove("read", "deck-complete-flash");
+    card.dataset.remaining = "1";
+    paintDeckChip(card);
+    var btn = card.querySelector(".btn-read");
+    if (btn){
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label",
+        "قرأته — اضغط ليُحسب مقروءاً");
+      var btnLabel = btn.querySelector(".btn-read-label");
+      if (btnLabel) btnLabel.textContent = "قرأته";
+    }
+  }
+  if (typeof recordWirdHistory === "function") recordWirdHistory(key);
+  saveDeviceState();
+  if (key === todayDayKey()) requestImmediateParticipantSync();
+  updateComplete();
+  updateReadingBar();
+  applyWirdDeck();
+  refreshCompletionSurfaces();
+  return true;
+}
+
 /* Tap-to-count, الورد اللطيف: each tap on the card counts one
    repeat down in the chip; at zero «اكتمل» flashes and the
    next unfinished dhikr arrives alone. The list's own button
@@ -18430,6 +18427,13 @@ function countAdhkarCard(pos, delay, opts){
   var current = Math.min(entry.item.repeat, fresh[entry.index] || 0);
   if (current >= entry.item.repeat && !opts.all){
     if (opts.fromButton){
+      /* 1.1.2: الضغطة الثانية على «قرأته» ترجع الذكر
+         كأنه ما قُرئ، بلا رسالة تغطي النص */
+      clearTimeout(deckAdvanceTimers.adhkar);
+      stopDeckAuto();
+      if (typeof completionOpen !== "undefined" && completionOpen &&
+          typeof closeCompletionUI === "function")
+        closeCompletionUI();
       fresh[entry.index] = 0;
       saveAdhkarState(period, fresh);
       renderAdhkar();
@@ -18494,6 +18498,13 @@ function countAdhkarCard(pos, delay, opts){
     }, Math.max(420, delay || 0));
   }
   if (!completed) return true;
+  /* 1.1.2: زر «قرأته» يبقى على نفس الذكر بعد إكماله،
+     فضغطة ثانية عليه ترجعه كأنه ما قُرئ */
+  if (opts.fromButton && readMode === "cards"){
+    clearTimeout(deckAdvanceTimers.adhkar);
+    applyAdhkarDeck();
+    return true;
+  }
   if (readMode !== "cards"){
     if (adhkarDoneCount(period).done === items.length)
       document.getElementById("adhkarReadAll")
@@ -18543,7 +18554,13 @@ function deckTapCount(kind, opts){
   }
   var i = wirdDeckIndex;
   if (!(readState[currentDay] || [])[i]){
-    completeWirdCard(i, 420);
+    completeWirdCard(i, 420, opts);
+    return;
+  }
+  /* 1.1.2: «قرأته» على فقرة مقروءة يرجعها غير مقروءة؛
+     ضغط البطاقة نفسها أو التلقائي ينتقلان كما كانا */
+  if (opts.fromButton){
+    unmarkWirdCard(i);
     return;
   }
   var duas = WIRDS[currentDay] || [];
@@ -18936,7 +18953,7 @@ document.getElementById("adhkarDeckCount")
     if (navigator.vibrate){
       try { navigator.vibrate(8); } catch(err){}
     }
-    deckTapCount(kind, {});
+    deckTapCount(kind, {fromButton: true});
   });
   document.getElementById(kind + "CountPrev")
     .addEventListener("click", function(){
@@ -19502,7 +19519,11 @@ function renderDay(key){
     readBtn.type = "button";
     readBtn.className = "btn-read";
     readBtn.setAttribute("aria-pressed", readState[key][i] ? "true" : "false");
-    readBtn.innerHTML = '<span class="read-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4.5 12"/></svg></span><span class="btn-read-label">قرأته</span>';
+    readBtn.innerHTML = '<span class="read-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4.5 12"/></svg></span><span class="btn-read-label">' +
+      (readState[key][i] ? "قرأته ✓" : "قرأته") + '</span>';
+    readBtn.setAttribute("aria-label", readState[key][i]
+      ? "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته"
+      : "قرأته — اضغط ليُحسب مقروءاً");
     readBtn.addEventListener("click", function(){
       if (!readState[key][i]){
         /* Same completion as tapping the card itself: «اكتمل»
@@ -19518,6 +19539,10 @@ function renderDay(key){
       card.dataset.remaining = "1";
       paintDeckChip(card);
       readBtn.setAttribute("aria-pressed", "false");
+      readBtn.setAttribute("aria-label",
+        "قرأته — اضغط ليُحسب مقروءاً");
+      var readLabel = readBtn.querySelector(".btn-read-label");
+      if (readLabel) readLabel.textContent = "قرأته";
       if (typeof recordWirdHistory === "function") recordWirdHistory(key);
       saveDeviceState();
       if (key === todayDayKey()) requestImmediateParticipantSync();
@@ -19580,7 +19605,13 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
     card.dataset.remaining = "0";
     paintDeckChip(card);
     var btn = card.querySelector(".btn-read");
-    if (btn) btn.setAttribute("aria-pressed", "true");
+    if (btn){
+      btn.setAttribute("aria-pressed", "true");
+      btn.setAttribute("aria-label",
+        "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته");
+      var btnLabel = btn.querySelector(".btn-read-label");
+      if (btnLabel) btnLabel.textContent = "قرأته ✓";
+    }
   });
   if (typeof recordWirdHistory === "function") recordWirdHistory(key);
   saveDeviceState();
@@ -19594,12 +19625,10 @@ document.getElementById("readAllBtn").addEventListener("click", function(){
     total: WIRDS[key].length}, 420);
 });
 
-/* تراجع عن إكمال ورد اليوم: آخر فقرة وحدها ترجع غير
-   مقروءة فيرجع الورد غير مكتمل ويظهر تذكيره، بلا مساس
-   بعدّ المسبحة ولا بباقي الإحصائيات */
-/* بعد أي تراجع عن إكمال: العدد ينقص وإشارة الإكمال
-   تختفي فوراً بكل مكان — بطاقتا الرئيسية، الإحصائيات،
-   والجرس بتذكيره — بلا انتظار فتح الصفحة من جديد */
+/* 1.1.2: بعد أي رجوع بزر «قرأته» نفسه: العدد ينقص
+   وإشارة الإكمال تختفي فوراً بكل مكان — بطاقتا
+   الرئيسية، الإحصائيات، والجرس بتذكيره — بلا زر
+   تراجع منفصل وبلا رسالة تغطي النص */
 function refreshCompletionSurfaces(){
   if (typeof renderHomeWird === "function") renderHomeWird();
   if (typeof renderAdhkarEntry === "function") renderAdhkarEntry();
@@ -19609,123 +19638,6 @@ function refreshCompletionSurfaces(){
     renderDailyIstighfar();
   if (window.__refreshHeaderBell) window.__refreshHeaderBell();
 }
-function undoWirdCompletion(){
-  var key = todayDayKey();
-  if (currentDay !== key || !readState[key]) return;
-  var target = -1;
-  for (var i = readState[key].length - 1; i >= 0; i--)
-    if (readState[key][i]){ target = i; break; }
-  if (target === -1) return;
-  var wasComplete = readState[key].every(Boolean);
-  /* لا انتقال مجدول ولا عدّ تلقائي يعيدان ما تراجع عنه */
-  if (typeof deckAdvanceTimers !== "undefined")
-    clearTimeout(deckAdvanceTimers.wird);
-  if (typeof stopDeckAuto === "function") stopDeckAuto();
-  if (typeof completionOpen !== "undefined" && completionOpen &&
-      typeof closeCompletionUI === "function") closeCompletionUI();
-  readState[key][target] = false;
-  readStateDates[key] = readingDateKey(new Date());
-  touchReadState(key);
-  markWirdUndo();
-  if (typeof recordWirdHistory === "function") recordWirdHistory(key);
-  saveDeviceState();
-  requestImmediateParticipantSync();
-  renderDay(key);
-  if (typeof readMode !== "undefined" && readMode === "cards"){
-    /* البطاقة المتراجع عنها نفسها أمام القارئ */
-    wirdDeckIndex = target;
-    applyWirdDeck();
-    ensureDeckVisible("grid");
-  }
-  refreshCompletionSurfaces();
-  showToast(wasComplete
-    ? "رجع ورد اليوم غير مكتمل"
-    : "رجعت آخر فقرة غير مقروءة");
-}
-var undoWirdBtnTop = document.getElementById("undoWirdBtnTop");
-if (undoWirdBtnTop)
-  undoWirdBtnTop.addEventListener("click", undoWirdCompletion);
-/* زر تراجع اللطيف بالأعلى: ظاهر من أول ذكر مكتمل
-   بالبطاقات والقائمة الكاملة معاً (1.1.1: كان لا يظهر
-   إلا بإكمال الورد كله، وبالبطاقات تنتقل البطاقة
-   للتالية فوراً فلا يراه القارئ). بالبطاقات عن الذكر
-   الحالي إن اكتمل وإلا عن آخر ذكر مكتمل، وبالقائمة
-   عن آخر ذكر مكتمل — واحد بلا تكرار تحت */
-function updateAdhkarUndoTop(){
-  var btn = document.getElementById("undoAdhkarBtnTop");
-  if (!btn || typeof adhkarItems !== "function" ||
-      typeof adhkarViewPeriod === "undefined") return;
-  var period = adhkarViewPeriod;
-  var items = adhkarItems(period);
-  var counts = adhkarState(period);
-  var done = 0, lastDone = -1;
-  items.forEach(function(entry, pos){
-    if ((counts[entry.index] || 0) >= entry.item.repeat){
-      done++; lastDone = pos;
-    }
-  });
-  if (!items.length || lastDone === -1){
-    btn.hidden = true;
-    return;
-  }
-  var allDone = done === items.length;
-  var target = lastDone, label = "تراجع عن آخر ذكر مكتمل";
-  if (typeof readMode !== "undefined" && readMode === "cards"){
-    var pos = Math.max(0, Math.min(items.length - 1,
-      adhkarDeckIndex));
-    var entry = items[pos];
-    if (entry && (counts[entry.index] || 0) >= entry.item.repeat){
-      target = pos;
-      label = "تراجع عن إكمال هذا الذكر";
-    }
-  }
-  if (allDone) label = "تراجع عن إكمال الورد اللطيف";
-  btn.hidden = false;
-  btn.dataset.pos = String(target);
-  btn.textContent = label;
-}
-var undoAdhkarBtnTop = document.getElementById("undoAdhkarBtnTop");
-if (undoAdhkarBtnTop)
-  undoAdhkarBtnTop.addEventListener("click", function(){
-    var period = adhkarViewPeriod;
-    var items = adhkarItems(period);
-    var pos = Math.floor(Number(this.dataset.pos));
-    if (!isFinite(pos) || !items[pos]) pos = adhkarDeckIndex;
-    var entry = items[pos];
-    if (!entry) return;
-    var counts = adhkarState(period);
-    if ((counts[entry.index] || 0) < entry.item.repeat){
-      /* تغيّر العدّ بعد رسم الزر: أعد حساب الهدف */
-      updateAdhkarUndoTop();
-      pos = Math.floor(Number(this.dataset.pos));
-      entry = items[pos];
-      if (!entry) return;
-      counts = adhkarState(period);
-      if ((counts[entry.index] || 0) < entry.item.repeat) return;
-    }
-    var wasComplete = adhkarDoneCount(period).done === items.length;
-    if (typeof deckAdvanceTimers !== "undefined")
-      clearTimeout(deckAdvanceTimers.adhkar);
-    if (typeof stopDeckAuto === "function") stopDeckAuto();
-    if (typeof completionOpen !== "undefined" && completionOpen &&
-        typeof closeCompletionUI === "function") closeCompletionUI();
-    counts[entry.index] = 0;
-    /* يُحفظ بوقت متزايد ويُزامَن فوراً فلا تعيده
-       السحابة مكتملاً بدمج الأكبر، والعدد وإشارة
-       الإكمال ينقصان فوراً بكل مكان */
-    saveAdhkarState(period, counts);
-    if (typeof readMode !== "undefined" && readMode === "cards")
-      adhkarDeckIndex = pos;
-    renderAdhkar();
-    renderAdhkarEntry();
-    if (typeof readMode !== "undefined" && readMode === "cards")
-      ensureDeckVisible("adhkarList");
-    requestImmediateParticipantSync();
-    refreshCompletionSurfaces();
-    showToast(wasComplete
-      ? "رجع الورد اللطيف غير مكتمل"
-      : "رجع هذا الذكر غير مكتمل");
-  });
 /* نصوص الورد للمشاركة حرفياً كما سلّمها احمد في
    wird-texts/{saturday..friday}.txt، برابط الموقع بآخرها،
    مضمّنة كما هي دون تغيير حرف */
@@ -24274,11 +24186,12 @@ function renderAdhkar(resetDeck){
     var countBtn = document.createElement("button");
     countBtn.type = "button";
     countBtn.className = "adhkar-count";
+    countBtn.setAttribute("aria-pressed", complete ? "true" : "false");
     countBtn.setAttribute("aria-label", complete
-      ? "تمّ هذا الذكر — اضغط للبدء من جديد"
+      ? "قرأته — اضغط مرة ثانية ليرجع كأنك ما قرأته"
       : "قرأته — باقي " + (item.repeat - done) + " من " + item.repeat);
     var label = document.createElement("span");
-    label.textContent = complete ? "تمّ ✓" : "قرأته";
+    label.textContent = complete ? "قرأته ✓" : "قرأته";
     var num = document.createElement("span");
     num.className = "count-num";
     num.textContent = complete ? "✓" : String(item.repeat - done);
